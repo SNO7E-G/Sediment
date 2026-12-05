@@ -8,6 +8,20 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.13.1] — 2026-12-05
+
+### Fixed
+
+- **A file too big to parse in the memory left no longer ends the scan.**
+  Tokenising costs up to ~280 times a file's size — TCPDF's font tables,
+  1.5 MB array literals bundled by several plugins, need about 400 MB each —
+  and four plugins in the 0.13 Index run died at batch's 512 MB cap. A file
+  that would need more than the memory still free under `memory_limit` is now
+  skipped with an `E_SIZE` entry and counted in `files_skipped`, and the rest
+  of the plugin is scanned as usual. Memory PHP freed but kept for reuse is
+  handed back first, so a big file earlier in the scan does not make later
+  ones look too large.
+
 ## [0.13.0] — 2026-12-05
 
 A stabilization release ahead of 1.0: faster scans, keys read in more of
