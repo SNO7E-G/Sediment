@@ -71,11 +71,11 @@ final class BatchCommandTest extends TestCase
         self::assertStringContainsString('grade', $display);
     }
 
-    public function test_a_plugin_that_exhausts_its_memory_cap_fails_alone_and_is_reported(): void
+    public function test_a_file_too_big_for_the_memory_cap_is_skipped_and_the_plugin_still_scanned(): void
     {
-        // One pathological plugin must cost one manifest, not the run. The cap
-        // is enforced by the child's own PHP, so the parent survives to record
-        // the failure with a reason a machine can read.
+        // A file that would need more memory to parse than the child's cap
+        // allows is skipped with a recorded reason; the plugin still gets its
+        // manifest instead of dying in a fatal error.
         $this->plugins = sys_get_temp_dir() . '/sediment-hog-' . getmypid();
         $this->out = sys_get_temp_dir() . '/sediment-hog-out-' . getmypid();
 
@@ -97,19 +97,20 @@ final class BatchCommandTest extends TestCase
             '--memory-limit' => '32M',
         ]);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode(), 'a lost plugin fails the run, and the rest still lands');
-        self::assertFileDoesNotExist($this->out . '/hog.json');
+        self::assertSame(Command::SUCCESS, $tester->getStatusCode());
         self::assertFileExists($this->out . '/tiny.json');
+        self::assertStringContainsString('"files_skipped": 1', (string) file_get_contents($this->out . '/hog.json'));
 
         $summary = json_decode((string) file_get_contents($report), true);
-        self::assertSame('error', $summary['failed']['hog']['reason']);
-        self::assertSame(1, $summary['scanned']);
+        self::assertSame(2, $summary['scanned']);
     }
 
     public function test_a_scan_that_outlives_the_timeout_is_recorded_as_such(): void
     {
         // A parse big enough to take seconds everywhere, against a one-second
-        // budget: deterministic timeout on fast CI and slow desktops alike.
+        // budget: deterministic timeout on fast CI and slow desktops alike. The
+        // cap is raised so the file is parsed, not skipped as too big for the
+        // memory available.
         $this->plugins = sys_get_temp_dir() . '/sediment-slow-' . getmypid();
         $this->out = sys_get_temp_dir() . '/sediment-slow-out-' . getmypid();
         @mkdir($this->plugins . '/slow', 0777, true);
@@ -126,9 +127,10 @@ final class BatchCommandTest extends TestCase
             '--out' => $this->out,
             '--report' => $report,
             '--timeout' => '1',
+            '--memory-limit' => '2G',
         ]);
 
-        self::assertSame(Command::FAILURE, $tester->getStatusCode());
+        self::assertSame(Command::FAILURE, $tester->getStatusCode(), 'a lost plugin fails the run');
         self::assertFileDoesNotExist($this->out . '/slow.json');
 
         $summary = json_decode((string) file_get_contents($report), true);

@@ -84,4 +84,28 @@ final class ScanMemoryTest extends TestCase
         self::assertEquals($reread['findings'], $partlyCached['findings']);
         self::assertEquals($reread['findings'], $fullyCached['findings']);
     }
+
+    public function test_a_file_too_big_to_parse_in_the_memory_left_is_skipped_not_fatal(): void
+    {
+        // TCPDF's font tables are 1.5 MB array literals that need ~400 MB to
+        // tokenise; four Index plugins died on them at a 512 MB limit. The file
+        // must be skipped with a recorded reason and the rest still scanned.
+        $this->dir = sys_get_temp_dir() . '/sediment-mem-huge-' . getmypid();
+        @mkdir($this->dir, 0777, true);
+        file_put_contents($this->dir . '/plugin.php', "<?php\nadd_option('huge_ok', 1);\n");
+        file_put_contents($this->dir . '/table.php', "<?php\n\$t = array(" . str_repeat("1=>2,", 60_000) . ");\n");
+
+        $limit = (string) ini_get('memory_limit');
+        ini_set('memory_limit', (string) (memory_get_usage(true) + 48 * 1024 * 1024));
+
+        try {
+            $result = (new Scanner(astCacheBytes: 0))->scan($this->dir);
+        } finally {
+            ini_set('memory_limit', $limit);
+        }
+
+        self::assertSame(['table.php'], array_column($result['errors'], 'file'));
+        self::assertSame('E_SIZE', $result['errors'][0]['code']);
+        self::assertSame('huge_ok', $result['findings'][0]->key ?? null);
+    }
 }

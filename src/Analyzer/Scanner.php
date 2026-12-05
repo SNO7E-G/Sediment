@@ -61,6 +61,12 @@ final class Scanner
     /** A syntax tree costs roughly this many times its source in memory. */
     private const TREE_COST = 50;
 
+    /**
+     * Peak memory while parsing, as a multiple of the source size: lexing holds
+     * every token at once. ~110x for ordinary code, ~280x for data files.
+     */
+    private const PARSE_COST = 300;
+
     private readonly ?int $cacheBudget;
 
     private Parser $parser;
@@ -82,15 +88,20 @@ final class Scanner
      */
     private static function defaultCacheBudget(): int
     {
+        $headroom = self::memoryHeadroom();
+
+        return $headroom === null
+            ? self::AST_CACHE_BYTES
+            : min(self::AST_CACHE_BYTES, intdiv($headroom, 4 * self::TREE_COST));
+    }
+
+    /** Bytes still free under memory_limit, or null when there is no limit. */
+    private static function memoryHeadroom(): ?int
+    {
         $limit = ini_get('memory_limit');
         $bytes = $limit !== '' && $limit !== '-1' ? ini_parse_quantity((string) $limit) : -1;
-        if ($bytes <= 0) {
-            return self::AST_CACHE_BYTES;
-        }
 
-        $headroom = max(0, $bytes - memory_get_usage(true));
-
-        return min(self::AST_CACHE_BYTES, intdiv($headroom, 4 * self::TREE_COST));
+        return $bytes <= 0 ? null : max(0, $bytes - memory_get_usage(true));
     }
 
     /**
@@ -279,6 +290,33 @@ final class Scanner
                     'file is %d bytes, over the %d byte limit — skipped',
                     $size,
                     self::MAX_FILE_BYTES,
+                ),
+                'code' => ErrorCode::SIZE,
+            ];
+
+            return null;
+        }
+
+        // Tokens and nodes cost far more than the source they come from — up to
+        // ~280 times for a file that is one huge array literal, like TCPDF's font
+        // tables. A file that would need more than the memory still free is
+        // skipped and recorded, rather than ending the whole scan in a fatal
+        // error that loses every other file's findings with it.
+        // memory_limit counts what PHP has allocated, including memory it freed
+        // but kept for reuse; hand that back first so a large file is judged
+        // against what is really free.
+        if ($size !== false && $size > 100_000) {
+            gc_mem_caches();
+        }
+        $headroom = self::memoryHeadroom();
+        if ($size !== false && $headroom !== null && $size * self::PARSE_COST > $headroom) {
+            $errors[] = [
+                'file' => $relative,
+                'message' => sprintf(
+                    'file is %d bytes and would need about %d MB to parse, more than the %d MB memory_limit leaves free — skipped',
+                    $size,
+                    intdiv($size * self::PARSE_COST, 1048576),
+                    intdiv($headroom, 1048576),
                 ),
                 'code' => ErrorCode::SIZE,
             ];
