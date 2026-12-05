@@ -49,6 +49,13 @@ final class OptionVisitor extends AbstractDetectionVisitor
      */
     private const NETWORK_FUNCTIONS = ['add_network_option', 'update_network_option'];
 
+    /**
+     * add_blog_option($blog_id, $option, $value) and its update twin write one
+     * site's options table on a network, through add_option()/update_option(),
+     * so they autoload the way those do.
+     */
+    private const BLOG_FUNCTIONS = ['add_blog_option' => 'add_option', 'update_blog_option' => 'update_option'];
+
     private const AUTOLOAD_YES = 'yes';
     private const AUTOLOAD_NO = 'no';
     private const AUTOLOAD_UNKNOWN = 'unknown';
@@ -61,7 +68,8 @@ final class OptionVisitor extends AbstractDetectionVisitor
 
         $function = strtolower($node->name->toString());
         $isNetwork = in_array($function, self::NETWORK_FUNCTIONS, true);
-        if (!$isNetwork && !array_key_exists($function, self::FUNCTIONS)) {
+        $blogTwin = self::BLOG_FUNCTIONS[$function] ?? null;
+        if (!$isNetwork && $blogTwin === null && !array_key_exists($function, self::FUNCTIONS)) {
             return;
         }
 
@@ -72,7 +80,7 @@ final class OptionVisitor extends AbstractDetectionVisitor
         }
 
         $args = $this->args($node);
-        $keyValue = $this->argValue($args, $isNetwork ? 1 : 0, 'option');
+        $keyValue = $this->argValue($args, $isNetwork || $blogTwin !== null ? 1 : 0, 'option');
         $resolution = $keyValue !== null ? $this->resolveFindingKey($keyValue, $node) : Resolution::dynamic();
 
         if ($isNetwork) {
@@ -97,7 +105,11 @@ final class OptionVisitor extends AbstractDetectionVisitor
             confidence: $resolution->confidence,
             file: $this->file,
             line: $node->getStartLine(),
-            autoload: $this->autoloadFor($function, self::FUNCTIONS[$function], $args),
+            // The blog variants take no autoload argument, so they get the
+            // default their single-site twin applies.
+            autoload: $blogTwin !== null
+                ? $this->autoloadFor($blogTwin, self::FUNCTIONS[$blogTwin], [])
+                : $this->autoloadFor($function, self::FUNCTIONS[$function], $args),
             expression: $resolution->raw,
         );
     }

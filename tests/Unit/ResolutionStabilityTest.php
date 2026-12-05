@@ -165,6 +165,56 @@ final class ResolutionStabilityTest extends TestCase
         self::assertTrue(self::byKey($scan['findings'])['option:ns_opt']->cleaned);
     }
 
+    public function test_blog_and_user_options_tables_and_their_removals_are_read(): void
+    {
+        $scan = $this->scan([
+            'plugin.php' => <<<'PHP'
+                <?php
+                global $wpdb;
+                add_blog_option(2, 'cov_blog', 1);
+                update_user_option(1, 'cov_uopt', 1);
+                update_user_option(1, 'cov_uopt_global', 1, true);
+                maybe_create_table($wpdb->prefix . 'cov_mct', "CREATE TABLE x (id int)");
+                dbDelta(["CREATE TABLE {$wpdb->prefix}cov_a (id int)", "CREATE TABLE {$wpdb->prefix}cov_b (id int)"]);
+                get_role('editor')->add_cap('cov_cap');
+                wp_roles()->add_cap('administrator', 'cov_cap2');
+                add_option('cov_del', 1, '', 'no');
+                set_transient('cov_t', 1);
+                PHP,
+            'uninstall.php' => <<<'PHP'
+                <?php
+                if (!defined('WP_UNINSTALL_PLUGIN')) { exit; }
+                global $wpdb;
+                delete_blog_option(2, 'cov_blog');
+                foreach (get_users() as $u) { delete_user_option($u->ID, 'cov_uopt'); }
+                get_role('editor')->remove_cap('cov_cap');
+                wp_roles()->remove_cap('administrator', 'cov_cap2');
+                $wpdb->delete($wpdb->options, ['option_name' => 'cov_del']);
+                $wpdb->delete($wpdb->options, ['option_name' => '_transient_cov_t']);
+                $wpdb->query("DROP TABLE IF EXISTS {$wpdb->prefix}cov_mct");
+                PHP,
+        ]);
+
+        $byKey = self::byKey($scan['findings']);
+        foreach (['option:cov_blog', 'option:cov_del', 'table:{prefix}cov_mct', 'transient:cov_t', 'user_meta:{prefix}cov_uopt', 'capability:cov_cap', 'capability:cov_cap2'] as $id) {
+            self::assertTrue($byKey[$id]->cleaned ?? null, $id . ' is created and credited');
+        }
+        foreach (['table:{prefix}cov_a', 'table:{prefix}cov_b', 'user_meta:cov_uopt_global'] as $id) {
+            self::assertArrayHasKey($id, $byKey);
+            self::assertFalse($byKey[$id]->cleaned);
+        }
+    }
+
+    public function test_a_wpdb_delete_narrowed_by_another_column_credits_nothing(): void
+    {
+        $scan = $this->scan([
+            'plugin.php' => "<?php\nadd_option('narrow_opt', 1, '', 'no');\n",
+            'uninstall.php' => "<?php\nif (!defined('WP_UNINSTALL_PLUGIN')) { exit; }\nglobal \$wpdb;\n\$wpdb->delete(\$wpdb->options, ['option_name' => 'narrow_opt', 'autoload' => 'no']);\n",
+        ]);
+
+        self::assertFalse(self::byKey($scan['findings'])['option:narrow_opt']->cleaned);
+    }
+
     public function test_upload_directories_resolve_and_rmdir_credits_them(): void
     {
         $scan = $this->scan([

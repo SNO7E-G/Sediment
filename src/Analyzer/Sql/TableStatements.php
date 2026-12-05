@@ -82,6 +82,16 @@ final class TableStatements
     }
 
     /**
+     * The key column and artifact type of a core keyed table, or nulls.
+     *
+     * @return array{0: string|null, 1: string|null}
+     */
+    public static function keyColumn(string $table): array
+    {
+        return self::KEYED_ROWS[strtolower($table)] ?? [null, null];
+    }
+
+    /**
      * A LIKE pattern as an anchored regex: `%` any run, `_` any one character,
      * a backslash escapes the next. Case-insensitive, like MySQL's default
      * collation. An `=` value is read literally.

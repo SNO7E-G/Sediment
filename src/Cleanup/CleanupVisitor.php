@@ -34,6 +34,8 @@ use PhpParser\NodeFinder;
 use Sediment\Analyzer\Sql\TableStatements;
 use Sediment\Analyzer\Visitors\AbstractDetectionVisitor;
 use Sediment\Analyzer\Visitors\DropinVisitor;
+use Sediment\Analyzer\Visitors\MetaVisitor;
+use Sediment\Analyzer\Visitors\StructureVisitor;
 use Sediment\Analyzer\Wpdb;
 use Sediment\Analyzer\WpRoots;
 
@@ -69,6 +71,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         'as_unschedule_all_actions' => [0, 'action', 'hook'],
         'as_unschedule_action'      => [0, 'action', 'hook'],
         'rmdir'                     => [0, 'directory', 'directory'],
+        // One site's options table on a network, keyed after the blog id.
+        'delete_blog_option'        => [1, 'option', 'option'],
     ];
 
     /**
@@ -156,6 +160,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
                     'function' => $this->scope(),
                     'file' => $this->file,
                 ];
+            } elseif ($function === 'delete_user_option') {
+                $this->recordDeleteUserOption($node);
             } elseif ($function === 'delete_metadata') {
                 $this->recordDeleteMetadata($node);
             } elseif (isset(self::REMOVALS[$function])) {
@@ -173,6 +179,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         if ($node instanceof MethodCall) {
             $this->recordDropTable($node);
             $this->recordFileRemoval($node);
+            $this->recordRemoveCap($node);
+            $this->recordWpdbDelete($node);
         }
     }
 
@@ -613,6 +621,90 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         }
 
         $this->addRemoval(self::META_OBJECT_TYPES[(string) $type->value], (string) $key->value, 'delete_metadata');
+    }
+
+    /**
+     * delete_user_option($user_id, $option, $is_global = false) — the removal
+     * twin of update_user_option(), keyed the same `{prefix}<option>` way, and
+     * like delete_user_meta() it removes one user's row, so only a loop counts.
+     */
+    private function recordDeleteUserOption(FuncCall $node): void
+    {
+        $args = $this->args($node);
+        $global = MetaVisitor::userOptionScope($this->argValue($args, 2, 'is_global'));
+        $keyValue = $this->argValue($args, 1, 'option_name');
+        if ($keyValue === null || $global === null || !$this->inLoop()) {
+            return;
+        }
+
+        $key = $this->resolveKey($keyValue);
+        if ($key->isResolved()) {
+            $this->addRemoval('user_meta', ($global ? '' : '{prefix}') . $key->value, 'delete_user_option');
+        }
+    }
+
+    /**
+     * `$role->remove_cap('cap')`, `get_role('editor')->remove_cap('cap')`, and the
+     * WP_Roles form `wp_roles()->remove_cap('editor', 'cap')` — read the same way
+     * the detector reads add_cap, so the two ends name the same capability.
+     */
+    private function recordRemoveCap(MethodCall $node): void
+    {
+        if (!$node->name instanceof Identifier || strtolower($node->name->toString()) !== 'remove_cap') {
+            return;
+        }
+
+        $args = $this->args($node);
+        $value = $this->argValue($args, StructureVisitor::capabilityArgIndex($node, $args), 'cap');
+        if ($value === null) {
+            return;
+        }
+
+        $cap = $this->resolveKey($value);
+        if ($cap->isResolved()) {
+            $this->addRemoval('capability', (string) $cap->value, 'remove_cap');
+        }
+    }
+
+    /**
+     * `$wpdb->delete($wpdb->options, ['option_name' => 'acme_x'])` and the meta
+     * tables keyed by `meta_key` alone. A WHERE with any other column narrows
+     * the delete, so it credits nothing — the same rule as the SQL form.
+     */
+    private function recordWpdbDelete(MethodCall $node): void
+    {
+        if (!Wpdb::isMethodCall($node, 'delete')) {
+            return;
+        }
+
+        $args = $this->args($node);
+        $table = $this->argValue($args, 0, 'table');
+        $where = $this->argValue($args, 1, 'where');
+        if ($table === null || !$where instanceof Array_ || count($where->items) !== 1) {
+            return;
+        }
+
+        $tableName = $this->resolveKey($table);
+        [$column, $type] = TableStatements::keyColumn((string) $tableName->value);
+        $item = $where->items[0];
+        if (!$tableName->isResolved() || $column === null || $type === null || $item->key === null) {
+            return;
+        }
+
+        $whereColumn = $this->resolveKey($item->key);
+        $key = $this->resolveKey($item->value);
+        if (!$whereColumn->isResolved() || $whereColumn->value !== $column || !$key->isResolved()) {
+            return;
+        }
+
+        // A transient lives in the options table as `_transient_<key>`.
+        if ($type === 'option' && preg_match('/^_(?:site_)?transient_(?!timeout_)(.+)$/', (string) $key->value, $m) === 1) {
+            $this->addRemoval('transient', $m[1], '$wpdb->delete');
+
+            return;
+        }
+
+        $this->addRemoval($type, (string) $key->value, '$wpdb->delete');
     }
 
     private function recordDropTable(MethodCall $node): void
