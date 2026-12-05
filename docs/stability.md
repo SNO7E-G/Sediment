@@ -73,6 +73,11 @@ Command names, argument order, and existing flags with their defaults. A flag
 is never removed or repurposed without going through the deprecation policy
 below. New flags and commands may appear in any release.
 
+The machine-readable `check` formats are covered as formats: `--format=sarif`
+is always a valid SARIF 2.1.0 document alone on stdout, and `--format=github`
+is always GitHub workflow commands, one `::warning` per artifact left behind
+and one verdict line. Their message wording is terminal output, below.
+
 ## Not covered
 
 - **Terminal output.** Wording, layout, tables, colours — the human report is

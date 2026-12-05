@@ -79,6 +79,7 @@ php bin/sediment uninstall path/to/plugin > uninstall.php
 php bin/sediment scan path/to/plugin --json > manifest.json
 php bin/sediment check path/to/plugin --fail-on=C   # exit 1 if worse than C
 php bin/sediment check path/to/plugin --min-coverage=70 # also exit 1 if under 70% of writes resolve
+php bin/sediment check path/to/plugin --format=github # annotate leftovers on a pull request (also: sarif)
 ```
 
 The generated `uninstall.php` is multisite-aware: per-site data is removed from every site on a network, and network options, user meta, and files once.

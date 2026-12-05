@@ -8,6 +8,91 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [Unreleased]
+
+A stabilization release ahead of 1.0: faster scans, keys read in more of
+the shapes real plugins write them, and CI output a pull request can show.
+The manifest schema is unchanged.
+
+### Performance
+
+Scans are **4 to 10 times faster**, and every manifest in the golden corpus is
+byte-for-byte what the slower code produced. On the same machine, before →
+after: WooCommerce 195s → 44s, Yoast SEO 69s → 9s, Wordfence 52s → 5s,
+UpdraftPlus 19s → 5s. The ten-plugin golden corpus runs in about 2½ minutes
+instead of 14.
+
+- **One walk of the tree for every detector.** The eleven detectors used to be
+  eleven visitors, each called for every node of every file and each redoing
+  the same scope bookkeeping. A single pipeline now tracks the scope once per
+  node and shows the detectors only the calls, assignments, `if`s, and
+  includes they read.
+- **Files are parsed once when memory allows.** Syntax trees from the first
+  pass are kept for the second up to a budget sized to the headroom under
+  `memory_limit`, so most plugins are parsed once instead of twice. Past the
+  budget files are re-read as before; WooCommerce still scans within a
+  128 MB limit.
+- **Internal lookups no longer print source.** Every assignment was resolved
+  by every detector, and each unresolved right-hand side was pretty-printed
+  for a report nothing read.
+
+### Added
+
+- **`check --format=github` and `--format=sarif`.** `github` writes one
+  workflow annotation per artifact left behind, on the line that creates it,
+  so a pull request shows the footprint inline; `sarif` writes the same
+  findings as SARIF 2.1.0 for code scanning, alone on stdout. Exit codes are
+  the same in every format.
+- **More of what plugins write is read:** `add_blog_option`/`update_blog_option`,
+  `add_user_option`/`update_user_option` (keyed `{prefix}<name>` unless global,
+  as WordPress stores them), `maybe_create_table()`, and `dbDelta()` given an
+  array of statements.
+- **More cleanup is credited:** `delete_blog_option`, `delete_user_option` in a
+  loop, `remove_cap` on a role or on `WP_Roles`, `$wpdb->delete()` on the
+  options or a meta table keyed by its key column alone, and `rmdir()` /
+  `$wp_filesystem->rmdir()` on the directories the plugin created.
+- **The uploads directory is a root.** `wp_upload_dir()['basedir']`, directly or
+  through a local holding `wp_upload_dir()`, is reported as `{uploads}/…`
+  instead of an unresolved write — the directory most plugins create.
+- `scripts/index-repin.php` refreshes the Index's pinned versions and drops
+  plugins wordpress.org has closed, for when old archives are no longer
+  served.
+
+### Fixed
+
+- **Namespaced constants resolve and no longer collide.** `namespace Acme;
+  const KEY = 'x';` defines `Acme\KEY`; two namespaces with the same short
+  constant used to poison each other, and `\Acme\KEY` never resolved.
+- **Enum, interface, and trait keys resolve.** `Key::Settings->value` reads a
+  backed enum case (while `Key::Settings` alone, an object, does not),
+  interface and enum constants are collected, and `self::KEY` inside a trait's
+  own body resolves.
+- **`__NAMESPACE__` resolves,** so `register_uninstall_hook(__FILE__,
+  __NAMESPACE__ . '\uninstall')` is recognised as an uninstall routine.
+- **A static property written from outside its class is no longer trusted.**
+  `Keys::$prefix = $_GET['x']` in another class, or in top-level code, now
+  makes `Keys::$prefix` dynamic.
+- **Wrappers are followed through more calls.** `(new Store())->put('key')` and
+  a subclass or trait user calling an inherited method count as calls to the
+  wrapper. A method also called on an object of unknown class keeps its
+  unresolved write in the report instead of claiming its callers are all known.
+- **A wrapper that branches on its key is not expanded past the branch.**
+  Yoast SEO's importer writes `update_post_meta($id, $new_key)` only when the
+  key starts with `_`; every other key goes elsewhere under a prefix. Expanding
+  all of its callers' keys at that line reported `focuskw` and friends as post
+  meta Yoast never writes, and would have put them in a generated
+  uninstall.php. A parameter compared or tested by value (`===`, `substr`,
+  `in_array`, …) now stops expanding; a check that only rejects an empty value
+  does not.
+
+### Index
+
+The Index's pinned list is refreshed to the versions wordpress.org serves
+today: 2,926 plugins re-pinned, and 124 that wordpress.org has since closed
+dropped, leaving 4,875. Four months after pinning, 141 pinned versions could
+no longer be downloaded and the run's coverage gate rightly refused to
+publish.
+
 ## [0.12.0] — 2026-10-20
 
 A hardening release that finishes the 0.11 audit: multisite, the exit-code

@@ -29,7 +29,9 @@ detection resolves each key against that table. This is what lets
 
 `add_option`, `update_option`, `add_site_option`, `update_site_option`, and the
 multisite `add_network_option` / `update_network_option` — whose key is the
-second argument, after the network id. The autoload flag is captured where it
+second argument, after the network id. `add_blog_option` / `update_blog_option`
+write one site's options on a network, key after the blog id, and autoload the
+way `add_option` / `update_option` do. The autoload flag is captured where it
 applies (`add_option` arg 4, `update_option` arg 3); site and network options are
 never autoloaded.
 
@@ -50,7 +52,9 @@ counting it would manufacture false positives.
 
 ### Tables
 
-`dbDelta()` and direct `CREATE TABLE` via `$wpdb->query()`. The SQL string is
+`dbDelta()` (a single SQL string or an array of them), WordPress's own
+`maybe_create_table($table_name, $sql)`, which names its table outright, and
+direct `CREATE TABLE` via `$wpdb->query()`. The SQL string is
 resolved first — `$wpdb->prefix` and `$wpdb->base_prefix` become the `{prefix}`
 token, and SQL assigned to a local variable is followed — then the table name is
 read from the resolved string with a single regex. The `{prefix}` token is kept
@@ -81,9 +85,12 @@ output should expect one row, not two, for non-expiring transients.
 The cleanup path is parsed with the same engine. Removal calls — `delete_option`,
 `delete_site_option`, `delete_transient`, `delete_site_transient`,
 `wp_clear_scheduled_hook`, `wp_unschedule_hook`, `wp_unschedule_event`, and
-`DROP TABLE` via `$wpdb->query()` (every table in a `DROP TABLE a, b` list) —
-are matched against the creates they mirror, and every created artifact carries
-a `cleaned` flag.
+`DROP TABLE` via `$wpdb->query()` (every table in a `DROP TABLE a, b` list),
+`delete_blog_option`, `delete_user_option` (inside a loop, since it removes one
+user's row), `remove_cap` on a role or on `WP_Roles`, `rmdir()` and
+`$wp_filesystem->rmdir()` on a directory, and `$wpdb->delete()` on the options
+or a meta table when its WHERE names only the key column — are matched against
+the creates they mirror, and every created artifact carries a `cleaned` flag.
 
 A removal only counts when it actually runs on uninstall: inside `uninstall.php`,
 inside a file `uninstall.php` requires (transitively — a teardown is often split
@@ -164,6 +171,11 @@ decides, never which way it must be set — "keep my data" gates are as common a
 `add_*_meta` and `update_*_meta` for posts, users, terms, and comments, keyed by
 the meta key.
 
+`add_user_option` / `update_user_option` are user meta too, keyed the way
+WordPress stores them: `{prefix}<name>` per site, or the bare name when the
+`$is_global` argument is `true`. When `$is_global` cannot be read, the key is
+reported as unresolved.
+
 `register_meta` and the generic `add_metadata` / `update_metadata` are also read.
 Their object type comes from an argument rather than from the function name, so
 that argument is resolved and mapped to one of `post`, `user`, `term`, or
@@ -173,7 +185,10 @@ guessing which meta table a call touches would be worse than missing it.
 ### Roles, capabilities, and content types
 
 `add_role` (including the capability names in its literal capabilities array),
-`$role->add_cap()`, `register_post_type`, and `register_taxonomy`.
+`$role->add_cap()` and the `WP_Roles` form `wp_roles()->add_cap($role, $cap)`,
+`register_post_type`, and `register_taxonomy`. WordPress's own roles,
+capabilities, post types, and taxonomies are reported under `modifies_core`,
+never as the plugin's.
 
 Content types matter more than their row count suggests. Uninstall a plugin that
 registered one and its posts remain in `wp_posts` with no UI that renders them —
@@ -189,7 +204,9 @@ Removing posts or terms destroys user data, and that decision belongs to a human
 `$wp_filesystem->mkdir()` for directories, with `WP_CONTENT_DIR`,
 `WP_PLUGIN_DIR`, and `ABSPATH` rewritten to `{content_dir}`, `{plugin_dir}`, and
 `{abspath}` — the same portability trick as `{prefix}`, so a finding is not tied
-to one install's layout. A path that is only a root, with nothing under it, is
+to one install's layout. The uploads directory is a root too:
+`wp_upload_dir()['basedir']`, or `$u['basedir']` after `$u = wp_upload_dir()`,
+becomes `{uploads}`. A path that is only a root, with nothing under it, is
 skipped.
 
 `add_rewrite_rule`, `add_rewrite_endpoint`, and `add_rewrite_tag` for routing.
