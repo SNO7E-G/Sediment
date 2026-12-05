@@ -11,12 +11,12 @@
     "coverage": {
         "files_scanned": 270,
         "files_skipped": 0,
-        "write_calls_found": 81,
+        "write_calls_found": 85,
         "verified": 49,
-        "resolved": 15,
+        "resolved": 18,
         "pattern": 4,
-        "dynamic": 13,
-        "resolution_rate": 0.79
+        "dynamic": 14,
+        "resolution_rate": 0.788
     },
     "cleanup": {
         "has_uninstall_php": false,
@@ -573,6 +573,17 @@
                 ]
             },
             {
+                "key": "wfls-allow-grace-period",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/login-security/classes/controller/users.php",
+                        "line": 755
+                    }
+                ]
+            },
+            {
                 "key": "wfls-captcha-scores",
                 "confidence": "resolved",
                 "cleaned": false,
@@ -584,6 +595,28 @@
                     {
                         "file": "modules/login-security/classes/controller/users.php",
                         "line": 1088
+                    }
+                ]
+            },
+            {
+                "key": "wfls-grace-period-override",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/login-security/classes/controller/users.php",
+                        "line": 740
+                    }
+                ]
+            },
+            {
+                "key": "wfls-grace-period-reset",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/login-security/classes/controller/users.php",
+                        "line": 738
                     }
                 ]
             },
@@ -710,6 +743,12 @@
             "expression": "self::getNoticeHideKey($id)",
             "file": "lib/wordfenceClass.php",
             "line": 6185
+        },
+        {
+            "function": "update_user_option",
+            "expression": "self::get_persistent_notice_dismiss_key($noticeId)",
+            "file": "modules/login-security/classes/controller/notices.php",
+            "line": 196
         },
         {
             "function": "add_cap",
