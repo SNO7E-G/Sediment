@@ -151,6 +151,32 @@ final class ResolutionStabilityTest extends TestCase
         self::assertContains('$key', self::unresolved($scan['findings']));
     }
 
+    public function test_a_wrapper_that_branches_on_its_parameter_is_not_expanded_past_the_branch(): void
+    {
+        // Yoast's importer: only keys starting with "_" reach update_post_meta;
+        // every other key is saved elsewhere under a prefix. The callers'
+        // literals must not be reported as written by that line.
+        $scan = $this->scan(['plugin.php' => <<<'PHP'
+            <?php
+            class Importer {
+                protected function save($new_key, $value, $post_id) {
+                    if (substr($new_key, 0, 1) !== '_') {
+                        Meta::set('acme_' . $new_key, $value);
+                        return;
+                    }
+                    update_post_meta($post_id, $new_key, $value);
+                }
+            }
+            class FromOther extends Importer { function run() { $this->save('focuskw', 1, 2); } }
+            class Checked { function put($key) { if (!$key) { return; } update_option($key, 1); } }
+            (new Checked())->put('still_expanded');
+            PHP]);
+
+        $byKey = self::byKey($scan['findings']);
+        self::assertArrayNotHasKey('post_meta:focuskw', $byKey);
+        self::assertArrayHasKey('option:still_expanded', $byKey, 'an emptiness check does not pick among keys');
+    }
+
     public function test_a_namespaced_uninstall_hook_is_recognised(): void
     {
         $scan = $this->scan(['plugin.php' => <<<'PHP'

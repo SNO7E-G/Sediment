@@ -73,6 +73,19 @@ final class ExpressionResolver
     }
 
     /**
+     * The same answer as {@see resolve()} without the raw source text. Tracking
+     * an assignment or a loop array only needs the value; printing the source of
+     * every unresolved right-hand side, in every detector, was a large share of
+     * a scan's time on big plugins.
+     *
+     * @param array<string, string|null> $locals
+     */
+    public function evaluate(Expr $expr, ?string $class = null, array $locals = [], ?string $function = null): Resolution
+    {
+        return $this->resolveValue($expr, $class, $locals, $function);
+    }
+
+    /**
      * The operands of a concatenation chain, left to right, however it nests —
      * or null past {@see MAX_SEGMENTS}. Walked with a stack, not recursion, so a
      * generated thousand-term chain costs one linear pass.

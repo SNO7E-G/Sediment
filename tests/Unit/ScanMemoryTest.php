@@ -8,10 +8,11 @@ use PHPUnit\Framework\TestCase;
 use Sediment\Analyzer\Scanner;
 
 /**
- * A scan's memory use must stay proportional to the largest single file, not to
- * the whole tree. Holding every syntax tree between the two passes cost hundreds
- * of megabytes on a large plugin — enough to exceed PHP's default limit and end
- * a batch run on the first big plugin it met.
+ * A scan's memory use must stay bounded, not grow with the whole tree. Holding
+ * every syntax tree between the two passes cost hundreds of megabytes on a
+ * large plugin — enough to exceed PHP's default limit and end a batch run on the
+ * first big plugin it met. Trees are now kept only up to a budget sized to
+ * memory_limit; with the budget at zero, memory follows the largest file alone.
  */
 final class ScanMemoryTest extends TestCase
 {
@@ -43,7 +44,7 @@ final class ScanMemoryTest extends TestCase
         }
 
         $before = memory_get_usage(true);
-        $result = (new Scanner())->scan($this->dir);
+        $result = (new Scanner(astCacheBytes: 0))->scan($this->dir);
         $used = memory_get_usage(true) - $before;
 
         self::assertCount(120, $result['files']);
@@ -58,5 +59,29 @@ final class ScanMemoryTest extends TestCase
             $used,
             sprintf('a scan retained %.1f MB, which suggests syntax trees are being held', $used / 1048576),
         );
+    }
+
+    public function test_a_cached_scan_finds_exactly_what_a_rereading_scan_does(): void
+    {
+        $this->dir = sys_get_temp_dir() . '/sediment-mem-cache-' . getmypid();
+        @mkdir($this->dir, 0777, true);
+
+        $body = str_repeat("    add_option('mem_key_N_' . __LINE__, array(1, 2, 3));\n", 40);
+        for ($i = 0; $i < 40; $i++) {
+            file_put_contents(
+                $this->dir . "/file{$i}.php",
+                "<?php\nfunction mem_fn{$i}() {\n" . str_replace('_N_', "_{$i}_", $body) . "}\n",
+            );
+        }
+
+        // A small budget holds some of the trees and re-reads the rest: the
+        // cache may only change how fast a scan is, never what it reports.
+        $partlyCached = (new Scanner(astCacheBytes: 20_000))->scan($this->dir);
+        $fullyCached = (new Scanner(astCacheBytes: 10_000_000))->scan($this->dir);
+        $reread = (new Scanner(astCacheBytes: 0))->scan($this->dir);
+
+        self::assertNotEmpty($reread['findings']);
+        self::assertEquals($reread['findings'], $partlyCached['findings']);
+        self::assertEquals($reread['findings'], $fullyCached['findings']);
     }
 }

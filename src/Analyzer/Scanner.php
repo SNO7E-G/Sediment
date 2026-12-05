@@ -12,10 +12,12 @@ use PhpParser\Parser;
 use PhpParser\ParserFactory;
 use Sediment\Analyzer\Visitors\AbstractDetectionVisitor;
 use Sediment\Analyzer\Visitors\CronVisitor;
+use Sediment\Analyzer\Visitors\DetectionPipeline;
 use Sediment\Analyzer\Visitors\DropinVisitor;
 use Sediment\Analyzer\Visitors\FilesystemVisitor;
 use Sediment\Analyzer\Visitors\MetaVisitor;
 use Sediment\Analyzer\Visitors\ScheduleVisitor;
+use Sediment\Analyzer\Visitors\ScopeTracker;
 use Sediment\Analyzer\Visitors\OptionVisitor;
 use Sediment\Analyzer\Visitors\RewriteVisitor;
 use Sediment\Analyzer\Visitors\StructureVisitor;
@@ -47,13 +49,48 @@ final class Scanner
      */
     public const MAX_FILE_BYTES = 8_000_000;
 
+    /**
+     * The most source whose syntax trees are kept from pass 1 for pass 2.
+     * Parsing is most of a scan's time, so a plugin that fits is parsed once
+     * instead of twice; past the budget the rest is re-read, so memory stays
+     * bounded by the budget plus the largest single file. The budget actually
+     * used shrinks with memory_limit — see {@see defaultCacheBudget()}.
+     */
+    public const AST_CACHE_BYTES = 4_000_000;
+
+    /** A syntax tree costs roughly this many times its source in memory. */
+    private const TREE_COST = 50;
+
+    private readonly ?int $cacheBudget;
+
     private Parser $parser;
 
     public function __construct(
         private readonly FileWalker $walker = new FileWalker(),
         ?Parser $parser = null,
+        ?int $astCacheBytes = null,
     ) {
         $this->parser = $parser ?? (new ParserFactory())->createForNewestSupportedVersion();
+        $this->cacheBudget = $astCacheBytes;
+    }
+
+    /**
+     * The cache, sized to the memory still free when a scan starts: a quarter
+     * of the headroom under memory_limit goes to syntax trees, the rest is left
+     * for the findings and call graph, which grow with the plugin too. Never
+     * more than AST_CACHE_BYTES of source.
+     */
+    private static function defaultCacheBudget(): int
+    {
+        $limit = ini_get('memory_limit');
+        $bytes = $limit !== '' && $limit !== '-1' ? ini_parse_quantity((string) $limit) : -1;
+        if ($bytes <= 0) {
+            return self::AST_CACHE_BYTES;
+        }
+
+        $headroom = max(0, $bytes - memory_get_usage(true));
+
+        return min(self::AST_CACHE_BYTES, intdiv($headroom, 4 * self::TREE_COST));
     }
 
     /**
@@ -72,16 +109,17 @@ final class Scanner
         $callSites = new CallSites();
         $errors = [];
 
-        /** @var list<array{path: string, file: string, broken: bool}> $parsed files with a syntax tree, broken = only partly parsed */
+        /** @var list<array{path: string, file: string, broken: bool, ast: Node[]|null}> $parsed files with a syntax tree, broken = only partly parsed */
         $parsed = [];
+        $cachedBytes = 0;
+        $budget = $this->cacheBudget ?? self::defaultCacheBudget();
 
         // Pass 1 — parse, resolve names, collect symbols.
         //
-        // Syntax trees are deliberately not kept between the passes. Holding them
-        // all costs hundreds of megabytes on a large plugin — enough to exceed
-        // PHP's default memory limit and end a batch run on the first big plugin
-        // it meets. Re-reading in pass 2 costs some time and makes the footprint
-        // of a scan proportional to the largest single file rather than the whole tree.
+        // Syntax trees are kept for pass 2 only up to AST_CACHE_BYTES of source.
+        // Holding them all costs hundreds of megabytes on a large plugin — enough
+        // to exceed PHP's default memory limit and end a batch run on the first
+        // big plugin it meets — so past the budget pass 2 re-reads the file.
         foreach ($files as $file) {
             $relative = $this->relativePath($root, $file);
             $errorsBefore = count($errors);
@@ -100,7 +138,13 @@ final class Scanner
                 continue;
             }
 
-            $parsed[] = ['path' => $file, 'file' => $relative, 'broken' => count($errors) > $errorsBefore];
+            $size = (int) @filesize($file);
+            $keep = $cachedBytes + $size <= $budget;
+            if ($keep) {
+                $cachedBytes += $size;
+            }
+
+            $parsed[] = ['path' => $file, 'file' => $relative, 'broken' => count($errors) > $errorsBefore, 'ast' => $keep ? $ast : null];
         }
 
         $symbols->reconcileInheritedProperties();
@@ -118,7 +162,7 @@ final class Scanner
         $requires = [];
         $hasUninstallPhp = false;
 
-        foreach ($parsed as $entry) {
+        foreach ($parsed as $index => $entry) {
             // A file with a syntax error fatals the moment WordPress loads it,
             // so none of its cleanup ever runs. What it creates is still
             // reported; what it removes is never credited.
@@ -128,36 +172,36 @@ final class Scanner
                 $hasUninstallPhp = true;
             }
 
-            // Re-read rather than held from pass 1, to keep memory bounded. Any
-            // problem was recorded then, so it is not recorded twice here.
+            // Held from pass 1 when it fit the budget, else re-read. Any problem
+            // was recorded then, so it is not recorded twice here. The tree is
+            // released as soon as this file is done.
             $ignored = [];
-            $ast = $this->parse($entry['path'], $entry['file'], $ignored);
+            $ast = $entry['ast'] ?? $this->parse($entry['path'], $entry['file'], $ignored);
+            $parsed[$index]['ast'] = null;
             if ($ast === null) {
                 continue;
             }
 
+            // One tracker for every detector: the scope is worked out once per
+            // node, and the pipeline walks the tree once for all of them.
+            $scope = new ScopeTracker($entry['file'], $resolver);
             $detectors = [
-                new OptionVisitor($entry['file'], $resolver, $callSites),
-                new TableVisitor($entry['file'], $resolver, $callSites),
-                new CronVisitor($entry['file'], $resolver, $callSites),
-                new TransientVisitor($entry['file'], $resolver, $callSites),
-                new MetaVisitor($entry['file'], $resolver, $callSites),
-                new StructureVisitor($entry['file'], $resolver, $callSites),
-                new RewriteVisitor($entry['file'], $resolver, $callSites),
-                new FilesystemVisitor($entry['file'], $resolver, $callSites),
-                new DropinVisitor($entry['file'], $resolver, $callSites),
-                new ScheduleVisitor($entry['file'], $resolver, $callSites),
+                new OptionVisitor($entry['file'], $resolver, $callSites, $scope),
+                new TableVisitor($entry['file'], $resolver, $callSites, $scope),
+                new CronVisitor($entry['file'], $resolver, $callSites, $scope),
+                new TransientVisitor($entry['file'], $resolver, $callSites, $scope),
+                new MetaVisitor($entry['file'], $resolver, $callSites, $scope),
+                new StructureVisitor($entry['file'], $resolver, $callSites, $scope),
+                new RewriteVisitor($entry['file'], $resolver, $callSites, $scope),
+                new FilesystemVisitor($entry['file'], $resolver, $callSites, $scope),
+                new DropinVisitor($entry['file'], $resolver, $callSites, $scope),
+                new ScheduleVisitor($entry['file'], $resolver, $callSites, $scope),
             ];
-            $cleanup = $creditsCleanup ? new CleanupVisitor($entry['file'], $resolver, $callSites) : null;
+            $cleanup = $creditsCleanup ? new CleanupVisitor($entry['file'], $resolver, $callSites, $scope) : null;
 
             try {
                 $traverser = new NodeTraverser();
-                foreach ($detectors as $detector) {
-                    $traverser->addVisitor($detector);
-                }
-                if ($cleanup !== null) {
-                    $traverser->addVisitor($cleanup);
-                }
+                $traverser->addVisitor(new DetectionPipeline($scope, $cleanup !== null ? [...$detectors, $cleanup] : $detectors));
                 $traverser->traverse($ast);
             } catch (\Throwable $e) {
                 // M14 — a visitor bug or unexpected node must never abort the scan.
