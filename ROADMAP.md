@@ -4,7 +4,7 @@ Where Sediment is going, and what each release has to prove before the next one
 starts. Every release ships publicly on its own, so a pause between any two
 still leaves something finished.
 
-Current: **v0.13.0**. The Index has shipped, and 0.10 through 0.13 hardened
+Current: **v0.13.1**. The Index has shipped, and 0.10 through 0.13 hardened
 what it stands on. What remains before 1.0 is thirty days of the schema holding, not
 features.
 
