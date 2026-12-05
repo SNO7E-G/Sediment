@@ -14,20 +14,26 @@ provenance — pinned version and archive sha256 — of every plugin scanned.
 
 ## The run
 
-On 2026-08-16, ten CI runners fetched and scanned the top 5,000 plugins by
-popularity (pinned that day in `scripts/index-plugins.json`) in **13 minutes
-42 seconds**, wall clock, end to end — including publishing the dataset.
-Anyone can reproduce it: push the `index-run` branch, and the same pinned
-list produces the same dataset.
+The current dataset was built on 2026-12-05 with Sediment 0.13.1: ten CI
+runners fetched and scanned the pinned plugins in **11 minutes 13 seconds**,
+wall clock, end to end — including publishing the dataset. Anyone can
+reproduce it: dispatch the Index workflow (or push the `index-run` branch),
+and the same pinned list produces the same dataset.
+
+The list was first pinned on 2026-08-16 from the top 5,000 plugins by
+popularity. wordpress.org does not keep every old archive, so before this run
+the pins were refreshed to the versions it serves today with
+`scripts/index-repin.php`, and the 124 plugins it has closed since were
+dropped. The set of plugins is otherwise the same as in August.
 
 | | |
 |---|---|
-| Plugins pinned | 4,999 distinct slugs |
-| Manifests published | **4,995** |
-| Could not be fetched | 1 (`geeky-bot` — its archive left wordpress.org between pin and fetch) |
-| Lost to scan failures | 3 |
-| QA violations — core artifacts attributed, schema strays, unreadable or unscanned manifests | **0 of 4,995** |
-| Pooled resolution | 77.1% of 157,502 write calls |
+| Plugins pinned | 4,875 distinct slugs |
+| Manifests published | **4,874** |
+| Could not be fetched | 1 (`cf7-skins-innozilla` — the archive wordpress.org serves is older than the version it lists, and was refused) |
+| Lost to scan failures | **0** |
+| QA violations — core artifacts attributed, schema strays, unreadable or unscanned manifests | **0 of 4,874** |
+| Pooled resolution | 77.5% of 176,834 write calls |
 
 The QA line is the release gate the roadmap demanded: **"zero WordPress core
 artifacts" is asserted across every published manifest**, checked by
@@ -42,41 +48,46 @@ plugin's source stood behind its entry.
 
 | | |
 |---|---|
-| Attributed artifacts | 74,583 |
-| Removed on uninstall | 3,936 — **5.3%** |
-| Left behind | **70,647** |
-| — of which autoloaded options (loaded on every request, forever) | 4,165 |
-| — cron events that keep firing a missing hook | 2,685 |
-| — custom tables | 538 |
-| — custom post types, orphaning their content | 1,375 |
-| Plugins with any uninstall path at all | 1,951 of 4,995 (39%) |
-| Plugins whose cleanup is gated on a setting | 191 |
+| Attributed artifacts | 83,980 |
+| Removed on uninstall (or, for scheduled state, on deactivation) | 11,138 — **13.3%** |
+| Left behind | **72,842** |
+| — of which autoloaded options (loaded on every request, forever) | 4,116 |
+| — cron events that keep firing a missing hook | 2,491 |
+| — custom tables | 528 |
+| — custom post types, orphaning their content | 1,368 |
+| Plugins with any uninstall path at all | 2,001 of 4,874 (41%) |
+| Plugins whose cleanup is gated on a setting | 370 |
 
 | Grade | Plugins | Share |
 |---|---|---|
-| A | 1,185 | 23.7% |
-| B | 11 | 0.2% |
-| C | 160 | 3.2% |
-| D | 1,446 | 28.9% |
-| F | 2,193 | 43.9% |
+| A | 1,212 | 24.9% |
+| B | 24 | 0.5% |
+| C | 172 | 3.5% |
+| D | 1,397 | 28.7% |
+| F | 2,069 | 42.5% |
 
 Readings worth naming plainly:
 
-- **Only 210 of 4,995 plugins — 4.2% — remove everything they create.** The
-  other 975 A grades create no confidently-attributed persistent data in the
+- **Only 286 of 4,874 plugins — 5.9% — remove everything they create.** The
+  other 950 A grades create no confidently-attributed persistent data in the
   first place: an honest A, but a different achievement.
-- **Nearly 44% of the most popular plugins on wordpress.org ship no uninstall
-  routine at all**, and the tail is worse than the top: 56% of the top 500
-  have some uninstall path, against 39% of the top 5,000.
-- **Grade B exists after all.** The 500-plugin pilot found nobody who removes
-  everything conditionally; at ten times the scale, eleven plugins do. The
-  rubric's rarest grade describes a real behaviour — just one in every 450
-  plugins.
-- The single heaviest footprint in the set is not a household name:
-  `wp-compress-image-optimizer` leaves 669 attributed artifacts behind,
-  ahead of WooCommerce's 455 and Jetpack's 373 — and those two at least ship
+- **Over 42% of the most popular plugins on wordpress.org ship no uninstall
+  routine at all.**
+- **Removed on uninstall rose from 5.3% to 13.3% since August** — mostly not
+  because plugins changed, but because 0.11 started crediting cleanup real
+  plugins do: cron events cleared on deactivation, bulk `DELETE … LIKE`
+  queries, and teardowns reached through helper calls. The August figure
+  understated what plugins clean up.
+- **Conditional cleanup is twice as common as first measured** (370 plugins,
+  up from 191): 0.11 began recognising gates read through a plugin's own
+  settings layer or a `wp-config.php` constant, not only `get_option()`.
+- The single heaviest footprint in the set is still not a household name:
+  `wp-compress-image-optimizer` leaves 760 attributed artifacts behind,
+  ahead of Jetpack's 416 and WooCommerce's 258 — and those two at least ship
   cleanup for part of what they create.
 
+The August 2026 run (Sediment 0.9, 4,995 manifests) is replaced on the
+`index-data` branch; its figures stay in the git history of this page.
 ## Reading the dataset
 
 - `manifests/<slug>.json` — the frozen 2.0 schema
@@ -90,15 +101,15 @@ Readings worth naming plainly:
   `fetch-failures.json` names what the run could not obtain, because a
   dataset that hides its holes overstates itself.
 
-The three scan-time losses above are a known reporting gap of this first run:
-the per-shard batch reports that record *why* a scan failed were not
-preserved as artifacts. The workflow keeps them now, so the next run's holes
-will each carry a reason.
+Every scan failure is recorded with its reason in the per-shard batch
+reports kept as run artifacts. This run has none: 0.13.1 skips a single file
+too large for the memory left — TCPDF's font tables, for instance — instead
+of losing the whole plugin.
 
 ## Against the smaller corpora
 
 Pooled resolution: 78% on the ten-plugin golden corpus, 75.2% on the
-top-500 pilot, **77.1%** here — three measurements, one story: the corpus is
+top-500 pilot, **77.5%** here — three measurements, one story: the corpus is
 representative, and the ">80% pooled" target from the MVP remains unmet for
 the reasons [corpus.md](corpus.md) records. The [pilot](pilot.md) remains
 the account of how this pipeline earned trust before it ran at full scale.
