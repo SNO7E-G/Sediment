@@ -34,6 +34,8 @@ use PhpParser\NodeFinder;
 use Sediment\Analyzer\Sql\TableStatements;
 use Sediment\Analyzer\Visitors\AbstractDetectionVisitor;
 use Sediment\Analyzer\Visitors\DropinVisitor;
+use Sediment\Analyzer\Visitors\MetaVisitor;
+use Sediment\Analyzer\Visitors\StructureVisitor;
 use Sediment\Analyzer\Wpdb;
 use Sediment\Analyzer\WpRoots;
 
@@ -69,6 +71,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         'as_unschedule_all_actions' => [0, 'action', 'hook'],
         'as_unschedule_action'      => [0, 'action', 'hook'],
         'rmdir'                     => [0, 'directory', 'directory'],
+        // One site's options table on a network, keyed after the blog id.
+        'delete_blog_option'        => [1, 'option', 'option'],
     ];
 
     /**
@@ -156,6 +160,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
                     'function' => $this->scope(),
                     'file' => $this->file,
                 ];
+            } elseif ($function === 'delete_user_option') {
+                $this->recordDeleteUserOption($node);
             } elseif ($function === 'delete_metadata') {
                 $this->recordDeleteMetadata($node);
             } elseif (isset(self::REMOVALS[$function])) {
@@ -173,6 +179,8 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         if ($node instanceof MethodCall) {
             $this->recordDropTable($node);
             $this->recordFileRemoval($node);
+            $this->recordRemoveCap($node);
+            $this->recordWpdbDelete($node);
         }
     }
 
@@ -554,6 +562,18 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
+        // A directory is keyed by its rooted path ({content_dir}/x, {uploads}/x)
+        // on the create side, so rmdir() must read paths the same way or the
+        // two ends never meet.
+        if ($type === 'directory') {
+            $path = $this->resolvePath($value);
+            if ($path !== null && $path->isResolved()) {
+                $this->addRemoval($type, (string) $path->value, $function);
+            }
+
+            return;
+        }
+
         $resolution = $this->resolveFindingKey($value, $node);
 
         if (!$resolution->isResolved()) {
@@ -601,6 +621,90 @@ final class CleanupVisitor extends AbstractDetectionVisitor
         }
 
         $this->addRemoval(self::META_OBJECT_TYPES[(string) $type->value], (string) $key->value, 'delete_metadata');
+    }
+
+    /**
+     * delete_user_option($user_id, $option, $is_global = false) — the removal
+     * twin of update_user_option(), keyed the same `{prefix}<option>` way, and
+     * like delete_user_meta() it removes one user's row, so only a loop counts.
+     */
+    private function recordDeleteUserOption(FuncCall $node): void
+    {
+        $args = $this->args($node);
+        $global = MetaVisitor::userOptionScope($this->argValue($args, 2, 'is_global'));
+        $keyValue = $this->argValue($args, 1, 'option_name');
+        if ($keyValue === null || $global === null || !$this->inLoop()) {
+            return;
+        }
+
+        $key = $this->resolveKey($keyValue);
+        if ($key->isResolved()) {
+            $this->addRemoval('user_meta', ($global ? '' : '{prefix}') . $key->value, 'delete_user_option');
+        }
+    }
+
+    /**
+     * `$role->remove_cap('cap')`, `get_role('editor')->remove_cap('cap')`, and the
+     * WP_Roles form `wp_roles()->remove_cap('editor', 'cap')` — read the same way
+     * the detector reads add_cap, so the two ends name the same capability.
+     */
+    private function recordRemoveCap(MethodCall $node): void
+    {
+        if (!$node->name instanceof Identifier || strtolower($node->name->toString()) !== 'remove_cap') {
+            return;
+        }
+
+        $args = $this->args($node);
+        $value = $this->argValue($args, StructureVisitor::capabilityArgIndex($node, $args), 'cap');
+        if ($value === null) {
+            return;
+        }
+
+        $cap = $this->resolveKey($value);
+        if ($cap->isResolved()) {
+            $this->addRemoval('capability', (string) $cap->value, 'remove_cap');
+        }
+    }
+
+    /**
+     * `$wpdb->delete($wpdb->options, ['option_name' => 'acme_x'])` and the meta
+     * tables keyed by `meta_key` alone. A WHERE with any other column narrows
+     * the delete, so it credits nothing — the same rule as the SQL form.
+     */
+    private function recordWpdbDelete(MethodCall $node): void
+    {
+        if (!Wpdb::isMethodCall($node, 'delete')) {
+            return;
+        }
+
+        $args = $this->args($node);
+        $table = $this->argValue($args, 0, 'table');
+        $where = $this->argValue($args, 1, 'where');
+        if ($table === null || !$where instanceof Array_ || count($where->items) !== 1) {
+            return;
+        }
+
+        $tableName = $this->resolveKey($table);
+        [$column, $type] = TableStatements::keyColumn((string) $tableName->value);
+        $item = $where->items[0];
+        if (!$tableName->isResolved() || $column === null || $type === null || $item->key === null) {
+            return;
+        }
+
+        $whereColumn = $this->resolveKey($item->key);
+        $key = $this->resolveKey($item->value);
+        if (!$whereColumn->isResolved() || $whereColumn->value !== $column || !$key->isResolved()) {
+            return;
+        }
+
+        // A transient lives in the options table as `_transient_<key>`.
+        if ($type === 'option' && preg_match('/^_(?:site_)?transient_(?!timeout_)(.+)$/', (string) $key->value, $m) === 1) {
+            $this->addRemoval('transient', $m[1], '$wpdb->delete');
+
+            return;
+        }
+
+        $this->addRemoval($type, (string) $key->value, '$wpdb->delete');
     }
 
     private function recordDropTable(MethodCall $node): void
@@ -717,7 +821,6 @@ final class CleanupVisitor extends AbstractDetectionVisitor
     {
         if (
             !$node->name instanceof \PhpParser\Node\Identifier
-            || strtolower((string) $node->name) !== 'delete'
             || !$node->var instanceof Variable
             || !is_string($node->var->name)
             || strtolower($node->var->name) !== 'wp_filesystem'
@@ -725,7 +828,22 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        $this->recordFileRemovalNode($node, '$wp_filesystem->delete', $this->argValue($this->args($node), 0, 'path'));
+        $method = strtolower((string) $node->name);
+        $path = $this->argValue($this->args($node), 0, 'path')
+            ?? $this->argValue($this->args($node), 0, 'file');
+
+        if ($method === 'delete') {
+            $this->recordFileRemovalNode($node, '$wp_filesystem->delete', $path);
+        }
+
+        // rmdir($path, true), or delete($path, true) on a directory, removes the
+        // directory the filesystem detector reported.
+        if (($method === 'rmdir' || $method === 'delete') && $path !== null) {
+            $resolved = $this->resolvePath($path);
+            if ($resolved !== null && $resolved->isResolved()) {
+                $this->addRemoval('directory', (string) $resolved->value, '$wp_filesystem->' . $method);
+            }
+        }
     }
 
     /**
@@ -738,7 +856,7 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        $rooted = WpRoots::split($target);
+        $rooted = WpRoots::split($target, $this->uploadVars());
         if ($rooted === null) {
             return; // an un-rooted path is not provably one of ours
         }
@@ -792,6 +910,17 @@ final class CleanupVisitor extends AbstractDetectionVisitor
 
         if ($callback instanceof Array_ && count($callback->items) === 2) {
             return $this->arrayCallbackIdentifier($callback);
+        }
+
+        // `__NAMESPACE__ . '\uninstall'`, `Plugin::class . '::uninstall'` and
+        // other names built from resolvable pieces.
+        if ($callback instanceof Concat || $callback instanceof ConstFetch || $callback instanceof ClassConstFetch) {
+            $name = $this->resolveKey($callback);
+            if ($name->isResolved()) {
+                $identifier = ltrim((string) $name->value, '\\');
+
+                return $identifier !== '' ? $identifier : null;
+            }
         }
 
         return null;

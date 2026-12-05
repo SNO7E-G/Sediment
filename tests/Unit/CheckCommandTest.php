@@ -125,4 +125,52 @@ final class CheckCommandTest extends TestCase
             @rmdir($dir);
         }
     }
+
+    public function test_github_format_annotates_each_leftover_at_its_source_line(): void
+    {
+        $tester = new CommandTester(new CheckCommand());
+        $tester->execute(['path' => 'tests/fixtures/partial-plugin', '--fail-on' => 'C', '--format' => 'github']);
+        $display = $tester->getDisplay();
+
+        self::assertSame(Command::FAILURE, $tester->getStatusCode(), 'the format changes output, never the gate');
+        self::assertStringContainsString('::warning file=tests/fixtures/partial-plugin/partial-plugin.php,line=14,', $display);
+        self::assertStringContainsString('Table "{prefix}pp_data" is created here', $display);
+        self::assertStringContainsString('::error title=Sediment grade::D', $display);
+        // A colon in a title would end the properties early; it is escaped.
+        self::assertStringContainsString('title=Sediment%3A table left behind', $display);
+    }
+
+    public function test_sarif_format_is_a_valid_document_alone_on_stdout(): void
+    {
+        $tester = new CommandTester(new CheckCommand());
+        $tester->execute(
+            ['path' => 'tests/fixtures/partial-plugin', '--format' => 'sarif'],
+            ['capture_stderr_separately' => true],
+        );
+
+        $document = json_decode($tester->getDisplay(), true);
+        self::assertIsArray($document, 'stdout carries the SARIF document and nothing else');
+        self::assertSame('2.1.0', $document['version']);
+        self::assertSame(3, substr_count($tester->getDisplay(), '"ruleId"'));
+        self::assertSame(Command::SUCCESS, $tester->getStatusCode());
+        self::assertStringContainsString('meets the --fail-on=D threshold', $tester->getErrorOutput());
+    }
+
+    public function test_a_clean_plugin_produces_no_annotations(): void
+    {
+        $tester = new CommandTester(new CheckCommand());
+        $tester->execute(['path' => 'tests/fixtures/clean-plugin', '--format' => 'github']);
+
+        self::assertStringNotContainsString('::warning', $tester->getDisplay());
+        self::assertStringContainsString('::notice title=Sediment grade::A', $tester->getDisplay());
+    }
+
+    public function test_an_unknown_format_is_a_usage_error(): void
+    {
+        $tester = new CommandTester(new CheckCommand());
+        $tester->execute(['path' => 'tests/fixtures/clean-plugin', '--format' => 'xml'], ['capture_stderr_separately' => true]);
+
+        self::assertSame(Command::INVALID, $tester->getStatusCode());
+        self::assertStringContainsString('Invalid --format', $tester->getErrorOutput());
+    }
 }

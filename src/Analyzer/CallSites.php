@@ -41,6 +41,30 @@ final class CallSites
     /** @var array<string, true> callees referenced as callables, so calls exist that are not in the source */
     private array $externallyCallable = [];
 
+    /** @var array<string, true> method names called on an object whose class is unknown */
+    private array $unknownReceiverMethods = [];
+
+    private ?SymbolTable $hierarchy = null;
+
+    /**
+     * A call like `$helper->set('x')` on an untyped variable may well reach a
+     * wrapper — there is no way to tell which. Its keys cannot be counted, but
+     * a wrapper of that name must not claim its callers are fully known.
+     */
+    public function recordUnknownReceiver(string $method): void
+    {
+        $this->unknownReceiverMethods[strtolower($method)] = true;
+    }
+
+    /**
+     * Class and trait relationships, known once every file is read. With them,
+     * `$this->set('x')` in a subclass counts as a call to the parent's set().
+     */
+    public function useHierarchy(SymbolTable $symbols): void
+    {
+        $this->hierarchy = $symbols;
+    }
+
     /**
      * Register a function's parameter names so a write keyed on `$key` can be
      * matched to the argument position callers fill.
@@ -112,17 +136,54 @@ final class CallSites
             return null;
         }
 
-        $literals = array_keys($this->literals[$id][$index] ?? []);
+        $literals = [];
+        $complete = !isset($this->externallyCallable[$id]);
+        foreach ($this->callersOf($id) as $caller) {
+            $literals += $this->literals[$caller][$index] ?? [];
+            $complete = $complete && !isset($this->opaque[$caller][$index]);
+        }
+
+        $literals = array_map('strval', array_keys($literals));
         if ($literals === []) {
             return null;
         }
 
         sort($literals);
 
+        $method = str_contains($id, '::') ? substr($id, strrpos($id, '::') + 2) : null;
+
         return [
             'literals' => $literals,
-            'complete' => !isset($this->opaque[$id][$index]) && !isset($this->externallyCallable[$id]),
+            'complete' => $complete && ($method === null || !isset($this->unknownReceiverMethods[$method])),
         ];
+    }
+
+    /**
+     * The call ids that reach a declaration: its own, plus `Child::m` for every
+     * subclass or trait user that calls m() without declaring its own.
+     *
+     * @return list<string>
+     */
+    private function callersOf(string $id): array
+    {
+        $callers = [$id];
+        if ($this->hierarchy === null || !str_contains($id, '::')) {
+            return $callers;
+        }
+
+        [$declaring, $method] = explode('::', $id, 2);
+        foreach (array_keys($this->literals + $this->opaque) as $other) {
+            if ($other === $id || !str_ends_with($other, '::' . $method) || isset($this->parameters[$other])) {
+                continue;
+            }
+
+            $class = substr($other, 0, -strlen('::' . $method));
+            if ($this->hierarchy->inherits($class, $declaring)) {
+                $callers[] = $other;
+            }
+        }
+
+        return $callers;
     }
 
     /** Function and method names are case-insensitive in PHP; keys follow suit.

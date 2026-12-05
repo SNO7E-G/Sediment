@@ -93,16 +93,28 @@ final class StructureVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        // WP_Role::add_cap($cap) names the capability first; WP_Roles::add_cap($role,
-        // $cap) — wp_roles(), $wp_roles — names the role first. Reading the
-        // wrong one reports `administrator` as a capability the plugin owns.
         $args = $this->args($node);
+        $this->record($node, 'add_cap', 'capability', $args, self::capabilityArgIndex($node, $args), 'cap');
+    }
+
+    /**
+     * Where the capability sits in an add_cap()/remove_cap() call.
+     * WP_Role::add_cap($cap) names the capability first; WP_Roles::add_cap($role,
+     * $cap) — wp_roles(), $wp_roles — names the role first. Reading the wrong
+     * one reports `administrator` as a capability the plugin owns. Shared with
+     * the cleanup reader so both ends name the same capability.
+     *
+     * @param list<\PhpParser\Node\Arg> $args
+     */
+    public static function capabilityArgIndex(MethodCall $node, array $args): int
+    {
+        $second = $args[1] ?? null;
         $rolesObject = ($node->var instanceof FuncCall && $node->var->name instanceof Name && strtolower($node->var->name->toString()) === 'wp_roles')
             || ($node->var instanceof Variable && $node->var->name === 'wp_roles')
             || ($node->var instanceof ArrayDimFetch && $node->var->dim instanceof String_ && $node->var->dim->value === 'wp_roles')
-            || $this->argValue($args, 1, 'cap') instanceof String_;
+            || ($second !== null && $second->name === null && $second->value instanceof String_);
 
-        $this->record($node, 'add_cap', 'capability', $args, $rolesObject ? 1 : 0, 'cap');
+        return $rolesObject ? 1 : 0;
     }
 
     /**

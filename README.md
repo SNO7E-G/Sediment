@@ -79,6 +79,7 @@ php bin/sediment uninstall path/to/plugin > uninstall.php
 php bin/sediment scan path/to/plugin --json > manifest.json
 php bin/sediment check path/to/plugin --fail-on=C   # exit 1 if worse than C
 php bin/sediment check path/to/plugin --min-coverage=70 # also exit 1 if under 70% of writes resolve
+php bin/sediment check path/to/plugin --format=github # annotate leftovers on a pull request (also: sarif)
 ```
 
 The generated `uninstall.php` is multisite-aware: per-site data is removed from every site on a network, and network options, user meta, and files once.
@@ -147,7 +148,7 @@ The full plan, with what each release has to prove before the next begins, is in
 
 ## Status
 
-**Release candidate, still alpha until 1.0.** Detection across every artifact type above, static resolution, the cleanup diff (including conditional cleanup), grading, the manifest, the CI check, and the `uninstall.php` generator all work today, backed by a broad test suite. The Index has shipped: 4,995 of the top 5,000 wordpress.org plugins scanned with zero QA violations, published as open data — see [`docs/index.md`](docs/index.md) for what it found, and [`docs/pilot.md`](docs/pilot.md) for the 500-plugin pilot that earned the pipeline its trust. The current release is 0.12.0. Per the roadmap, 1.0 follows thirty days with no schema-breaking defect. Releases are cut when a meaningful body of work is ready rather than per change, so each one carries real features — see the [changelog](CHANGELOG.md) and the [releases](https://github.com/SNO7E-G/Sediment/releases). The manifest schema is frozen at `2.0`, now `2.1` after one additive change, and covered by the rules in [`docs/stability.md`](docs/stability.md); the rest of the tool may still change before 1.0.
+**Release candidate, still alpha until 1.0.** Detection across every artifact type above, static resolution, the cleanup diff (including conditional cleanup), grading, the manifest, the CI check, and the `uninstall.php` generator all work today, backed by a broad test suite. The Index has shipped: 4,995 of the top 5,000 wordpress.org plugins scanned with zero QA violations, published as open data — see [`docs/index.md`](docs/index.md) for what it found, and [`docs/pilot.md`](docs/pilot.md) for the 500-plugin pilot that earned the pipeline its trust. The current release is 0.13.0. Per the roadmap, 1.0 follows thirty days with no schema-breaking defect. Releases are cut when a meaningful body of work is ready rather than per change, so each one carries real features — see the [changelog](CHANGELOG.md) and the [releases](https://github.com/SNO7E-G/Sediment/releases). The manifest schema is frozen at `2.0`, now `2.1` after one additive change, and covered by the rules in [`docs/stability.md`](docs/stability.md); the rest of the tool may still change before 1.0.
 
 ## Development
 

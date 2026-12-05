@@ -72,6 +72,14 @@ final class MetaVisitor extends AbstractDetectionVisitor
             return;
         }
 
+        if ($fn === 'add_user_option' || $fn === 'update_user_option') {
+            if (!$this->recordFirstClassCallable($node, 'user_meta', $fn)) {
+                $this->recordUserOption($node, $fn, $args);
+            }
+
+            return;
+        }
+
         // add_metadata($meta_type, $object_id, $meta_key, ...) — the generic API
         // the typed helpers above delegate to. Its removal twin, delete_metadata,
         // was already credited as cleanup, so not detecting the create side left
@@ -98,6 +106,56 @@ final class MetaVisitor extends AbstractDetectionVisitor
             line: $node->getStartLine(),
             expression: $resolution->raw,
         );
+    }
+
+    /**
+     * update_user_option($user_id, $option, $value, $is_global = false) is user
+     * meta keyed `{prefix}<option>` — per site — unless `$is_global` is true.
+     * When `$is_global` cannot be read, which key it writes is unknown.
+     *
+     * @param list<\PhpParser\Node\Arg> $args
+     */
+    private function recordUserOption(Node $node, string $fn, array $args): void
+    {
+        $global = self::userOptionScope($this->argValue($args, 3, 'is_global'));
+        $keyValue = $this->argValue($args, 1, 'option_name');
+        $resolution = $keyValue !== null && $global !== null ? $this->resolveFindingKey($keyValue, $node) : Resolution::dynamic();
+
+        $key = $resolution->key();
+        if ($key !== null && $global === false) {
+            $key = '{prefix}' . $key;
+        }
+
+        $this->findings[] = new Finding(
+            type: 'user_meta',
+            function: $fn,
+            key: $key,
+            confidence: $resolution->confidence,
+            file: $this->file,
+            line: $node->getStartLine(),
+            expression: $resolution->raw,
+        );
+    }
+
+    /**
+     * Whether a user option is global: absent or `false` means per site, `true`
+     * means global, anything else is unknown (null).
+     */
+    public static function userOptionScope(?Node\Expr $isGlobal): ?bool
+    {
+        if ($isGlobal === null) {
+            return false;
+        }
+
+        if ($isGlobal instanceof Node\Expr\ConstFetch) {
+            return match (strtolower($isGlobal->name->toString())) {
+                'true' => true,
+                'false' => false,
+                default => null,
+            };
+        }
+
+        return null;
     }
 
     /**

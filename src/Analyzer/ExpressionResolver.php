@@ -73,6 +73,19 @@ final class ExpressionResolver
     }
 
     /**
+     * The same answer as {@see resolve()} without the raw source text. Tracking
+     * an assignment or a loop array only needs the value; printing the source of
+     * every unresolved right-hand side, in every detector, was a large share of
+     * a scan's time on big plugins.
+     *
+     * @param array<string, string|null> $locals
+     */
+    public function evaluate(Expr $expr, ?string $class = null, array $locals = [], ?string $function = null): Resolution
+    {
+        return $this->resolveValue($expr, $class, $locals, $function);
+    }
+
+    /**
      * The operands of a concatenation chain, left to right, however it nests —
      * or null past {@see MAX_SEGMENTS}. Walked with a stack, not recursion, so a
      * generated thousand-term chain costs one linear pass.
@@ -173,10 +186,18 @@ final class ExpressionResolver
             return Resolution::dynamic();
         }
 
-        if ($this->symbols->hasConstant($name)) {
-            $value = $this->symbols->constant($name);
+        // An unqualified constant inside a namespace means the namespaced one if
+        // it exists, else the global one — PHP's own fallback rule. NameResolver
+        // leaves the name as written and records the namespaced candidate.
+        $namespaced = $expr->name->getAttribute('namespacedName');
+        $candidates = $namespaced instanceof Name ? [$namespaced->toString(), $name] : [$name];
 
-            return $value !== null ? Resolution::resolved($value) : Resolution::dynamic();
+        foreach ($candidates as $candidate) {
+            if ($this->symbols->hasConstant($candidate)) {
+                $value = $this->symbols->constant($candidate);
+
+                return $value !== null ? Resolution::resolved($value) : Resolution::dynamic();
+            }
         }
 
         return Resolution::dynamic();
@@ -199,12 +220,25 @@ final class ExpressionResolver
             $expr instanceof MagicConst\Function_ => $function !== null && str_contains($function, '::')
                 ? substr($function, strrpos($function, '::') + 2)
                 : $function,
+            // Set by the scanner from the enclosing `namespace` statement; the
+            // common `register_uninstall_hook(__FILE__, __NAMESPACE__ . '\uninstall')`.
+            $expr instanceof MagicConst\Namespace_ => self::stringAttribute($expr, self::NAMESPACE_ATTRIBUTE),
             default => null,
         };
 
         return $value !== null && $value !== ''
             ? Resolution::resolved($value)
             : Resolution::dynamic();
+    }
+
+    /** The attribute the scanner sets on `__NAMESPACE__` nodes. */
+    public const NAMESPACE_ATTRIBUTE = 'sediment.namespace';
+
+    private static function stringAttribute(Node $node, string $name): ?string
+    {
+        $value = $node->getAttribute($name);
+
+        return is_string($value) ? $value : null;
     }
 
     private function resolveClassConstant(ClassConstFetch $expr, ?string $class): Resolution
@@ -307,6 +341,21 @@ final class ExpressionResolver
         $coreTable = Wpdb::coreTable($expr);
         if ($coreTable !== null) {
             return Resolution::resolved($coreTable);
+        }
+
+        // Acme\Key::Settings->value — a backed enum case's string.
+        if (
+            $expr->var instanceof ClassConstFetch
+            && $expr->var->name instanceof Identifier
+            && $expr->name instanceof Identifier
+            && $expr->name->toString() === 'value'
+        ) {
+            $case = new ClassConstFetch(
+                $expr->var->class,
+                new Identifier($expr->var->name->toString() . SymbolCollector::ENUM_VALUE_SUFFIX),
+            );
+
+            return $this->resolveClassConstant($case, $class);
         }
 
         if (

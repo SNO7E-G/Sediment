@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Sediment\Analyzer\Visitors;
 
 use PhpParser\Node;
+use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Name;
@@ -30,6 +32,7 @@ final class TableVisitor extends AbstractDetectionVisitor
     {
         if ($node instanceof FuncCall) {
             $this->inspectDbDelta($node);
+            $this->inspectMaybeCreateTable($node);
 
             return;
         }
@@ -51,6 +54,21 @@ final class TableVisitor extends AbstractDetectionVisitor
         }
 
         $sql = $this->argValue($this->args($node), 0, 'queries');
+
+        // dbDelta([$sqlA, $sqlB]) — one statement per element.
+        if ($sql instanceof Array_ && $sql->items !== []) {
+            foreach ($sql->items as $item) {
+                $this->recordDbDelta($node, $item->value);
+            }
+
+            return;
+        }
+
+        $this->recordDbDelta($node, $sql);
+    }
+
+    private function recordDbDelta(FuncCall $node, ?Expr $sql): void
+    {
         $resolution = $sql !== null ? $this->resolveKey($sql) : Resolution::dynamic();
         $names = $resolution->value !== null
             ? TableStatements::created($resolution->value, $resolution->confidence === Finding::CONFIDENCE_PATTERN)
@@ -75,6 +93,28 @@ final class TableVisitor extends AbstractDetectionVisitor
         foreach ($names as $name) {
             $this->findings[] = $this->table('dbDelta', $name, $resolution->confidence, $node->getStartLine());
         }
+    }
+
+    /**
+     * maybe_create_table($table_name, $create_ddl) — WordPress's own helper,
+     * which names the table outright in its first argument.
+     */
+    private function inspectMaybeCreateTable(FuncCall $node): void
+    {
+        if (!$node->name instanceof Name || strtolower($node->name->toString()) !== 'maybe_create_table') {
+            return;
+        }
+
+        if ($this->recordFirstClassCallable($node, 'table', 'maybe_create_table')) {
+            return;
+        }
+
+        $name = $this->argValue($this->args($node), 0, 'table_name');
+        $resolution = $name !== null ? $this->resolveKey($name) : Resolution::dynamic();
+
+        $this->findings[] = $resolution->isResolved()
+            ? $this->table('maybe_create_table', (string) $resolution->value, $resolution->confidence, $node->getStartLine())
+            : $this->dynamicTable('maybe_create_table', $node->getStartLine(), $resolution->raw);
     }
 
     private function inspectWpdbQuery(MethodCall $node): void
