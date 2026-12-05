@@ -8,7 +8,7 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
-## [Unreleased]
+## [0.13.0] — 2026-12-05
 
 A stabilization release ahead of 1.0: faster scans, keys read in more of
 the shapes real plugins write them, and CI output a pull request can show.

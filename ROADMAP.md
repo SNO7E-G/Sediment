@@ -4,7 +4,7 @@ Where Sediment is going, and what each release has to prove before the next one
 starts. Every release ships publicly on its own, so a pause between any two
 still leaves something finished.
 
-Current: **v0.12.0**. The Index has shipped, and 0.10 through 0.12 hardened
+Current: **v0.13.0**. The Index has shipped, and 0.10 through 0.13 hardened
 what it stands on. What remains before 1.0 is thirty days of the schema holding, not
 features.
 
@@ -135,9 +135,9 @@ The Index ships. This is the release candidate.
 **Done when:** the Index is published, and "zero WordPress core artifacts" is
 asserted across all 5,000 manifests rather than only across fixtures.
 
-## 0.10, 0.11 and 0.12 — shipped
+## 0.10 to 0.13 — shipped
 
-None of these releases was on the original plan. All three came from auditing
+None of these releases was on the original plan. All four came from auditing
 the analyzer against the corpus it grades.
 
 0.10 added drop-in and `mu-plugins` detection, which made the manifest schema
@@ -170,6 +170,21 @@ The changes move published grades, so the Index is rebuilt from 0.11.
 - **Pipeline.** Manifests are written atomically, CI actions are pinned to
   commits, the live WordPress test runs a checksummed release, and the Index
   gate counts coverage against the pinned list.
+
+0.13 is a stabilization release, cut instead of 1.0 so the last changes get
+their thirty days:
+
+- **Speed.** Scans are 4 to 10 times faster — one walk of each syntax tree for
+  every detector, and files parsed once when memory allows — with every golden
+  manifest byte-identical to the slower code's.
+- **Resolution.** Namespaced, enum, interface, and trait keys, inherited
+  wrappers, `__NAMESPACE__` uninstall hooks, and the uploads directory resolve;
+  a wrapper that branches on its key is no longer expanded past the branch.
+- **Coverage.** Blog and user options, `maybe_create_table`, `dbDelta` arrays,
+  `remove_cap`, `$wpdb->delete()`, and directory removals are read.
+- **CI.** `check --format=github|sarif` puts the footprint on the pull request.
+- **Index.** The pinned list is refreshed to today's versions, and the dataset
+  is rebuilt with 0.13.
 
 ## 1.0 — Stable
 
