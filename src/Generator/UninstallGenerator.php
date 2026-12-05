@@ -359,7 +359,7 @@ final class UninstallGenerator
      */
     private function keyExpression(string $key): string
     {
-        $pattern = '/(\{prefix\}|\{content_dir\}|\{mu_plugins\}|\{plugin_dir\}|\{abspath\})/';
+        $pattern = '/(\{prefix\}|\{content_dir\}|\{mu_plugins\}|\{plugin_dir\}|\{abspath\}|\{uploads\})/';
         if (!preg_match($pattern, $key)) {
             return var_export($key, true);
         }
@@ -378,6 +378,7 @@ final class UninstallGenerator
                 '{mu_plugins}' => 'WPMU_PLUGIN_DIR',
                 '{plugin_dir}' => 'WP_PLUGIN_DIR',
                 '{abspath}' => 'ABSPATH',
+                '{uploads}' => "wp_upload_dir()['basedir']",
                 default => var_export($part, true),
             };
         }

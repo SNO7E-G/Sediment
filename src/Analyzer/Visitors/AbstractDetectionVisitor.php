@@ -21,7 +21,7 @@ use PhpParser\Node\Expr\Variable;
 use PhpParser\Node\FunctionLike;
 use PhpParser\Node\Param;
 use PhpParser\Node\Stmt\Catch_;
-use PhpParser\Node\Stmt\Class_;
+use PhpParser\Node\Stmt\ClassLike;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Do_;
 use PhpParser\Node\Stmt\For_;
@@ -79,6 +79,9 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
     /** @var list<array<string, array{values: list<string>, keys: list<string>|null}>> per-function locals holding a literal array */
     private array $arrayLocals = [[]];
 
+    /** @var list<array<string, true>> per-function locals holding wp_upload_dir()'s array */
+    private array $uploadVars = [[]];
+
     /** A literal array longer than this is not expanded element by element. */
     private const MAX_LOOP_VALUES = 100;
 
@@ -94,7 +97,7 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
 
     final public function enterNode(Node $node)
     {
-        if ($node instanceof Class_) {
+        if ($node instanceof ClassLike) {
             // Fully-qualified after NameResolver (short name as fallback); anon
             // classes keyed per file+line.
             $this->classStack[] = ($node->namespacedName ?? null)?->toString()
@@ -111,6 +114,7 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
             $this->rawParams[] = [];
             $this->loopValues[] = [];
             $this->arrayLocals[] = [];
+            $this->uploadVars[] = [];
             $this->functionStack[] = $this->functionIdentifier($node);
             $this->functionNodes[] = $node;
         }
@@ -156,7 +160,7 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
 
     final public function leaveNode(Node $node)
     {
-        if ($node instanceof Class_) {
+        if ($node instanceof ClassLike) {
             array_pop($this->classStack);
         }
 
@@ -178,6 +182,7 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
             array_pop($this->rawParams);
             array_pop($this->loopValues);
             array_pop($this->arrayLocals);
+            array_pop($this->uploadVars);
             array_pop($this->functionStack);
             array_pop($this->functionNodes);
         }
@@ -270,15 +275,21 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
         return $this->resolver->resolve($expr, $this->currentClass(), $this->currentLocals(), $this->currentFunction());
     }
 
+    /** @return array<string, true> locals in scope holding wp_upload_dir()'s array */
+    protected function uploadVars(): array
+    {
+        return $this->uploadVars[count($this->uploadVars) - 1];
+    }
+
     /**
      * Resolve a path expression, substituting a leading WP_CONTENT_DIR /
-     * WP_PLUGIN_DIR / ABSPATH root with its placeholder token.
+     * WP_PLUGIN_DIR / ABSPATH / uploads root with its placeholder token.
      *
      * @return Resolution|null null means: skip entirely (root alone, no path).
      */
     protected function resolvePath(Expr $expr): ?Resolution
     {
-        $rooted = WpRoots::split($expr);
+        $rooted = WpRoots::split($expr, $this->uploadVars());
         if ($rooted === null) {
             return $this->resolveKey($expr);
         }
@@ -510,6 +521,15 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
 
                 return;
             }
+
+            // `$uploads = wp_upload_dir();` — so `$uploads['basedir']` later
+            // reads as the uploads root.
+            if (WpRoots::isUploadDirCall($node->expr)) {
+                $this->bindLocal($node->var->name, null);
+                $this->uploadVars[count($this->uploadVars) - 1][$node->var->name] = true;
+
+                return;
+            }
         }
 
         $this->bindLocal($node->var->name, $value);
@@ -592,14 +612,14 @@ abstract class AbstractDetectionVisitor extends NodeVisitorAbstract
     {
         unset($this->rawParams[count($this->rawParams) - 1][$name]);
         unset($this->loopValues[count($this->loopValues) - 1][$name]);
-        unset($this->arrayLocals[count($this->arrayLocals) - 1][$name]);
+        unset($this->arrayLocals[count($this->arrayLocals) - 1][$name], $this->uploadVars[count($this->uploadVars) - 1][$name]);
         $this->localScopes[count($this->localScopes) - 1][$name] = null;
     }
 
     private function bindLocal(string $name, ?string $value): void
     {
         $index = count($this->localScopes) - 1;
-        unset($this->rawParams[$index][$name], $this->loopValues[$index][$name], $this->arrayLocals[$index][$name]);
+        unset($this->rawParams[$index][$name], $this->loopValues[$index][$name], $this->arrayLocals[$index][$name], $this->uploadVars[$index][$name]);
 
         if (!array_key_exists($name, $this->localScopes[$index])) {
             $this->localScopes[$index][$name] = $value;

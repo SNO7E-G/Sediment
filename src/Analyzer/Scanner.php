@@ -104,6 +104,7 @@ final class Scanner
         }
 
         $symbols->reconcileInheritedProperties();
+        $callSites->useHierarchy($symbols);
         $resolver = new ExpressionResolver($symbols);
 
         // Pass 2 — detect creates and cleanup removals in one traversal per file.
@@ -273,6 +274,23 @@ final class Scanner
     {
         $traverser = new NodeTraverser();
         $traverser->addVisitor(new NameResolver(null, ['preserveOriginalNames' => false]));
+
+        // The name resolver knows which namespace it is in; __NAMESPACE__ needs
+        // that same fact, so it is written onto the node in the same pass.
+        $traverser->addVisitor(new class () extends \PhpParser\NodeVisitorAbstract {
+            private string $namespace = '';
+
+            public function enterNode(Node $node)
+            {
+                if ($node instanceof Node\Stmt\Namespace_) {
+                    $this->namespace = $node->name?->toString() ?? '';
+                } elseif ($node instanceof Node\Scalar\MagicConst\Namespace_) {
+                    $node->setAttribute(ExpressionResolver::NAMESPACE_ATTRIBUTE, $this->namespace);
+                }
+
+                return null;
+            }
+        });
 
         return $traverser->traverse($ast);
     }

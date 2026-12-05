@@ -13,6 +13,7 @@ use PhpParser\Node\Expr\AssignOp;
 use PhpParser\Node\Expr\ClassConstFetch;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Expr\New_;
 use PhpParser\Node\Expr\StaticCall;
 use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\StaticPropertyFetch;
@@ -25,6 +26,8 @@ use PhpParser\Node\PropertyItem;
 use PhpParser\Node\VarLikeIdentifier;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\Class_;
+use PhpParser\Node\Stmt\ClassLike;
+use PhpParser\Node\Stmt\EnumCase;
 use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\Node\Stmt\Function_;
 use PhpParser\Node\Stmt\ClassConst;
@@ -68,7 +71,7 @@ final class SymbolCollector extends NodeVisitorAbstract
 
     public function enterNode(Node $node)
     {
-        if ($node instanceof Class_ || $node instanceof Trait_) {
+        if ($node instanceof ClassLike) {
             $this->classStack[] = $this->classContext($node);
             $child = ($node->namespacedName ?? null)?->toString() ?? $node->name?->toString();
             if ($child !== null && $node instanceof Class_ && $node->extends instanceof Name) {
@@ -112,6 +115,8 @@ final class SymbolCollector extends NodeVisitorAbstract
             $this->collectTopLevelConst($node);
         } elseif ($node instanceof ClassConst) {
             $this->collectClassConstants($node);
+        } elseif ($node instanceof EnumCase) {
+            $this->collectEnumCase($node);
         } elseif ($node instanceof Property) {
             $this->collectPropertyDefaults($node);
         } elseif ($node instanceof Param) {
@@ -125,8 +130,14 @@ final class SymbolCollector extends NodeVisitorAbstract
 
     public function leaveNode(Node $node)
     {
-        if ($node instanceof Class_ || $node instanceof Trait_) {
+        if ($node instanceof ClassLike) {
             array_pop($this->classStack);
+        }
+
+        // Parameter types belong to one function; code after it must not
+        // resolve `$h->set()` through a parameter that is no longer in scope.
+        if ($node instanceof Function_ || $node instanceof ClassMethod) {
+            $this->parameterTypes = [];
         }
 
         return null;
@@ -137,7 +148,7 @@ final class SymbolCollector extends NodeVisitorAbstract
         return $this->classStack === [] ? null : $this->classStack[count($this->classStack) - 1];
     }
 
-    private function classContext(Class_|Trait_ $node): string
+    private function classContext(ClassLike $node): string
     {
         // Fully-qualified after NameResolver (falling back to the short name if it
         // has not run); anonymous classes get a per-file, per-line key so two
@@ -204,6 +215,12 @@ final class SymbolCollector extends NodeVisitorAbstract
 
         $callee = $this->callTarget($node);
         if ($callee === null) {
+            // `$helper->set('x')` with nothing saying what $helper is: the call
+            // may reach a wrapper, so no wrapper of that name is fully known.
+            if ($node instanceof MethodCall && $node->name instanceof Identifier) {
+                $this->callSites->recordUnknownReceiver($node->name->toString());
+            }
+
             return;
         }
 
@@ -249,6 +266,11 @@ final class SymbolCollector extends NodeVisitorAbstract
             $class = $this->currentClass();
 
             return $class === null ? null : $class . '::' . $node->name->toString();
+        }
+
+        // `(new Store())->put('key')` names its class outright.
+        if ($node->var instanceof New_ && $node->var->class instanceof Name) {
+            return $node->var->class->toString() . '::' . $node->name->toString();
         }
 
         // `$helper->set(...)` where `$helper` was *declared* with a class type.
@@ -436,7 +458,11 @@ final class SymbolCollector extends NodeVisitorAbstract
     {
         foreach ($node->consts as $const) {
             /** @var Const_ $const */
-            $this->symbols->addConstant($const->name->toString(), self::literalOrNull($const->value));
+            // `namespace Acme; const KEY = 'x';` defines Acme\KEY, not KEY — keyed
+            // by the short name, two namespaces with the same constant would
+            // poison each other and `\Acme\KEY` would never resolve.
+            $name = isset($const->namespacedName) ? $const->namespacedName->toString() : $const->name->toString();
+            $this->symbols->addConstant($name, self::literalOrNull($const->value));
         }
     }
 
@@ -453,6 +479,25 @@ final class SymbolCollector extends NodeVisitorAbstract
         }
     }
 
+    /**
+     * `case Settings = 'acme_settings';` in a backed enum. Only `Enum::Case->value`
+     * is that string — `Enum::Case` itself is an object — so the value is filed
+     * under a name no real constant can have, which the resolver looks up only
+     * for `->value`.
+     */
+    private function collectEnumCase(EnumCase $node): void
+    {
+        $class = $this->currentClass();
+        if ($class === null || $node->expr === null) {
+            return;
+        }
+
+        $this->symbols->addClassConstant($class, $node->name->toString() . self::ENUM_VALUE_SUFFIX, self::literalOrNull($node->expr));
+    }
+
+    /** Appended to an enum case's name to file its backing value. */
+    public const ENUM_VALUE_SUFFIX = '->value';
+
     private function collectPropertyDefaults(Property $node): void
     {
         $class = $this->currentClass();
@@ -466,6 +511,25 @@ final class SymbolCollector extends NodeVisitorAbstract
                 $this->symbols->addProperty($class, $prop->name->toString(), self::literalOrNull($prop->default));
             }
         }
+    }
+
+    /**
+     * The class a `X::$prop` write lands on. `parent::` is left unresolved: the
+     * hierarchy is not complete until every file is read, and a wrong guess
+     * would poison the wrong class's property.
+     * ponytail: parent::$x = ... does not poison; walk parents after pass 1 if it matters.
+     */
+    private function staticTarget(StaticPropertyFetch $fetch, ?string $class): ?string
+    {
+        if (!$fetch->class instanceof Name) {
+            return null;
+        }
+
+        return match (strtolower($fetch->class->toString())) {
+            'self', 'static' => $class,
+            'parent' => null,
+            default => $fetch->class->toString(),
+        };
     }
 
     private function collectPromotedProperty(Param $node): void
@@ -483,19 +547,23 @@ final class SymbolCollector extends NodeVisitorAbstract
     private function collectPropertyWrite(Assign|AssignOp $node): void
     {
         $class = $this->currentClass();
-        if ($class === null) {
-            return;
-        }
 
         // A write through `self::$prop` reaches the same symbol as `$this->prop`,
         // so it must poison it the same way — otherwise a literal default survives
-        // a dynamic reassignment and resolves to a value that never runs.
+        // a dynamic reassignment and resolves to a value that never runs. The
+        // symbol is the *target* class's: `Keys::$prefix = $x` from another class,
+        // or from top-level code, poisons Keys::$prefix.
         if ($node->var instanceof StaticPropertyFetch) {
-            if ($node->var->name instanceof VarLikeIdentifier) {
+            $target = $this->staticTarget($node->var, $class);
+            if ($target !== null && $node->var->name instanceof VarLikeIdentifier) {
                 $value = ($node instanceof Assign) ? self::literalOrNull($node->expr) : null;
-                $this->symbols->addProperty($class, $node->var->name->toString(), $value);
+                $this->symbols->addProperty($target, $node->var->name->toString(), $value);
             }
 
+            return;
+        }
+
+        if ($class === null) {
             return;
         }
 

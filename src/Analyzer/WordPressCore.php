@@ -163,7 +163,7 @@ final class WordPressCore
      *      form the filesystem detector emits
      */
     private const DIRECTORIES = [
-        '{content_dir}' => true, '{content_dir}/uploads' => true, '{content_dir}/plugins' => true,
+        '{content_dir}' => true, '{content_dir}/uploads' => true, '{uploads}' => true, '{content_dir}/plugins' => true,
         '{content_dir}/themes' => true, '{content_dir}/mu-plugins' => true, '{content_dir}/upgrade' => true,
         '{content_dir}/languages' => true, '{content_dir}/upgrade-temp-backup' => true,
         '{plugin_dir}' => true, '{abspath}' => true, '{abspath}/wp-admin' => true, '{abspath}/wp-includes' => true,

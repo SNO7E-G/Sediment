@@ -169,6 +169,39 @@ final class SymbolTable
     }
 
     /**
+     * Whether `$class` gets members from `$from` — through extends or a used
+     * trait, at any depth. Case-insensitive, as PHP class names are.
+     */
+    public function inherits(string $class, string $from): bool
+    {
+        $target = strtolower($from);
+        $stack = [strtolower($class)];
+        $seen = [];
+
+        while ($stack !== []) {
+            $current = array_pop($stack);
+            if ($current === '' || isset($seen[$current])) {
+                continue;
+            }
+            $seen[$current] = true;
+
+            $next = $this->traitUses[$current] ?? [];
+            if (($this->parents[$current] ?? '') !== '') {
+                $next[] = $this->parents[$current];
+            }
+
+            foreach ($next as $ancestor) {
+                if ($ancestor === $target) {
+                    return true;
+                }
+                $stack[] = $ancestor;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * @param array<string, string|null> $map
      */
     private function overriddenBelow(array $map, string $class, string $member): bool

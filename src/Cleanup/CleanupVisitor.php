@@ -554,6 +554,18 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
+        // A directory is keyed by its rooted path ({content_dir}/x, {uploads}/x)
+        // on the create side, so rmdir() must read paths the same way or the
+        // two ends never meet.
+        if ($type === 'directory') {
+            $path = $this->resolvePath($value);
+            if ($path !== null && $path->isResolved()) {
+                $this->addRemoval($type, (string) $path->value, $function);
+            }
+
+            return;
+        }
+
         $resolution = $this->resolveFindingKey($value, $node);
 
         if (!$resolution->isResolved()) {
@@ -717,7 +729,6 @@ final class CleanupVisitor extends AbstractDetectionVisitor
     {
         if (
             !$node->name instanceof \PhpParser\Node\Identifier
-            || strtolower((string) $node->name) !== 'delete'
             || !$node->var instanceof Variable
             || !is_string($node->var->name)
             || strtolower($node->var->name) !== 'wp_filesystem'
@@ -725,7 +736,22 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        $this->recordFileRemovalNode($node, '$wp_filesystem->delete', $this->argValue($this->args($node), 0, 'path'));
+        $method = strtolower((string) $node->name);
+        $path = $this->argValue($this->args($node), 0, 'path')
+            ?? $this->argValue($this->args($node), 0, 'file');
+
+        if ($method === 'delete') {
+            $this->recordFileRemovalNode($node, '$wp_filesystem->delete', $path);
+        }
+
+        // rmdir($path, true), or delete($path, true) on a directory, removes the
+        // directory the filesystem detector reported.
+        if (($method === 'rmdir' || $method === 'delete') && $path !== null) {
+            $resolved = $this->resolvePath($path);
+            if ($resolved !== null && $resolved->isResolved()) {
+                $this->addRemoval('directory', (string) $resolved->value, '$wp_filesystem->' . $method);
+            }
+        }
     }
 
     /**
@@ -738,7 +764,7 @@ final class CleanupVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        $rooted = WpRoots::split($target);
+        $rooted = WpRoots::split($target, $this->uploadVars());
         if ($rooted === null) {
             return; // an un-rooted path is not provably one of ours
         }
@@ -792,6 +818,17 @@ final class CleanupVisitor extends AbstractDetectionVisitor
 
         if ($callback instanceof Array_ && count($callback->items) === 2) {
             return $this->arrayCallbackIdentifier($callback);
+        }
+
+        // `__NAMESPACE__ . '\uninstall'`, `Plugin::class . '::uninstall'` and
+        // other names built from resolvable pieces.
+        if ($callback instanceof Concat || $callback instanceof ConstFetch || $callback instanceof ClassConstFetch) {
+            $name = $this->resolveKey($callback);
+            if ($name->isResolved()) {
+                $identifier = ltrim((string) $name->value, '\\');
+
+                return $identifier !== '' ? $identifier : null;
+            }
         }
 
         return null;
