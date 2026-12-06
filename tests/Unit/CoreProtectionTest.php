@@ -27,6 +27,9 @@ final class CoreProtectionTest extends TestCase
         self::assertTrue(WordPressCore::isCoreOption('wp_user_roles'));
         self::assertTrue(WordPressCore::isCoreOption('{prefix}user_roles'));
         self::assertTrue(WordPressCore::isCoreOption('uninstall_plugins'));
+        // Plugins that manage updates write these; they are core's, not theirs.
+        self::assertTrue(WordPressCore::isCoreOption('auto_update_plugins'));
+        self::assertTrue(WordPressCore::isCoreOption('auto_update_themes'));
         self::assertFalse(WordPressCore::isCoreOption('corewriter_settings'));
         self::assertFalse(WordPressCore::isCoreOption('woocommerce_db_version'));
     }
