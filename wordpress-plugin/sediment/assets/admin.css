@@ -68,11 +68,7 @@
 	overflow: hidden;
 	border-radius: var(--sdm-radius);
 	color: var(--sdm-on-night);
-	background:
-		repeating-linear-gradient(176deg, rgba(255, 255, 255, 0.018) 0 2px, transparent 2px 11px),
-		radial-gradient(120% 160% at 100% 0%, #3b2e23 0%, rgba(59, 46, 35, 0) 55%),
-		linear-gradient(180deg, #231e19, var(--sdm-night));
-	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 18px 36px -24px rgba(29, 25, 21, 0.7);
+	background: var(--sdm-night);
 }
 
 .sdm-hero__top {
@@ -84,7 +80,7 @@
 .sdm-hero__mark {
 	flex: none;
 	border-radius: 14px;
-	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 8px 18px -8px #000;
+	box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 .sdm .sdm-hero h1 {
@@ -148,9 +144,8 @@
 	letter-spacing: -0.01em;
 }
 
+/* Only what stays behind is coloured; the rest are plain figures. */
 .sdm-stat--left dd { color: var(--sdm-rust-lit); }
-.sdm-stat--removed dd { color: var(--sdm-moss-lit); }
-.sdm-stat--autoload dd { color: var(--sdm-sand-lit); }
 
 .sdm-stat--quiet dd {
 	padding-top: 12px;
@@ -170,27 +165,17 @@
 	height: 18px;
 	overflow: hidden;
 	border-radius: 9px;
-	background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.06) 0 6px, rgba(255, 255, 255, 0.025) 6px 12px);
-	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+	background: rgba(255, 255, 255, 0.05);
 }
 
 .sdm-core__sample span {
-	position: relative;
 	flex-basis: 0;
 	min-width: 3px;
-	box-shadow: inset -1px 0 0 rgba(29, 25, 21, 0.55);
+	box-shadow: inset -1px 0 0 var(--sdm-night);
 }
 
 .sdm-core__sample span:last-child {
 	box-shadow: none;
-}
-
-/* A highlight along the top edge, as on a polished core. */
-.sdm-core__sample span::after {
-	content: "";
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.12));
 }
 
 .sdm-core figcaption {
@@ -362,7 +347,7 @@
 .sdm-layer--files { background: var(--sdm-layer-files); }
 
 .sdm-layer--removed {
-	background: repeating-linear-gradient(135deg, #dbe5dc 0 3px, var(--sdm-moss) 3px 4px);
+	background: #b9cdbd;
 }
 
 .sdm-hero .sdm-swatch {
@@ -409,7 +394,6 @@
 	background: #fff;
 	border: 1px solid var(--sdm-line);
 	border-radius: var(--sdm-radius);
-	box-shadow: 0 1px 2px rgba(29, 25, 21, 0.04);
 }
 
 .sdm-plugin {
@@ -507,7 +491,8 @@
 .sdm-plugin--missing,
 .sdm-plugin--unmatched,
 .sdm-plugin--pending,
-.sdm-plugin--error {
+.sdm-plugin--error,
+.sdm-plugin--quick {
 	background: #fdfcfa;
 }
 
@@ -518,12 +503,11 @@
 	place-items: center;
 	width: 38px;
 	height: 38px;
-	border-radius: 10px 12px 9px 13px;
+	border-radius: 9px;
 	color: #fff;
 	font-size: 17px;
 	font-weight: 700;
 	line-height: 1;
-	box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.22);
 }
 
 .sdm-grade--a { background: var(--sdm-moss); }
@@ -537,7 +521,15 @@
 	border: 1px dashed #cfc4b0;
 	color: #a89c86;
 	font-weight: 600;
-	box-shadow: none;
+}
+
+/* A quick scan is a sketch, never a grade: an outline with a wavy equals. */
+.sdm-grade--quick {
+	background: transparent;
+	border: 1.5px solid var(--sdm-sand);
+	color: var(--sdm-clay);
+	font-size: 20px;
+	font-weight: 500;
 }
 
 /* A plugin's bar ---------------------------------------------------------- */
@@ -561,6 +553,16 @@
 
 .sdm-bar__layer:last-child {
 	box-shadow: none;
+}
+
+.sdm-bar--sketch {
+	padding: 1px;
+	border: 1px dashed #bcae96;
+	background: transparent;
+}
+
+.sdm-bar--sketch .sdm-bar__layer {
+	opacity: 0.55;
 }
 
 /* Details ----------------------------------------------------------------- */
@@ -615,11 +617,9 @@
 	padding: 8px 10px;
 	border-bottom: 1px solid var(--sdm-line);
 	color: var(--sdm-ink-soft);
-	font-size: 11px;
+	font-size: 12px;
 	font-weight: 600;
-	letter-spacing: 0.05em;
 	text-align: start;
-	text-transform: uppercase;
 }
 
 .sdm-items td {
@@ -702,10 +702,10 @@
 	background: #fff;
 	border: 1px solid var(--sdm-line);
 	border-radius: var(--sdm-radius);
-	box-shadow: 0 1px 2px rgba(29, 25, 21, 0.04);
 }
 
-.sdm .sdm-panel__head h2 {
+.sdm .sdm-panel__head h2,
+.sdm .sdm-panel > h2 {
 	margin: 0;
 	font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
 	font-size: 20px;
@@ -723,10 +723,8 @@
 .sdm .sdm-panel__sub {
 	margin: 24px 0 8px;
 	color: var(--sdm-ink-soft);
-	font-size: 11px;
+	font-size: 13px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
-	text-transform: uppercase;
 }
 
 .sdm-panel__caveat {
@@ -771,11 +769,11 @@
 	width: var(--sdm-fill);
 	min-width: 4px;
 	border-radius: 6px;
-	background: linear-gradient(90deg, var(--sdm-sand), var(--sdm-clay));
+	background: var(--sdm-clay);
 }
 
 .sdm-meter--over .sdm-meter__fill {
-	background: linear-gradient(90deg, var(--sdm-clay), var(--sdm-rust));
+	background: var(--sdm-rust);
 }
 
 .sdm-meter__mark {
@@ -854,6 +852,115 @@
 
 .sdm-row--silent td {
 	background: #fdf6f1;
+}
+
+/* Beyond the Index -------------------------------------------------------- */
+
+.sdm-quickbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 16px 32px;
+	margin-top: 32px;
+	padding: 20px 24px;
+	border: 1px solid var(--sdm-line);
+	border-radius: var(--sdm-radius);
+	background: var(--sdm-paper);
+}
+
+.sdm .sdm-quickbar h2,
+.sdm .sdm-section {
+	margin: 0;
+	font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+	font-size: 20px;
+	font-weight: 400;
+	letter-spacing: -0.01em;
+}
+
+.sdm .sdm-section {
+	margin: 28px 0 0;
+	font-size: 17px;
+}
+
+.sdm-quickbar p {
+	max-width: 62ch;
+	margin: 6px 0 0;
+	color: var(--sdm-ink-soft);
+	line-height: 1.55;
+}
+
+.sdm-quickbar .sdm-lookup {
+	max-width: 36ch;
+}
+
+.sdm-coverage__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 16px 40px;
+	margin: 18px 0 4px;
+}
+
+.sdm-chip {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px solid var(--sdm-line);
+	border-radius: 6px;
+	color: var(--sdm-ink-soft);
+	font-size: 12px;
+	white-space: nowrap;
+}
+
+.sdm-chip--index {
+	border-color: #e4dccd;
+	background: #f6f2ea;
+	color: var(--sdm-ink);
+}
+
+.sdm-chip--quick {
+	border-style: dashed;
+	border-color: var(--sdm-sand);
+	color: var(--sdm-umber);
+}
+
+.sdm-panels--three {
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+	align-items: start;
+}
+
+.sdm-panels--three p {
+	line-height: 1.55;
+}
+
+.sdm-code {
+	margin: 0;
+	padding: 10px 12px;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	border-radius: 8px;
+	background: var(--sdm-night);
+	color: var(--sdm-on-night);
+	font-size: 12px;
+}
+
+.sdm-code code {
+	padding: 0;
+	background: none;
+	color: inherit;
+}
+
+.sdm .sdm-copy {
+	width: 100%;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+}
+
+.sdm-links {
+	margin: 12px 0 0;
+}
+
+.sdm-links li {
+	margin: 0 0 6px;
 }
 
 /* Footer ------------------------------------------------------------------ */

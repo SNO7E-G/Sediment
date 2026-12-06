@@ -45,7 +45,13 @@ plugin you are about to delete.
 | Ochre text | `#8A5A00` | Caveats: versions that differ, conditional cleanup |
 
 On the Night header the same colours are lifted so they hold their contrast:
-Rust becomes `#EF9372`, Moss `#97C7A0` and Sand `#EBCB92`.
+Rust becomes `#EF9372`, Moss `#97C7A0` and Sand `#EBCB92`. Only the "left
+behind" figure takes a colour there; the other figures stay plain, so the one
+number that matters reads first.
+
+Surfaces are flat: no textures, glows, gloss or gradient fills. A quick scan,
+which is a sketch rather than a survey, is drawn as one: an outlined stone with
+`≈` instead of a grade, a dashed bar with faded layers, and a dashed chip.
 
 Rust and Moss are the only two colours that carry meaning on their own, and
 they never do so alone: every "Stays" and "Removed" also says so in words.
