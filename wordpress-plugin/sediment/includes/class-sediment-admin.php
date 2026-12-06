@@ -154,7 +154,7 @@ class Sediment_Admin {
 		echo '<tr><td><strong>' . esc_html( $data['Name'] ) . '</strong><br /><span class="description">' . esc_html( $installed ) . '</span></td>';
 
 		if ( ! $matchable ) {
-			echo '<td>&mdash;</td><td colspan="2">' . esc_html__( 'A single-file plugin; the Index cannot match it.', 'sediment' ) . '</td></tr>';
+			echo '<td>&mdash;</td><td colspan="2">' . esc_html__( 'This plugin cannot be matched to a wordpress.org slug, so the Index has nothing on it.', 'sediment' ) . '</td></tr>';
 			return;
 		}
 		if ( null === $entry ) {

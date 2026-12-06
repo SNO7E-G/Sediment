@@ -88,6 +88,8 @@ jobs:
       # this repository ships. wp-cli is verified against the checksum it
       # publishes with each release; errors fail the build, warnings are shown.
       - name: Plugin Check on the WordPress plugin
+        # bash here means pipefail: a check that dies must not pass through tee.
+        shell: bash
         env:
           WP_CLI_VERSION: '3.0.1'
           PLUGIN_CHECK_VERSION: '2.2.0'
