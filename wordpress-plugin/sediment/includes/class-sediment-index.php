@@ -251,7 +251,7 @@ class Sediment_Index {
 		foreach ( $meta as $group => $keys ) {
 			$table = $wpdb->{ self::META_TABLES[ $group ] };
 			$in    = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- a read-only count on the indexed meta_key column, placeholders built above.
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- a read-only count on the indexed meta_key column; $table is one of $wpdb's own meta tables, picked from META_TABLES, and the placeholders are built above.
 			$counts = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, COUNT(*) AS n FROM {$table} WHERE meta_key IN ($in) GROUP BY meta_key", array_values( $keys ) ), OBJECT_K );
 			foreach ( $keys as $id => $key ) {
 				$found[ $id ] = isset( $counts[ $key ] ) ? (int) $counts[ $key ]->n : 0;
