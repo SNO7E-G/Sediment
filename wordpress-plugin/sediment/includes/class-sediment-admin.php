@@ -17,6 +17,10 @@ class Sediment_Admin {
 	const PAGE       = 'sediment';
 	const CAPABILITY = 'activate_plugins';
 	const ACTION     = 'sediment_lookup';
+	const SCAN       = 'sediment_scan';
+
+	/** Where people are pointed for the full analyzer, the Index and contributing. */
+	const REPO = 'https://github.com/SNO7E-G/Sediment';
 
 	/**
 	 * The menu icon: assets/menu-icon.svg, base64-encoded ahead of time so
@@ -64,6 +68,7 @@ class Sediment_Admin {
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue' ) );
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_lookup' ) );
+		add_action( 'admin_post_' . self::SCAN, array( __CLASS__, 'handle_scan' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SEDIMENT_PLUGIN_FILE ), array( __CLASS__, 'action_links' ) );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
 		add_filter( 'site_status_tests', array( __CLASS__, 'health_tests' ) );
@@ -217,6 +222,78 @@ class Sediment_Admin {
 	}
 
 	/**
+	 * Quick-scan everything the Index does not cover, then return to the
+	 * screen. Reads files on this server only; nothing is sent anywhere.
+	 *
+	 * @return void
+	 */
+	public static function handle_scan() {
+		if ( ! current_user_can( self::CAPABILITY ) ) {
+			wp_die( esc_html__( 'You are not allowed to do that.', 'sediment' ), '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( self::SCAN );
+
+		$targets = self::uncovered( Sediment_Scanner::targets(), Sediment_Index::cached() );
+		$done    = Sediment_Scanner::scan( $targets );
+		$view    = isset( $_POST['view'] ) ? sanitize_key( wp_unslash( $_POST['view'] ) ) : '';
+
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'scanned'   => $done,
+					'remaining' => count( $targets ) - $done,
+				),
+				self::url( in_array( $view, array( 'database', 'coverage' ), true ) ? $view : '' )
+			)
+		);
+		exit;
+	}
+
+	/**
+	 * Everything installed that the Index has no entry for: plugins it does
+	 * not have, must-use plugins, drop-ins and themes.
+	 *
+	 * @param array<string, array<string, mixed>> $targets From Sediment_Scanner::targets().
+	 * @param array<string, array<string, mixed>> $cache   Looked-up Index entries by slug.
+	 * @return array<string, array<string, mixed>>
+	 */
+	private static function uncovered( array $targets, array $cache ) {
+		return array_filter(
+			$targets,
+			static function ( $target ) use ( $cache ) {
+				$slug = $target['slug'];
+
+				return null === $slug || ! isset( $cache[ $slug ]['status'] ) || 'found' !== $cache[ $slug ]['status'];
+			}
+		);
+	}
+
+	/**
+	 * What stays and what goes, by layer, for a list of items.
+	 *
+	 * @param array<int, array<string, mixed>> $items Items with group and cleaned.
+	 * @return array{left: int, removed: int, layers: array<string, int>}
+	 */
+	private static function tally( array $items ) {
+		$tally = array(
+			'left'    => 0,
+			'removed' => 0,
+			'layers'  => array(),
+		);
+		foreach ( $items as $item ) {
+			if ( self::is_left( $item ) ) {
+				$layer                     = isset( self::LAYERS[ $item['group'] ] ) ? self::LAYERS[ $item['group'] ] : 'files';
+				$tally['layers'][ $layer ] = ( isset( $tally['layers'][ $layer ] ) ? $tally['layers'][ $layer ] : 0 ) + 1;
+				++$tally['left'];
+			} else {
+				++$tally['removed'];
+			}
+		}
+
+		return $tally;
+	}
+
+	/**
 	 * The screen's address, optionally on one of its views.
 	 *
 	 * @param string $view A view other than the default.
@@ -267,16 +344,20 @@ class Sediment_Admin {
 	 * @param string                    $file  Plugin path relative to the plugins directory.
 	 * @param array<string, string>     $data  Plugin header data.
 	 * @param array<string, mixed>|null $entry The cached Index entry, if any.
+	 * @param array<string, mixed>|null $quick The quick scan of it, if any.
 	 * @return array<string, mixed>
 	 */
-	private static function describe( $file, array $data, $entry ) {
+	private static function describe( $file, array $data, $entry, $quick = null ) {
 		$plugin = array(
 			'slug'     => Sediment_Index::slug_of( $file ),
 			'name'     => isset( $data['Name'] ) ? (string) $data['Name'] : $file,
 			'version'  => isset( $data['Version'] ) ? (string) $data['Version'] : '',
+			'kind'     => 'plugin',
+			'parent'   => '',
 			'active'   => is_plugin_active( $file ),
 			'state'    => 'unmatched',
 			'entry'    => $entry,
+			'quick'    => null,
 			'left'     => 0,
 			'removed'  => 0,
 			'present'  => 0,
@@ -284,27 +365,15 @@ class Sediment_Admin {
 			'layers'   => array(),
 			'presence' => array(),
 		);
-		if ( null === $plugin['slug'] ) {
-			return $plugin;
+		if ( null !== $plugin['slug'] ) {
+			$plugin['state'] = null === $entry ? 'pending' : $entry['status'];
 		}
-		if ( null === $entry ) {
-			$plugin['state'] = 'pending';
-			return $plugin;
-		}
-		$plugin['state'] = $entry['status'];
-		if ( 'found' !== $entry['status'] ) {
+		if ( 'found' !== $plugin['state'] ) {
+			$plugin['quick'] = self::quick( $quick );
 			return $plugin;
 		}
 
-		foreach ( $entry['items'] as $item ) {
-			if ( self::is_left( $item ) ) {
-				$layer                      = isset( self::LAYERS[ $item['group'] ] ) ? self::LAYERS[ $item['group'] ] : 'files';
-				$plugin['layers'][ $layer ] = ( isset( $plugin['layers'][ $layer ] ) ? $plugin['layers'][ $layer ] : 0 ) + 1;
-				++$plugin['left'];
-			} else {
-				++$plugin['removed'];
-			}
-		}
+		$plugin = array_merge( $plugin, self::tally( $entry['items'] ) );
 
 		$autoload           = 0;
 		$plugin['presence'] = Sediment_Index::presence( $entry['items'], $autoload );
@@ -314,6 +383,66 @@ class Sediment_Admin {
 		}
 
 		return $plugin;
+	}
+
+	/**
+	 * A quick scan ready to draw: the stored result with what stays, what
+	 * goes, and what is in the database now. Null if never scanned.
+	 *
+	 * @param array<string, mixed>|null $result A cached scan result.
+	 * @return array<string, mixed>|null
+	 */
+	private static function quick( $result ) {
+		if ( ! is_array( $result ) || ! isset( $result['status'] ) ) {
+			return null;
+		}
+		if ( 'scanned' !== $result['status'] || ! isset( $result['items'] ) || ! is_array( $result['items'] ) ) {
+			return array( 'status' => 'error' ) + $result;
+		}
+
+		$autoload = 0;
+		$presence = Sediment_Index::presence( $result['items'], $autoload );
+
+		return self::tally( $result['items'] ) + array(
+			'presence' => $presence,
+			'autoload' => $autoload,
+		) + $result;
+	}
+
+	/**
+	 * Must-use plugins, drop-ins and themes, described like plugins. They are
+	 * never in the Index, so all the screen knows is their quick scan.
+	 *
+	 * @param array<string, array<string, mixed>> $targets From Sediment_Scanner::targets().
+	 * @param array<string, array<string, mixed>> $scans   Quick scans by target id.
+	 * @return array<string, array<int, array<string, mixed>>> By kind.
+	 */
+	private static function others( array $targets, array $scans ) {
+		$others = array();
+		foreach ( $targets as $id => $target ) {
+			if ( 'plugin' === $target['kind'] ) {
+				continue;
+			}
+			$others[ $target['kind'] ][] = array(
+				'slug'     => null,
+				'name'     => $target['name'],
+				'version'  => $target['version'],
+				'kind'     => $target['kind'],
+				'parent'   => $target['parent'],
+				'active'   => $target['active'],
+				'state'    => 'unmatched',
+				'entry'    => null,
+				'quick'    => self::quick( isset( $scans[ $id ] ) ? $scans[ $id ] : null ),
+				'left'     => 0,
+				'removed'  => 0,
+				'present'  => 0,
+				'autoload' => 0,
+				'layers'   => array(),
+				'presence' => array(),
+			);
+		}
+
+		return $others;
 	}
 
 	/**
@@ -327,14 +456,18 @@ class Sediment_Admin {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which view to show; nothing is changed.
-		$view = isset( $_GET['view'] ) && 'database' === sanitize_key( wp_unslash( $_GET['view'] ) ) ? 'database' : 'plugins';
+		$view = isset( $_GET['view'] ) ? sanitize_key( wp_unslash( $_GET['view'] ) ) : '';
+		$view = in_array( $view, array( 'database', 'coverage' ), true ) ? $view : 'plugins';
 
 		$cache   = Sediment_Index::cached();
+		$scans   = Sediment_Scanner::cached();
+		$targets = Sediment_Scanner::targets();
 		$plugins = array();
 		foreach ( self::installed() as $file => $data ) {
 			$slug      = Sediment_Index::slug_of( $file );
-			$plugins[] = self::describe( $file, $data, null !== $slug && isset( $cache[ $slug ] ) ? $cache[ $slug ] : null );
+			$plugins[] = self::describe( $file, $data, null !== $slug && isset( $cache[ $slug ] ) ? $cache[ $slug ] : null, isset( $scans[ 'plugin:' . $file ] ) ? $scans[ 'plugin:' . $file ] : null );
 		}
+		$others = self::others( $targets, $scans );
 
 		$totals = array(
 			'left'     => 0,
@@ -364,6 +497,12 @@ class Sediment_Admin {
 				$totals['checked'] = max( $totals['checked'], (int) $plugin['entry']['checked'] );
 			}
 		}
+		// Quick scans share the bar scale, never the totals: those are the Index's alone.
+		foreach ( array_merge( $plugins, ...array_values( $others ) ) as $any ) {
+			if ( isset( $any['quick']['left'] ) ) {
+				$totals['deepest'] = max( $totals['deepest'], $any['quick']['left'] + $any['quick']['removed'] );
+			}
+		}
 		?>
 		<div class="wrap sdm">
 			<?php self::render_hero( $totals, (bool) $cache ); ?>
@@ -379,15 +518,21 @@ class Sediment_Admin {
 				<a class="sdm-tabs__tab" href="<?php echo esc_url( self::url( 'database' ) ); ?>"<?php echo 'database' === $view ? ' aria-current="page"' : ''; ?>>
 					<?php esc_html_e( 'Database', 'sediment' ); ?>
 				</a>
+				<a class="sdm-tabs__tab" href="<?php echo esc_url( self::url( 'coverage' ) ); ?>"<?php echo 'coverage' === $view ? ' aria-current="page"' : ''; ?>>
+					<?php esc_html_e( 'Coverage', 'sediment' ); ?>
+				</a>
 			</nav>
 
 			<?php
 			if ( 'database' === $view ) {
 				self::render_database( $plugins, $cache, $totals['autoload'] );
+			} elseif ( 'coverage' === $view ) {
+				self::render_coverage( $plugins, $others, (bool) $cache );
 			} elseif ( ! $cache ) {
 				self::render_welcome();
 			} else {
 				self::render_list( $plugins, $totals['deepest'] );
+				self::render_others( $others, $totals['deepest'] );
 			}
 			?>
 
@@ -483,14 +628,22 @@ class Sediment_Admin {
 	 */
 	private static function render_notice() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only display of two counts set by our own redirect.
-		if ( ! isset( $_GET['looked-up'] ) ) {
+		$scanned = isset( $_GET['scanned'] );
+		if ( ! $scanned && ! isset( $_GET['looked-up'] ) ) {
 			return;
 		}
-		$done      = absint( wp_unslash( $_GET['looked-up'] ) );
+		$done      = absint( wp_unslash( $scanned ? $_GET['scanned'] : $_GET['looked-up'] ) );
 		$remaining = isset( $_GET['remaining'] ) ? absint( wp_unslash( $_GET['remaining'] ) ) : 0;
 		// phpcs:enable
 
-		if ( $remaining ) {
+		if ( $scanned ) {
+			$message = $remaining
+				/* translators: 1: number scanned, 2: number still to go. */
+				? sprintf( __( 'Quick-scanned %1$s. %2$s more to go: scan again to finish.', 'sediment' ), number_format_i18n( $done ), number_format_i18n( $remaining ) )
+				/* translators: %s: number of plugins and themes scanned. */
+				: sprintf( _n( 'Quick-scanned %s plugin or theme.', 'Quick-scanned %s plugins and themes.', $done, 'sediment' ), number_format_i18n( $done ) );
+			$type    = $remaining ? 'warning' : 'success';
+		} elseif ( $remaining ) {
 			/* translators: 1: plugins looked up, 2: plugins still to go. */
 			$message = sprintf( __( 'Looked up %1$s plugins. %2$s more to go: run the lookup again to finish.', 'sediment' ), number_format_i18n( $done ), number_format_i18n( $remaining ) );
 			$type    = 'warning';
@@ -635,6 +788,237 @@ class Sediment_Admin {
 	}
 
 	/**
+	 * Themes, must-use plugins and drop-ins, under the plugins.
+	 *
+	 * @param array<string, array<int, array<string, mixed>>> $others  From others().
+	 * @param int                                             $deepest The bar scale.
+	 * @return void
+	 */
+	private static function render_others( array $others, $deepest ) {
+		$titles = array(
+			'theme'  => __( 'Themes', 'sediment' ),
+			'mu'     => __( 'Must-use plugins', 'sediment' ),
+			'dropin' => __( 'Drop-ins', 'sediment' ),
+		);
+		$scanned = false;
+		foreach ( $others as $targets ) {
+			foreach ( $targets as $target ) {
+				$scanned = $scanned || null !== $target['quick'];
+			}
+		}
+		?>
+		<section class="sdm-quickbar">
+			<div>
+				<h2><?php esc_html_e( 'Beyond the Index', 'sediment' ); ?></h2>
+				<p>
+					<?php esc_html_e( 'The Index covers popular wordpress.org plugins. Everything else here, from premium plugins to your theme, can be read on this site with a quick scan: a floor, never a grade.', 'sediment' ); ?>
+					<a href="<?php echo esc_url( self::url( 'coverage' ) . '#sdm-analyzer' ); ?>"><?php esc_html_e( 'What it can and cannot see', 'sediment' ); ?></a>
+				</p>
+			</div>
+			<?php self::render_scan_form( $scanned ? __( 'Scan again', 'sediment' ) : __( 'Quick-scan the rest', 'sediment' ) ); ?>
+		</section>
+		<?php
+		foreach ( $titles as $kind => $title ) {
+			if ( empty( $others[ $kind ] ) ) {
+				continue;
+			}
+			?>
+			<h2 class="sdm-section"><?php echo esc_html( $title ); ?></h2>
+			<ol class="sdm-list">
+				<?php
+				foreach ( $others[ $kind ] as $target ) {
+					self::render_plugin( $target, $deepest );
+				}
+				?>
+			</ol>
+			<?php
+		}
+	}
+
+	/**
+	 * The quick-scan button, with what pressing it does.
+	 *
+	 * @param string $label Button text.
+	 * @param string $view  The view to come back to.
+	 * @return void
+	 */
+	private static function render_scan_form( $label, $view = '' ) {
+		?>
+		<form class="sdm-lookup sdm-lookup--scan" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="<?php echo esc_attr( self::SCAN ); ?>" />
+			<input type="hidden" name="view" value="<?php echo esc_attr( $view ); ?>" />
+			<?php wp_nonce_field( self::SCAN ); ?>
+			<button type="submit" class="button sdm-lookup__button"><?php echo esc_html( $label ); ?></button>
+			<p class="sdm-lookup__privacy"><?php esc_html_e( 'Reads the PHP files of everything the Index does not cover, here on your server. Nothing is sent anywhere and no code is run.', 'sediment' ); ?></p>
+		</form>
+		<?php
+	}
+
+	/**
+	 * The Coverage view: everything installed, what Sediment knows about each
+	 * one and from where, and how to get further.
+	 *
+	 * @param array<int, array<string, mixed>>                $plugins   Described plugins.
+	 * @param array<string, array<int, array<string, mixed>>> $others    From others().
+	 * @param bool                                            $looked_up Whether any lookup has run.
+	 * @return void
+	 */
+	private static function render_coverage( array $plugins, array $others, $looked_up ) {
+		$kinds   = array(
+			'plugin' => __( 'Plugin', 'sediment' ),
+			'theme'  => __( 'Theme', 'sediment' ),
+			'mu'     => __( 'Must-use', 'sediment' ),
+			'dropin' => __( 'Drop-in', 'sediment' ),
+		);
+		$rows    = array_merge( $plugins, ...array_values( $others ) );
+		$missing = array();
+		$counts  = array(
+			'index' => 0,
+			'quick' => 0,
+			'none'  => 0,
+		);
+		foreach ( $rows as $row ) {
+			if ( 'found' === $row['state'] ) {
+				++$counts['index'];
+			} elseif ( isset( $row['quick']['left'] ) ) {
+				++$counts['quick'];
+			} else {
+				++$counts['none'];
+			}
+			if ( 'missing' === $row['state'] ) {
+				$missing[] = $row['slug'];
+			}
+		}
+		?>
+		<section class="sdm-panel" aria-labelledby="sdm-coverage-title">
+			<header class="sdm-panel__head">
+				<h2 id="sdm-coverage-title"><?php esc_html_e( 'What Sediment knows about this site', 'sediment' ); ?></h2>
+				<p>
+					<?php
+					/* translators: 1: number in the Index, 2: number read by a quick scan, 3: number not read at all. */
+					echo esc_html( sprintf( __( '%1$s from the Index, %2$s from a quick scan on this site, %3$s not read yet.', 'sediment' ), number_format_i18n( $counts['index'] ), number_format_i18n( $counts['quick'] ), number_format_i18n( $counts['none'] ) ) );
+					?>
+				</p>
+			</header>
+
+			<div class="sdm-coverage__actions">
+				<?php
+				if ( ! $looked_up ) {
+					self::render_lookup_form( __( 'Look up my plugins', 'sediment' ) );
+				}
+				self::render_scan_form( $counts['quick'] ? __( 'Scan again', 'sediment' ) : __( 'Quick-scan the rest', 'sediment' ), 'coverage' );
+				?>
+			</div>
+
+			<table class="sdm-items sdm-items--compact sdm-coverage">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Name', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Type', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Known from', 'sediment' ); ?></th>
+						<th scope="col" class="sdm-num"><?php esc_html_e( 'Left behind', 'sediment' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $rows as $row ) : ?>
+						<tr>
+							<td>
+								<?php if ( $row['slug'] ) : ?>
+									<a href="<?php echo esc_url( self::url() . '#sdm-' . $row['slug'] ); ?>"><?php echo esc_html( $row['name'] ); ?></a>
+								<?php else : ?>
+									<?php echo esc_html( $row['name'] ); ?>
+								<?php endif; ?>
+							</td>
+							<td><?php echo esc_html( $kinds[ $row['kind'] ] ); ?></td>
+							<td><?php self::render_source( $row ); ?></td>
+							<td class="sdm-num">
+								<?php
+								if ( 'found' === $row['state'] ) {
+									echo esc_html( number_format_i18n( $row['left'] ) );
+								} elseif ( ! empty( $row['quick']['left'] ) ) {
+									/* translators: %s: a lower bound, from a quick scan. */
+									echo esc_html( sprintf( __( 'at least %s', 'sediment' ), number_format_i18n( $row['quick']['left'] ) ) );
+								} elseif ( isset( $row['quick']['left'] ) ) {
+									esc_html_e( 'none named', 'sediment' );
+								} else {
+									echo '<span class="sdm-here--na">&ndash;</span>';
+								}
+								?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+		</section>
+
+		<div class="sdm-panels sdm-panels--three">
+			<section class="sdm-panel" id="sdm-analyzer" aria-labelledby="sdm-analyzer-title">
+				<h2 id="sdm-analyzer-title"><?php esc_html_e( 'Why the full analyzer sees more', 'sediment' ); ?></h2>
+				<p><?php esc_html_e( 'The quick scan reads WordPress calls whose names are written out in the code, and credits only the removals in uninstall.php it can read the same way. It is quick, but it stops at the first constant, helper function or computed name.', 'sediment' ); ?></p>
+				<p><?php esc_html_e( 'The Sediment analyzer parses every file, follows constants, class properties, helper functions, sprintf() and the uninstall hook, checks whether cleanup is switched off by a setting, and grades the result. On the plugins the project tests itself against, the quick scan names about six in ten of the things the analyzer finds.', 'sediment' ); ?></p>
+				<p><?php esc_html_e( 'Run it on any plugin or theme folder, on your own computer:', 'sediment' ); ?></p>
+				<pre class="sdm-code"><code>php sediment.phar scan wp-content/plugins/your-plugin</code></pre>
+				<p><a href="<?php echo esc_url( self::REPO . '/releases/latest' ); ?>"><?php esc_html_e( 'Download the analyzer', 'sediment' ); ?></a></p>
+			</section>
+
+			<section class="sdm-panel" aria-labelledby="sdm-missing-title">
+				<h2 id="sdm-missing-title"><?php esc_html_e( 'Not in the Index yet', 'sediment' ); ?></h2>
+				<?php if ( $missing ) : ?>
+					<p><?php esc_html_e( 'These plugins come from wordpress.org but are not in the Index. Soon you will be able to send their names from here so they are added in a coming run. Nothing is sent today.', 'sediment' ); ?></p>
+					<label class="screen-reader-text" for="sdm-missing-list"><?php esc_html_e( 'Plugins not in the Index', 'sediment' ); ?></label>
+					<textarea id="sdm-missing-list" class="sdm-copy" readonly rows="<?php echo (int) min( 8, count( $missing ) ); ?>"><?php echo esc_textarea( implode( "\n", $missing ) ); ?></textarea>
+					<p>
+						<?php
+						printf(
+							/* translators: %s: link to open a request on GitHub. */
+							esc_html__( 'Until then, you can paste the list into an %s.', 'sediment' ),
+							'<a href="' . esc_url( self::REPO . '/issues/new?template=index_request.md' ) . '">' . esc_html__( 'Index request on GitHub', 'sediment' ) . '</a>'
+						);
+						?>
+					</p>
+				<?php elseif ( $looked_up ) : ?>
+					<p><?php esc_html_e( 'Every wordpress.org plugin on this site is in the Index. Premium and custom plugins can never be, since their code is not public; the quick scan and the analyzer cover them.', 'sediment' ); ?></p>
+				<?php else : ?>
+					<p><?php esc_html_e( 'Look up your plugins first to see which ones the Index has.', 'sediment' ); ?></p>
+				<?php endif; ?>
+			</section>
+
+			<section class="sdm-panel" aria-labelledby="sdm-contribute-title">
+				<h2 id="sdm-contribute-title"><?php esc_html_e( 'Help build it', 'sediment' ); ?></h2>
+				<p><?php esc_html_e( 'Sediment is open source, and the Index is public domain. If it read a plugin wrong, or missed something it stores, a report with the source line is the most useful thing you can send.', 'sediment' ); ?></p>
+				<p><?php esc_html_e( 'If you write PHP and want to teach the analyzer a new pattern, you are more than welcome.', 'sediment' ); ?></p>
+				<ul class="sdm-links">
+					<li><a href="<?php echo esc_url( self::REPO . '/issues/new?template=detection_gap.md' ); ?>"><?php esc_html_e( 'Report something it got wrong', 'sediment' ); ?></a></li>
+					<li><a href="<?php echo esc_url( self::REPO . '/blob/main/CONTRIBUTING.md' ); ?>"><?php esc_html_e( 'How to contribute', 'sediment' ); ?></a></li>
+					<li><a href="<?php echo esc_url( self::REPO ); ?>"><?php esc_html_e( 'The project on GitHub', 'sediment' ); ?></a></li>
+				</ul>
+			</section>
+		</div>
+		<?php
+	}
+
+	/**
+	 * Where what the screen says about a plugin or theme comes from.
+	 *
+	 * @param array<string, mixed> $row A described plugin or theme.
+	 * @return void
+	 */
+	private static function render_source( array $row ) {
+		if ( 'found' === $row['state'] ) {
+			/* translators: %s: letter grade. */
+			echo '<span class="sdm-chip sdm-chip--index">' . esc_html( sprintf( __( 'Index, grade %s', 'sediment' ), $row['entry']['grade'] ) ) . '</span>';
+		} elseif ( isset( $row['quick']['left'] ) ) {
+			echo '<span class="sdm-chip sdm-chip--quick">' . esc_html__( 'Quick scan', 'sediment' ) . '</span>';
+		} elseif ( 'pending' === $row['state'] ) {
+			echo '<span class="sdm-chip">' . esc_html__( 'Not looked up', 'sediment' ) . '</span>';
+		} elseif ( 'missing' === $row['state'] ) {
+			echo '<span class="sdm-chip">' . esc_html__( 'Not in the Index', 'sediment' ) . '</span>';
+		} else {
+			echo '<span class="sdm-chip">' . esc_html__( 'Not scanned', 'sediment' ) . '</span>';
+		}
+	}
+
+	/**
 	 * One plugin.
 	 *
 	 * @param array<string, mixed> $plugin  A described plugin.
@@ -644,8 +1028,9 @@ class Sediment_Admin {
 	private static function render_plugin( array $plugin, $deepest ) {
 		$entry = $plugin['entry'];
 		$found = 'found' === $plugin['state'];
+		$quick = isset( $plugin['quick']['left'] ) ? $plugin['quick'] : null;
 		?>
-		<li class="sdm-plugin sdm-plugin--<?php echo esc_attr( $plugin['state'] ); ?>"
+		<li class="sdm-plugin sdm-plugin--<?php echo esc_attr( $quick ? 'quick' : $plugin['state'] ); ?>"
 			<?php echo $plugin['slug'] ? 'id="' . esc_attr( 'sdm-' . $plugin['slug'] ) . '"' : ''; ?>
 			data-name="<?php echo esc_attr( strtolower( $plugin['name'] ) ); ?>"
 			data-left="<?php echo esc_attr( $found ? $plugin['left'] : -1 ); ?>"
@@ -656,6 +1041,11 @@ class Sediment_Admin {
 					<span class="sdm-grade sdm-grade--<?php echo esc_attr( strtolower( $entry['grade'] ) ); ?>">
 						<span class="screen-reader-text"><?php esc_html_e( 'Grade', 'sediment' ); ?></span>
 						<?php echo esc_html( $entry['grade'] ); ?>
+					</span>
+				<?php elseif ( $quick ) : ?>
+					<span class="sdm-grade sdm-grade--quick" title="<?php esc_attr_e( 'Quick scan: not graded', 'sediment' ); ?>">
+						<span class="screen-reader-text"><?php esc_html_e( 'Quick scan, not graded', 'sediment' ); ?></span>
+						<span aria-hidden="true">&asymp;</span>
 					</span>
 				<?php else : ?>
 					<span class="sdm-grade sdm-grade--none" aria-hidden="true"><?php echo esc_html( 'missing' === $plugin['state'] ? '?' : '–' ); ?></span>
@@ -674,8 +1064,13 @@ class Sediment_Admin {
 				if ( $found ) {
 					self::render_bar( $plugin, $deepest );
 					self::render_verdict( $plugin );
+				} elseif ( $quick ) {
+					self::render_bar( $quick, $deepest, true );
+					self::render_quick_verdict( $plugin, $quick );
+				} elseif ( isset( $plugin['quick']['status'] ) ) {
+					echo '<p class="sdm-plugin__status">' . esc_html__( 'Its files could not be read on this site, so it was not scanned.', 'sediment' ) . '</p>';
 				} else {
-					echo '<p class="sdm-plugin__status">' . esc_html( self::status_text( $plugin['state'] ) ) . '</p>';
+					echo '<p class="sdm-plugin__status">' . esc_html( self::status_text( $plugin['state'], $plugin['kind'] ) ) . '</p>';
 				}
 				?>
 			</div>
@@ -687,15 +1082,18 @@ class Sediment_Admin {
 				</p>
 			<?php endif; ?>
 
-			<?php if ( $found && $entry['items'] ) : ?>
+			<?php
+			$shown = $found ? $entry['items'] : ( $quick ? $quick['items'] : array() );
+			if ( $shown ) :
+				?>
 				<details class="sdm-plugin__details">
 					<summary>
 						<?php
 						/* translators: %s: number of items the analysis found. */
-						echo esc_html( sprintf( _n( 'Show %s item', 'Show all %s items', count( $entry['items'] ), 'sediment' ), number_format_i18n( count( $entry['items'] ) ) ) );
+						echo esc_html( sprintf( _n( 'Show %s item', 'Show all %s items', count( $shown ), 'sediment' ), number_format_i18n( count( $shown ) ) ) );
 						?>
 					</summary>
-					<?php self::render_items( $plugin ); ?>
+					<?php self::render_items( $shown, $found ? $plugin['presence'] : $quick['presence'] ); ?>
 				</details>
 			<?php endif; ?>
 		</li>
@@ -703,21 +1101,81 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * Why a plugin has no figures.
+	 * Why a plugin or theme has no figures.
 	 *
 	 * @param string $state The plugin's lookup state.
+	 * @param string $kind  plugin, mu, dropin or theme.
 	 * @return string
 	 */
-	private static function status_text( $state ) {
+	private static function status_text( $state, $kind = 'plugin' ) {
+		if ( 'plugin' !== $kind ) {
+			return __( 'Not scanned yet. The Index covers wordpress.org plugins only; a quick scan reads this one on your site.', 'sediment' );
+		}
 		switch ( $state ) {
 			case 'missing':
-				return __( 'Not in the Index. Premium, custom and less widely used plugins are not covered, so this says nothing either way about what it leaves behind.', 'sediment' );
+				return __( 'Not in the Index. A quick scan can read it on your site instead.', 'sediment' );
 			case 'error':
 				return __( 'The Index could not be reached for this plugin. Try the lookup again later.', 'sediment' );
 			case 'pending':
 				return __( 'Not looked up yet. A long list is looked up over a few runs; press the button again to continue.', 'sediment' );
 			default:
-				return __( 'This plugin cannot be matched to a wordpress.org slug, so the Index has nothing on it.', 'sediment' );
+				return __( 'Not from wordpress.org, so the Index has nothing on it. A quick scan can read it on your site instead.', 'sediment' );
+		}
+	}
+
+	/**
+	 * What a quick scan found, in a sentence or two, and what it could not see.
+	 *
+	 * @param array<string, mixed> $plugin A described plugin or theme.
+	 * @param array<string, mixed> $quick  Its quick scan, from quick().
+	 * @return void
+	 */
+	private static function render_quick_verdict( array $plugin, array $quick ) {
+		$total = $quick['left'] + $quick['removed'];
+		if ( ! $total ) {
+			$text = __( 'Nothing found that its code names outright.', 'sediment' );
+		} elseif ( ! $quick['removed'] ) {
+			/* translators: %s: number of things the quick scan named. */
+			$text = sprintf( _n( 'Stores at least %s thing, and its uninstall.php removes none of it.', 'Stores at least %s things, and its uninstall.php removes none of them.', $total, 'sediment' ), number_format_i18n( $total ) );
+			if ( empty( $quick['has_uninstall'] ) ) {
+				/* translators: %s: number of things the quick scan named. */
+				$text = sprintf( _n( 'Stores at least %s thing, and has no uninstall.php to remove it.', 'Stores at least %s things, and has no uninstall.php to remove them.', $total, 'sediment' ), number_format_i18n( $total ) );
+			}
+		} else {
+			/* translators: 1: number of things the quick scan named, 2: how many of them uninstall.php removes. */
+			$text = sprintf( _n( 'Stores at least %1$s thing; its uninstall.php removes %2$s.', 'Stores at least %1$s things; its uninstall.php removes %2$s of them.', $total, 'sediment' ), number_format_i18n( $total ), number_format_i18n( $quick['removed'] ) );
+		}
+		$present = 0;
+		foreach ( $quick['presence'] as $here ) {
+			$present += is_int( $here ) ? $here : (int) $here;
+		}
+		if ( $present ) {
+			/* translators: %s: number of rows found in this site's database. */
+			$text .= ' ' . sprintf( _n( '%s of its rows is in your database now.', '%s of its rows are in your database now.', $present, 'sediment' ), number_format_i18n( $present ) );
+		}
+		echo '<p class="sdm-plugin__verdict">' . esc_html( $text ) . '</p>';
+
+		$notes = array();
+		if ( ! empty( $quick['uninstall_hook'] ) ) {
+			$notes[] = __( 'It also registers an uninstall hook, which a quick scan cannot follow, so it may remove more than this.', 'sediment' );
+		}
+		if ( ! empty( $quick['unnamed'] ) ) {
+			/* translators: %s: number of writes whose names are built at run time. */
+			$notes[] = sprintf( _n( '%s more write builds its name at run time, which only the full analyzer can follow.', '%s more writes build their names at run time, which only the full analyzer can follow.', $quick['unnamed'], 'sediment' ), number_format_i18n( $quick['unnamed'] ) );
+		}
+		if ( ! empty( $quick['truncated'] ) || ! empty( $quick['skipped'] ) ) {
+			$notes[] = __( 'Some very large files or folders were left out of the scan.', 'sediment' );
+		}
+		if ( '' !== $plugin['parent'] ) {
+			/* translators: %s: the parent theme's name. */
+			$notes[] = sprintf( __( 'A child theme: what it inherits from %s shows under that theme.', 'sediment' ), $plugin['parent'] );
+		}
+		if ( isset( $quick['version'] ) && $quick['version'] !== $plugin['version'] ) {
+			/* translators: 1: version scanned, 2: installed version. */
+			$notes[] = sprintf( __( 'Scanned at version %1$s; you have %2$s. Scan again to refresh.', 'sediment' ), $quick['version'], $plugin['version'] );
+		}
+		foreach ( $notes as $note ) {
+			echo '<p class="sdm-plugin__note">' . esc_html( $note ) . '</p>';
 		}
 	}
 
@@ -726,19 +1184,20 @@ class Sediment_Admin {
 	 * removed, drawn to one scale for every plugin on the site so the bars
 	 * can be compared.
 	 *
-	 * @param array<string, mixed> $plugin  A described plugin.
+	 * @param array<string, mixed> $plugin  A described plugin, or a quick scan's tally.
 	 * @param int                  $deepest The largest footprint on the site.
+	 * @param bool                 $sketch  Drawn from a quick scan: a sketch, not a survey.
 	 * @return void
 	 */
-	private static function render_bar( array $plugin, $deepest ) {
+	private static function render_bar( array $plugin, $deepest, $sketch = false ) {
 		$total = $plugin['left'] + $plugin['removed'];
 		if ( ! $total ) {
 			return;
 		}
 		$labels = self::layer_labels();
-		$width  = max( 6, round( 100 * $total / $deepest, 1 ) );
+		$width  = min( 100, max( 6, round( 100 * $total / $deepest, 1 ) ) );
 
-		echo '<div class="sdm-bar" style="--sdm-width:' . esc_attr( $width ) . '%" aria-hidden="true">';
+		echo '<div class="sdm-bar' . ( $sketch ? ' sdm-bar--sketch' : '' ) . '" style="--sdm-width:' . esc_attr( $width ) . '%" aria-hidden="true">';
 		foreach ( $labels as $layer => $label ) {
 			if ( ! empty( $plugin['layers'][ $layer ] ) ) {
 				$count = $plugin['layers'][ $layer ];
@@ -836,12 +1295,12 @@ class Sediment_Admin {
 	/**
 	 * The item list, grouped by layer, stays first.
 	 *
-	 * @param array<string, mixed> $plugin A described plugin.
+	 * @param array<int, array<string, mixed>> $items    Items with group, key and cleaned.
+	 * @param array<string, int|bool>          $presence What is in the database now, by "group:key".
 	 * @return void
 	 */
-	private static function render_items( array $plugin ) {
+	private static function render_items( array $items, array $presence ) {
 		$labels = self::group_labels();
-		$items  = $plugin['entry']['items'];
 		usort(
 			$items,
 			static function ( $a, $b ) {
@@ -862,7 +1321,7 @@ class Sediment_Admin {
 			<?php foreach ( $items as $item ) : ?>
 				<?php
 				$id   = $item['group'] . ':' . $item['key'];
-				$here = isset( $plugin['presence'][ $id ] ) ? $plugin['presence'][ $id ] : null;
+				$here = isset( $presence[ $id ] ) ? $presence[ $id ] : null;
 				?>
 				<tr>
 					<td>
