@@ -201,6 +201,17 @@ Also off the original plan, and pulled forward because people asked:
 - **Index.** Manifests are filed in two-letter folders so GitHub lists them
   all, and the pinned list grows to 6,000 plugins.
 
+## 0.15 — shipped
+
+- **The plugin, ready for wordpress.org.** Its own Sediment menu item, a
+  Database view (autoload weight by plugin, the largest autoloaded options,
+  scheduled events nothing listens for), presence checks for transients, cron
+  and metadata, and a Site Health check. All of it reads the site itself; only
+  the lookup contacts the Index.
+- **Next for the plugin:** naming leftovers from plugins that are already
+  gone. That needs the Index to publish who-owns-what for options and cron
+  hooks in a form small enough to fetch, which is an Index pipeline change.
+
 ## 1.0 — Stable
 
 Nothing new. That is the feature.

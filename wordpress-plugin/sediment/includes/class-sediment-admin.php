@@ -1,6 +1,7 @@
 <?php
 /**
- * The Tools screen and the notes on the Plugins screen.
+ * The Sediment screen, its Site Health check, and the notes on the Plugins
+ * screen.
  *
  * @package Sediment
  */
@@ -8,14 +9,20 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Tools → Plugin Leftovers: every installed plugin with what the Index says it
- * leaves behind, and which of those rows are in this database right now.
+ * The Sediment screen: every installed plugin with what the Index says it
+ * leaves behind, and a look at what this database carries on every request.
  */
 class Sediment_Admin {
 
 	const PAGE       = 'sediment';
 	const CAPABILITY = 'activate_plugins';
 	const ACTION     = 'sediment_lookup';
+
+	/**
+	 * The menu icon: assets/menu-icon.svg, base64-encoded ahead of time so
+	 * WordPress can recolour it to match the admin colour scheme.
+	 */
+	const MENU_ICON = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMCAyMCI+PHBhdGggZmlsbD0iYmxhY2siIGQ9Ik02IDdWNWE0IDQgMCAwIDEgOCAwdjF6bTAgMS41bDgtMXYzbC04IDF6bTAgNC41bDgtMXYzYTQgNCAwIDAgMS04IDB6Ii8+PGNpcmNsZSBmaWxsPSJibGFjayIgY3g9IjE2LjYiIGN5PSIyLjYiIHI9IjEuNSIvPjwvc3ZnPgo=';
 
 	/**
 	 * Artifact groups as the manifest names them, gathered into the layers the
@@ -59,20 +66,23 @@ class Sediment_Admin {
 		add_action( 'admin_post_' . self::ACTION, array( __CLASS__, 'handle_lookup' ) );
 		add_filter( 'plugin_action_links_' . plugin_basename( SEDIMENT_PLUGIN_FILE ), array( __CLASS__, 'action_links' ) );
 		add_filter( 'plugin_row_meta', array( __CLASS__, 'row_meta' ), 10, 2 );
+		add_filter( 'site_status_tests', array( __CLASS__, 'health_tests' ) );
 	}
 
 	/**
-	 * Add the Tools screen.
+	 * Add the Sediment menu.
 	 *
 	 * @return void
 	 */
 	public static function menu() {
-		self::$hook = (string) add_management_page(
-			__( 'Plugin Leftovers', 'sediment' ),
-			__( 'Plugin Leftovers', 'sediment' ),
+		self::$hook = (string) add_menu_page(
+			__( 'Sediment', 'sediment' ),
+			__( 'Sediment', 'sediment' ),
 			self::CAPABILITY,
 			self::PAGE,
-			array( __CLASS__, 'render' )
+			array( __CLASS__, 'render' ),
+			self::MENU_ICON,
+			'75.6' // Just below Tools, as a string so it never replaces another menu.
 		);
 	}
 
@@ -97,7 +107,7 @@ class Sediment_Admin {
 	 * @return string[]
 	 */
 	public static function action_links( $links ) {
-		$links[] = '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'View leftovers', 'sediment' ) . '</a>';
+		$links[] = '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Open Sediment', 'sediment' ) . '</a>';
 
 		return $links;
 	}
@@ -129,6 +139,48 @@ class Sediment_Admin {
 		$meta[] = '<a href="' . esc_url( self::url() . '#sdm-' . $slug ) . '">' . esc_html( $text ) . '</a>';
 
 		return $meta;
+	}
+
+	/**
+	 * Add Sediment's check to Site Health once the site has been looked up.
+	 *
+	 * @param array<string, mixed> $tests Site Health tests.
+	 * @return array<string, mixed>
+	 */
+	public static function health_tests( $tests ) {
+		if ( Sediment_Index::cached() ) {
+			$tests['direct']['sediment_scheduled_events'] = array(
+				'label' => __( 'Scheduled events nothing listens for', 'sediment' ),
+				'test'  => array( __CLASS__, 'health_test' ),
+			);
+		}
+
+		return $tests;
+	}
+
+	/**
+	 * The Site Health check: scheduled events that nothing on the site
+	 * answers. Reads this site only; it never contacts the Index.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function health_test() {
+		$silent = count( array_filter( Sediment_Site::scheduled(), array( __CLASS__, 'is_silent' ) ) );
+
+		return array(
+			'label'       => $silent
+				/* translators: %s: number of scheduled hooks. */
+				? sprintf( _n( '%s scheduled event has nothing listening for it', '%s scheduled events have nothing listening for them', $silent, 'sediment' ), number_format_i18n( $silent ) )
+				: __( 'Every scheduled event has something listening for it', 'sediment' ),
+			'status'      => $silent ? 'recommended' : 'good',
+			'badge'       => array(
+				'label' => __( 'Performance', 'sediment' ),
+				'color' => 'blue',
+			),
+			'description' => '<p>' . esc_html__( 'Plugins schedule events and often leave them behind when they are deleted. WordPress then wakes up to run them on schedule, with nothing to run. A plugin can also attach its handler only while cron is running, so treat this as a list to check, not a list to delete.', 'sediment' ) . '</p>',
+			'actions'     => '<p><a href="' . esc_url( self::url( 'database' ) ) . '">' . esc_html__( 'See them in Sediment', 'sediment' ) . '</a></p>',
+			'test'        => 'sediment_scheduled_events',
+		);
 	}
 
 	/**
@@ -165,12 +217,15 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The screen's address.
+	 * The screen's address, optionally on one of its views.
 	 *
+	 * @param string $view A view other than the default.
 	 * @return string
 	 */
-	private static function url() {
-		return admin_url( 'tools.php?page=' . self::PAGE );
+	private static function url( $view = '' ) {
+		$url = admin_url( 'admin.php?page=' . self::PAGE );
+
+		return '' === $view ? $url : add_query_arg( 'view', $view, $url );
 	}
 
 	/**
@@ -197,6 +252,16 @@ class Sediment_Admin {
 	}
 
 	/**
+	 * Whether nothing on the site listens for a scheduled hook right now.
+	 *
+	 * @param array<string, mixed> $hook A hook from Sediment_Site::scheduled().
+	 * @return bool
+	 */
+	private static function is_silent( $hook ) {
+		return empty( $hook['listening'] );
+	}
+
+	/**
 	 * Everything the screen shows about one installed plugin.
 	 *
 	 * @param string                    $file  Plugin path relative to the plugins directory.
@@ -206,17 +271,18 @@ class Sediment_Admin {
 	 */
 	private static function describe( $file, array $data, $entry ) {
 		$plugin = array(
-			'slug'      => Sediment_Index::slug_of( $file ),
-			'name'      => isset( $data['Name'] ) ? (string) $data['Name'] : $file,
-			'version'   => isset( $data['Version'] ) ? (string) $data['Version'] : '',
-			'active'    => is_plugin_active( $file ),
-			'state'     => 'unmatched',
-			'entry'     => $entry,
-			'left'      => 0,
-			'removed'   => 0,
-			'present'   => 0,
-			'layers'    => array(),
-			'presence'  => array(),
+			'slug'     => Sediment_Index::slug_of( $file ),
+			'name'     => isset( $data['Name'] ) ? (string) $data['Name'] : $file,
+			'version'  => isset( $data['Version'] ) ? (string) $data['Version'] : '',
+			'active'   => is_plugin_active( $file ),
+			'state'    => 'unmatched',
+			'entry'    => $entry,
+			'left'     => 0,
+			'removed'  => 0,
+			'present'  => 0,
+			'autoload' => 0,
+			'layers'   => array(),
+			'presence' => array(),
 		);
 		if ( null === $plugin['slug'] ) {
 			return $plugin;
@@ -232,15 +298,17 @@ class Sediment_Admin {
 
 		foreach ( $entry['items'] as $item ) {
 			if ( self::is_left( $item ) ) {
-				$layer                        = isset( self::LAYERS[ $item['group'] ] ) ? self::LAYERS[ $item['group'] ] : 'files';
-				$plugin['layers'][ $layer ]   = ( isset( $plugin['layers'][ $layer ] ) ? $plugin['layers'][ $layer ] : 0 ) + 1;
+				$layer                      = isset( self::LAYERS[ $item['group'] ] ) ? self::LAYERS[ $item['group'] ] : 'files';
+				$plugin['layers'][ $layer ] = ( isset( $plugin['layers'][ $layer ] ) ? $plugin['layers'][ $layer ] : 0 ) + 1;
 				++$plugin['left'];
 			} else {
 				++$plugin['removed'];
 			}
 		}
 
-		$plugin['presence'] = Sediment_Index::presence( $entry['items'] );
+		$autoload           = 0;
+		$plugin['presence'] = Sediment_Index::presence( $entry['items'], $autoload );
+		$plugin['autoload'] = $autoload;
 		foreach ( $plugin['presence'] as $here ) {
 			$plugin['present'] += is_int( $here ) ? $here : (int) $here;
 		}
@@ -257,6 +325,9 @@ class Sediment_Admin {
 		if ( ! current_user_can( self::CAPABILITY ) ) {
 			return;
 		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- which view to show; nothing is changed.
+		$view = isset( $_GET['view'] ) && 'database' === sanitize_key( wp_unslash( $_GET['view'] ) ) ? 'database' : 'plugins';
 
 		$cache   = Sediment_Index::cached();
 		$plugins = array();
@@ -276,6 +347,7 @@ class Sediment_Admin {
 			'checked'  => 0,
 			'plugins'  => count( $plugins ),
 			'layers'   => array(),
+			'autoload' => Sediment_Site::autoload_total(),
 		);
 		foreach ( $plugins as $plugin ) {
 			$totals['left']    += $plugin['left'];
@@ -284,7 +356,7 @@ class Sediment_Admin {
 			foreach ( $plugin['layers'] as $layer => $count ) {
 				$totals['layers'][ $layer ] = ( isset( $totals['layers'][ $layer ] ) ? $totals['layers'][ $layer ] : 0 ) + $count;
 			}
-			$totals['deepest']  = max( $totals['deepest'], $plugin['left'] + $plugin['removed'] );
+			$totals['deepest'] = max( $totals['deepest'], $plugin['left'] + $plugin['removed'] );
 			if ( isset( $totals[ $plugin['state'] ] ) ) {
 				++$totals[ $plugin['state'] ];
 			}
@@ -294,25 +366,33 @@ class Sediment_Admin {
 		}
 		?>
 		<div class="wrap sdm">
-			<header class="sdm-head">
-				<?php self::mark( 'sdm-head__mark' ); ?>
-				<div class="sdm-head__text">
-					<h1><?php esc_html_e( 'Plugin Leftovers', 'sediment' ); ?></h1>
-					<p><?php esc_html_e( 'Deleting a plugin removes its files. This is what it leaves in your database.', 'sediment' ); ?></p>
-				</div>
-			</header>
+			<?php self::render_hero( $totals, (bool) $cache ); ?>
 			<hr class="wp-header-end" />
 
 			<?php self::render_notice(); ?>
 
-			<?php if ( ! $cache ) : ?>
-				<?php self::render_welcome(); ?>
-			<?php else : ?>
-				<?php self::render_summary( $totals ); ?>
-				<?php self::render_list( $plugins, $totals['deepest'] ); ?>
-			<?php endif; ?>
+			<nav class="sdm-tabs" aria-label="<?php esc_attr_e( 'Sediment views', 'sediment' ); ?>">
+				<a class="sdm-tabs__tab" href="<?php echo esc_url( self::url() ); ?>"<?php echo 'plugins' === $view ? ' aria-current="page"' : ''; ?>>
+					<?php esc_html_e( 'Plugins', 'sediment' ); ?>
+					<span class="sdm-tabs__count"><?php echo esc_html( number_format_i18n( $totals['plugins'] ) ); ?></span>
+				</a>
+				<a class="sdm-tabs__tab" href="<?php echo esc_url( self::url( 'database' ) ); ?>"<?php echo 'database' === $view ? ' aria-current="page"' : ''; ?>>
+					<?php esc_html_e( 'Database', 'sediment' ); ?>
+				</a>
+			</nav>
+
+			<?php
+			if ( 'database' === $view ) {
+				self::render_database( $plugins, $cache, $totals['autoload'] );
+			} elseif ( ! $cache ) {
+				self::render_welcome();
+			} else {
+				self::render_list( $plugins, $totals['deepest'] );
+			}
+			?>
 
 			<footer class="sdm-foot">
+				<?php self::mark( 'sdm-foot__mark', 24 ); ?>
 				<p>
 					<?php
 					printf(
@@ -325,6 +405,74 @@ class Sediment_Admin {
 				</p>
 			</footer>
 		</div>
+		<?php
+	}
+
+	/**
+	 * The dark header: the mark, the site's figures, and its core sample.
+	 *
+	 * @param array<string, mixed> $totals    Sums over every plugin.
+	 * @param bool                 $looked_up Whether any lookup has run.
+	 * @return void
+	 */
+	private static function render_hero( array $totals, $looked_up ) {
+		?>
+		<header class="sdm-hero">
+			<div class="sdm-hero__top">
+				<?php self::mark( 'sdm-hero__mark', 56 ); ?>
+				<div class="sdm-hero__title">
+					<h1><?php esc_html_e( 'Sediment', 'sediment' ); ?></h1>
+					<p><?php esc_html_e( 'Deleting a plugin removes its files. This is what it leaves in your database.', 'sediment' ); ?></p>
+				</div>
+				<?php if ( $looked_up ) : ?>
+					<div class="sdm-hero__action">
+						<?php self::render_lookup_form( __( 'Look up again', 'sediment' ), 'sdm-lookup--hero' ); ?>
+						<?php if ( $totals['checked'] ) : ?>
+							<p class="sdm-hero__when">
+								<?php
+								/* translators: %s: time since the last lookup, e.g. "3 hours". */
+								echo esc_html( sprintf( __( 'Last looked up %s ago', 'sediment' ), human_time_diff( $totals['checked'] ) ) );
+								?>
+							</p>
+						<?php endif; ?>
+					</div>
+				<?php endif; ?>
+			</div>
+
+			<dl class="sdm-stats">
+				<?php if ( $looked_up ) : ?>
+					<div class="sdm-stat sdm-stat--left">
+						<dt><?php esc_html_e( 'Left behind on delete', 'sediment' ); ?></dt>
+						<dd><?php echo esc_html( number_format_i18n( $totals['left'] ) ); ?></dd>
+					</div>
+					<div class="sdm-stat sdm-stat--removed">
+						<dt><?php esc_html_e( 'Cleaned up on delete', 'sediment' ); ?></dt>
+						<dd><?php echo esc_html( number_format_i18n( $totals['removed'] ) ); ?></dd>
+					</div>
+					<div class="sdm-stat">
+						<dt><?php esc_html_e( 'Their rows in your database', 'sediment' ); ?></dt>
+						<dd><?php echo esc_html( number_format_i18n( $totals['present'] ) ); ?></dd>
+					</div>
+				<?php endif; ?>
+				<div class="sdm-stat sdm-stat--autoload">
+					<dt><?php esc_html_e( 'Loaded on every request', 'sediment' ); ?></dt>
+					<dd><?php echo esc_html( size_format( $totals['autoload']['bytes'], 1 ) ); ?></dd>
+				</div>
+				<?php if ( $looked_up ) : ?>
+					<div class="sdm-stat sdm-stat--quiet">
+						<dt><?php esc_html_e( 'Plugins in the Index', 'sediment' ); ?></dt>
+						<dd>
+							<?php
+							/* translators: 1: plugins found in the Index, 2: plugins installed. */
+							echo esc_html( sprintf( __( '%1$s of %2$s', 'sediment' ), number_format_i18n( $totals['found'] ), number_format_i18n( $totals['plugins'] ) ) );
+							?>
+						</dd>
+					</div>
+				<?php endif; ?>
+			</dl>
+
+			<?php self::render_core( $totals['layers'] ); ?>
+		</header>
 		<?php
 	}
 
@@ -358,11 +506,12 @@ class Sediment_Admin {
 	 * The lookup button, with what pressing it sends.
 	 *
 	 * @param string $label Button text.
+	 * @param string $class Extra class for the form.
 	 * @return void
 	 */
-	private static function render_lookup_form( $label ) {
+	private static function render_lookup_form( $label, $class = '' ) {
 		?>
-		<form class="sdm-lookup" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+		<form class="sdm-lookup <?php echo esc_attr( $class ); ?>" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="<?php echo esc_attr( self::ACTION ); ?>" />
 			<?php wp_nonce_field( self::ACTION ); ?>
 			<button type="submit" class="button button-primary sdm-lookup__button"><?php echo esc_html( $label ); ?></button>
@@ -393,83 +542,41 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The figures for the whole site, and the legend for the layer bars.
+	 * The whole site's leftovers as one drilled core, laid on its side: what
+	 * stays, by layer. Before a lookup it is an empty core waiting to be
+	 * filled. The figures above carry the same information as text.
 	 *
-	 * @param array<string, int> $totals Sums over every plugin.
+	 * @param array<string, int> $layers Items left behind, by layer.
 	 * @return void
 	 */
-	private static function render_summary( array $totals ) {
+	private static function render_core( array $layers ) {
 		?>
-		<section class="sdm-summary" aria-label="<?php esc_attr_e( 'Summary', 'sediment' ); ?>">
-			<?php self::render_core( $totals ); ?>
-			<dl class="sdm-figures">
-				<div class="sdm-figure sdm-figure--left">
-					<dt><?php esc_html_e( 'Left behind', 'sediment' ); ?></dt>
-					<dd><?php echo esc_html( number_format_i18n( $totals['left'] ) ); ?></dd>
-				</div>
-				<div class="sdm-figure sdm-figure--removed">
-					<dt><?php esc_html_e( 'Cleaned up', 'sediment' ); ?></dt>
-					<dd><?php echo esc_html( number_format_i18n( $totals['removed'] ) ); ?></dd>
-				</div>
-				<div class="sdm-figure">
-					<dt><?php esc_html_e( 'Rows in your database now', 'sediment' ); ?></dt>
-					<dd><?php echo esc_html( number_format_i18n( $totals['present'] ) ); ?></dd>
-				</div>
-				<div class="sdm-figure sdm-figure--quiet">
-					<dt><?php esc_html_e( 'Plugins in the Index', 'sediment' ); ?></dt>
-					<dd>
-						<?php
-						/* translators: 1: plugins found in the Index, 2: plugins installed. */
-						echo esc_html( sprintf( __( '%1$s of %2$s', 'sediment' ), number_format_i18n( $totals['found'] ), number_format_i18n( $totals['plugins'] ) ) );
-						?>
-					</dd>
-				</div>
-			</dl>
-
-			<div class="sdm-summary__side">
-				<?php self::render_lookup_form( __( 'Look up again', 'sediment' ) ); ?>
-				<?php if ( $totals['checked'] ) : ?>
-					<p class="sdm-summary__when">
-						<?php
-						/* translators: %s: time since the last lookup, e.g. "3 hours". */
-						echo esc_html( sprintf( __( 'Last looked up %s ago.', 'sediment' ), human_time_diff( $totals['checked'] ) ) );
-						?>
-					</p>
-				<?php endif; ?>
-			</div>
-
-			<ul class="sdm-legend" aria-label="<?php esc_attr_e( 'Legend', 'sediment' ); ?>">
-				<?php foreach ( self::layer_labels() as $layer => $label ) : ?>
-					<li><span class="sdm-swatch sdm-layer--<?php echo esc_attr( $layer ); ?>" aria-hidden="true"></span><?php echo esc_html( $label ); ?></li>
-				<?php endforeach; ?>
-				<li><span class="sdm-swatch sdm-layer--removed" aria-hidden="true"></span><?php esc_html_e( 'Removed on uninstall', 'sediment' ); ?></li>
-			</ul>
-		</section>
-		<?php
-	}
-
-	/**
-	 * The whole site's leftovers as one drilled core: what stays, by layer,
-	 * oldest-looking at the bottom. Decorative; the figures beside it carry
-	 * the same information as text.
-	 *
-	 * @param array<string, mixed> $totals Sums over every plugin.
-	 * @return void
-	 */
-	private static function render_core( array $totals ) {
-		?>
-		<figure class="sdm-core" aria-hidden="true">
-			<div class="sdm-core__column">
+		<figure class="sdm-core">
+			<div class="sdm-core__sample" aria-hidden="true">
 				<?php
-				// Bottom to top: the heavy, dark layers settle lowest.
-				foreach ( array( 'tables', 'meta', 'structure', 'schedule', 'files', 'options', 'transients' ) as $layer ) {
-					if ( ! empty( $totals['layers'][ $layer ] ) ) {
-						printf( '<span class="sdm-layer--%1$s" style="flex-grow:%2$d"></span>', esc_attr( $layer ), (int) $totals['layers'][ $layer ] );
+				foreach ( array_keys( self::layer_labels() ) as $layer ) {
+					if ( ! empty( $layers[ $layer ] ) ) {
+						printf( '<span class="sdm-layer--%1$s" style="flex-grow:%2$d"></span>', esc_attr( $layer ), (int) $layers[ $layer ] );
 					}
 				}
 				?>
 			</div>
-			<figcaption><?php esc_html_e( 'Core sample', 'sediment' ); ?></figcaption>
+			<?php if ( $layers ) : ?>
+				<figcaption>
+					<ul class="sdm-legend">
+						<?php foreach ( self::layer_labels() as $layer => $label ) : ?>
+							<?php if ( ! empty( $layers[ $layer ] ) ) : ?>
+								<li>
+									<span class="sdm-swatch sdm-layer--<?php echo esc_attr( $layer ); ?>" aria-hidden="true"></span>
+									<?php echo esc_html( $label ); ?>
+									<span class="sdm-legend__n"><?php echo esc_html( number_format_i18n( $layers[ $layer ] ) ); ?></span>
+								</li>
+							<?php endif; ?>
+						<?php endforeach; ?>
+						<li><span class="sdm-swatch sdm-layer--removed" aria-hidden="true"></span><?php esc_html_e( 'Removed on uninstall', 'sediment' ); ?></li>
+					</ul>
+				</figcaption>
+			<?php endif; ?>
 		</figure>
 		<?php
 	}
@@ -509,6 +616,7 @@ class Sediment_Admin {
 				<?php esc_html_e( 'Sort by', 'sediment' ); ?>
 				<select data-sdm-sort>
 					<option value="left"><?php esc_html_e( 'Most left behind', 'sediment' ); ?></option>
+					<option value="autoload"><?php esc_html_e( 'Heaviest on every request', 'sediment' ); ?></option>
 					<option value="name"><?php esc_html_e( 'Name', 'sediment' ); ?></option>
 					<option value="inactive"><?php esc_html_e( 'Inactive first', 'sediment' ); ?></option>
 				</select>
@@ -541,6 +649,7 @@ class Sediment_Admin {
 			<?php echo $plugin['slug'] ? 'id="' . esc_attr( 'sdm-' . $plugin['slug'] ) . '"' : ''; ?>
 			data-name="<?php echo esc_attr( strtolower( $plugin['name'] ) ); ?>"
 			data-left="<?php echo esc_attr( $found ? $plugin['left'] : -1 ); ?>"
+			data-autoload="<?php echo esc_attr( $plugin['autoload'] ); ?>"
 			data-active="<?php echo $plugin['active'] ? '1' : '0'; ?>">
 			<div class="sdm-plugin__grade">
 				<?php if ( $found ) : ?>
@@ -570,6 +679,13 @@ class Sediment_Admin {
 				}
 				?>
 			</div>
+
+			<?php if ( $found && $plugin['autoload'] ) : ?>
+				<p class="sdm-plugin__weight" title="<?php esc_attr_e( 'Size of this plugin\'s options that WordPress loads on every request', 'sediment' ); ?>">
+					<span class="sdm-plugin__weight-n"><?php echo esc_html( size_format( $plugin['autoload'], 1 ) ); ?></span>
+					<?php esc_html_e( 'per request', 'sediment' ); ?>
+				</p>
+			<?php endif; ?>
 
 			<?php if ( $found && $entry['items'] ) : ?>
 				<details class="sdm-plugin__details">
@@ -606,8 +722,9 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The core sample: what stays, by layer, then what is removed, drawn to
-	 * one scale for every plugin on the site so the bars can be compared.
+	 * The plugin's own core sample: what stays, by layer, then what is
+	 * removed, drawn to one scale for every plugin on the site so the bars
+	 * can be compared.
 	 *
 	 * @param array<string, mixed> $plugin  A described plugin.
 	 * @param int                  $deepest The largest footprint on the site.
@@ -690,14 +807,12 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The item list, grouped by layer, stays first.
+	 * Labels for artifact groups, one item at a time.
 	 *
-	 * @param array<string, mixed> $plugin A described plugin.
-	 * @return void
+	 * @return array<string, string>
 	 */
-	private static function render_items( array $plugin ) {
-		$entry  = $plugin['entry'];
-		$labels = array(
+	private static function group_labels() {
+		return array(
 			'options'       => __( 'Option', 'sediment' ),
 			'tables'        => __( 'Table', 'sediment' ),
 			'cron'          => __( 'Cron event', 'sediment' ),
@@ -716,8 +831,17 @@ class Sediment_Admin {
 			'dropins'       => __( 'Drop-in', 'sediment' ),
 			'muplugins'     => __( 'Must-use plugin', 'sediment' ),
 		);
+	}
 
-		$items = $entry['items'];
+	/**
+	 * The item list, grouped by layer, stays first.
+	 *
+	 * @param array<string, mixed> $plugin A described plugin.
+	 * @return void
+	 */
+	private static function render_items( array $plugin ) {
+		$labels = self::group_labels();
+		$items  = $plugin['entry']['items'];
 		usort(
 			$items,
 			static function ( $a, $b ) {
@@ -763,7 +887,7 @@ class Sediment_Admin {
 						} elseif ( false === $here ) {
 							esc_html_e( 'No', 'sediment' );
 						} else {
-							echo '<span class="sdm-here--na" title="' . esc_attr__( 'Only options and tables are checked.', 'sediment' ) . '">&ndash;</span>';
+							echo '<span class="sdm-here--na" title="' . esc_attr__( 'Options, transients, tables, scheduled events and metadata are checked. Roles, types and files are not.', 'sediment' ) . '">&ndash;</span>';
 						}
 						?>
 					</td>
@@ -775,45 +899,320 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The Sediment mark: strata, with one grain still settling.
+	 * The Database view: what loads on every request, and what is scheduled,
+	 * with the plugin each belongs to where a lookup can tell.
 	 *
-	 * @param string $class CSS class for the element.
+	 * @param array<int, array<string, mixed>>    $plugins  Described plugins.
+	 * @param array<string, array<string, mixed>> $cache    Looked-up Index entries by slug.
+	 * @param array{count: int, bytes: int}       $autoload The site's autoload total.
 	 * @return void
 	 */
-	private static function mark( $class ) {
+	private static function render_database( array $plugins, array $cache, array $autoload ) {
+		$owners = Sediment_Site::owners( $cache );
+		$names  = array();
+		$active = array();
+		foreach ( $plugins as $plugin ) {
+			if ( null !== $plugin['slug'] ) {
+				$names[ $plugin['slug'] ]  = $plugin['name'];
+				$active[ $plugin['slug'] ] = $plugin['active'];
+			}
+		}
 		?>
-		<svg class="<?php echo esc_attr( $class ); ?>" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
-			<rect width="64" height="64" fill="#EDE4D3"/>
-			<path d="M0 27c9-3 16 1 25-1s19-5 39-1v39H0z" fill="#D4AE74"/>
-			<path d="M0 38c12 2 21-3 33-1s20 3 31 0v27H0z" fill="#B0703F"/>
-			<path d="M0 49c10-2 19 2 30 1s22-4 34-1v16H0z" fill="#5C4330"/>
-			<path d="M0 58c14 1 26-2 40-1s17 1 24 0v7H0z" fill="#23201C"/>
-			<circle cx="44" cy="13" r="3.5" fill="#5C4330"/>
+		<div class="sdm-panels">
+			<?php
+			self::render_autoload( $plugins, $owners, $names, $autoload, (bool) $cache );
+			self::render_schedule( $owners, $names, $active, (bool) $cache );
+			?>
+		</div>
+		<?php
+	}
+
+	/**
+	 * What loads on every request: the total against Site Health's threshold,
+	 * the share each looked-up plugin is responsible for, and the largest
+	 * single options.
+	 *
+	 * @param array<int, array<string, mixed>> $plugins   Described plugins.
+	 * @param array<string, mixed>             $owners    From Sediment_Site::owners().
+	 * @param array<string, string>            $names     Plugin names by slug.
+	 * @param array{count: int, bytes: int}    $autoload  The site's autoload total.
+	 * @param bool                             $looked_up Whether any lookup has run.
+	 * @return void
+	 */
+	private static function render_autoload( array $plugins, array $owners, array $names, array $autoload, $looked_up ) {
+		$limit = Sediment_Site::AUTOLOAD_LIMIT;
+		$scale = max( $autoload['bytes'], $limit ) * 1.15;
+		$heavy = array_filter(
+			$plugins,
+			static function ( $plugin ) {
+				return $plugin['autoload'] > 0;
+			}
+		);
+		usort(
+			$heavy,
+			static function ( $a, $b ) {
+				return $b['autoload'] - $a['autoload'];
+			}
+		);
+		$heavy = array_slice( $heavy, 0, 8 );
+		?>
+		<section class="sdm-panel" aria-labelledby="sdm-autoload-title">
+			<header class="sdm-panel__head">
+				<h2 id="sdm-autoload-title"><?php esc_html_e( 'Loaded on every request', 'sediment' ); ?></h2>
+				<p>
+					<?php
+					/* translators: 1: size such as "412 KB", 2: number of options. */
+					echo esc_html( sprintf( _n( '%1$s in %2$s option that WordPress reads before it does anything else, on every page and every request.', '%1$s in %2$s options that WordPress reads before it does anything else, on every page and every request.', $autoload['count'], 'sediment' ), size_format( $autoload['bytes'], 1 ), number_format_i18n( $autoload['count'] ) ) );
+					?>
+				</p>
+			</header>
+
+			<div class="sdm-meter<?php echo $autoload['bytes'] > $limit ? ' sdm-meter--over' : ''; ?>" style="--sdm-fill:<?php echo esc_attr( round( 100 * $autoload['bytes'] / $scale, 2 ) ); ?>%;--sdm-mark:<?php echo esc_attr( round( 100 * $limit / $scale, 2 ) ); ?>%">
+				<div class="sdm-meter__track" aria-hidden="true"><span class="sdm-meter__fill"></span><span class="sdm-meter__mark"></span></div>
+				<p class="sdm-meter__note">
+					<?php
+					echo esc_html(
+						$autoload['bytes'] > $limit
+							/* translators: %s: size threshold such as "800 KB". */
+							? sprintf( __( 'Over the %s at which Site Health starts to warn.', 'sediment' ), self::kb( $limit ) )
+							/* translators: %s: size threshold such as "800 KB". */
+							: sprintf( __( 'Under the %s at which Site Health starts to warn.', 'sediment' ), self::kb( $limit ) )
+					);
+					?>
+				</p>
+			</div>
+
+			<div class="sdm-panel__cols">
+				<div>
+					<h3 class="sdm-panel__sub"><?php esc_html_e( 'By plugin', 'sediment' ); ?></h3>
+					<?php if ( $heavy ) : ?>
+						<ul class="sdm-shares">
+							<?php foreach ( $heavy as $plugin ) : ?>
+								<li style="--sdm-share:<?php echo esc_attr( round( 100 * $plugin['autoload'] / max( 1, $autoload['bytes'] ), 2 ) ); ?>%">
+									<a href="<?php echo esc_url( self::url() . '#sdm-' . $plugin['slug'] ); ?>"><?php echo esc_html( $plugin['name'] ); ?></a>
+									<span class="sdm-shares__bar" aria-hidden="true"></span>
+									<span class="sdm-shares__n"><?php echo esc_html( size_format( $plugin['autoload'], 1 ) ); ?></span>
+								</li>
+							<?php endforeach; ?>
+						</ul>
+					<?php elseif ( $looked_up ) : ?>
+						<p class="sdm-panel__hint"><?php esc_html_e( 'None of the options your looked-up plugins store load on every request.', 'sediment' ); ?></p>
+					<?php else : ?>
+						<p class="sdm-panel__hint">
+							<?php
+							printf(
+								/* translators: %s: link to the Plugins view. */
+								esc_html__( '%s to see which plugin each of these belongs to.', 'sediment' ),
+								'<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Look up your plugins', 'sediment' ) . '</a>'
+							);
+							?>
+						</p>
+					<?php endif; ?>
+				</div>
+				<div>
+					<h3 class="sdm-panel__sub"><?php esc_html_e( 'Largest options', 'sediment' ); ?></h3>
+					<table class="sdm-items sdm-items--compact">
+						<thead>
+							<tr>
+								<th scope="col"><?php esc_html_e( 'Option', 'sediment' ); ?></th>
+								<th scope="col"><?php esc_html_e( 'Belongs to', 'sediment' ); ?></th>
+								<th scope="col" class="sdm-num"><?php esc_html_e( 'Size', 'sediment' ); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+							<?php foreach ( Sediment_Site::largest_autoloaded() as $option ) : ?>
+								<tr>
+									<td><code><?php echo esc_html( $option['name'] ); ?></code></td>
+									<td><?php self::render_owner( Sediment_Site::owner( $owners, 'options', $option['name'] ), $names ); ?></td>
+									<td class="sdm-num"><?php echo esc_html( size_format( $option['bytes'], 1 ) ); ?></td>
+								</tr>
+							<?php endforeach; ?>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+		<?php
+	}
+
+	/**
+	 * Every scheduled hook, the ones nothing listens for first.
+	 *
+	 * @param array<string, mixed> $owners    From Sediment_Site::owners().
+	 * @param array<string, string> $names     Plugin names by slug.
+	 * @param array<string, bool>   $active    Whether each installed plugin is active, by slug.
+	 * @param bool                  $looked_up Whether any lookup has run.
+	 * @return void
+	 */
+	private static function render_schedule( array $owners, array $names, array $active, $looked_up ) {
+		$hooks = array_values( Sediment_Site::scheduled() );
+		usort(
+			$hooks,
+			static function ( $a, $b ) {
+				return array( (int) $a['listening'], $a['hook'] ) <=> array( (int) $b['listening'], $b['hook'] );
+			}
+		);
+		$silent    = count( array_filter( $hooks, array( __CLASS__, 'is_silent' ) ) );
+		$schedules = wp_get_schedules();
+		?>
+		<section class="sdm-panel" aria-labelledby="sdm-schedule-title">
+			<header class="sdm-panel__head">
+				<h2 id="sdm-schedule-title"><?php esc_html_e( 'Scheduled events', 'sediment' ); ?></h2>
+				<p>
+					<?php
+					echo esc_html(
+						$silent
+							/* translators: 1: hooks nothing listens for, 2: all scheduled hooks. */
+							? sprintf( _n( '%1$s of %2$s scheduled hooks has nothing on this site listening for it right now.', '%1$s of %2$s scheduled hooks have nothing on this site listening for them right now.', $silent, 'sediment' ), number_format_i18n( $silent ), number_format_i18n( count( $hooks ) ) )
+							/* translators: %s: number of scheduled hooks. */
+							: sprintf( _n( 'Something on this site listens for the %s scheduled hook.', 'Something on this site listens for every one of the %s scheduled hooks.', count( $hooks ), 'sediment' ), number_format_i18n( count( $hooks ) ) )
+					);
+					?>
+				</p>
+			</header>
+
+			<?php if ( $silent ) : ?>
+				<p class="sdm-panel__caveat"><?php esc_html_e( 'An event left by a deleted plugin wakes WordPress up on schedule with nothing to do. Some plugins attach their handler only while cron is running, though, so check the plugin an event belongs to before removing anything.', 'sediment' ); ?></p>
+			<?php endif; ?>
+
+			<table class="sdm-items sdm-items--compact">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Hook', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Belongs to', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Repeats', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Next run', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Listening', 'sediment' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $hooks as $hook ) : ?>
+						<?php $slug = Sediment_Site::owner( $owners, 'cron', $hook['hook'] ); ?>
+						<tr<?php echo $hook['listening'] ? '' : ' class="sdm-row--silent"'; ?>>
+							<td><code><?php echo esc_html( $hook['hook'] ); ?></code></td>
+							<td><?php self::render_owner( $slug, $names, null !== $slug && isset( $active[ $slug ] ) && ! $active[ $slug ] ); ?></td>
+							<td>
+								<?php
+								if ( '' === $hook['schedule'] ) {
+									esc_html_e( 'Once', 'sediment' );
+								} else {
+									echo esc_html( isset( $schedules[ $hook['schedule'] ]['display'] ) ? $schedules[ $hook['schedule'] ]['display'] : $hook['schedule'] );
+								}
+								?>
+							</td>
+							<td class="sdm-num">
+								<?php
+								echo esc_html(
+									$hook['next'] <= time()
+										/* translators: %s: time span, e.g. "2 days". */
+										? sprintf( __( '%s overdue', 'sediment' ), human_time_diff( $hook['next'] ) )
+										/* translators: %s: time span, e.g. "2 days". */
+										: sprintf( __( 'in %s', 'sediment' ), human_time_diff( $hook['next'] ) )
+								);
+								?>
+							</td>
+							<td>
+								<?php if ( $hook['listening'] ) : ?>
+									<span class="sdm-fate sdm-fate--removed"><?php esc_html_e( 'Yes', 'sediment' ); ?></span>
+								<?php else : ?>
+									<span class="sdm-fate sdm-fate--stays"><?php esc_html_e( 'Nothing', 'sediment' ); ?></span>
+								<?php endif; ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
+			<?php if ( ! $looked_up ) : ?>
+				<p class="sdm-panel__hint">
+					<?php
+					printf(
+						/* translators: %s: link to the Plugins view. */
+						esc_html__( '%s to see which plugin each event belongs to.', 'sediment' ),
+						'<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Look up your plugins', 'sediment' ) . '</a>'
+					);
+					?>
+				</p>
+			<?php endif; ?>
+		</section>
+		<?php
+	}
+
+	/**
+	 * A threshold in decimal kilobytes, the way Site Health counts it
+	 * (size_format() would call 800,000 bytes "781 KB").
+	 *
+	 * @param int $bytes Size in bytes.
+	 * @return string
+	 */
+	private static function kb( $bytes ) {
+		/* translators: %s: a number of kilobytes. */
+		return sprintf( __( '%s KB', 'sediment' ), number_format_i18n( $bytes / 1000 ) );
+	}
+
+	/**
+	 * The plugin a row belongs to, or a dash.
+	 *
+	 * @param string|null           $slug     The owner's slug.
+	 * @param array<string, string> $names    Plugin names by slug.
+	 * @param bool                  $inactive Whether the owner is installed but inactive.
+	 * @return void
+	 */
+	private static function render_owner( $slug, array $names, $inactive = false ) {
+		if ( null === $slug ) {
+			echo '<span class="sdm-here--na">&ndash;</span>';
+			return;
+		}
+		echo '<a href="' . esc_url( self::url() . '#sdm-' . $slug ) . '">' . esc_html( isset( $names[ $slug ] ) ? $names[ $slug ] : $slug ) . '</a>';
+		if ( $inactive ) {
+			echo ' <span class="sdm-tag">' . esc_html__( 'Inactive', 'sediment' ) . '</span>';
+		}
+	}
+
+	/**
+	 * The Sediment mark: a drilled core, cut to show its layers, with one
+	 * grain still settling. The same drawing as assets/icon.svg.
+	 *
+	 * @param string $class CSS class for the element.
+	 * @param int    $size  Width and height in pixels.
+	 * @return void
+	 */
+	private static function mark( $class, $size ) {
+		?>
+		<svg class="<?php echo esc_attr( $class ); ?>" viewBox="0 0 64 64" width="<?php echo (int) $size; ?>" height="<?php echo (int) $size; ?>" aria-hidden="true" focusable="false">
+			<rect width="64" height="64" rx="14" fill="#1D1915"/>
+			<path d="M20 21V18a12 12 0 0 1 24 0z" fill="#EDE4D3"/>
+			<path d="M20 23.5l24-3V30l-24 3z" fill="#D4AE74"/>
+			<path d="M20 35.5l24-3V41l-24 3z" fill="#B0703F"/>
+			<path d="M20 46.5l24-3V46a12 12 0 0 1-24 0z" fill="#7A5238"/>
+			<circle cx="51" cy="10" r="3.2" fill="#D4AE74"/>
 		</svg>
 		<?php
 	}
 
 	/**
-	 * The larger strata drawing for the first visit.
+	 * The larger drawing for the first visit: strata, and the core drilled
+	 * out of them.
 	 *
 	 * @return void
 	 */
 	private static function strata() {
 		?>
 		<svg class="sdm-welcome__art" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
-			<rect width="240" height="200" fill="#F4EEE2"/>
-			<circle cx="152" cy="34" r="5" fill="#5C4330"/>
-			<circle cx="118" cy="58" r="3.5" fill="#B0703F"/>
-			<circle cx="176" cy="66" r="2.5" fill="#9C8A70"/>
-			<path d="M0 88c30-7 52 4 84-1s58-11 90-5 46 6 66 1v117H0z" fill="#E3CFA6"/>
-			<path d="M0 112c26 4 50-6 80-3s47 8 79 3 52-5 81-1v89H0z" fill="#D4AE74"/>
-			<path d="M0 134c34-4 58 5 92 2s44-7 78-4 44 3 70-1v69H0z" fill="#B0703F"/>
-			<path d="M0 158c22 3 47-4 79-2s55 6 88 3 49-5 73-2v43H0z" fill="#5C4330"/>
-			<path d="M0 181c30 1 62-3 95-2s54 2 84 1 41-1 61 0v20H0z" fill="#23201C"/>
-			<g fill="#F4EEE2" opacity=".55">
-				<circle cx="38" cy="122" r="1.6"/><circle cx="140" cy="146" r="1.4"/><circle cx="196" cy="125" r="1.8"/>
-				<circle cx="70" cy="168" r="1.3"/><circle cx="212" cy="170" r="1.5"/><circle cx="108" cy="99" r="1.2"/>
+			<rect width="240" height="200" rx="10" fill="#F4EEE2"/>
+			<path d="M0 88c30-7 52 4 84-1s58-11 90-5 46 6 66 1v107a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#E3CFA6"/>
+			<path d="M0 112c26 4 50-6 80-3s47 8 79 3 52-5 81-1v79a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#D4AE74"/>
+			<path d="M0 134c34-4 58 5 92 2s44-7 78-4 44 3 70-1v59a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#B0703F"/>
+			<path d="M0 158c22 3 47-4 79-2s55 6 88 3 49-5 73-2v33a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#5C4330"/>
+			<path d="M0 181c30 1 62-3 95-2s54 2 84 1 41-1 61 0v9a10 10 0 0 1-10 10H10a10 10 0 0 1-10-10z" fill="#23201C"/>
+			<rect x="178" y="84" width="22" height="116" rx="11" fill="#1D1915" opacity=".22"/>
+			<g transform="translate(176 18)">
+				<rect width="26" height="132" rx="13" fill="#1D1915"/>
+				<path d="M3 30V16a10 10 0 0 1 20 0v12z" fill="#EDE4D3"/>
+				<path d="M3 40l20-3v26L3 66z" fill="#D4AE74"/>
+				<path d="M3 72l20-3v24L3 96z" fill="#B0703F"/>
+				<path d="M3 102l20-3v17a10 10 0 0 1-20 0z" fill="#7A5238"/>
 			</g>
+			<circle cx="140" cy="30" r="4.5" fill="#B0703F"/>
 		</svg>
 		<?php
 	}
