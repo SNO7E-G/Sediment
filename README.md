@@ -50,10 +50,12 @@ php bin/sediment scan path/to/plugin
 
 ## Usage
 
-Point `scan` at a plugin directory:
+Point `scan` at a plugin directory, a plugin `.zip`, or any plugin on wordpress.org by slug:
 
 ```bash
 php bin/sediment scan path/to/plugin
+php bin/sediment scan my-plugin.zip
+php bin/sediment scan akismet@latest        # or a pinned version: akismet@5.3.1
 ```
 
 ```
@@ -70,6 +72,8 @@ Tables (1)
  Resolution rate: 92.0% (23 of 25 write calls resolved to a key).
  Cleanup path: uninstall.php — 8 of 12 detected artifacts removed on uninstall.
 ```
+
+Every command that takes a plugin accepts the same three forms. A zip is unpacked with the same safeguards as a download (no paths outside the archive, no symlinks, a size ceiling) and removed again afterwards; wordpress.org downloads are kept in a cache (`$SEDIMENT_CACHE`, or `sediment-plugins` in the system temp directory). A bare name is never looked up online, so a mistyped path fails as not found instead of scanning someone else's plugin.
 
 Grade a plugin, generate the `uninstall.php` it should have shipped with, emit a machine-readable manifest, or gate your CI on the result:
 
@@ -142,13 +146,14 @@ Sediment is built in stages, each useful on its own:
 
 1. **Analyzer** (this repository) — detect what a plugin writes, diff it against the plugin's cleanup routine, grade the result, and generate the `uninstall.php` it should have shipped with.
 2. **The Index** — *shipped.* A public, CC0 dataset mapping the 5,000 most popular plugins to the data they create, so a leftover row can be traced back to the plugin that made it: one manifest per plugin plus a reverse lookup, on the [`index-data`](https://github.com/SNO7E-G/Sediment/tree/index-data) branch, rebuilt on CI from a pinned list anyone can rerun. The findings — among them that only 286 of 4,874 plugins remove everything they create, and over 42% ship no uninstall routine at all — are in [`docs/index.md`](docs/index.md).
-3. **Inspector** — a read-only WordPress plugin that scans installed plugins on disk and shows what each will leave behind *before* you click Delete.
+3. **The WordPress plugin** — *new in 0.14.* [`wordpress-plugin/sediment`](wordpress-plugin/sediment) adds **Tools → Plugin Leftovers** to a site: each installed plugin with what the Index says it leaves behind, and which of its options and tables are in that database right now. It is read-only, runs on PHP 7.4, and contacts nothing until an administrator clicks. Each release attaches it as `sediment-wordpress-plugin.zip`.
+4. **Inspector** — the same screen for any plugin, including premium and custom ones, by scanning the code on disk instead of reading the Index. It needs the analyzer to run inside WordPress, so it waits for 1.0.
 
 The full plan, with what each release has to prove before the next begins, is in [ROADMAP.md](ROADMAP.md).
 
 ## Status
 
-**Release candidate, still alpha until 1.0.** Detection across every artifact type above, static resolution, the cleanup diff (including conditional cleanup), grading, the manifest, the CI check, and the `uninstall.php` generator all work today, backed by a broad test suite. The Index has shipped: 4,874 of the top 5,000 wordpress.org plugins (the rest have since been closed on wordpress.org) scanned with zero QA violations, rebuilt with 0.13.1 and published as open data — see [`docs/index.md`](docs/index.md) for what it found, and [`docs/pilot.md`](docs/pilot.md) for the 500-plugin pilot that earned the pipeline its trust. The current release is 0.13.1. Per the roadmap, 1.0 follows thirty days with no schema-breaking defect. Releases are cut when a meaningful body of work is ready rather than per change, so each one carries real features — see the [changelog](CHANGELOG.md) and the [releases](https://github.com/SNO7E-G/Sediment/releases). The manifest schema is frozen at `2.0`, now `2.1` after one additive change, and covered by the rules in [`docs/stability.md`](docs/stability.md); the rest of the tool may still change before 1.0.
+**Release candidate, still alpha until 1.0.** Detection across every artifact type above, static resolution, the cleanup diff (including conditional cleanup), grading, the manifest, the CI check, and the `uninstall.php` generator all work today, backed by a broad test suite. The Index has shipped: 4,874 of the top 5,000 wordpress.org plugins (the rest have since been closed on wordpress.org) scanned with zero QA violations, rebuilt with 0.13.1 and published as open data — see [`docs/index.md`](docs/index.md) for what it found, and [`docs/pilot.md`](docs/pilot.md) for the 500-plugin pilot that earned the pipeline its trust. The current release is 0.14.0. Per the roadmap, 1.0 follows thirty days with no schema-breaking defect. Releases are cut when a meaningful body of work is ready rather than per change, so each one carries real features — see the [changelog](CHANGELOG.md) and the [releases](https://github.com/SNO7E-G/Sediment/releases). The manifest schema is frozen at `2.0`, now `2.1` after one additive change, and covered by the rules in [`docs/stability.md`](docs/stability.md); the rest of the tool may still change before 1.0.
 
 ## Development
 

@@ -4,8 +4,8 @@ Where Sediment is going, and what each release has to prove before the next one
 starts. Every release ships publicly on its own, so a pause between any two
 still leaves something finished.
 
-Current: **v0.13.1**. The Index has shipped, and 0.10 through 0.13 hardened
-what it stands on. What remains before 1.0 is thirty days of the schema holding, not
+Current: **v0.14.0**. The Index has shipped, 0.10 through 0.13 hardened
+what it stands on, and 0.14 brought it to WordPress sites. What remains before 1.0 is thirty days of the schema holding, not
 features.
 
 ## What is already proven
@@ -186,6 +186,21 @@ their thirty days:
 - **Index.** The pinned list is refreshed to today's versions, and the dataset
   is rebuilt with 0.13.
 
+## 0.14 — shipped
+
+Also off the original plan, and pulled forward because people asked:
+
+- **Inputs.** Every command takes a `.zip` or a wordpress.org `slug@version`
+  as well as a directory.
+- **A WordPress plugin, backed by the Index.** Tools → Plugin Leftovers shows
+  what each installed plugin leaves behind and what of it is in the database
+  now. It reads the published Index rather than running the analyzer, which
+  sidesteps every blocker listed for the Inspector below: it runs on PHP 7.4,
+  bundles no dependencies, and does no long scans. The cost is coverage: only
+  plugins in the Index can be shown.
+- **Index.** Manifests are filed in two-letter folders so GitHub lists them
+  all, and the pinned list grows to 6,000 plugins.
+
 ## 1.0 — Stable
 
 Nothing new. That is the feature.
@@ -201,9 +216,9 @@ analyzer has been since 0.3.0.
 
 ## After 1.0
 
-**Inspector** — a read-only WordPress plugin that scans installed plugins on
-disk and shows what each will leave behind *before* you click Delete. It needs
-no Index, because an installed plugin's source is right there. It waits until
+**Inspector** — the 0.14 WordPress plugin's screen for every plugin, not only
+those in the Index: it scans installed plugins on disk and shows what each will
+leave behind *before* you click Delete, premium and custom plugins included. It waits until
 after 1.0 because it needs a frozen schema, a settled PHP-support decision (the
 analyzer requires PHP 8.3, which a large share of WordPress hosts do not run),
 namespace-prefixed dependencies, and a batched job queue — a scan takes longer

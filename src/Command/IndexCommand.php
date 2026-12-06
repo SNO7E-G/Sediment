@@ -202,20 +202,39 @@ final class IndexCommand extends Command
     }
 
     /**
-     * Every `*.json` in the directory, sorted. Not glob(): it reads `[`, `]`,
-     * `*` and `?` in the directory's own name as wildcards. Hidden files, such
-     * as a batch's half-written temp files, are skipped.
+     * Where a plugin's manifest lives in the published dataset, relative to its
+     * root. GitHub lists at most 1,000 entries in a directory, so manifests are
+     * filed under the slug's first two characters (`manifests/ak/akismet.json`).
+     * The Inspector plugin builds the same path; IndexLayoutTest holds the two
+     * to one rule.
+     */
+    public static function publishedPath(string $slug): string
+    {
+        return 'manifests/' . substr($slug, 0, 2) . '/' . $slug . '.json';
+    }
+
+    /**
+     * Every `*.json` in the directory and the bucket directories under it,
+     * sorted, so both a batch's flat output and a checkout of the published
+     * dataset can be built from. Not glob(): it reads `[`, `]`, `*` and `?` in
+     * the directory's own name as wildcards. Hidden files, such as a batch's
+     * half-written temp files, are skipped.
      *
      * @return list<string>
      */
-    private static function manifestFiles(string $directory): array
+    private static function manifestFiles(string $directory, int $depth = 0): array
     {
         $files = [];
         foreach (new \FilesystemIterator($directory, \FilesystemIterator::SKIP_DOTS) as $entry) {
             /** @var \SplFileInfo $entry */
             $name = $entry->getFilename();
-            if ($entry->isFile() && str_ends_with($name, '.json') && !str_starts_with($name, '.')) {
+            if (str_starts_with($name, '.')) {
+                continue;
+            }
+            if ($entry->isFile() && str_ends_with($name, '.json')) {
                 $files[] = $directory . '/' . $name;
+            } elseif ($depth === 0 && $entry->isDir()) {
+                array_push($files, ...self::manifestFiles($directory . '/' . $name, 1));
             }
         }
 

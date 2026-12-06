@@ -7,7 +7,11 @@ parameters:
         - src
         - tests
         - bin/build-phar.php
+    scanFiles:
+        - wordpress-plugin/sediment/includes/class-sediment-index.php
     excludePaths:
         - tests/fuzz
         - tests/fuzz/*
         - tests/fuzz/*.php
+        # Boots WordPress, whose functions PHPStan cannot see.
+        - tests/Integration/run-plugin-check.php

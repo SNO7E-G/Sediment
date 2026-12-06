@@ -55,13 +55,13 @@ final class Manifest
      * @param array{files: list<string>, findings: list<Finding>, errors: list<array{file: string, message: string, code?: string}>, cleanup: array{has_uninstall_php: bool, has_uninstall_hook: bool, conditional?: bool, condition_option?: string|null, condition_default?: bool|string|null}} $scan
      * @return array<string, mixed>
      */
-    public static function build(array $scan, Grade $grade, string $path, string $scannedAt): array
+    public static function build(array $scan, Grade $grade, string $path, string $scannedAt, ?string $slug = null, string $source = 'local'): array
     {
         $findings = $scan['findings'];
 
         return [
             'schema_version' => self::SCHEMA_VERSION,
-            'plugin' => self::plugin($path, $scan['files'], $scannedAt),
+            'plugin' => self::plugin($path, $scan['files'], $scannedAt, $slug, $source),
             'grade' => $grade->letter,
             'score' => $grade->score,
             'coverage' => self::coverage($findings, count($scan['files']), count($scan['errors'])),
@@ -151,16 +151,16 @@ final class Manifest
      * @param list<string> $files
      * @return array<string, string|null>
      */
-    private static function plugin(string $path, array $files, string $scannedAt): array
+    private static function plugin(string $path, array $files, string $scannedAt, ?string $slug, string $source): array
     {
         $root = rtrim(str_replace('\\', '/', $path), '/');
         $header = self::readHeader($root, $files);
 
         return [
-            'slug' => basename($root) !== '' ? basename($root) : null,
+            'slug' => $slug ?? (basename($root) !== '' ? basename($root) : null),
             'name' => $header['name'],
             'version' => $header['version'],
-            'source' => 'local',
+            'source' => $source,
             'scanned_at' => $scannedAt,
             'analyzer_version' => Application::VERSION,
         ];

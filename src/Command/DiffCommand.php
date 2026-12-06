@@ -8,6 +8,7 @@ use Sediment\Analyzer\Scanner;
 use Sediment\Manifest\Grader;
 use Sediment\Manifest\Manifest;
 use Sediment\Manifest\ManifestDiff;
+use Sediment\Source\PluginTarget;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Formatter\OutputFormatter;
@@ -32,7 +33,7 @@ final class DiffCommand extends Command
     protected function configure(): void
     {
         $this->addArgument('baseline', InputArgument::REQUIRED, 'Path to a manifest saved earlier (sediment scan --json)');
-        $this->addArgument('path', InputArgument::REQUIRED, 'Path to the plugin directory to compare against it');
+        $this->addArgument('path', InputArgument::REQUIRED, 'The plugin to compare against it: a directory, a .zip, or slug@version');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -66,14 +67,17 @@ final class DiffCommand extends Command
             return Command::INVALID;
         }
 
-        if (!file_exists($path)) {
-            $errors->error("Path not found: {$path}");
+        try {
+            $target = PluginTarget::open($path);
+        } catch (\Throwable $e) {
+            $errors->error($e->getMessage());
 
             return Command::INVALID;
         }
+        $path = $target->path;
 
         $scan = (new Scanner())->scan($path);
-        $after = Manifest::build($scan, (new Grader())->grade($scan['findings'], $scan['cleanup']), $path, gmdate('Y-m-d\TH:i:s\Z'));
+        $after = Manifest::build($scan, (new Grader())->grade($scan['findings'], $scan['cleanup']), $path, gmdate('Y-m-d\TH:i:s\Z'), $target->slug, $target->source);
         $diff = ManifestDiff::between($before, $after);
 
         $io->title('Sediment diff');

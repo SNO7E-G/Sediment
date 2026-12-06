@@ -1,0 +1,49 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Sediment\Tests\Integration;
+
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * The WordPress plugin, run inside a real WordPress: it asks the network
+ * nothing until an administrator clicks, shows what the Index says, checks the
+ * database honestly, and removes its own option on uninstall.
+ */
+#[Group('integration')]
+final class WordPressPluginLiveTest extends TestCase
+{
+    public function test_the_plugin_looks_up_shows_and_cleans_up_after_itself(): void
+    {
+        $wordpress = getenv('SEDIMENT_WP_PATH');
+        if ($wordpress === false || !is_file($wordpress . '/wp-load.php')) {
+            self::markTestSkipped('Set SEDIMENT_WP_PATH to a configured WordPress install to run the live check.');
+        }
+
+        $output = (string) shell_exec(sprintf(
+            '%s %s %s 2>&1',
+            escapeshellarg(PHP_BINARY),
+            escapeshellarg(__DIR__ . '/run-plugin-check.php'),
+            escapeshellarg($wordpress),
+        ));
+        $result = json_decode(trim((string) strrchr("\n" . trim($output), "\n")), true);
+        self::assertIsArray($result, "the plugin check did not return a result:\n" . $output);
+
+        self::assertSame(0, $result['requests_before_lookup'], 'nothing may be sent before the administrator asks');
+        self::assertSame([
+            'https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/manifests/ak/akismet.json',
+            'https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/manifests/se/sediment-not-a-plugin.json',
+        ], $result['requests']);
+        self::assertSame('found', $result['akismet_status']);
+        self::assertSame('missing', $result['missing_status']);
+        self::assertIsString($result['akismet_grade']);
+        self::assertTrue($result['present']);
+        self::assertFalse($result['absent']);
+        self::assertTrue($result['screen_has_table']);
+        self::assertTrue($result['screen_has_disclosure']);
+        self::assertContains($result['autoload'], ['no', 'off'], 'the cache must not autoload on every request');
+        self::assertSame('gone', $result['option_after_uninstall']);
+    }
+}

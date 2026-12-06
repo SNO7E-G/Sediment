@@ -14,6 +14,11 @@ declare(strict_types=1);
  *
  *     php scripts/index-repin.php            # rewrites scripts/index-plugins.json
  *     php scripts/index-repin.php --dry-run  # only reports what would change
+ *     php scripts/index-repin.php --grow-to=6000
+ *
+ * `--grow-to` then adds the most popular plugins not already on the list, in
+ * wordpress.org's popularity order at their current versions, until the list
+ * holds that many. Plugins already pinned stay, so the population only grows.
  *
  * A plugin whose lookup fails for any reason other than "not found" keeps its
  * old pin, so a network hiccup never drops a plugin from the dataset.
@@ -21,6 +26,12 @@ declare(strict_types=1);
 
 $listFile = __DIR__ . '/index-plugins.json';
 $dryRun = in_array('--dry-run', $argv, true);
+$growTo = 0;
+foreach ($argv as $arg) {
+    if (str_starts_with($arg, '--grow-to=')) {
+        $growTo = (int) substr($arg, strlen('--grow-to='));
+    }
+}
 $concurrency = 16;
 
 $list = json_decode((string) file_get_contents($listFile), true);
@@ -89,6 +100,48 @@ foreach ($closed as $slug) {
 foreach ($repinned as $slug => [, $version]) {
     $list[$slug] = $version;
 }
+$added = [];
+for ($page = 1; count($list) < $growTo && $page <= 200; $page++) {
+    $url = 'https://api.wordpress.org/plugins/info/1.2/?action=query_plugins&request[browse]=popular'
+        . '&request[per_page]=250&request[page]=' . $page
+        . '&request[fields][description]=0&request[fields][sections]=0&request[fields][short_description]=0'
+        . '&request[fields][tags]=0&request[fields][ratings]=0&request[fields][icons]=0&request[fields][banners]=0';
+    $body = false;
+    for ($try = 0; $try < 3 && $body === false; $try++) {
+        $handle = curl_init($url);
+        curl_setopt_array($handle, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT => 60,
+            CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            CURLOPT_USERAGENT => 'Sediment index re-pin',
+        ]);
+        $body = curl_exec($handle);
+    }
+    $plugins = json_decode((string) $body, true)['plugins'] ?? null;
+    if (!is_array($plugins) || $plugins === []) {
+        fwrite(STDERR, "popular page {$page} could not be read; stopping the growth here\n");
+        break;
+    }
+
+    foreach ($plugins as $plugin) {
+        $slug = $plugin['slug'] ?? null;
+        $version = $plugin['version'] ?? null;
+        if (!is_string($slug) || !is_string($version) || isset($list[$slug])
+            || preg_match('/^[a-z0-9][a-z0-9\-]*\z/i', $slug) !== 1
+            || preg_match('/^[a-z0-9][a-z0-9.\-]*\z/i', $version) !== 1) {
+            continue;
+        }
+        $list[$slug] = $version;
+        $added[] = $slug;
+        if (count($list) >= $growTo) {
+            break;
+        }
+    }
+}
+if ($growTo > 0) {
+    printf("added %d popular plugins not already on the list; it now holds %d\n", count($added), count($list));
+}
+
 ksort($list);
 
 printf(

@@ -171,4 +171,35 @@ final class IndexCommandTest extends TestCase
             @rmdir($literal);
         }
     }
+
+    public function test_it_builds_from_the_published_bucketed_layout_too(): void
+    {
+        $this->writeManifest('alpha', "<?php\nupdate_option('alpha_own', 1);\n");
+        $this->writeManifest('beta', "<?php\nupdate_option('beta_own', 1);\n");
+
+        // Rearrange into the data branch layout: manifests/al/alpha.json.
+        $published = $this->dir . '/published';
+        foreach (['alpha', 'beta'] as $slug) {
+            $target = $published . '/' . IndexCommand::publishedPath($slug);
+            @mkdir(dirname($target), 0777, true);
+            rename($this->dir . '/manifests/' . $slug . '.json', $target);
+        }
+        self::assertFileExists($published . '/manifests/al/alpha.json');
+
+        $tester = new CommandTester(new IndexCommand());
+        $tester->execute(['manifests' => $published . '/manifests', '--out' => $this->dir . '/out']);
+
+        self::assertSame(Command::SUCCESS, $tester->getStatusCode());
+        $lookup = json_decode((string) file_get_contents($this->dir . '/out/reverse-lookup.json'), true);
+        self::assertIsArray($lookup);
+        self::assertSame(['alpha'], $lookup['option:alpha_own'] ?? null);
+        self::assertSame(['beta'], $lookup['option:beta_own'] ?? null);
+
+        foreach (['al/alpha', 'be/beta'] as $file) {
+            @unlink($published . '/manifests/' . $file . '.json');
+            @rmdir(dirname($published . '/manifests/' . $file));
+        }
+        @rmdir($published . '/manifests');
+        @rmdir($published);
+    }
 }

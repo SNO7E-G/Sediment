@@ -7,6 +7,7 @@ namespace Sediment\Command;
 use Sediment\Analyzer\Finding;
 use Sediment\Analyzer\Scanner;
 use Sediment\Manifest\Grader;
+use Sediment\Source\PluginTarget;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -33,7 +34,7 @@ final class GradeCommand extends Command
 
     protected function configure(): void
     {
-        $this->addArgument('path', InputArgument::REQUIRED, 'Path to the plugin directory to grade');
+        $this->addArgument('path', InputArgument::REQUIRED, 'A plugin directory, a .zip, or slug@version (slug@latest) from wordpress.org');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -41,11 +42,14 @@ final class GradeCommand extends Command
         $io = new SymfonyStyle($input, $output);
         $path = (string) $input->getArgument('path');
 
-        if (!file_exists($path)) {
-            $io->getErrorStyle()->error("Path not found: {$path}");
+        try {
+            $target = PluginTarget::open($path);
+        } catch (\Throwable $e) {
+            $io->getErrorStyle()->error($e->getMessage());
 
             return Command::FAILURE;
         }
+        $path = $target->path;
 
         $result = (new Scanner())->scan($path);
         $grade = (new Grader())->grade($result['findings'], $result['cleanup']);

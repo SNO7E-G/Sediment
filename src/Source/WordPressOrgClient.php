@@ -90,6 +90,28 @@ final class WordPressOrgClient
     }
 
     /**
+     * Unpack a plugin zip from disk into $target, with every refusal a download
+     * gets: a zip somebody hands you is no more trustworthy than one from the
+     * network. A single top-level directory is unwrapped whatever its name, and
+     * that name is returned as the plugin's slug (the zip's own name when the
+     * archive has no wrapping directory).
+     *
+     * @return array{path: string, slug: string, sha256: string}
+     */
+    public function unpackLocal(string $zipFile, string $target): array
+    {
+        $archive = @file_get_contents($zipFile);
+        if ($archive === false) {
+            throw new RuntimeException("Could not read {$zipFile}.");
+        }
+
+        $fallback = (string) preg_replace('/[^a-z0-9\-]+/i', '-', basename($zipFile, '.zip'));
+        $slug = $this->extract($archive, $fallback !== '' ? $fallback : 'plugin', $target);
+
+        return ['path' => $target, 'slug' => $slug, 'sha256' => hash('sha256', $archive)];
+    }
+
+    /**
      * Not every plugin keeps per-version archives on wordpress.org — for some,
      * only the unversioned zip of the current release exists (a tenth of the
      * pilot's top-500 fetches hit this). That zip may stand in only when the
@@ -114,12 +136,13 @@ final class WordPressOrgClient
 
     /**
      * wordpress.org archives contain a single top-level directory named for the
-     * plugin; it is unwrapped so callers get the plugin root directly.
+     * plugin; it is unwrapped so callers get the plugin root directly, and its
+     * name is returned.
      *
      * @param string|null $expectVersion when set, the plugin header must state
      *        exactly this version, or nothing reaches the cache
      */
-    private function extract(string $archive, string $slug, string $target, ?string $expectVersion = null): void
+    private function extract(string $archive, string $slug, string $target, ?string $expectVersion = null): string
     {
         if (!class_exists(\ZipArchive::class)) {
             throw new RuntimeException('Fetching plugins needs the zip extension (ext-zip).');
@@ -156,7 +179,13 @@ final class WordPressOrgClient
             @unlink($archiveFile);
         }
 
-        $unwrapped = is_dir($temporary . '/' . $slug) ? $temporary . '/' . $slug : $temporary;
+        $entries = array_values(array_diff((array) scandir($temporary), ['.', '..']));
+        $unwrapped = match (true) {
+            is_dir($temporary . '/' . $slug) => $temporary . '/' . $slug,
+            count($entries) === 1 && is_dir($temporary . '/' . $entries[0]) => $temporary . '/' . $entries[0],
+            default => $temporary,
+        };
+        $name = $unwrapped !== $temporary ? basename($unwrapped) : $slug;
 
         // The unversioned zip is whatever is current when it is downloaded,
         // which may already be a release newer than the version the API named
@@ -197,6 +226,8 @@ final class WordPressOrgClient
         if ($unwrapped !== $temporary) {
             self::remove($temporary);
         }
+
+        return $name;
     }
 
     /**

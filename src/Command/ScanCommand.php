@@ -8,6 +8,7 @@ use Sediment\Analyzer\Finding;
 use Sediment\Analyzer\Scanner;
 use Sediment\Manifest\Grader;
 use Sediment\Manifest\Manifest;
+use Sediment\Source\PluginTarget;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Formatter\OutputFormatter;
 use Symfony\Component\Console\Command\Command;
@@ -30,7 +31,7 @@ final class ScanCommand extends Command
 {
     protected function configure(): void
     {
-        $this->addArgument('path', InputArgument::REQUIRED, 'Path to the plugin directory (or file) to scan');
+        $this->addArgument('path', InputArgument::REQUIRED, 'A plugin directory or file, a .zip, or slug@version (slug@latest) from wordpress.org');
         $this->addOption('json', null, InputOption::VALUE_NONE, 'Emit a JSON manifest instead of the terminal report');
     }
 
@@ -41,11 +42,14 @@ final class ScanCommand extends Command
 
         // Errors go to stderr, so `scan --json > manifest.json` never writes
         // an error message where a manifest should be.
-        if (!file_exists($path)) {
-            $io->getErrorStyle()->error("Path not found: {$path}");
+        try {
+            $target = PluginTarget::open($path);
+        } catch (\Throwable $e) {
+            $io->getErrorStyle()->error($e->getMessage());
 
             return Command::FAILURE;
         }
+        $path = $target->path;
 
         $result = (new Scanner())->scan($path);
 
@@ -55,6 +59,8 @@ final class ScanCommand extends Command
                 (new Grader())->grade($result['findings'], $result['cleanup']),
                 $path,
                 gmdate('Y-m-d\TH:i:s\Z'),
+                $target->slug,
+                $target->source,
             );
 
             $output->writeln(Manifest::toJson($manifest), OutputInterface::OUTPUT_RAW);

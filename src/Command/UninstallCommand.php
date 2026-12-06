@@ -6,6 +6,7 @@ namespace Sediment\Command;
 
 use Sediment\Analyzer\Scanner;
 use Sediment\Generator\UninstallGenerator;
+use Sediment\Source\PluginTarget;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Formatter\OutputFormatter;
@@ -31,7 +32,7 @@ final class UninstallCommand extends Command
 {
     protected function configure(): void
     {
-        $this->addArgument('path', InputArgument::REQUIRED, 'Path to the plugin directory to generate an uninstall.php for');
+        $this->addArgument('path', InputArgument::REQUIRED, 'The plugin to generate an uninstall.php for: a directory, a .zip, or slug@version');
     }
 
     protected function execute(InputInterface $input, OutputInterface $output): int
@@ -39,24 +40,20 @@ final class UninstallCommand extends Command
         $path = (string) $input->getArgument('path');
         $stderr = $output instanceof ConsoleOutputInterface ? $output->getErrorOutput() : $output;
 
-        if (!file_exists($path)) {
-            $stderr->writeln('<error>' . OutputFormatter::escape("Path not found: {$path}") . '</error>');
+        try {
+            $target = PluginTarget::open($path);
+        } catch (\Throwable $e) {
+            $stderr->writeln('<error>' . OutputFormatter::escape($e->getMessage()) . '</error>');
 
             return Command::FAILURE;
         }
 
-        $result = (new Scanner())->scan($path);
-        $code = (new UninstallGenerator())->generate($result['findings'], $this->pluginName($path));
+        $result = (new Scanner())->scan($target->path);
+        $code = (new UninstallGenerator())->generate($result['findings'], $target->name());
 
         $output->write($code, false, OutputInterface::OUTPUT_RAW);
 
         return Command::SUCCESS;
     }
 
-    private function pluginName(string $path): string
-    {
-        $name = basename(rtrim($path, "/\\"));
-
-        return $name !== '' ? $name : 'this plugin';
-    }
 }
