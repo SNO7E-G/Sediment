@@ -8,6 +8,49 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.14.0] — 2026-12-06
+
+Sediment now meets people where their plugins are: in a zip, on
+wordpress.org, or installed on a WordPress site. The manifest schema is
+unchanged.
+
+### Added
+
+- **Scan a zip or a wordpress.org plugin directly.** Every command that takes
+  a plugin — `scan`, `grade`, `check`, `uninstall`, `diff` — also accepts a
+  `.zip` file or `slug@version` (`akismet@latest`, `akismet@5.3.1`). A zip is
+  unpacked with the same refusals as a download (entries outside the archive,
+  symlinks, a size ceiling) into a temporary directory that is removed
+  afterwards; downloads are cached in `$SEDIMENT_CACHE`, or `sediment-plugins`
+  in the system temp directory. The manifest names the plugin by its slug
+  rather than the directory it landed in, and its `plugin.source` says `zip`
+  or `wordpress.org`. A bare name is never looked up online, so a mistyped
+  path still fails as not found.
+- **A WordPress plugin.** `wordpress-plugin/sediment` adds **Tools → Plugin
+  Leftovers**: each installed plugin with what the Index says it leaves
+  behind, which of that it removes on uninstall, and which of its options and
+  tables are in the site's database right now. It is read-only, needs PHP 7.4,
+  sends nothing until an administrator clicks (and then only plugin slugs, to
+  GitHub, as its readme discloses), says when the Index describes a different
+  version than the one installed, and never shows a plugin missing from the
+  Index as clean. It grades A under Sediment itself. CI lints it on PHP 7.4,
+  runs wordpress.org's Plugin Check on it, and exercises it against a real
+  WordPress; each release attaches it as `sediment-wordpress-plugin.zip`.
+
+### Changed
+
+- **The Index files manifests in two-letter folders.** The published dataset
+  now uses `manifests/<first two letters>/<slug>.json`
+  (`manifests/ak/akismet.json`): GitHub shows at most 1,000 entries per
+  directory, so the flat folder hid nearly four in five manifests in the
+  browser. **Anyone fetching `manifests/<slug>.json` from the `index-data`
+  branch needs the new path.** `sediment index` reads either layout.
+- **The Index covers 6,000 plugins.** `scripts/index-repin.php --grow-to=N`
+  adds the most popular wordpress.org plugins not already pinned, at their
+  current versions; the list grew from 4,875 to 6,000. The population is the
+  earlier pinned set plus the next most popular, so figures from the December
+  run and the next one describe different sets of plugins.
+
 ## [0.13.1] — 2026-12-05
 
 ### Fixed

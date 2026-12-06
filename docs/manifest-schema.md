@@ -20,10 +20,10 @@ version was mutable alpha output and self-identifies as such.
 {
   "schema_version": "2.0",
   "plugin": {
-    "slug": "example-plugin",     // directory name
+    "slug": "example-plugin",     // directory name, or the slug a zip or wordpress.org fetch named
     "name": "Example Plugin",     // from the plugin header, null if absent
     "version": "2.4.1",           // from the plugin header, null if absent
-    "source": "local",
+    "source": "local",            // local, zip, or wordpress.org: how the scanned code arrived
     "scanned_at": "2026-07-26T10:00:00Z",
     "analyzer_version": "0.2.0"
   },

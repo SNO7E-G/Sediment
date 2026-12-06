@@ -84,5 +84,29 @@ jobs:
             echo "WordPress " . get_bloginfo("version") . " installed\n";
           '
 
+      # The checks wordpress.org's plugin reviewers run, against the plugin
+      # this repository ships. wp-cli is verified against the checksum it
+      # publishes with each release; errors fail the build, warnings are shown.
+      - name: Plugin Check on the WordPress plugin
+        # bash here means pipefail: a check that dies must not pass through tee.
+        shell: bash
+        env:
+          WP_CLI_VERSION: '3.0.1'
+          PLUGIN_CHECK_VERSION: '2.2.0'
+        run: |
+          base="https://github.com/wp-cli/wp-cli/releases/download/v${WP_CLI_VERSION}"
+          curl -sSfL "$base/wp-cli-${WP_CLI_VERSION}.phar" -o wp-cli.phar
+          echo "$(curl -sSfL "$base/wp-cli-${WP_CLI_VERSION}.phar.sha512" | cut -d' ' -f1)  wp-cli.phar" | sha512sum -c -
+          wp="php wp-cli.phar --path=wordpress"
+          $wp plugin install plugin-check --version="$PLUGIN_CHECK_VERSION" --activate
+          cp -r wordpress-plugin/sediment wordpress/wp-content/plugins/sediment
+          $wp plugin activate sediment
+          $wp plugin check sediment --format=csv --require=./wordpress/wp-content/plugins/plugin-check/cli.php | tee plugin-check.csv
+          $wp plugin deactivate sediment plugin-check
+          if grep -q ',ERROR,' plugin-check.csv; then
+            echo "::error title=Plugin Check::the WordPress plugin has errors a wordpress.org reviewer would reject"
+            exit 1
+          fi
+
       - name: Run the live uninstall check
         run: php vendor/bin/phpunit --testsuite Integration

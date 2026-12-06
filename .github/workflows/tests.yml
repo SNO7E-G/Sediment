@@ -134,3 +134,20 @@ jobs:
                   if (($m["grade"] ?? null) !== "A") { fwrite(STDERR, "PHAR produced an unexpected manifest\n"); exit(1); }
                   echo "PHAR scan produced a valid manifest\n";'
           php build/sediment.phar check tests/fixtures/clean-plugin --fail-on=C
+
+  # The WordPress plugin declares PHP 7.4 as its floor, far below the
+  # analyzer's 8.3, so it is linted on the oldest PHP it promises to run on.
+  wordpress-plugin:
+    name: WordPress plugin on PHP 7.4
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '7.4'
+          coverage: none
+
+      - name: Lint every file
+        run: find wordpress-plugin -name '*.php' -print0 | xargs -0 -n1 php -l

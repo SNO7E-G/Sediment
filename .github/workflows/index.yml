@@ -1,14 +1,13 @@
 name: Index run
 
-# The full top-5,000 Index run (0.9), on runners instead of somebody's desktop:
-# ten shards fetch and scan in parallel, then an assemble job merges them, runs
-# the QA gate (`sediment index` refuses a dataset that attributes core data,
+# The full Index run, on runners instead of somebody's desktop: ten shards
+# fetch and scan in parallel, then an assemble job merges them, runs the QA gate (`sediment index` refuses a dataset that attributes core data,
 # strays off the frozen schema, or contains unscanned plugins), and publishes
 # the dataset to the `index-data` branch.
 #
 # Trigger by pushing the `index-run` branch, or dispatch manually. The pinned
 # plugin list lives in scripts/index-plugins.json, so a rerun scans exactly the
-# same five thousand.
+# same plugins.
 
 on:
   push:
@@ -134,8 +133,8 @@ jobs:
         run: |
           set -e
           out=/tmp/index-data
-          mkdir -p "$out/manifests"
-          cp build/index/manifests/*.json "$out/manifests/"
+          mkdir -p "$out"
+          php scripts/index-layout.php build/index/manifests "$out"
           cp build/index-artifacts/reverse-lookup.json "$out/"
           cp build/index-artifacts/stats.json "$out/"
           cp build/index-artifacts/qa.json "$out/"
@@ -148,9 +147,10 @@ jobs:
           What the most popular WordPress plugins leave behind in your database,
           plugin by plugin, with source lines behind every claim.
 
-          - `manifests/<slug>.json` — one manifest per plugin; the schema is
-            frozen and published in the analyzer repository
-            (`schema/manifest.schema.json`).
+          - `manifests/<first two letters>/<slug>.json` — one manifest per
+            plugin, filed by the slug's first two characters so GitHub can list
+            every folder (`manifests/ak/akismet.json`). The schema is frozen and
+            published in the analyzer repository (`schema/manifest.schema.json`).
           - `reverse-lookup.json` — artifact `type:key` to the plugins that
             create it: the file that turns a stray database row into the plugin
             that made it.

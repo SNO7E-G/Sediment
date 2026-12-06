@@ -97,19 +97,27 @@ jobs:
           php bin/build-phar.php
           php build/sediment.phar --version
 
+      # The WordPress plugin, zipped the way wordpress.org and the Add New
+      # screen expect: one top-level sediment/ directory.
+      - name: Package the WordPress plugin
+        if: steps.changelog.outputs.publish == 'true'
+        run: cd wordpress-plugin && zip -qr ../build/sediment-wordpress-plugin.zip sediment
+
       # Anyone who downloads the binary can verify what they received is
       # exactly what this workflow built.
       - name: Checksum the PHAR
         if: steps.changelog.outputs.publish == 'true'
         run: |
           cd build
-          sha256sum sediment.phar > SHA256SUMS.txt
+          sha256sum sediment.phar sediment-wordpress-plugin.zip > SHA256SUMS.txt
 
       - name: Attest build provenance
         if: steps.changelog.outputs.publish == 'true'
         uses: actions/attest-build-provenance@ef244123eb79f2f7a7e75d99086184180e6d0018 # v1.4.4
         with:
-          subject-path: build/sediment.phar
+          subject-path: |
+            build/sediment.phar
+            build/sediment-wordpress-plugin.zip
 
       - name: Create the release
         if: steps.changelog.outputs.publish == 'true'
@@ -121,6 +129,7 @@ jobs:
           body_path: RELEASE_NOTES.md
           files: |
             build/sediment.phar
+            build/sediment-wordpress-plugin.zip
             build/SHA256SUMS.txt
           prerelease: ${{ contains(steps.changelog.outputs.version, '-') }}
           make_latest: ${{ !contains(steps.changelog.outputs.version, '-') }}

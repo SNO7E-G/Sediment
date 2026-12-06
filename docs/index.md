@@ -90,7 +90,11 @@ The August 2026 run (Sediment 0.9, 4,995 manifests) is replaced on the
 `index-data` branch; its figures stay in the git history of this page.
 ## Reading the dataset
 
-- `manifests/<slug>.json` — the frozen 2.0 schema
+- `manifests/<first two letters>/<slug>.json` — the frozen 2.0 schema. Since
+  0.14 manifests are filed by the first two characters of the slug
+  (`manifests/ak/akismet.json`), because GitHub lists at most 1,000 entries
+  in a directory and the flat folder hid most of the dataset in the browser.
+  Raw URLs follow the same rule.
   ([`schema/manifest.schema.json`](../schema/manifest.schema.json),
   commentary in [manifest-schema.md](manifest-schema.md)). Filter on
   `confidence`; only `verified` and `resolved` are safe to act on.

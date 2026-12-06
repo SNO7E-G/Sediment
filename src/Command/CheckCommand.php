@@ -10,6 +10,7 @@ use Sediment\Analyzer\WordPressCore;
 use Sediment\Application;
 use Sediment\Manifest\Grade;
 use Sediment\Manifest\Grader;
+use Sediment\Source\PluginTarget;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -40,7 +41,7 @@ final class CheckCommand extends Command
 
     protected function configure(): void
     {
-        $this->addArgument('path', InputArgument::REQUIRED, 'Path to the plugin directory to check');
+        $this->addArgument('path', InputArgument::REQUIRED, 'A plugin directory, a .zip, or slug@version (slug@latest) from wordpress.org');
         $this->addOption('fail-on', null, InputOption::VALUE_REQUIRED, 'Worst grade that still passes (A, B, C, D or F)', 'D');
         $this->addOption('min-coverage', null, InputOption::VALUE_REQUIRED, 'Also fail when fewer than this percentage of write calls resolve to a key (0-100)');
         $this->addOption('format', null, InputOption::VALUE_REQUIRED, 'Output format: text, github (workflow annotations) or sarif', 'text');
@@ -75,11 +76,14 @@ final class CheckCommand extends Command
 
         // A path that is not there is a broken invocation, not a plugin that
         // failed the gate, so CI can tell the two apart (exit 2, not 1).
-        if (!file_exists($path)) {
-            $errors->error("Path not found: {$path}");
+        try {
+            $target = PluginTarget::open($path);
+        } catch (\Throwable $e) {
+            $errors->error($e->getMessage());
 
             return Command::INVALID;
         }
+        $path = $target->path;
 
         $result = (new Scanner())->scan($path);
         $grade = (new Grader())->grade($result['findings'], $result['cleanup']);
