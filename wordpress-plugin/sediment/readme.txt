@@ -23,7 +23,7 @@ Sediment adds one screen to your admin menu. It lists your installed plugins and
 * **Right where you delete.** On the Plugins screen, each plugin you have looked up gets a line such as "Leaves 12 things behind when deleted", linking to its details.
 * **A Site Health check.** Once you have looked up your plugins, Site Health lists scheduled events that nothing on the site listens for.
 * **A quick scan for everything else.** Premium and custom plugins, must-use plugins, drop-ins and themes are not in the Index. Sediment can read their PHP files on your server and name what they store and what their `uninstall.php` removes. A quick scan is a floor, never a grade, and the screen says what it cannot see.
-* **The Coverage view.** Everything installed on the site, and whether what Sediment says about it comes from the Index or from a quick scan. It lists the wordpress.org plugins the Index does not have yet, ready to copy, and explains when to reach for the full analyzer.
+* **The Coverage view.** Everything installed on the site, and whether what Sediment says about it comes from the Index or from a quick scan. It lists the wordpress.org plugins the Index does not have yet, ready to copy, keeps premium and client plugins off that list, and explains when to reach for the full analyzer.
 
 The answers come from the [Sediment Index](https://github.com/SNO7E-G/Sediment/tree/index-data), an open (CC0) dataset produced by statically analysing the source code of the six thousand most popular plugins on wordpress.org. Each finding in the Index points at the line of code that writes it.
 

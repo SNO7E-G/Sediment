@@ -94,6 +94,17 @@ final class TableVisitor extends AbstractDetectionVisitor
 
     private function inspectSchemaString(InterpolatedString $node): void
     {
+        // Most interpolated strings are not SQL; skip them before resolving anything.
+        $literal = '';
+        foreach ($node->parts as $part) {
+            if ($part instanceof InterpolatedStringPart) {
+                $literal .= $part->value;
+            }
+        }
+        if (preg_match('/CREATE\s+TABLE/i', $literal) !== 1) {
+            return;
+        }
+
         // Unknown pieces become a marker, so each statement is still read whole
         // and a name touching an unknown piece is never taken.
         $sql = '';
@@ -106,10 +117,6 @@ final class TableVisitor extends AbstractDetectionVisitor
             $sql .= $resolution->isResolved() && $resolution->confidence !== Finding::CONFIDENCE_PATTERN
                 ? (string) $resolution->value
                 : "\0";
-        }
-
-        if (stripos($sql, 'CREATE') === false) {
-            return;
         }
 
         foreach (TableStatements::created($sql, true) as $name) {

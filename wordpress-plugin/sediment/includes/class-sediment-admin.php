@@ -262,10 +262,41 @@ class Sediment_Admin {
 			$targets,
 			static function ( $target ) use ( $cache ) {
 				$slug = $target['slug'];
+				if ( null === $slug ) {
+					return true;
+				}
 
-				return null === $slug || ! isset( $cache[ $slug ]['status'] ) || 'found' !== $cache[ $slug ]['status'];
+				// A plugin not looked up yet may well be in the Index: look it up rather than read it.
+				return isset( $cache[ $slug ]['status'] ) && 'found' !== $cache[ $slug ]['status'];
 			}
 		);
+	}
+
+	/**
+	 * Plugin files WordPress itself checks against wordpress.org for updates,
+	 * from its own last update check. Null if that has not run yet.
+	 *
+	 * @return array<string, true>|null
+	 */
+	private static function wporg_files() {
+		$updates = get_site_transient( 'update_plugins' );
+		if ( ! is_object( $updates ) || ! isset( $updates->checked ) ) {
+			return null;
+		}
+
+		$files = array();
+		foreach ( array( 'response', 'no_update' ) as $list ) {
+			if ( empty( $updates->$list ) || ! is_array( $updates->$list ) ) {
+				continue;
+			}
+			foreach ( $updates->$list as $file => $info ) {
+				if ( is_object( $info ) && isset( $info->id ) && 0 === strpos( (string) $info->id, 'w.org/plugins/' ) ) {
+					$files[ (string) $file ] = true;
+				}
+			}
+		}
+
+		return $files;
 	}
 
 	/**
@@ -349,6 +380,7 @@ class Sediment_Admin {
 	 */
 	private static function describe( $file, array $data, $entry, $quick = null ) {
 		$plugin = array(
+			'file'     => $file,
 			'slug'     => Sediment_Index::slug_of( $file ),
 			'name'     => isset( $data['Name'] ) ? (string) $data['Name'] : $file,
 			'version'  => isset( $data['Version'] ) ? (string) $data['Version'] : '',
@@ -424,6 +456,7 @@ class Sediment_Admin {
 				continue;
 			}
 			$others[ $target['kind'] ][] = array(
+				'file'     => '',
 				'slug'     => null,
 				'name'     => $target['name'],
 				'version'  => $target['version'],
@@ -871,7 +904,9 @@ class Sediment_Admin {
 			'dropin' => __( 'Drop-in', 'sediment' ),
 		);
 		$rows    = array_merge( $plugins, ...array_values( $others ) );
+		$hosted  = self::wporg_files();
 		$missing = array();
+		$private = 0;
 		$counts  = array(
 			'index' => 0,
 			'quick' => 0,
@@ -885,8 +920,12 @@ class Sediment_Admin {
 			} else {
 				++$counts['none'];
 			}
-			if ( 'missing' === $row['state'] ) {
+			// Only plugins WordPress updates from wordpress.org can join the Index;
+			// the names of premium and client plugins stay off the list to share.
+			if ( 'missing' === $row['state'] && ( null === $hosted || isset( $hosted[ $row['file'] ] ) ) ) {
 				$missing[] = $row['slug'];
+			} elseif ( 'plugin' === $row['kind'] && null !== $hosted && ! isset( $hosted[ $row['file'] ] ) ) {
+				++$private;
 			}
 		}
 		?>
@@ -956,7 +995,7 @@ class Sediment_Admin {
 				<h2 id="sdm-analyzer-title"><?php esc_html_e( 'Why the full analyzer sees more', 'sediment' ); ?></h2>
 				<p><?php esc_html_e( 'The quick scan reads WordPress calls whose names are written out in the code, and credits only the removals in uninstall.php it can read the same way. It is quick, but it stops at the first constant, helper function or computed name.', 'sediment' ); ?></p>
 				<p><?php esc_html_e( 'The Sediment analyzer parses every file, follows constants, class properties, helper functions, sprintf() and the uninstall hook, checks whether cleanup is switched off by a setting, and grades the result. On the plugins the project tests itself against, the quick scan names about six in ten of the things the analyzer finds.', 'sediment' ); ?></p>
-				<p><?php esc_html_e( 'Run it on any plugin or theme folder, on your own computer:', 'sediment' ); ?></p>
+				<p><?php esc_html_e( 'Run it on any plugin folder, on your own computer:', 'sediment' ); ?></p>
 				<pre class="sdm-code"><code>php sediment.phar scan wp-content/plugins/your-plugin</code></pre>
 				<p><a href="<?php echo esc_url( self::REPO . '/releases/latest' ); ?>"><?php esc_html_e( 'Download the analyzer', 'sediment' ); ?></a></p>
 			</section>
@@ -964,22 +1003,39 @@ class Sediment_Admin {
 			<section class="sdm-panel" aria-labelledby="sdm-missing-title">
 				<h2 id="sdm-missing-title"><?php esc_html_e( 'Not in the Index yet', 'sediment' ); ?></h2>
 				<?php if ( $missing ) : ?>
-					<p><?php esc_html_e( 'These plugins come from wordpress.org but are not in the Index. Soon you will be able to send their names from here so they are added in a coming run. Nothing is sent today.', 'sediment' ); ?></p>
+					<p>
+						<?php
+						if ( null === $hosted ) {
+							esc_html_e( 'These are not in the Index. WordPress has not checked for plugin updates yet, so Sediment cannot tell which of them come from wordpress.org: leave out premium and client plugins before you share the list.', 'sediment' );
+						} else {
+							esc_html_e( 'These come from wordpress.org but are not in the Index yet.', 'sediment' );
+						}
+						?>
+						<?php esc_html_e( 'Soon you will be able to send their names from here so they are added in a coming run. Nothing is sent today.', 'sediment' ); ?>
+					</p>
 					<label class="screen-reader-text" for="sdm-missing-list"><?php esc_html_e( 'Plugins not in the Index', 'sediment' ); ?></label>
 					<textarea id="sdm-missing-list" class="sdm-copy" readonly rows="<?php echo (int) min( 8, count( $missing ) ); ?>"><?php echo esc_textarea( implode( "\n", $missing ) ); ?></textarea>
 					<p>
 						<?php
 						printf(
 							/* translators: %s: link to open a request on GitHub. */
-							esc_html__( 'Until then, you can paste the list into an %s.', 'sediment' ),
+							esc_html__( 'Until then, you can paste the list into an %s. Requests there are public.', 'sediment' ),
 							'<a href="' . esc_url( self::REPO . '/issues/new?template=index_request.md' ) . '">' . esc_html__( 'Index request on GitHub', 'sediment' ) . '</a>'
 						);
 						?>
 					</p>
 				<?php elseif ( $looked_up ) : ?>
-					<p><?php esc_html_e( 'Every wordpress.org plugin on this site is in the Index. Premium and custom plugins can never be, since their code is not public; the quick scan and the analyzer cover them.', 'sediment' ); ?></p>
+					<p><?php esc_html_e( 'Every wordpress.org plugin on this site is in the Index.', 'sediment' ); ?></p>
 				<?php else : ?>
 					<p><?php esc_html_e( 'Look up your plugins first to see which ones the Index has.', 'sediment' ); ?></p>
+				<?php endif; ?>
+				<?php if ( $private && null !== $hosted ) : ?>
+					<p class="sdm-panel__hint">
+						<?php
+						/* translators: %s: number of plugins. */
+						echo esc_html( sprintf( _n( '%s plugin here is not on wordpress.org, so the Index can never include it. The quick scan and the analyzer cover it.', '%s plugins here are not on wordpress.org, so the Index can never include them. The quick scan and the analyzer cover them.', $private, 'sediment' ), number_format_i18n( $private ) ) );
+						?>
+					</p>
 				<?php endif; ?>
 			</section>
 

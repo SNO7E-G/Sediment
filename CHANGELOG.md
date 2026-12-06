@@ -41,9 +41,11 @@ picks the analyzer changes up.
   sends nothing anywhere.
 - **A Coverage view in the plugin:** everything installed, whether each answer
   comes from the Index or a quick scan, the wordpress.org plugins the Index
-  does not have yet as a list to copy (sending it from the plugin is planned;
-  nothing is sent today), why the full analyzer sees more, and how to
-  contribute. A new issue template takes Index requests.
+  does not have yet as a list to copy (told apart from premium and client
+  plugins by WordPress's own update check, so their names stay off it;
+  sending the list from the plugin is planned; nothing is sent today), why
+  the full analyzer sees more, and how to contribute. A new issue template
+  takes Index requests.
 
 ### Changed
 

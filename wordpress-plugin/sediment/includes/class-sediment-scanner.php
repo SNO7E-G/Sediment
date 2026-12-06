@@ -27,8 +27,8 @@ class Sediment_Scanner {
 	/** Files read per plugin or theme before the scan stops and says so. */
 	const MAX_FILES = 8000;
 
-	/** Larger files are skipped: generated or bundled code, rarely a key. */
-	const MAX_BYTES = 2000000;
+	/** Larger files are skipped: generated or bundled code, rarely a key. Tokenizing costs about 45 times a file's size in memory. */
+	const MAX_BYTES = 600000;
 
 	/** Seconds one request spends scanning before it hands back. */
 	const BUDGET = 15;
@@ -188,19 +188,22 @@ class Sediment_Scanner {
 			}
 			++$done;
 
-			$target = $targets[ $id ];
-			$path   = self::inside_roots( $target['path'] );
-			$result = null !== $path && function_exists( 'token_get_all' )
-				? self::scan_path( $path, 'theme' === $target['kind'] ? basename( $path ) : '' )
-				: array( 'status' => 'error' );
-
-			$cache[ $id ] = $result + array(
+			// Saved as failed first: a target that runs out of memory or time
+			// then sorts last on the next run instead of blocking every scan.
+			$target       = $targets[ $id ];
+			$cache[ $id ] = array(
+				'status'  => 'error',
 				'version' => $target['version'],
 				'scanned' => time(),
 			);
-		}
+			update_option( self::OPTION, $cache, false );
 
-		update_option( self::OPTION, $cache, false );
+			$path = self::inside_roots( $target['path'] );
+			if ( null !== $path && function_exists( 'token_get_all' ) ) {
+				$cache[ $id ] = self::scan_path( $path, 'theme' === $target['kind'] ? basename( $path ) : '' ) + $cache[ $id ];
+				update_option( self::OPTION, $cache, false );
+			}
+		}
 
 		return $done;
 	}
@@ -310,10 +313,13 @@ class Sediment_Scanner {
 			);
 		}
 
-		$removed = $has_uninstall ? self::removals( (string) file_get_contents( $uninstall ) ) : array(
+		$removed = array(
 			'names'    => array(),
 			'prefixes' => array(),
-		); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a local PHP file to tokenize it, never a URL.
+		);
+		if ( $has_uninstall ) {
+			$removed = self::removals( (string) file_get_contents( $uninstall ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- reading a local PHP file to tokenize it, never a URL.
+		}
 
 		$summary = array();
 		foreach ( $items as $item ) {
@@ -365,7 +371,9 @@ class Sediment_Scanner {
 				static function ( $entry ) {
 					return ! $entry->isLink() && ! ( $entry->isDir() && in_array( strtolower( $entry->getFilename() ), self::SKIP_DIRS, true ) );
 				}
-			)
+			),
+			RecursiveIteratorIterator::LEAVES_ONLY,
+			RecursiveIteratorIterator::CATCH_GET_CHILD // An unreadable folder is skipped, not fatal.
 		);
 		foreach ( $iterator as $entry ) {
 			if ( $entry->isFile() && 'php' === strtolower( $entry->getExtension() ) ) {
@@ -578,11 +586,12 @@ class Sediment_Scanner {
 				return $value;
 			}
 
-			return '.' === $arg[1] && strlen( $value ) >= 3 ? $value . '*' : null;
+			return '.' === $arg[1] && strlen( $value ) >= 4 ? $value . '*' : null;
 		}
 
-		// "acme_{$id}": the text before the first variable is fixed.
-		if ( '"' === $first && isset( $arg[1] ) && is_array( $arg[1] ) && T_ENCAPSED_AND_WHITESPACE === $arg[1][0] && strlen( $arg[1][1] ) >= 3 ) {
+		// "acme_{$id}": the text before the first variable is fixed. Like Sediment_Site::owners(), a prefix
+		// shorter than four characters ("wp_") would claim rows that are not the plugin's.
+		if ( '"' === $first && isset( $arg[1] ) && is_array( $arg[1] ) && T_ENCAPSED_AND_WHITESPACE === $arg[1][0] && strlen( $arg[1][1] ) >= 4 ) {
 			return stripcslashes( $arg[1][1] ) . '*';
 		}
 
