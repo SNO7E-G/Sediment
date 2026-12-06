@@ -8,6 +8,51 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.16.0] — 2026-12-06
+
+The analyzer reads three more patterns, and the WordPress plugin reaches past
+the Index. The published Index was not rebuilt for this release; the next run
+picks the analyzer changes up.
+
+### Added
+
+- **Keys built with `sprintf()`.** The analyzer resolves a `sprintf()` key as
+  far as its format and arguments are written out — `%s`, numbered `%1$s` and
+  integer-literal `%d` — and ends it in a pattern at the first part known only
+  at run time.
+- **Options written with `$wpdb->insert()` and `$wpdb->replace()`.** A row
+  inserted straight into the options table is an option, with its autoload
+  column read like any other. Action Scheduler's lock options are the first
+  catch, in WooCommerce.
+- **Tables from schema strings built in a helper.** `dbDelta(self::get_schema())`
+  names nothing at the call, so the analyzer now also reads the
+  `CREATE TABLE {$wpdb->prefix}…` statements in a file that runs schema SQL.
+  WooCommerce goes from no named tables to 29; its grade is unchanged, since
+  its cleanup is switched off by default either way.
+- **A quick scan in the plugin.** Premium and custom plugins, must-use
+  plugins, drop-ins and themes are not in the Index, so the plugin can read
+  their PHP files on the server with PHP's tokenizer and name what they store
+  and what their `uninstall.php` removes. It is never graded and the screen
+  says what it cannot see. Measured against the analyzer on the ten golden
+  plugins, it names 60% of what the analyzer finds, 98% of what it names the
+  analyzer names too, and it never credits a cleanup the analyzer does not; a
+  test keeps those figures honest. It never runs, includes or changes a file,
+  reads nothing outside the plugin, must-use, theme and drop-in locations, and
+  sends nothing anywhere.
+- **A Coverage view in the plugin:** everything installed, whether each answer
+  comes from the Index or a quick scan, the wordpress.org plugins the Index
+  does not have yet as a list to copy (sending it from the plugin is planned;
+  nothing is sent today), why the full analyzer sees more, and how to
+  contribute. A new issue template takes Index requests.
+
+### Changed
+
+- **A calmer plugin screen.** The header is flat, only the "left behind"
+  figure keeps its colour, grade stones and bars lose their gloss, and table
+  headings are no longer shouted in capitals.
+- The plugin keeps its quick-scan results in a second option,
+  `sediment_scan_cache`, which never autoloads and is removed on uninstall.
+
 ## [0.15.0] — 2026-12-06
 
 A release of the WordPress plugin; the analyzer and the Index are unchanged.
