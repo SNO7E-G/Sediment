@@ -1,0 +1,102 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "simple-revision-control",
+        "name": "Simple Revision Control",
+        "version": "2.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:33Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 34,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.333
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "iworks_rates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/rate/rate.php",
+                        "line": 212
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "simple_revision_control_delete_old_revisions",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/simple-revision-control/class-simple-revision-control.php",
+                        "line": 149
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . $option['name']",
+            "file": "includes/iworks/options/options.php",
+            "line": 1375
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . 'cache_stamp'",
+            "file": "includes/iworks/options/options.php",
+            "line": 1378
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . $option_name",
+            "file": "includes/iworks/options/options.php",
+            "line": 1464
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_prefix . $option_name",
+            "file": "includes/iworks/options/options.php",
+            "line": 1557
+        }
+    ]
+}

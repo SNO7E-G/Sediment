@@ -1,0 +1,443 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "agent-abilities-for-mcp",
+        "name": "Agent Abilities for MCP - Connect Claude and ChatGPT with Permission Controls and Audit Log",
+        "version": "1.13.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 7,
+    "coverage": {
+        "files_scanned": 160,
+        "files_skipped": 0,
+        "write_calls_found": 46,
+        "verified": 24,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 20,
+        "resolution_rate": 0.565
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "aafm_menu_pointer_active",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/onboarding-pointer.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_dcr_enabled",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/oauth/discovery.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_enabled",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/oauth/discovery.php",
+                        "line": 151
+                    }
+                ]
+            },
+            {
+                "key": "aafm_omitted_abilities",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/server.php",
+                        "line": 1658
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "aafm_backup_verify",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/backup-gate.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "aafm_notifications_digest",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/audit/notifications.php",
+                        "line": 1114
+                    }
+                ]
+            },
+            {
+                "key": "aafm_notify_send_scheduled",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/audit/notifications.php",
+                        "line": 684
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "agent-abilities-for-mcp.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "aafm_prune_activity_log_daily",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "agent-abilities-for-mcp.php",
+                        "line": 106
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "aafm_activity_log_schema_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/audit/log.php",
+                        "line": 246
+                    },
+                    {
+                        "file": "includes/audit/log.php",
+                        "line": 255
+                    }
+                ]
+            },
+            {
+                "key": "aafm_activity_log_upgrade_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/audit/log.php",
+                        "line": 413
+                    },
+                    {
+                        "file": "includes/audit/log.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "aafm_activity_summary",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/audit/log-query.php",
+                        "line": 449
+                    }
+                ]
+            },
+            {
+                "key": "aafm_detected_meta_keys",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/page.php",
+                        "line": 1018
+                    }
+                ]
+            },
+            {
+                "key": "aafm_doctor_header_seen",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/doctor.php",
+                        "line": 836
+                    }
+                ]
+            },
+            {
+                "key": "aafm_ntf_denials",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/audit/notifications.php",
+                        "line": 1256
+                    }
+                ]
+            },
+            {
+                "key": "aafm_ntf_overdue_seen",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/audit/notifications.php",
+                        "line": 854
+                    }
+                ]
+            },
+            {
+                "key": "aafm_ntf_test",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/notifications.php",
+                        "line": 322
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_engine_warning",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/oauth/schema.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_schema_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/oauth/schema.php",
+                        "line": 351
+                    },
+                    {
+                        "file": "includes/oauth/schema.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "aafm_oauth_upgrade_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/oauth/schema.php",
+                        "line": 518
+                    },
+                    {
+                        "file": "includes/oauth/schema.php",
+                        "line": 523
+                    }
+                ]
+            },
+            {
+                "key": "aafm_review_request_count",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/review-request.php",
+                        "line": 217
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "cron",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/audit/notifications.php",
+                    "line": 860
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/abilities/changes.php",
+            "line": 282
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/admin/doctor.php",
+            "line": 264
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/audit/log.php",
+            "line": 176
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/audit/log.php",
+            "line": 214
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/audit/log.php",
+            "line": 505
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key . '_n'",
+            "file": "includes/audit/notifications.php",
+            "line": 218
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/audit/notifications.php",
+            "line": 224
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/audit/notifications.php",
+            "line": 256
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/audit/notifications.php",
+            "line": 635
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/oauth/http.php",
+            "line": 99
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$clients",
+            "file": "includes/oauth/schema.php",
+            "line": 148
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$codes",
+            "file": "includes/oauth/schema.php",
+            "line": 149
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$access_tokens",
+            "file": "includes/oauth/schema.php",
+            "line": 150
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$consents",
+            "file": "includes/oauth/schema.php",
+            "line": 151
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/option-cache.php",
+            "line": 617
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/option-cache.php",
+            "line": 699
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/option-cache.php",
+            "line": 701
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/safety.php",
+            "line": 114
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/server.php",
+            "line": 1609
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/write-contract.php",
+            "line": 1617
+        }
+    ]
+}

@@ -1,0 +1,171 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "logtivity",
+        "name": "PublishPress Activity",
+        "version": "3.3.14",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:45Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 4,
+        "resolved": 2,
+        "pattern": 2,
+        "dynamic": 4,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dismissed-*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Admin/Logtivity_Dismiss_Notice_Controller.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "logtivity_activate",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logtivity.php",
+                        "line": 436
+                    }
+                ]
+            },
+            {
+                "key": "logtivity_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logtivity.php",
+                        "line": 197
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "dismissed-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Admin/Logtivity_Dismiss_Notice_Controller.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "logtivity-welcome-notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logtivity.php",
+                        "line": 444
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "view_log_settings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logtivity.php",
+                        "line": 221
+                    }
+                ]
+            },
+            {
+                "key": "view_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logtivity.php",
+                        "line": 217
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "logtivity.php",
+                    "line": 407
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "Base/Logtivity_Abstract_Logger.php",
+            "line": 88
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "Base/Logtivity_Debug_Log.php",
+            "line": 228
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "Core/Admin/Logtivity_Options.php",
+            "line": 175
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "Core/Admin/Logtivity_Options.php",
+            "line": 461
+        }
+    ]
+}

@@ -1,0 +1,108 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "xserver-migrator",
+        "name": "XServer Migrator",
+        "version": "1.6.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.286
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "xserver_migrator_protection_warning",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "packages/class-xserver-migrator.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "xserver_migrator_cleanup_archive",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "packages/class-xserver-migrator-download.php",
+                        "line": 167
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$document_root . '.well-known'",
+            "file": "packages/class-xserver-migrator-ssl.php",
+            "line": 23
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\dirname($file_path)",
+            "file": "packages/class-xserver-migrator-ssl.php",
+            "line": 28
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\XSERVER_MIGRATOR_WORKSPACE_DIR",
+            "file": "packages/class-xserver-migrator.php",
+            "line": 27
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\XSERVER_MIGRATOR_WORKSPACE_DIR",
+            "file": "packages/class-xserver-migrator.php",
+            "line": 81
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\XSERVER_MIGRATOR_WORKSPACE_DIR",
+            "file": "packages/database/class-xserver-migrator-database-dumper-abstract.php",
+            "line": 12
+        }
+    ]
+}

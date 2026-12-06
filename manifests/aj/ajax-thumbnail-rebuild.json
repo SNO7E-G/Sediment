@@ -1,0 +1,113 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ajax-thumbnail-rebuild",
+        "name": "AJAX Thumbnail Rebuild",
+        "version": "2.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 24,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 1,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 0,
+        "resolution_rate": 1.0
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ajax_thumbnail_rebuild_service_usage",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-atr-service.php",
+                        "line": 354
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "atr_process_attachment",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-atr-queue.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "atr_service_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-atr-optimizer.php",
+                        "line": 496
+                    }
+                ]
+            },
+            {
+                "key": "atr_tools",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-atr-tools.php",
+                        "line": 129
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "atr_process_attachment",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-atr-queue.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": []
+}

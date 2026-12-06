@@ -1,0 +1,132 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "zipmoney-payments-woocommerce",
+        "name": "Zip - WooCommerce",
+        "version": "2.4.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 25,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 3,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "zip-admin-notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-zipmoney-payment-gateway-util.php",
+                        "line": 244
+                    },
+                    {
+                        "file": "includes/class-wc-zipmoney-payment-gateway.php",
+                        "line": 283
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%action_type%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-zipmoney-payment-gateway-util.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "%data%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-zipmoney-payment-gateway-util.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "%route%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-zipmoney-payment-gateway-util.php",
+                        "line": 204
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$update_key",
+            "file": "includes/class-wc-zipmoney-payment-gateway-config.php",
+            "line": 459
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/class-wc-zipmoney-payment-gateway-util.php",
+            "line": 570
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/compatibility/abstract-wc-data-compatibility.php",
+            "line": 144
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/compatibility/abstract-wc-data-compatibility.php",
+            "line": 171
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "zipmoney-payment-gateway.php",
+            "line": 61
+        }
+    ]
+}

@@ -1,0 +1,259 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "import-woocommerce",
+        "name": "Import Woocommerce",
+        "version": "3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:51Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 13,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.583
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "failed_attachment_ids",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 599
+                    },
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 609
+                    }
+                ]
+            },
+            {
+                "key": "smack_image_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 33
+                    }
+                ]
+            },
+            {
+                "key": "total_attachment_ids",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 580
+                    },
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 590
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_alg_ean",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 2015
+                    }
+                ]
+            },
+            {
+                "key": "_download_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 1670
+                    }
+                ]
+            },
+            {
+                "key": "_sku",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceCoreImport.php",
+                        "line": 1202
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "mp_shipping_info",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/BSIImport.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "sendPassword",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceCustomerImport.php",
+                        "line": 254
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "jet_abaf_everyday_service",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 2452
+                    }
+                ]
+            },
+            {
+                "key": "jet_abaf_guests_multiplier",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 2449
+                    }
+                ]
+            },
+            {
+                "key": "jet_abaf_service_cost",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 2443
+                    }
+                ]
+            },
+            {
+                "key": "jet_abaf_service_cost_format",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/WooCommerceMetaImport.php",
+                        "line": 2446
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$upload_dir",
+            "file": "import-woocommerce.php",
+            "line": 157
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$daKey",
+            "file": "importExtensions/BSIImport.php",
+            "line": 49
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$custom_key",
+            "file": "importExtensions/BSIImport.php",
+            "line": 60
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "importExtensions/WooCommerceCustomerImport.php",
+            "line": 177
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 437
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$slug",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 2120
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 2423
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 2474
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 2532
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$meta_key",
+            "file": "importExtensions/WooCommerceMetaImport.php",
+            "line": 2563
+        }
+    ]
+}

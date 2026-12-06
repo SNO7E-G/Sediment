@@ -1,0 +1,90 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "domain-mapping-system",
+        "name": "Domain Mapping System",
+        "version": "2.2.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 87,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dms_fs_is_premium",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-dms-helper.php",
+                        "line": 578
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "dms_fs_is_premium_check_event",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron/class-dms-fs-check-cron.php",
+                        "line": 46
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$data['key']",
+            "file": "includes/data-objects/class-dms-data-object.php",
+            "line": 293
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/migrations/class-dms-migration.php",
+            "line": 158
+        }
+    ]
+}

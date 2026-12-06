@@ -1,0 +1,367 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "infixs-correios-automatico",
+        "name": "Correios Automático - Rastreio, Frete, Etiqueta, Declaração e Devolução",
+        "version": "1.15.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 232,
+        "files_skipped": 0,
+        "write_calls_found": 33,
+        "verified": 16,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 9,
+        "resolution_rate": 0.697
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_infixs_correios_automatico_activate",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Install.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "_infixs_correios_automatico_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Core.php",
+                        "line": 120
+                    }
+                ]
+            },
+            {
+                "key": "_infixs_correios_automatico_whatsapp_created",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/WhatsappService.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "_infixs_correios_automatico_whatsapp_out_for_delivery_created",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/WhatsappService.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_check_license_done",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Admin/Admin.php",
+                        "line": 388
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_prepaid",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Prepaid/PrepaidConnection.php",
+                        "line": 281
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Repositories/ConfigRepository.php",
+                        "line": 73
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "infixs_correios_automatico_prepost_sync_schedule",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/PrepostService.php",
+                        "line": 1127
+                    },
+                    {
+                        "file": "src/Services/PrepostService.php",
+                        "line": 1384
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_update_status_schedule",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/OrderService.php",
+                        "line": 255
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "infixs_ca_dce_retry_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/PrepostService.php",
+                        "line": 2978
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_prepaid_account",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Prepaid/PrepaidConnection.php",
+                        "line": 200
+                    },
+                    {
+                        "file": "src/Prepaid/PrepaidConnection.php",
+                        "line": 234
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_prepaid_oauth_state",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Prepaid/PrepaidOAuth.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_tracked_carriers",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Shipping/CarrierRegistry.php",
+                        "line": 246
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_infixs_correios_automatico_additional_days",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Admin/WooCommerce/Product.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "_infixs_correios_automatico_dangerous_product",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Admin/WooCommerce/Product.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "_infixs_correios_automatico_ncm",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Admin/WooCommerce/Product.php",
+                        "line": 67
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_infixs_correios_automatico_dismissed_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Support/Notice.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}infixs_correios_automatico_vendor_settings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Config/VendorSettings.php",
+                        "line": 184
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "infixs_additional_days",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Admin/WooCommerce/ShippingClass.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "infixs_correios_automatico_prepost_sync_schedule",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/PrepostService.php",
+                        "line": 1125
+                    },
+                    {
+                        "file": "src/Services/PrepostService.php",
+                        "line": 1382
+                    }
+                ]
+            },
+            {
+                "key": "infixs_correios_automatico_update_status_schedule",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/OrderService.php",
+                        "line": 252
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "src/Config/VendorSettings.php",
+            "line": 253
+        },
+        {
+            "function": "update_option",
+            "expression": "$method->get_instance_option_key()",
+            "file": "src/Core/Core.php",
+            "line": 140
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Core/Shipping/CorreiosShippingMethod.php",
+            "line": 1474
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Core/Shipping/CorreiosShippingMethod.php",
+            "line": 1902
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/Services/PrepostService.php",
+            "line": 3098
+        },
+        {
+            "function": "update_option",
+            "expression": "$created_shipping_method->get_instance_option_key()",
+            "file": "src/Services/ShippingService.php",
+            "line": 191
+        },
+        {
+            "function": "update_option",
+            "expression": "$shipping_method->get_instance_option_key()",
+            "file": "src/Services/ShippingService.php",
+            "line": 491
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Services/ShippingService.php",
+            "line": 681
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "src/Utils/Currency.php",
+            "line": 73
+        }
+    ]
+}

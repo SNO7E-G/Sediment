@@ -1,0 +1,344 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "bit-pi",
+        "name": "Bit Flows",
+        "version": "1.34.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 277,
+        "files_skipped": 0,
+        "write_calls_found": 37,
+        "verified": 7,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 20,
+        "resolution_rate": 0.459
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bit_pi_flow_history_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Providers/HookProvider.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "bit_pi_mcp_tool_schema_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Providers/HookProvider.php",
+                        "line": 48
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_manage_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_product_image_gallery",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 113
+                    },
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 258
+                    }
+                ]
+            },
+            {
+                "key": "_product_url",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_sku",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_sold_individually",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_stock_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "_visibility",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            },
+            {
+                "key": "catalog_visibility",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ProductService.php",
+                        "line": 873
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "rating",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ReviewService.php",
+                        "line": 182
+                    },
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ReviewService.php",
+                        "line": 276
+                    }
+                ]
+            },
+            {
+                "key": "verified",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/src/Integrations/WooCommerce/Services/ReviewService.php",
+                        "line": 183
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+                    "line": 1749
+                },
+                {
+                    "file": "backend/app/src/Tools/ImageHelper/ImageHelperTool.php",
+                    "line": 677
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 203
+        },
+        {
+            "function": "update_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 217
+        },
+        {
+            "function": "set_transient",
+            "expression": "$keyName",
+            "file": "backend/app/Helpers/Utility.php",
+            "line": 283
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$regex",
+            "file": "backend/app/Providers/RewriteRuleProvider.php",
+            "line": 72
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "backend/app/src/Integrations/WooCommerce/Services/CouponService.php",
+            "line": 64
+        },
+        {
+            "function": "add_role",
+            "expression": "$roleName",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 425
+        },
+        {
+            "function": "add_cap",
+            "expression": "$capability",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 638
+        },
+        {
+            "function": "add_cap",
+            "expression": "$capability",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 720
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$key",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 1450
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$slug",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 2149
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 2396
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$metaKey",
+            "file": "backend/app/src/Integrations/WordPress/WordPressServices.php",
+            "line": 2398
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 82
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 101
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getStatusKey()",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 140
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getStatusKey()",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 162
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 481
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cronHookIdentifier",
+            "file": "backend/app/src/Queue/BackgroundProcessHandler.php",
+            "line": 650
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getMemoryKey()",
+            "file": "backend/app/src/Tools/AiAgent/Memory/SimpleMemory.php",
+            "line": 95
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$eventId",
+            "file": "backend/app/src/Tools/Delay/DelayTool.php",
+            "line": 216
+        }
+    ]
+}

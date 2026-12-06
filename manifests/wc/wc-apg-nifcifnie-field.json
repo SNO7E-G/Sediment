@@ -1,0 +1,217 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-apg-nifcifnie-field",
+        "name": "WC - APG NIF/CIF/NIE Field",
+        "version": "5.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 6,
+        "resolved": 3,
+        "pattern": 1,
+        "dynamic": 9,
+        "resolution_rate": 0.474
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "apg_nif_actualizado",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "apg-nif.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_meta_pedido_migrado",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "apg-nif.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "apg-nif.php",
+                        "line": 304
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_vies_pendientes",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/clases/vies-pendientes.php",
+                        "line": 116
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "apg_nif_revisa_vies",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/clases/vies-pendientes.php",
+                        "line": 61
+                    },
+                    {
+                        "file": "includes/clases/vies-pendientes.php",
+                        "line": 141
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "apg_nif_duplicados",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/clases/admin/pedidos.php",
+                        "line": 440
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_limpieza_resultado_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/clases/admin/pedidos.php",
+                        "line": 325
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_migrando",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "apg-nif.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "apg_nif_plugin",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/funciones-apg.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$campo_origen",
+            "file": "includes/clases/mi-cuenta.php",
+            "line": 177
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$campo_destino",
+            "file": "includes/clases/mi-cuenta.php",
+            "line": 178
+        },
+        {
+            "function": "set_transient",
+            "expression": "$clave",
+            "file": "includes/clases/pedido.php",
+            "line": 1392
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/clases/pedido.php",
+            "line": 2419
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/clases/pedido.php",
+            "line": 2447
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/clases/pedido.php",
+            "line": 2480
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/clases/pedido.php",
+            "line": 2564
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/clases/pedido.php",
+            "line": 2578
+        },
+        {
+            "function": "set_transient",
+            "expression": "$clave",
+            "file": "includes/clases/registros.php",
+            "line": 94
+        }
+    ]
+}

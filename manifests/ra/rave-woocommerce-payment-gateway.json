@@ -1,0 +1,156 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "rave-woocommerce-payment-gateway",
+        "name": "Flutterwave WooCommerce",
+        "version": "3.3.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:51Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 4,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.846
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_rave_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-flutterwave-settings.php",
+                        "line": 315
+                    },
+                    {
+                        "file": "includes/admin/class-flutterwave-settings.php",
+                        "line": 359
+                    },
+                    {
+                        "file": "includes/util/class-flutterwave-app-registration.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 149
+                    },
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 464
+                    },
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 475
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "flw_signoz_cb_failures",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 906
+                    }
+                ]
+            },
+            {
+                "key": "flw_signoz_cb_open",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 920
+                    }
+                ]
+            },
+            {
+                "key": "flw_signoz_health_ok",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 869
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "flw_signoz_register_app",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-flutterwave-app-registration.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "flw_signoz_send_event",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-flutterwave-signoz-logger.php",
+                        "line": 681
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->trace_context_transient_key($key)",
+            "file": "includes/util/class-flutterwave-signoz-logger.php",
+            "line": 235
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/util/class-flutterwave-signoz-logger.php",
+            "line": 553
+        }
+    ]
+}

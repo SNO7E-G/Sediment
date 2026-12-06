@@ -1,0 +1,232 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-notification",
+        "name": "Notivo Notification for WooCommerce",
+        "version": "1.4.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 8,
+        "resolved": 0,
+        "pattern": 10,
+        "dynamic": 4,
+        "resolution_rate": 0.364
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_woocommerce_notification_prefix",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/settings.php",
+                        "line": 274
+                    },
+                    {
+                        "file": "frontend/notify.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 342
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 349
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_hide_admin_toolbar",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 452
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_hide_notices_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 469
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 475
+                    }
+                ]
+            },
+            {
+                "key": "wnotification_params",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/settings.php",
+                        "line": 275
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "villatheme_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 348
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 370
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_ads",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 773
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_call",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_called",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 559
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_hide_notices_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 471
+                    },
+                    {
+                        "file": "includes/support.php",
+                        "line": 477
+                    }
+                ]
+            },
+            {
+                "key": "villatheme_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/support.php",
+                        "line": 555
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$prefix . 'wn_product_child' . $product_id",
+            "file": "frontend/notify.php",
+            "line": 544
+        },
+        {
+            "function": "set_transient",
+            "expression": "$prefix",
+            "file": "frontend/notify.php",
+            "line": 784
+        },
+        {
+            "function": "set_transient",
+            "expression": "$prefix",
+            "file": "frontend/notify.php",
+            "line": 933
+        },
+        {
+            "function": "set_transient",
+            "expression": "$prefix . '_head' . $this->lang",
+            "file": "frontend/notify.php",
+            "line": 1174
+        }
+    ]
+}

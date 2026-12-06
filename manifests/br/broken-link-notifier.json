@@ -1,0 +1,250 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "broken-link-notifier",
+        "name": "Broken Link Notifier",
+        "version": "2.0.0.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 67,
+    "coverage": {
+        "files_scanned": 35,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 11,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.609
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "blnotifier_uninstall_cleanup",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "blnotifier_has_updated_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/page-settings.php",
+                        "line": 8
+                    },
+                    {
+                        "file": "includes/settings.php",
+                        "line": 1382
+                    }
+                ]
+            },
+            {
+                "key": "blnotifier_link_browser_last_scan",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/link-browser.php",
+                        "line": 562
+                    }
+                ]
+            },
+            {
+                "key": "blnotifier_per_page",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/results.php",
+                        "line": 1673
+                    }
+                ]
+            },
+            {
+                "key": "blnotifier_site_scan_last_check",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/site-scan.php",
+                        "line": 248
+                    }
+                ]
+            },
+            {
+                "key": "blnotifier_whats_new_seen",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/whats-new.php",
+                        "line": 156
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_cornerstone_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/results.php",
+                        "line": 1421
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/results.php",
+                        "line": 1464
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "blnotifier_verify_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/results.php",
+                        "line": 883
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [
+            {
+                "key": "blnotifier_link_manager",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/loader.php",
+                        "line": 168
+                    }
+                ]
+            }
+        ],
+        "capabilities": [
+            {
+                "key": "manage_broken_links",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/loader.php",
+                        "line": 165
+                    },
+                    {
+                        "file": "includes/loader.php",
+                        "line": 198
+                    },
+                    {
+                        "file": "includes/settings.php",
+                        "line": 98
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "capability",
+            "key": "read",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/loader.php",
+                    "line": 168
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/cache.php",
+            "line": 90
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/link-browser.php",
+            "line": 210
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy",
+            "file": "includes/omits.php",
+            "line": 165
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/results.php",
+            "line": 160
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/results.php",
+            "line": 960
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/settings.php",
+            "line": 1366
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/settings.php",
+            "line": 1368
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/settings.php",
+            "line": 1373
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/settings.php",
+            "line": 1377
+        }
+    ]
+}

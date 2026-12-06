@@ -1,0 +1,3084 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "give",
+        "name": "Give - Donation Plugin",
+        "version": "4.20.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:45Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 1845,
+        "files_skipped": 0,
+        "write_calls_found": 359,
+        "verified": 211,
+        "resolved": 83,
+        "pattern": 5,
+        "dynamic": 60,
+        "resolution_rate": 0.819
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "uninstall_on_delete",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_give_reset_sequential_number",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-settings-general.php",
+                        "line": 621
+                    }
+                ]
+            },
+            {
+                "key": "_give_table_check",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install.php",
+                        "line": 283
+                    }
+                ]
+            },
+            {
+                "key": "give_addon_last_activated",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/admin-actions.php",
+                        "line": 1640
+                    }
+                ]
+            },
+            {
+                "key": "give_campaigns_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/Actions/CacheCampaignData.php",
+                        "line": 155
+                    },
+                    {
+                        "file": "src/Campaigns/Actions/CacheCampaignData.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "src/Campaigns/Migrations/CacheCampaignsData.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "src/Campaigns/Repositories/CampaignsDataRepository.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "give_campaigns_subscriptions_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/Actions/CacheCampaignData.php",
+                        "line": 159
+                    },
+                    {
+                        "file": "src/Campaigns/Actions/CacheCampaignData.php",
+                        "line": 182
+                    },
+                    {
+                        "file": "src/Campaigns/Migrations/CacheCampaignsData.php",
+                        "line": 110
+                    },
+                    {
+                        "file": "src/Campaigns/Repositories/CampaignsDataRepository.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "give_completed_upgrades",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 1077
+                    },
+                    {
+                        "file": "src/Framework/Migrations/Actions/ClearCompletedUpgrade.php",
+                        "line": 32
+                    }
+                ]
+            },
+            {
+                "key": "give_db_update_count",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 512
+                    },
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 553
+                    },
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 763
+                    }
+                ]
+            },
+            {
+                "key": "give_default_api_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "give_doing_upgrade",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 586
+                    },
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 765
+                    },
+                    {
+                        "file": "includes/class-give-background-updater.php",
+                        "line": 430
+                    }
+                ]
+            },
+            {
+                "key": "give_earnings_total",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-donations.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-import-donors.php",
+                        "line": 326
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-test-donors.php",
+                        "line": 273
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-test-transactions.php",
+                        "line": 145
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-income.php",
+                        "line": 129
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-reset-stats.php",
+                        "line": 317
+                    },
+                    {
+                        "file": "includes/payments/functions.php",
+                        "line": 876
+                    },
+                    {
+                        "file": "includes/payments/functions.php",
+                        "line": 898
+                    },
+                    {
+                        "file": "includes/payments/functions.php",
+                        "line": 918
+                    }
+                ]
+            },
+            {
+                "key": "give_free_addon_modal_displayed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Promotions/FreeAddonModal/Controllers/CompleteRestApiEndpoint.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "give_get_versions",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 2624
+                    }
+                ]
+            },
+            {
+                "key": "give_hidden_sale_banners",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Promotions/InPluginUpsells/SaleBanners.php",
+                        "line": 129
+                    }
+                ]
+            },
+            {
+                "key": "give_import_donation_report",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/import-functions.php",
+                        "line": 35
+                    },
+                    {
+                        "file": "includes/admin/import-functions.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "give_import_subscription_report",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/import/class-give-import-subscriptions.php",
+                        "line": 1228
+                    },
+                    {
+                        "file": "includes/admin/tools/import/class-give-import-subscriptions.php",
+                        "line": 1237
+                    }
+                ]
+            },
+            {
+                "key": "give_install_pages_created",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install.php",
+                        "line": 486
+                    }
+                ]
+            },
+            {
+                "key": "give_last_paypal_ipn_received",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/Gateways/PayPalStandard/Controllers/PayPalStandardWebhook.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "give_licenses",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/add-ons/actions.php",
+                        "line": 371
+                    },
+                    {
+                        "file": "includes/admin/add-ons/actions.php",
+                        "line": 535
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 3280
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 3405
+                    },
+                    {
+                        "file": "includes/class-give-license-handler.php",
+                        "line": 403
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 2623
+                    }
+                ]
+            },
+            {
+                "key": "give_licenses_last_active_date",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 2641
+                    }
+                ]
+            },
+            {
+                "key": "give_licenses_platform_fee_percentage",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 2634
+                    }
+                ]
+            },
+            {
+                "key": "give_licenses_refreshed_last_checked",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/add-ons/actions.php",
+                        "line": 587
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 2629
+                    }
+                ]
+            },
+            {
+                "key": "give_pause_upgrade",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 364
+                    }
+                ]
+            },
+            {
+                "key": "give_paused_batches",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/class-give-updates.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "give_payment_totals_upgraded",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/payments/actions.php",
+                        "line": 194
+                    }
+                ]
+            },
+            {
+                "key": "give_recently_activated_addons",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 1963
+                    }
+                ]
+            },
+            {
+                "key": "give_recount_all_total",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_recount_earnings_total",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-income.php",
+                        "line": 267
+                    }
+                ]
+            },
+            {
+                "key": "give_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/admin-actions.php",
+                        "line": 1093
+                    },
+                    {
+                        "file": "includes/admin/class-admin-settings.php",
+                        "line": 1289
+                    },
+                    {
+                        "file": "includes/admin/tools/import/class-give-import-core-settings.php",
+                        "line": 237
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 911
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1383
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1634
+                    },
+                    {
+                        "file": "includes/filters.php",
+                        "line": 69
+                    },
+                    {
+                        "file": "includes/install.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "includes/install.php",
+                        "line": 483
+                    },
+                    {
+                        "file": "includes/setting-functions.php",
+                        "line": 61
+                    },
+                    {
+                        "file": "includes/setting-functions.php",
+                        "line": 100
+                    },
+                    {
+                        "file": "src/PaymentGateways/Gateways/PayPalStandard/Migrations/SetPayPalStandardGatewayId.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "give_settings_old",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/admin-actions.php",
+                        "line": 1067
+                    }
+                ]
+            },
+            {
+                "key": "give_show_db_upgrade_complete_notice",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-background-updater.php",
+                        "line": 461
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_hide_usage_tracking_notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/Settings.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_recently_edited_donation_form",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/TrackEvents.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_records",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/TrackEvents.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_server_access_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/TelemetryAccessDetails.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_usage_tracking_last_request",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/TrackEvents.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_website_data_checksum",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/Repositories/TrackEvents.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_all_payments_data",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_delete_donation_count",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-donations.php",
+                        "line": 255
+                    },
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-donations.php",
+                        "line": 258
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_delete_donation_ids",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-donations.php",
+                        "line": 303
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_delete_test_ids",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-delete-test-transactions.php",
+                        "line": 271
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_form_ids",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_payment_items",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_processed_payments",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_recount_all_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-all-stats.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_recount_earnings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-income.php",
+                        "line": 267
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_recount_form_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-recount-form-stats.php",
+                        "line": 298
+                    }
+                ]
+            },
+            {
+                "key": "give_temp_reset_ids",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/tools/data/class-give-tools-reset-stats.php",
+                        "line": 445
+                    }
+                ]
+            },
+            {
+                "key": "give_test_mode_default_gateway",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-cli-commands.php",
+                        "line": 1055
+                    }
+                ]
+            },
+            {
+                "key": "give_upgrade_error",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-background-updater.php",
+                        "line": 379
+                    },
+                    {
+                        "file": "includes/class-give-background-updater.php",
+                        "line": 414
+                    },
+                    {
+                        "file": "src/Log/Migrations/MigrateExistingLogs.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "src/Revenue/Migrations/AddPastDonationsToRevenueTable.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "give_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 168
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 519
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 522
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 674
+                    },
+                    {
+                        "file": "includes/install.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "give_version_upgraded_from",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "includes/install.php",
+                        "line": 504
+                    }
+                ]
+            },
+            {
+                "key": "givewp_feature_flag_notifications_count",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/BetaFeatures/Repositories/FeatureFlagRepository.php",
+                        "line": 39
+                    },
+                    {
+                        "file": "src/BetaFeatures/ServiceProvider.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "givewp_new_notification_campaigns_dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/Actions/AddNewBadgeToAdminMenuItem.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "givewp_stripe_webhook_health_notified",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/Stripe/Webhooks/WebhookHealthMonitor.php",
+                        "line": 120
+                    },
+                    {
+                        "file": "src/PaymentGateways/Stripe/Webhooks/WebhookHealthMonitor.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "paypal_commerce_account_country",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/PayPalCommerce/Repositories/Settings.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "temp_give_paypal_commerce_partner_link",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/PayPalCommerce/Repositories/Settings.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "temp_give_paypal_commerce_seller_access_token",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/PayPalCommerce/Repositories/Settings.php",
+                        "line": 103
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "give_daily_scheduled_events",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-cron.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "give_monthly_scheduled_events",
+                "recurrence": "monthly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-cron.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "give_telemetry_send_requests",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Tracking/TrackJobScheduler.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "give_thricely_scheduled_events",
+                "recurrence": "thricely",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-cron.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "give_weekly_scheduled_events",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-cron.php",
+                        "line": 145
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "give-in-plugin-upsells",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Promotions/InPluginUpsells/AddonsRepository.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "give_paypal_onboarding_state_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentGateways/PayPalCommerce/AjaxRequestHandler.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "give_premium_addons_ids",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/License/PremiumAddonsListManager.php",
+                        "line": 58
+                    },
+                    {
+                        "file": "src/License/PremiumAddonsListManager.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 792
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_elementor_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_edit_mode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_template_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "_give_anonymous_donation",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_content_placement",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_current_page_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/payments/actions.php",
+                        "line": 465
+                    }
+                ]
+            },
+            {
+                "key": "_give_current_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/payments/actions.php",
+                        "line": 461
+                    }
+                ]
+            },
+            {
+                "key": "_give_custom_amount_minimum",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1190
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1429
+                    }
+                ]
+            },
+            {
+                "key": "_give_custom_amount_range_minimum",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_customize_offline_donations",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_default_gateway",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_display_content",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donation_company",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donation_levels",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1211
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1465
+                    },
+                    {
+                        "file": "src/Onboarding/Migrations/SetFormDonationLevelsToStrings.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_avatar_donor_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DonorDashboards/Tabs/EditProfileTab/AvatarRoute.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_address1",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_address2",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_city",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_country",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_first_name",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_last_name",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_state",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_billing_zip",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_email_throttle_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_form_earnings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1449
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_form_goal_progress",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_form_sales",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_form_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_goal_option",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_levels_maximum_amount",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1439
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_levels_minimum_amount",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1434
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_logged_in_only",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_offline-donation-instruction_email_message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1859
+                    }
+                ]
+            },
+            {
+                "key": "_give_offline-donation-instruction_email_subject",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1871
+                    }
+                ]
+            },
+            {
+                "key": "_give_offline-donation-instruction_notification",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1856
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_currency",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_date",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_donor_email",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_donor_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_donor_ip",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_meta",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_price_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_total",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1473
+                    }
+                ]
+            },
+            {
+                "key": "_give_payment_transaction_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/gateways/stripe/includes/filters.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "_give_set_goal",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1444
+                    }
+                ]
+            },
+            {
+                "key": "_give_set_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1183
+                    },
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 1424
+                    },
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_account_slug",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_customer_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_donation_summary",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_payment_intent_require_action_url",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_payment_method_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_give_stripe_source_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "_givewp_elementor_auto_template",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "_givewp_elementor_template_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ThirdPartySupport/Elementor/Actions/SetupElementorCampaignTemplate.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "give_campaign_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/Actions/RegisterCampaignIdRestField.php",
+                        "line": 25
+                    },
+                    {
+                        "file": "src/Campaigns/Repositories/CampaignPageRepository.php",
+                        "line": 103
+                    },
+                    {
+                        "file": "src/Campaigns/Repositories/CampaignPageRepository.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "src/Campaigns/ServiceProvider.php",
+                        "line": 216
+                    }
+                ]
+            },
+            {
+                "key": "give_last_paypal_ipn_received",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "givewp-form-builder-migration-hide-notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "givewp-form-builder-transfer-hide-notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "migratedFormId",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            },
+            {
+                "key": "transferredFormId",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 960
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_give_disconnected_donor_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/donors/donor-actions.php",
+                        "line": 359
+                    }
+                ]
+            },
+            {
+                "key": "give_addon_activation_ignore_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-addon-activation-banner.php",
+                        "line": 469
+                    }
+                ]
+            },
+            {
+                "key": "give_is_donation_forms_menu_updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 586
+                    }
+                ]
+            },
+            {
+                "key": "givewp-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DonationForms/V2/ServiceProvider.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "givewp-additional-payment-gateways-notice-dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FormBuilder/ServiceProvider.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "givewp-form-builder-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FormBuilder/ServiceProvider.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "givewp-goal-notice-dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FormBuilder/ServiceProvider.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "givewp_campaign_existing_user_intro_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/ServiceProvider.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "givewp_campaign_form_goal_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/ServiceProvider.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "givewp_campaign_interaction_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/ServiceProvider.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "marketing_optin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Onboarding/Wizard/Page.php",
+                        "line": 213
+                    }
+                ]
+            },
+            {
+                "key": "metaboxhidden_nav-menus",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/misc-functions.php",
+                        "line": 585
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "_give_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-comment.php",
+                        "line": 643
+                    }
+                ]
+            },
+            {
+                "key": "_give_comment_moved",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 3102
+                    }
+                ]
+            },
+            {
+                "key": "_give_donor_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/donors/frontend-donor-functions.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "note_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/payments/actions.php",
+                        "line": 434
+                    }
+                ]
+            }
+        ],
+        "roles": [
+            {
+                "key": "give_accountant",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "give_donor",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "give_manager",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "give_worker",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "capabilities": [
+            {
+                "key": "delete_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "delete_others_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 169
+                    }
+                ]
+            },
+            {
+                "key": "delete_private_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 170
+                    }
+                ]
+            },
+            {
+                "key": "delete_published_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "edit_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 172
+                    }
+                ]
+            },
+            {
+                "key": "edit_give_payments",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 185
+                    }
+                ]
+            },
+            {
+                "key": "edit_others_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "edit_private_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "edit_published_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "export_give_reports",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 145
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 184
+                    }
+                ]
+            },
+            {
+                "key": "manage_give_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 146
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "publish_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "read_private_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 177
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "view_give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 167
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 181
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 73
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 77
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 101
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveAccountantCapabilities.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveAccountantCapabilities.php",
+                        "line": 109
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveWorkerCapabilities.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveWorkerCapabilities.php",
+                        "line": 117
+                    }
+                ]
+            },
+            {
+                "key": "view_give_payments",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/upgrades/upgrade-functions.php",
+                        "line": 2827
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 147
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 186
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/AddViewCapabilitiesToAdminRoles.php",
+                        "line": 105
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveWorkerCapabilities.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "src/Framework/Permissions/Migrations/FixGiveWorkerCapabilities.php",
+                        "line": 112
+                    }
+                ]
+            },
+            {
+                "key": "view_give_reports",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 143
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 149
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "view_give_sensitive_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "includes/class-give-roles.php",
+                        "line": 150
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "give_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types.php",
+                        "line": 112
+                    }
+                ]
+            },
+            {
+                "key": "give_payment",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types.php",
+                        "line": 142
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "give_forms_category",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "give_forms_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types.php",
+                        "line": 262
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "give-api",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/class-give-api.php",
+                        "line": 205
+                    }
+                ]
+            }
+        ],
+        "actions": [
+            {
+                "key": "givewp_cache_campaign_data",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Campaigns/Actions/CacheCampaignData.php",
+                        "line": 45
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "capability",
+            "key": "delete_others_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_others_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 89
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 99
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_published_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_published_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_others_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_others_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_pages",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 1148
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 99
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_posts",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 1148
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 89
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 99
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_published_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_published_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "export",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "import",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "manage_categories",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "manage_links",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "moderate_comments",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "publish_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "publish_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 89
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 99
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 111
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "unfiltered_html",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "upload_files",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 54
+                },
+                {
+                    "file": "includes/class-give-roles.php",
+                    "line": 99
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "first_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 2097
+                },
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 2540
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "last_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 2100
+                },
+                {
+                    "file": "includes/admin/upgrades/upgrade-functions.php",
+                    "line": 2543
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/admin/class-addon-activation-banner.php",
+            "line": 181
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/admin/class-admin-settings.php",
+            "line": 1274
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/admin/emails/class-email-access-email.php",
+            "line": 309
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/admin/emails/class-new-offline-donation-email.php",
+            "line": 305
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/admin/emails/class-offline-donation-instruction-email.php",
+            "line": 271
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/admin/plugins.php",
+            "line": 300
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/admin/tools/data/class-give-tools-delete-import-donors.php",
+            "line": 537
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/admin/tools/data/class-give-tools-delete-test-donors.php",
+            "line": 433
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/admin/tools/data/class-give-tools-recount-form-stats.php",
+            "line": 298
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/admin/tools/data/class-give-tools-recount-single-donor-stats.php",
+            "line": 322
+        },
+        {
+            "function": "update_option",
+            "expression": "$batch->key",
+            "file": "includes/admin/upgrades/class-give-updates.php",
+            "line": 413
+        },
+        {
+            "function": "update_option",
+            "expression": "$batch->key",
+            "file": "includes/admin/upgrades/class-give-updates.php",
+            "line": 538
+        },
+        {
+            "function": "update_option",
+            "expression": "$addon_license_option_name",
+            "file": "includes/admin/upgrades/upgrade-functions.php",
+            "line": 796
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/admin/upgrades/upgrade-functions.php",
+            "line": 1673
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$new_public_key",
+            "file": "includes/api/class-give-api.php",
+            "line": 2115
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$new_secret_key",
+            "file": "includes/api/class-give-api.php",
+            "line": 2116
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "includes/class-give-background-updater.php",
+            "line": 112
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/class-give-background-updater.php",
+            "line": 144
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/class-give-background-updater.php",
+            "line": 225
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/class-give-background-updater.php",
+            "line": 244
+        },
+        {
+            "function": "update_option",
+            "expression": "$cache_key",
+            "file": "includes/class-give-cache.php",
+            "line": 280
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-give-roles.php",
+            "line": 159
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-give-roles.php",
+            "line": 160
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database/class-give-db-comments.php",
+            "line": 262
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/database/class-give-db-comments.php",
+            "line": 264
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database/class-give-db-donors.php",
+            "line": 598
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/database/class-give-db-donors.php",
+            "line": 600
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database/class-give-db-meta.php",
+            "line": 574
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/database/class-give-db-meta.php",
+            "line": 576
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database/class-give-db-sequential-ordering.php",
+            "line": 112
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/database/class-give-db-sequential-ordering.php",
+            "line": 122
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database/class-give-db-sessions.php",
+            "line": 103
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/database/class-give-db-sessions.php",
+            "line": 105
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\give_stripe_get_customer_key()",
+            "file": "includes/gateways/stripe/includes/class-give-stripe-gateway.php",
+            "line": 422
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\give_stripe_get_customer_key()",
+            "file": "includes/gateways/stripe/includes/give-stripe-helpers.php",
+            "line": 348
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/misc-functions.php",
+            "line": 960
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$name",
+            "file": "src/Campaigns/ServiceProvider.php",
+            "line": 159
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientName",
+            "file": "src/DonationForms/AsyncData/Actions/GetAsyncFormDataForListView.php",
+            "line": 74
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "sprintf('_give_%s_archive_show_legacy', $this->slug)",
+            "file": "src/Donations/Endpoints/SwitchDonationView.php",
+            "line": 57
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$delta",
+            "file": "src/Framework/Database/DB.php",
+            "line": 50
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$this->getHook()",
+            "file": "src/Framework/Migrations/Controllers/BatchMigrationRunner.php",
+            "line": 69
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$this->getHook()",
+            "file": "src/Framework/Migrations/Controllers/BatchMigrationRunner.php",
+            "line": 182
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$this->getHook()",
+            "file": "src/Framework/Migrations/Controllers/BatchMigrationRunner.php",
+            "line": 214
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$hook",
+            "file": "src/Framework/Support/Facades/ActionScheduler/AsBackgroundJobsFacade.php",
+            "line": 39
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "src/Framework/WordPressLibraries/WPBackgroundProcess.php",
+            "line": 106
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "src/Framework/WordPressLibraries/WPBackgroundProcess.php",
+            "line": 123
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "src/Framework/WordPressLibraries/WPBackgroundProcess.php",
+            "line": 257
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "src/Framework/WordPressLibraries/WPBackgroundProcess.php",
+            "line": 505
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/LegacySubscriptions/includes/give-subscriptions-db.php",
+            "line": 387
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "src/LegacySubscriptions/includes/give-subscriptions-db.php",
+            "line": 389
+        },
+        {
+            "function": "update_option",
+            "expression": "$optionName",
+            "file": "src/Onboarding/SettingsRepositoryFactory.php",
+            "line": 22
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->getCronJobHookName()",
+            "file": "src/PaymentGateways/PayPalCommerce/RefreshToken.php",
+            "line": 92
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getAccountKey()",
+            "file": "src/PaymentGateways/PayPalCommerce/Repositories/MerchantDetails.php",
+            "line": 58
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getAccountErrorsKey()",
+            "file": "src/PaymentGateways/PayPalCommerce/Repositories/MerchantDetails.php",
+            "line": 96
+        },
+        {
+            "function": "set_transient",
+            "expression": "$optionName",
+            "file": "src/PaymentGateways/PayPalCommerce/Repositories/MerchantDetails.php",
+            "line": 155
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getSellerAccessTokenOptionName()",
+            "file": "src/PaymentGateways/PayPalCommerce/Repositories/Settings.php",
+            "line": 159
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getOptionKey()",
+            "file": "src/PaymentGateways/PayPalCommerce/Repositories/Webhooks.php",
+            "line": 259
+        },
+        {
+            "function": "update_option",
+            "expression": "$request->get_param('option')",
+            "file": "src/Promotions/InPluginUpsells/Endpoints/ProductRecommendationsRoute.php",
+            "line": 95
+        },
+        {
+            "function": "update_option",
+            "expression": "$request->get_param('action')",
+            "file": "src/Promotions/WelcomeBanner/Endpoints/DismissWelcomeBannerRoute.php",
+            "line": 84
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "\"{$this->base}/(.+?)/?\\$\"",
+            "file": "src/Route/Form.php",
+            "line": 96
+        }
+    ]
+}

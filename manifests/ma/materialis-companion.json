@@ -1,0 +1,253 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "materialis-companion",
+        "name": "Materialis Companion",
+        "version": "1.3.61",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:58Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 25,
+        "verified": 13,
+        "resolved": 2,
+        "pattern": 5,
+        "dynamic": 5,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cp_dismissed_notifications",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 207
+                    }
+                ]
+            },
+            {
+                "key": "cp_initialize_notifications",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 19
+                    },
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "widget_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Customizer/Template.php",
+                        "line": 261
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "theme-data/materialis/updates.php",
+                        "line": 16
+                    }
+                ]
+            },
+            {
+                "key": "update_themes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "theme-data/materialis/updates.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "is_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Companion.php",
+                        "line": 699
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 837
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 857
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 1151
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "page_for_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 853
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "page_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 836
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 856
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 877
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "show_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 835
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 855
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 876
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "sidebars_widgets",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Customizer/Template.php",
+                    "line": 260
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "widget_block",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "support/wp-5.8.php",
+                    "line": 26
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 1155
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_metadata",
+            "expression": "$key",
+            "file": "src/Companion.php",
+            "line": 364
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "src/Companion.php",
+            "line": 379
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->themeSlug . '_companion_old_show_on_front'",
+            "file": "src/Companion.php",
+            "line": 815
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->themeSlug . '_companion_old_page_on_front'",
+            "file": "src/Companion.php",
+            "line": 816
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Notify/NotificationsManager.php",
+            "line": 81
+        }
+    ]
+}

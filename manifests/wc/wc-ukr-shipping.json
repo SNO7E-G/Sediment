@@ -1,0 +1,288 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-ukr-shipping",
+        "name": "SmartyParcel Shipping - DHL Express, GLS, InPost & Nova Post for WooCommerce",
+        "version": "1.24.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 6,
+    "coverage": {
+        "files_scanned": 238,
+        "files_skipped": 0,
+        "write_calls_found": 26,
+        "verified": 6,
+        "resolved": 10,
+        "pattern": 4,
+        "dynamic": 6,
+        "resolution_rate": 0.615
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wc_ukr_shipping_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DB/OptionsRepository.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "src/DB/OptionsRepository.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "wcus_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DB/OptionsRepository.php",
+                        "line": 79
+                    },
+                    {
+                        "file": "src/DB/OptionsRepository.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "wcus_active_carriers",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DB/Migrations/CreateShippingLabelsTable_20250203230634.php",
+                        "line": 40
+                    },
+                    {
+                        "file": "src/Services/CarrierService.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "wcus_i18n_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Core/Localization.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_api_key",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Http/Controllers/SmartyParcelController.php",
+                        "line": 97
+                    },
+                    {
+                        "file": "src/Modules/SmartyParcel.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_assistant_key",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/SmartyParcel/AssistantService.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_assistant_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/SmartyParcel/AssistantService.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_guest_id",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Http/Controllers/SmartyParcelController.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_user_status",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Http/Controllers/SmartyParcelController.php",
+                        "line": 99
+                    },
+                    {
+                        "file": "src/Modules/SmartyParcel.php",
+                        "line": 46
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wcus_smartyparcel_auto_create_label",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Component/Automation/Action/CreateLabelAction.php",
+                        "line": 41
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_sync_order",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Frontend/OrderCreator.php",
+                        "line": 54
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "smarty_parcel_acc",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/SmartyParcelService.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "wcus_last_feedback",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Http/Controllers/FeedbackController.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wcus_smartyparcel_access_key",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/SmartyParcel/AccessService.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "wcus_smartyparcel_jwt",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/SmartyParcel/AccessService.php",
+                        "line": 88
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->getKey($key)",
+            "file": "src/Component/Cache/TransientCache.php",
+            "line": 20
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getKey($key)",
+            "file": "src/Component/Cache/TransientLockProvider.php",
+            "line": 18
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "src/Includes/Customer/LoggedCustomerStorage.php",
+            "line": 28
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Services/CarrierService.php",
+            "line": 131
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$task->getName()",
+            "file": "src/Services/TaskService.php",
+            "line": 18
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$task->getName()",
+            "file": "src/Services/TaskService.php",
+            "line": 28
+        }
+    ]
+}

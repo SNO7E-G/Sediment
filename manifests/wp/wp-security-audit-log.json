@@ -1,0 +1,277 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-security-audit-log",
+        "name": "WP Activity Log",
+        "version": "5.7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 215,
+        "files_skipped": 0,
+        "write_calls_found": 32,
+        "verified": 4,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 24,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "delete-data",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wsal_detected_plugins_processed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/WPSensors/class-learndash-sensor.php",
+                        "line": 980
+                    }
+                ]
+            },
+            {
+                "key": "wsal_licensing_provider",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/Licensing/class-licensing-factory.php",
+                        "line": 714
+                    },
+                    {
+                        "file": "classes/Migration/class-migration.php",
+                        "line": 1348
+                    }
+                ]
+            },
+            {
+                "key": "wsal_multisite_options_migrated",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/Migration/class-migration.php",
+                        "line": 1312
+                    }
+                ]
+            },
+            {
+                "key": "wsal_multisite_options_migrated_date",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/Migration/class-migration.php",
+                        "line": 1313
+                    }
+                ]
+            },
+            {
+                "key": "wsal_networkwide_tracker_cpts",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/Helpers/class-wp-helper.php",
+                        "line": 1192
+                    },
+                    {
+                        "file": "classes/Helpers/class-wp-helper.php",
+                        "line": 1234
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wsal_deactivate_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wp-security-audit-log.php",
+                        "line": 142
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "classes/AbstractView.php",
+            "line": 124
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$name",
+            "file": "classes/Controllers/class-cron-jobs.php",
+            "line": 490
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$name",
+            "file": "classes/Controllers/class-cron-jobs.php",
+            "line": 495
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$logging_dir",
+            "file": "classes/Helpers/class-file-helper.php",
+            "line": 127
+        },
+        {
+            "function": "add_network_option",
+            "expression": "$option_name",
+            "file": "classes/Helpers/class-settings-helper.php",
+            "line": 685
+        },
+        {
+            "function": "update_network_option",
+            "expression": "$option_name",
+            "file": "classes/Helpers/class-settings-helper.php",
+            "line": 687
+        },
+        {
+            "function": "add_option",
+            "expression": "$option_name",
+            "file": "classes/Helpers/class-settings-helper.php",
+            "line": 692
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "classes/Helpers/class-settings-helper.php",
+            "line": 695
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$result",
+            "file": "classes/Helpers/class-settings-helper.php",
+            "line": 1599
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "classes/Helpers/class-upgrade-notice.php",
+            "line": 100
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta",
+            "file": "classes/Helpers/class-user-helper.php",
+            "line": 82
+        },
+        {
+            "function": "update_network_option",
+            "expression": "$prefixed_name",
+            "file": "classes/Helpers/class-wp-helper.php",
+            "line": 388
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefixed_name",
+            "file": "classes/Helpers/class-wp-helper.php",
+            "line": 390
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient",
+            "file": "classes/Helpers/class-wp-helper.php",
+            "line": 794
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "classes/Helpers/class-wp-helper.php",
+            "line": 794
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$cache_key",
+            "file": "classes/Helpers/class-wp-helper.php",
+            "line": 940
+        },
+        {
+            "function": "update_network_option",
+            "expression": "$option_name",
+            "file": "classes/Migration/class-migration.php",
+            "line": 1308
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::get_export_transient_key($token)",
+            "file": "classes/Writers/class-csv-writer.php",
+            "line": 91
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 132
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 149
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 182
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 208
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 371
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "third-party/scoped/classes/wp-background-process.php",
+            "line": 632
+        }
+    ]
+}

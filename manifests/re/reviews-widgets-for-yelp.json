@@ -1,0 +1,493 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "reviews-widgets-for-yelp",
+        "name": "Widgets for Yelp Reviews",
+        "version": "15.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 10,
+    "coverage": {
+        "files_scanned": 32,
+        "files_skipped": 0,
+        "write_calls_found": 64,
+        "verified": 5,
+        "resolved": 5,
+        "pattern": 1,
+        "dynamic": 53,
+        "resolution_rate": 0.156
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "litespeed.conf.optm-localize_domains",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/cache-plugin-filters.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-asset-proxy",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/asset-proxy.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-asset-proxy-revoked",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/asset-proxy.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "include/asset-proxy.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-asset-proxy-secret",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/asset-proxy.php",
+                        "line": 297
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-core-shortcode-inited",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "trustindex-plugin.class.php",
+                        "line": 1262
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-wc-notification",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "settings.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-wp-rocket-compatibility",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/cache-plugin-filters.php",
+                        "line": 21
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "ti_online_pages",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "trustindex-plugin.class.php",
+                        "line": 8026
+                    }
+                ]
+            },
+            {
+                "key": "ti_online_users_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "trustindex-plugin.class.php",
+                        "line": 8025
+                    }
+                ]
+            },
+            {
+                "key": "trustindex-asset-proxy-gc",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/asset-proxy.php",
+                        "line": 428
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\\trim($ti_db_schema[$tableName])",
+            "file": "include/activate.php",
+            "line": 23
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('active')",
+            "file": "include/activate.php",
+            "line": 53
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('rate-us-feedback')",
+            "file": "include/admin.php",
+            "line": 62
+        },
+        {
+            "function": "update_option",
+            "expression": "$optName",
+            "file": "include/admin.php",
+            "line": 93
+        },
+        {
+            "function": "update_option",
+            "expression": "$optName",
+            "file": "include/admin.php",
+            "line": 96
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "include/asset-proxy.php",
+            "line": 408
+        },
+        {
+            "function": "set_transient",
+            "expression": "$updateRetryTransient",
+            "file": "include/update.php",
+            "line": 100
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\\trim($ti_db_schema['views'])",
+            "file": "include/update.php",
+            "line": 119
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin->get_option_name($name)",
+            "file": "include/widget-settings.php",
+            "line": 453
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\\trim($ti_db_schema[$tableName])",
+            "file": "reviews-widgets-for-yelp.php",
+            "line": 74
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-inprogress')",
+            "file": "reviews-widgets-for-yelp.php",
+            "line": 208
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('download-timestamp')",
+            "file": "reviews-widgets-for-yelp.php",
+            "line": 221
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('amp-hidden-notification')",
+            "file": "tabs/free-widget-configurator.php",
+            "line": 120
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-inprogress')",
+            "file": "tabs/free-widget-configurator.php",
+            "line": 139
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('download-timestamp')",
+            "file": "tabs/free-widget-configurator.php",
+            "line": 147
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-token')",
+            "file": "tabs/free-widget-configurator.php",
+            "line": 287
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('instagram-promo-opened')",
+            "file": "tabs/instagram-feed-widget.php",
+            "line": 3
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('reply-generated')",
+            "file": "tabs/my-reviews.php",
+            "line": 63
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-inprogress')",
+            "file": "tabs/my-reviews.php",
+            "line": 70
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-manual-download')",
+            "file": "tabs/my-reviews.php",
+            "line": 71
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-request-id')",
+            "file": "tabs/my-reviews.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-modal')",
+            "file": "tabs/my-reviews.php",
+            "line": 75
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('page-details')",
+            "file": "tabs/my-reviews.php",
+            "line": 105
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-is-failed')",
+            "file": "tabs/my-reviews.php",
+            "line": 113
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('download-timestamp')",
+            "file": "tabs/my-reviews.php",
+            "line": 116
+        },
+        {
+            "function": "update_option",
+            "expression": "$pluginManagerInstance->get_option_name('review-download-token')",
+            "file": "tabs/my-reviews.php",
+            "line": 203
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('page-details')",
+            "file": "trustindex-plugin.class.php",
+            "line": 212
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-download-request-id')",
+            "file": "trustindex-plugin.class.php",
+            "line": 276
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('page-details')",
+            "file": "trustindex-plugin.class.php",
+            "line": 280
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('lang')",
+            "file": "trustindex-plugin.class.php",
+            "line": 282
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-download-inprogress')",
+            "file": "trustindex-plugin.class.php",
+            "line": 289
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-manual-download')",
+            "file": "trustindex-plugin.class.php",
+            "line": 290
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-download-is-connecting')",
+            "file": "trustindex-plugin.class.php",
+            "line": 291
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('download-timestamp')",
+            "file": "trustindex-plugin.class.php",
+            "line": 303
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-download-modal')",
+            "file": "trustindex-plugin.class.php",
+            "line": 377
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('deleted-reviews')",
+            "file": "trustindex-plugin.class.php",
+            "line": 391
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('activation-redirect')",
+            "file": "trustindex-plugin.class.php",
+            "line": 572
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('active')",
+            "file": "trustindex-plugin.class.php",
+            "line": 576
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('notifications')",
+            "file": "trustindex-plugin.class.php",
+            "line": 1064
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('dismissed-notices')",
+            "file": "trustindex-plugin.class.php",
+            "line": 1237
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('scss-set')",
+            "file": "trustindex-plugin.class.php",
+            "line": 1361
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('css-content')",
+            "file": "trustindex-plugin.class.php",
+            "line": 1381
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('load-css-inline')",
+            "file": "trustindex-plugin.class.php",
+            "line": 1393
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('widget-snippet-' . $tiPublicId)",
+            "file": "trustindex-plugin.class.php",
+            "line": 7156
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('widget-snippet-expires-' . $tiPublicId)",
+            "file": "trustindex-plugin.class.php",
+            "line": 7157
+        },
+        {
+            "function": "update_option",
+            "expression": "$expiresOptionName",
+            "file": "trustindex-plugin.class.php",
+            "line": 7277
+        },
+        {
+            "function": "update_option",
+            "expression": "$htmlOptionName",
+            "file": "trustindex-plugin.class.php",
+            "line": 7284
+        },
+        {
+            "function": "update_option",
+            "expression": "$expiresOptionName",
+            "file": "trustindex-plugin.class.php",
+            "line": 7289
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('widget-html-ids')",
+            "file": "trustindex-plugin.class.php",
+            "line": 7350
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('review-content')",
+            "file": "trustindex-plugin.class.php",
+            "line": 7400
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name(\"subscription-id\")",
+            "file": "trustindex-plugin.class.php",
+            "line": 8256
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('cdn-version-control')",
+            "file": "trustindex-plugin.class.php",
+            "line": 8538
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('version-control')",
+            "file": "trustindex-plugin.class.php",
+            "line": 8559
+        }
+    ]
+}

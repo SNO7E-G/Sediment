@@ -1,0 +1,71 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "peters-post-notes",
+        "name": "Peter's Post Notes",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 2,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ppn_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ppn-install.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$notes} (\\n  noteid bigint(20) NOT NULL AUTO_INCREMENT,\\n  postid bigint(20) NOT NULL,\\n  notecontent text NOT NULL,\\n  author bigint(20) NOT NULL,\\n  notetime datetime NOT NULL,\\n  personal tinyint(1) NOT NULL DEFAULT 0,\\n  PRIMARY KEY  (noteid),\\n  KEY postid (postid,notetime),\\n  KEY author (author)\\n) {$collate};\\nCREATE TABLE {$general} (\\n  noteid bigint(20) NOT NULL AUTO_INCREMENT,\\n  notecontent text NOT NULL,\\n  author bigint(20) NOT NULL,\\n  notetime datetime NOT NULL,\\n  personal tinyint(1) NOT NULL DEFAULT 0,\\n  PRIMARY KEY  (noteid),\\n  KEY personal (personal,notetime),\\n  KEY author (author)\\n) {$collate};\"",
+            "file": "includes/class-ppn-install.php",
+            "line": 126
+        }
+    ]
+}

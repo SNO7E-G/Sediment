@@ -1,0 +1,258 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tag-manager-header-body-footer",
+        "name": "Infinity23 (Formerly Tag Manager) - One Plugin That Replaces All The Rest",
+        "version": "4.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 164,
+        "files_skipped": 0,
+        "write_calls_found": 27,
+        "verified": 7,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 19,
+        "resolution_rate": 0.296
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "infinity23_install_decision",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tag-manager-upgrade/detection.php",
+                        "line": 219
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "infinity23_cron_mgmt_last_run",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "essential/cron-management/back-end/cron-throttle.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "infinity23_plugin_icons_urls_cache",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/functions/main-functions.php",
+                        "line": 1265
+                    }
+                ]
+            },
+            {
+                "key": "infinity23_ssl_certificate_detected",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "essential/ssl-and-https/back-end/ssl-functions.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "infinity23_theme_icons_urls_cache",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/functions/main-functions.php",
+                        "line": 1432
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "blogdescription",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "essential/wordpress-settings/admin-output.php",
+                    "line": 87
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "blogname",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "essential/wordpress-settings/admin-output.php",
+                    "line": 83
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "site_icon",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "essential/wordpress-settings/admin-output.php",
+                    "line": 107
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$infinity23_daily_cron_hook",
+            "file": "cron/daily-cron.php",
+            "line": 58
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$infinity23_cron_hook",
+            "file": "cron/hourly-cron.php",
+            "line": 58
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-actions.php",
+            "line": 122
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-actions.php",
+            "line": 284
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-actions.php",
+            "line": 286
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-actions.php",
+            "line": 371
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-actions.php",
+            "line": 373
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-adjustments.php",
+            "line": 147
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "essential/cron-management/back-end/cron-adjustments.php",
+            "line": 149
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$root_folder",
+            "file": "essential/cron-management/back-end/cron-log-cleanup.php",
+            "line": 37
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$log_folder",
+            "file": "essential/cron-management/back-end/cron-log-cleanup.php",
+            "line": 47
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$infinity23_dp_meta_key",
+            "file": "essential/duplicate-pages/back-end/back-end.php",
+            "line": 467
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$infinity23_ptd_dir",
+            "file": "essential/plugins-and-themes-downloader/back-end/cleanup-functions.php",
+            "line": 143
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "include/install-db/install-email-log-db.php",
+            "line": 41
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "include/install-db/install-folders-db.php",
+            "line": 41
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "include/install-db/install-notes-db.php",
+            "line": 38
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "include/install-db/install-redirect-301-db.php",
+            "line": 51
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "include/install-db/install-redirect-log-db.php",
+            "line": 46
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$infinity23_sql",
+            "file": "include/install-db/install.php",
+            "line": 51
+        }
+    ]
+}

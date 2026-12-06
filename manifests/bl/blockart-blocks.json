@@ -1,0 +1,361 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "blockart-blocks",
+        "name": "BlockArt Blocks",
+        "version": "2.4.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 74,
+        "files_skipped": 0,
+        "write_calls_found": 35,
+        "verified": 14,
+        "resolved": 16,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "blockart_remove_data_on_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_blockart_activation_redirect",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Activation.php",
+                        "line": 48
+                    },
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_activation_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Activation.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_blocks_css",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/BlockStyles.php",
+                        "line": 1053
+                    },
+                    {
+                        "file": "includes/Blocks.php",
+                        "line": 315
+                    },
+                    {
+                        "file": "includes/GlobalStyles.php",
+                        "line": 295
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_global_styles_generated_timestamp",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/GlobalStyles.php",
+                        "line": 258
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Setting.php",
+                        "line": 381
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_tracking_decided",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/UsageTracking.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_usage_backfilled",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 461
+                    },
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 479
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_usage_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 361
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_usage_stats_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 380
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/BlockArt.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "blockart_blocks_logger_flag",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/TrackingNotice.php",
+                        "line": 239
+                    },
+                    {
+                        "file": "includes/Analytics/UsageTracking.php",
+                        "line": 124
+                    },
+                    {
+                        "file": "includes/RestApi/Controllers/TrackingController.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "downloaded_font_files",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WebFontLoader.php",
+                        "line": 494
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "blockart_backfill_usage_stats",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 424
+                    },
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 477
+                    }
+                ]
+            },
+            {
+                "key": "blockart_delete_fonts_folder",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WebFontLoader.php",
+                        "line": 719
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_blockart_library_data",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/Controllers/LibraryDataController.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_versions[2.4.5]",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/Controllers/VersionControlController.php",
+                        "line": 122
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_blockart_block_usage_counts",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 185
+                    },
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "includes/Analytics/BlockUsageTracker.php",
+                        "line": 473
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_blocks_css",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/BlockStyles.php",
+                        "line": 1046
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_blockart_review",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Review.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "_blockart_tracking_notice",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/TrackingNotice.php",
+                        "line": 217
+                    },
+                    {
+                        "file": "includes/Analytics/TrackingNotice.php",
+                        "line": 246
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "BLOCKART_UPLOAD_DIR",
+            "file": "includes/Abstracts/Styles.php",
+            "line": 272
+        },
+        {
+            "function": "set_transient",
+            "expression": "$failure_key",
+            "file": "includes/WebFontLoader.php",
+            "line": 384
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->get_fonts_folder()",
+            "file": "includes/WebFontLoader.php",
+            "line": 412
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$folder_path",
+            "file": "includes/WebFontLoader.php",
+            "line": 422
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->get_fonts_folder()",
+            "file": "includes/WebFontLoader.php",
+            "line": 590
+        }
+    ]
+}

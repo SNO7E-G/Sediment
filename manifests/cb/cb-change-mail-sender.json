@@ -1,0 +1,107 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cb-change-mail-sender",
+        "name": "Change Mail Sender",
+        "version": "1.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 5,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cb_change_mail_sender_product_education",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/ProductEducation.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "wp_mail_smtp_activation_prevent_redirect",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/SMTP.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "src/Admin/SMTP.php",
+                        "line": 198
+                    },
+                    {
+                        "file": "src/Admin/SMTP.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "wp_mail_smtp_source",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/SMTP.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "src/Admin/SMTP.php",
+                        "line": 199
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$remote_destination",
+            "file": "src/Helpers/PluginSilentUpgrader.php",
+            "line": 526
+        }
+    ]
+}

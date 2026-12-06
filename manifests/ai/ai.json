@@ -1,0 +1,631 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ai",
+        "name": "AI",
+        "version": "1.5.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 221,
+        "files_skipped": 0,
+        "write_calls_found": 71,
+        "verified": 3,
+        "resolved": 53,
+        "pattern": 1,
+        "dynamic": 14,
+        "resolution_rate": 0.789
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpai_connector_approval_pending",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Connector_Approval/Approvals_Store.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "includes/Connector_Approval/Approvals_Store.php",
+                        "line": 213
+                    }
+                ]
+            },
+            {
+                "key": "wpai_connector_approvals",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Connector_Approval/Approvals_Store.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "wpai_embedding_backfill_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Embeddings/Sync/Backfill_Manager.php",
+                        "line": 510
+                    }
+                ]
+            },
+            {
+                "key": "wpai_embedding_queue_schema_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Embeddings/Sync/Sync_Queue_Schema.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "wpai_embedding_sync_last_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Embeddings/Sync/Sync_Worker.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "wpai_embeddings_schema_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Embeddings/Embedding_Schema.php",
+                        "line": 71
+                    }
+                ]
+            },
+            {
+                "key": "wpai_failed_upgrade_message",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Upgrades.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "wpai_global_toggle_removed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Upgrades/V1_4_0.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "wpai_key_encryption_resume_migration",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Key_Encryption/Key_Encryption.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "wpai_markdown_feeds_flush_rewrite",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Markdown_Feeds/Markdown_Feeds.php",
+                        "line": 365
+                    }
+                ]
+            },
+            {
+                "key": "wpai_mcp_adapter_autoinstall_handled",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/MCP_Adapter/Plugin_Installer.php",
+                        "line": 92
+                    },
+                    {
+                        "file": "includes/Experiments/MCP_Adapter/Plugin_Installer.php",
+                        "line": 105
+                    },
+                    {
+                        "file": "includes/Experiments/MCP_Adapter/Plugin_Installer.php",
+                        "line": 120
+                    },
+                    {
+                        "file": "includes/Experiments/MCP_Adapter/Plugin_Installer.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "wpai_mcp_exposed_abilities",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/MCP_Adapter/Exposure_Overrides.php",
+                        "line": 302
+                    }
+                ]
+            },
+            {
+                "key": "wpai_request_logs_schema_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Logging/AI_Request_Log_Schema.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpai_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Upgrades.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpai_request_logs_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Logging/AI_Request_Log_Manager.php",
+                        "line": 85
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpai_active_seo_plugin",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Meta_Description/SEO_Integration.php",
+                        "line": 112
+                    },
+                    {
+                        "file": "includes/Abilities/Meta_Description/SEO_Integration.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "wpai_markdown_feeds_rewrite_repair",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Markdown_Feeds/Markdown_Feeds.php",
+                        "line": 390
+                    }
+                ]
+            },
+            {
+                "key": "wpai_request_logs_filter_options",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Logging/AI_Request_Log_Repository.php",
+                        "line": 351
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wpai_c2pa_present",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/C2pa_Monitor/Record.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_monitor_record",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/C2pa_Monitor/Record.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_tts_audio_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 655
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Text_To_Speech.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_tts_error",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 266
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 657
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 728
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Text_To_Speech.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_tts_job",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 264
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_tts_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 320
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 656
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 727
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Text_To_Speech.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_tts_updated",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 267
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 321
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 379
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 658
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Job_Manager.php",
+                        "line": 729
+                    },
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Text_To_Speech.php",
+                        "line": 119
+                    }
+                ]
+            },
+            {
+                "key": "wpai_generated_summary",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Summarization/Summarization.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "wpai_tts_display_audio",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Text_To_Speech/Text_To_Speech.php",
+                        "line": 78
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "wpai_connector_approval_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Connector_Approval/Admin_Notice.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "_wpai_analysis_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 136
+                    },
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 143
+                    },
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "includes/Experiments/Comment_Moderation/Comment_Moderation.php",
+                        "line": 1157
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_analyzed_at",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_sentiment",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_toxicity_score",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "_wpai_value_score",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Abilities/Comment_Moderation/Comment_Analysis.php",
+                        "line": 150
+                    }
+                ]
+            },
+            {
+                "key": "wpai_note",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Experiments/Editorial_Notes/Editorial_Notes.php",
+                        "line": 66
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/CLI/Alt_Text_Command.php",
+                    "line": 364
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$new_option",
+            "file": "includes/Admin/Upgrades/V0_5_0.php",
+            "line": 76
+        },
+        {
+            "function": "update_option",
+            "expression": "$new_option",
+            "file": "includes/Admin/Upgrades/V0_6_0.php",
+            "line": 77
+        },
+        {
+            "function": "update_option",
+            "expression": "$new_option",
+            "file": "includes/Admin/Upgrades/V1_0_0.php",
+            "line": 69
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/Admin/Upgrades/V1_4_0.php",
+            "line": 86
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "includes/Background/Scheduler.php",
+            "line": 42
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Embeddings/Embedding_Schema.php",
+            "line": 268
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key($provider, $model)",
+            "file": "includes/Embeddings/Sync/Provider_Backoff.php",
+            "line": 189
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Embeddings/Sync/Sync_Queue_Schema.php",
+            "line": 140
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$basedir",
+            "file": "includes/Experiments/C2pa_Monitor/Sidecar_Writer.php",
+            "line": 121
+        },
+        {
+            "function": "update_option",
+            "expression": "$setting_name",
+            "file": "includes/Experiments/Key_Encryption/Secrets_Bridge.php",
+            "line": 156
+        },
+        {
+            "function": "update_option",
+            "expression": "$setting_name",
+            "file": "includes/Experiments/Key_Encryption/Secrets_Bridge.php",
+            "line": 198
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/Logging/AI_Request_Log_Repository.php",
+            "line": 310
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Logging/AI_Request_Log_Schema.php",
+            "line": 146
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/REST/Settings_IO_Controller.php",
+            "line": 265
+        }
+    ]
+}

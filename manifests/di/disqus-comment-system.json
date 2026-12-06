@@ -1,0 +1,145 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "disqus-comment-system",
+        "name": "Disqus for WordPress",
+        "version": "3.1.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 62,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 6,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.889
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "disqus_last_sync_message",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "rest-api/class-disqus-rest-api.php",
+                        "line": 1007
+                    }
+                ]
+            },
+            {
+                "key": "disqus_sync_token",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-disqus-admin.php",
+                        "line": 351
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "dsq_thread_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "rest-api/class-disqus-rest-api.php",
+                        "line": 800
+                    },
+                    {
+                        "file": "rest-api/class-disqus-rest-api.php",
+                        "line": 811
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "disqus_ads_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-disqus-admin.php",
+                        "line": 415
+                    }
+                ]
+            },
+            {
+                "key": "disqus_in_response_wp_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-disqus-admin.php",
+                        "line": 508
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "dsq_thread_link",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "rest-api/class-disqus-rest-api.php",
+                        "line": 740
+                    }
+                ]
+            },
+            {
+                "key": "dsq_thread_title",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "rest-api/class-disqus-rest-api.php",
+                        "line": 740
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "rest-api/class-disqus-rest-api.php",
+            "line": 491
+        }
+    ]
+}

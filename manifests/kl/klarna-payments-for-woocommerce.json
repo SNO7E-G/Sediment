@@ -1,0 +1,274 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "klarna-payments-for-woocommerce",
+        "name": "Klarna for WooCommerce",
+        "version": "4.14.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 109,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 17,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.783
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "klarna_acquiring_partner_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PluginFeatures.php",
+                        "line": 469
+                    }
+                ]
+            },
+            {
+                "key": "kp_capabilities_backfilled",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "klarna-payments-for-woocommerce.php",
+                        "line": 394
+                    }
+                ]
+            },
+            {
+                "key": "kp_client_id_error",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "kp_credential_capabilities",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PluginFeatures.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "kp_credentials_error",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 271
+                    }
+                ]
+            },
+            {
+                "key": "kp_has_valid_credentials",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 201
+                    },
+                    {
+                        "file": "classes/class-kp-settings-saved.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "kp_plugin_features",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PluginFeatures.php",
+                        "line": 240
+                    },
+                    {
+                        "file": "src/PluginFeatures.php",
+                        "line": 517
+                    }
+                ]
+            },
+            {
+                "key": "kp_uuid4",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kp-api.php",
+                        "line": 306
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_klarna_payments_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/SignInWithKlarna/Settings.php",
+                        "line": 114
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "kp_backfill_credential_capabilities",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "klarna-payments-for-woocommerce.php",
+                        "line": 395
+                    }
+                ]
+            },
+            {
+                "key": "kp_refresh_credential_capabilities",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "klarna-payments-for-woocommerce.php",
+                        "line": 387
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "klarna_payments_settings_page_config",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-klarna-payments.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "siwk_used_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/SignInWithKlarna/JWT.php",
+                        "line": 236
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_siwk_tokens",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/SignInWithKlarna/User.php",
+                        "line": 72
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "kp_wc_authorization",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kp-callbacks.php",
+                        "line": 82
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "classes/class-kp-ajax.php",
+            "line": 261
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "classes/class-kp-ajax.php",
+            "line": 267
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/ExpressCheckout/Api/Controllers/Notifications.php",
+            "line": 243
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/ExpressCheckout/Settings.php",
+            "line": 75
+        }
+    ]
+}

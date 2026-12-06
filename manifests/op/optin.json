@@ -1,0 +1,264 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "optin",
+        "name": "WowOptin - Popup Maker and Optin Forms",
+        "version": "1.5.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 10,
+    "coverage": {
+        "files_scanned": 70,
+        "files_skipped": 0,
+        "write_calls_found": 29,
+        "verified": 10,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 15,
+        "resolution_rate": 0.483
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "optn_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 2635
+                    }
+                ]
+            },
+            {
+                "key": "optn_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 53
+                    },
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 65
+                    },
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 79
+                    },
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "optn_temp_metadata_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-templates.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "optn_updating_db",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "optn_visitor_stats_current_week",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-visitor-count.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "includes/utils/class-visitor-count.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "includes/utils/class-visitor-count.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "optn_visitor_stats_previous_week",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-visitor-count.php",
+                        "line": 123
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "opnt_rotate_visitor_stats",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-visitor-count.php",
+                        "line": 47
+                    }
+                ]
+            },
+            {
+                "key": "optn_clean_db",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-admin.php",
+                        "line": 118
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-analytics.php",
+            "line": 416
+        },
+        {
+            "function": "maybe_create_table",
+            "expression": "$this->optins_table",
+            "file": "includes/class-db.php",
+            "line": 132
+        },
+        {
+            "function": "maybe_create_table",
+            "expression": "$this->interactions_table",
+            "file": "includes/class-db.php",
+            "line": 154
+        },
+        {
+            "function": "maybe_create_table",
+            "expression": "$this->leads_table",
+            "file": "includes/class-db.php",
+            "line": 179
+        },
+        {
+            "function": "maybe_create_table",
+            "expression": "$this->integrations_table",
+            "file": "includes/class-db.php",
+            "line": 198
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "includes/class-xpo.php",
+            "line": 48
+        },
+        {
+            "function": "add_option",
+            "expression": "$timeout",
+            "file": "includes/class-xpo.php",
+            "line": 115
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "includes/class-xpo.php",
+            "line": 117
+        },
+        {
+            "function": "add_option",
+            "expression": "$timeout",
+            "file": "includes/class-xpo.php",
+            "line": 123
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "includes/class-xpo.php",
+            "line": 124
+        },
+        {
+            "function": "update_option",
+            "expression": "$timeout",
+            "file": "includes/class-xpo.php",
+            "line": 126
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/class-xpo.php",
+            "line": 129
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/utils/class-cache.php",
+            "line": 51
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/utils/class-form-submission.php",
+            "line": 232
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "includes/utils/class-templates.php",
+            "line": 354
+        }
+    ]
+}

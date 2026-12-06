@@ -1,0 +1,230 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "one-page-express-companion",
+        "name": "One Page Express Companion",
+        "version": "1.6.55",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 36,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 11,
+        "resolved": 2,
+        "pattern": 6,
+        "dynamic": 3,
+        "resolution_rate": 0.591
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cp_dismissed_notifications",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 197
+                    }
+                ]
+            },
+            {
+                "key": "cp_initialize_notifications",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 19
+                    },
+                    {
+                        "file": "src/Notify/NotificationsManager.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "one-page-express-*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "theme-data/one-page-express/functions.php",
+                        "line": 714
+                    }
+                ]
+            },
+            {
+                "key": "widget_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Customizer/Template.php",
+                        "line": 257
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "is_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Companion.php",
+                        "line": 455
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 581
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 601
+                    },
+                    {
+                        "file": "src/Companion.php",
+                        "line": 787
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "page_for_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 597
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "page_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 580
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 600
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 617
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "show_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 579
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 599
+                },
+                {
+                    "file": "src/Companion.php",
+                    "line": 616
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "sidebars_widgets",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Customizer/Template.php",
+                    "line": 256
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "widget_block",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "support/wp-5.8.php",
+                    "line": 25
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Companion.php",
+                    "line": 790
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->themeSlug . '_companion_old_show_on_front'",
+            "file": "src/Companion.php",
+            "line": 559
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->themeSlug . '_companion_old_page_on_front'",
+            "file": "src/Companion.php",
+            "line": 560
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Notify/NotificationsManager.php",
+            "line": 86
+        }
+    ]
+}

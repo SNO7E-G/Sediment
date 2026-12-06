@@ -1,0 +1,178 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "flywp",
+        "name": "FlyWP",
+        "version": "1.10.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 70,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 1,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.692
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "flywp_email_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Email.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "flywp_optimizations",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Optimizations.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "flywp_static_schema_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/StaticSite/Bootstrap.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "litespeed.conf.cache",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Litespeed.php",
+                        "line": 66
+                    },
+                    {
+                        "file": "includes/Api/Cache.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "flywp_send_updates_data",
+                "recurrence": "twicedaily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Api/UpdatesData.php",
+                        "line": 31
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "flywp_site_info",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 131
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [
+            {
+                "key": "/var/run/nginx-cache",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Fastcgi_Cache.php",
+                        "line": 108
+                    }
+                ]
+            }
+        ],
+        "rewrite_rules": [
+            {
+                "key": "fly-api",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Router.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "flywp()->fastcgi::SETTINGS_KEY",
+            "file": "includes/Admin/Fastcgi_Cache.php",
+            "line": 101
+        },
+        {
+            "function": "update_option",
+            "expression": "flywp()->fastcgi::SETTINGS_KEY",
+            "file": "includes/Admin/Fastcgi_Cache.php",
+            "line": 134
+        },
+        {
+            "function": "update_option",
+            "expression": "flywp()->fastcgi::SETTINGS_KEY",
+            "file": "includes/Api/Cache.php",
+            "line": 36
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$table} (\\n  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,\\n  kind varchar(10) NOT NULL,\\n  object_type varchar(20) NULL,\\n  object_id bigint(20) unsigned NULL,\\n  url text NULL,\\n  reason varchar(100) NOT NULL,\\n  created_at datetime NOT NULL,\\n  PRIMARY KEY  (id),\\n  KEY kind_id (kind,id)\\n) {$charset};\"",
+            "file": "includes/StaticSite/Engine/Incremental/WpChangeStore.php",
+            "line": 39
+        }
+    ]
+}

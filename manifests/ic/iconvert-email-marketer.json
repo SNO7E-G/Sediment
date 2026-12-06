@@ -1,0 +1,265 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "iconvert-email-marketer",
+        "name": "iConvert Email Marketer",
+        "version": "1.2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 70,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 3,
+        "resolved": 20,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.958
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_iconvertem_dismissible_notices",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/Admin/NotificationsManager.php",
+                        "line": 361
+                    },
+                    {
+                        "file": "lib/src/Admin/NotificationsManager.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "iconvertem_instance_flags",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/Flags.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "iconvertem_mail_key",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/Core/Crypto.php",
+                        "line": 54
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "IconvertEmailMarketer\\Admin\\NotificationsManager::onSchedule",
+                "recurrence": "twicedaily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/Admin/NotificationsManager.php",
+                        "line": 23
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "iconvertem-all-templates",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplatesRepository.php",
+                        "line": 27
+                    }
+                ]
+            },
+            {
+                "key": "iconvertem-all-templates-category",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCategoryRepository.php",
+                        "line": 30
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_iconvertem_email_disabled",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 260
+                    }
+                ]
+            },
+            {
+                "key": "_iconvertem_email_sending_event_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "_iconvertem_email_sending_event_form_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "_iconvertem_email_sending_event_type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 67
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/TransactionalEmail.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "_iconvertem_email_subject",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 217
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/BaseEmail.php",
+                        "line": 134
+                    },
+                    {
+                        "file": "lib/src/EmailTypes/BaseEmail.php",
+                        "line": 159
+                    }
+                ]
+            },
+            {
+                "key": "_mail_container_style",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Admin/Actions/EditorActions.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "icem-mail-tpl",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "icem-settings-data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/src/Admin/Admin.php",
+                        "line": 80
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "icem-mail-tpl-taxonomy-type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "App/Core/Structure/EmailTemplateCPT.php",
+                        "line": 107
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "static::getTransientKey()",
+            "file": "lib/src/Admin/NotificationsManager.php",
+            "line": 146
+        }
+    ]
+}

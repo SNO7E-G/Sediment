@@ -1,0 +1,173 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-post-types",
+        "name": "Custom post types",
+        "version": "6.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 68,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 16,
+        "resolution_rate": 0.056
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "custom_post_types_config_cache",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Config.php",
+                        "line": 152
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "cpt_importer_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Importer.php",
+                        "line": 287
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "cpt_utils()->get_option_name('dismissed_notices')",
+            "file": "src/AdminNotices.php",
+            "line": 57
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 350
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 405
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 458
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 515
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 569
+        },
+        {
+            "function": "update_comment_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 622
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "src/Fields.php",
+            "line": 678
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "src/Importer.php",
+            "line": 231
+        },
+        {
+            "function": "update_option",
+            "expression": "cpt_utils()->get_option_name('version')",
+            "file": "src/Plugin.php",
+            "line": 111
+        },
+        {
+            "function": "update_option",
+            "expression": "cpt_utils()->get_option_name('updated_time')",
+            "file": "src/Plugin.php",
+            "line": 115
+        },
+        {
+            "function": "update_option",
+            "expression": "cpt_utils()->get_option_name('installation_time')",
+            "file": "src/Plugin.php",
+            "line": 117
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$id",
+            "file": "src/PostTypes.php",
+            "line": 277
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$id",
+            "file": "src/Taxonomies.php",
+            "line": 189
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('registered_cpt_ids')",
+            "file": "src/Utils.php",
+            "line": 46
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_name('registered_cpt_ids')",
+            "file": "src/Utils.php",
+            "line": 58
+        }
+    ]
+}

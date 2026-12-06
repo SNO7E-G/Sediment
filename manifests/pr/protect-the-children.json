@@ -1,0 +1,109 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "protect-the-children",
+        "name": "Protect the Children!",
+        "version": "1.5.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 5,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.714
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "ptc_delete_data_on_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "PTC_plugin_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "index.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "ptc_activated_on",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "index.php",
+                        "line": 125
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "protect_children",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "_inc/admin.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "_inc/admin.php",
+                        "line": 354
+                    },
+                    {
+                        "file": "index.php",
+                        "line": 119
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$this->dismissed_meta_key",
+            "file": "_inc/review-notice.php",
+            "line": 112
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->dismissed_meta_key",
+            "file": "_inc/review-notice.php",
+            "line": 128
+        }
+    ]
+}

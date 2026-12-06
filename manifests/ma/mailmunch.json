@@ -1,0 +1,280 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mailmunch",
+        "name": "MailMunch - Grow Your Email List",
+        "version": "3.4.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:57Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 26,
+        "files_skipped": 0,
+        "write_calls_found": 30,
+        "verified": 0,
+        "resolved": 10,
+        "pattern": 1,
+        "dynamic": 19,
+        "resolution_rate": 0.333
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mailmunch_activation_date",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-mailmunch-admin.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "mailmunch_activation_redirect",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-mailmunch-admin.php",
+                        "line": 229
+                    },
+                    {
+                        "file": "includes/class-mailmunch-activator.php",
+                        "line": 33
+                    },
+                    {
+                        "file": "includes/class-mailmunch-deactivator.php",
+                        "line": 33
+                    }
+                ]
+            },
+            {
+                "key": "mailmunch_dismiss_review_notice",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-mailmunch-admin.php",
+                        "line": 301
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mailmunch_landing_page_ids",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-api.php",
+                        "line": 385
+                    }
+                ]
+            },
+            {
+                "key": "mailmunch_landing_page_ids_checked",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-api.php",
+                        "line": 386
+                    }
+                ]
+            },
+            {
+                "key": "mailmunch_landing_page_ids_unavailable",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-api.php",
+                        "line": 374
+                    }
+                ]
+            },
+            {
+                "key": "mailmunch_landing_page_refused_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-post-type.php",
+                        "line": 176
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_mailmunch_landing_page_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-post-type.php",
+                        "line": 180
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "mailmunch_page",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mailmunch-post-type.php",
+                        "line": 70
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->getPrefix() . $settingName",
+            "file": "includes/class-mailmunch-api.php",
+            "line": 33
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getPrefix() . 'user_token'",
+            "file": "includes/class-mailmunch-api.php",
+            "line": 42
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getPrefix() . 'site_id'",
+            "file": "includes/class-mailmunch-api.php",
+            "line": 417
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getPrefix() . 'list_id'",
+            "file": "includes/class-mailmunch-api.php",
+            "line": 425
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$post->post_name . '$'",
+            "file": "includes/class-mailmunch-rewrite.php",
+            "line": 113
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_sync_token'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 282
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_consent_placement'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 390
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_consent_label'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 393
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_consent_show_on_registration'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 396
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_consent_default_checked'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 399
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->consent_meta_key()",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 524
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->consent_at_meta_key()",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 525
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->consent_meta_key()",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 580
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->consent_at_meta_key()",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 581
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 1670
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->consent_meta_key()",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 1761
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->prefix . 'deleted_customer_' . $user_id",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 1793
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->prefix . 'deleted_order_' . $id",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 1843
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . 'woo_webhook_ids'",
+            "file": "includes/woocommerce/class-mailmunch-woocommerce.php",
+            "line": 2135
+        }
+    ]
+}

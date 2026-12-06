@@ -1,0 +1,137 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "epayco-gateway",
+        "name": "WooCommerce Davipay Gateway",
+        "version": "9.0.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:47Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 9,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 6,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "epayco_order_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-epayco.php",
+                        "line": 944
+                    },
+                    {
+                        "file": "classes/class-wc-gateway-epayco.php",
+                        "line": 973
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bf_epayco_event",
+                "recurrence": "every_five_minutes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woocommerce-gateway-payco.php",
+                        "line": 496
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "davipay_apify_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-epayco.php",
+                        "line": 1459
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "My Field",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-gateway-payco.php",
+                        "line": 365
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "modo",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-gateway-payco.php",
+                        "line": 359
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "woocommerce_davipay_cleanup_draft_orders",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-epayco.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/blocks/EpaycoOrder.php",
+            "line": 96
+        }
+    ]
+}

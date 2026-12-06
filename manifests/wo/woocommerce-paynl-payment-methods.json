@@ -1,0 +1,225 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woocommerce-paynl-payment-methods",
+        "name": "Pay. Payment Methods for WooCommerce",
+        "version": "4.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 155,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 10,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.824
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pay_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "paynl_cores",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Gateways.php",
+                        "line": 306
+                    }
+                ]
+            },
+            {
+                "key": "paynl_order_description_prefix",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "paynl_payment_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Gateways.php",
+                        "line": 308
+                    }
+                ]
+            },
+            {
+                "key": "paynl_terminals",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Gateways.php",
+                        "line": 307
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}pay_option_subs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}pay_options",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}pay_processing",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}pay_transactions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Setup.php",
+                        "line": 50
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "CustomerKey",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Helper/Transaction.php",
+                        "line": 322
+                    }
+                ]
+            },
+            {
+                "key": "CustomerName",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/PPMFWC/Helper/Transaction.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "_coc_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-payment-paynl.php",
+                        "line": 350
+                    }
+                ]
+            },
+            {
+                "key": "_vat_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-payment-paynl.php",
+                        "line": 327
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/classes/PPMFWC/Gateway/Abstract.php",
+            "line": 137
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/classes/PPMFWC/Gateway/Abstract.php",
+            "line": 197
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "woocommerce-payment-paynl.php",
+            "line": 486
+        }
+    ]
+}

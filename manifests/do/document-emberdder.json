@@ -1,0 +1,243 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "document-emberdder",
+        "name": "Document Embedder – Embed PDFs, Word, Excel, and Other Files",
+        "version": "2.5.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 38,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 8,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.684
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bplde_insights_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-insights-schema.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "bplde_insights_salt",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/features/class-bplde-insights.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "de_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-document-embedder.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "de_file_type_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-document-embedder.php",
+                        "line": 117
+                    }
+                ]
+            },
+            {
+                "key": "de_migration_offset",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-document-embedder.php",
+                        "line": 133
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bplde_insights_prune",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/features/class-bplde-insights.php",
+                        "line": 464
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_de_download_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/features/class-bplde-ajaxcall.php",
+                        "line": 287
+                    }
+                ]
+            },
+            {
+                "key": "bplde_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/features/class-bplde-ajaxcall.php",
+                        "line": 152
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "bplde_promo_banner_dismissed_v5",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bplde-promo-banner.php",
+                        "line": 469
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "document_library",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bplde-document-library.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "ppt_viewer",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-ppt-viewer.php",
+                        "line": 50
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "ppv_document_tags",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-ppt-viewer.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "ppv_file_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-bplde-ppt-viewer.php",
+                        "line": 108
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-bplde-init.php",
+            "line": 75
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/core/class-bplde-helper-functions.php",
+            "line": 502
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$stats} (\\n                id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,\\n                doc_key VARCHAR(64) NOT NULL,\\n                post_id BIGINT UNSIGNED NOT NULL DEFAULT 0,\\n                day DATE NOT NULL,\\n                views INT UNSIGNED NOT NULL DEFAULT 0,\\n                unique_views INT UNSIGNED NOT NULL DEFAULT 0,\\n                downloads INT UNSIGNED NOT NULL DEFAULT 0,\\n                fullscreens INT UNSIGNED NOT NULL DEFAULT 0,\\n                shares INT UNSIGNED NOT NULL DEFAULT 0,\\n                dwell_ms BIGINT UNSIGNED NOT NULL DEFAULT 0,\\n                last_seen DATETIME NULL DEFAULT NULL,\\n                PRIMARY KEY  (id),\\n                UNIQUE KEY doc_day (doc_key,day),\\n                KEY post_day (post_id,day),\\n                KEY day (day)\\n            ) {$charset_collate};\"",
+            "file": "includes/core/class-bplde-insights-schema.php",
+            "line": 53
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$origins} (\\n                doc_key VARCHAR(64) NOT NULL,\\n                origin_post_id BIGINT UNSIGNED NOT NULL DEFAULT 0,\\n                day DATE NOT NULL,\\n                views INT UNSIGNED NOT NULL DEFAULT 0,\\n                UNIQUE KEY doc_origin_day (doc_key,origin_post_id,day)\\n            ) {$charset_collate};\"",
+            "file": "includes/core/class-bplde-insights-schema.php",
+            "line": 71
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/features/class-bplde-insights.php",
+            "line": 294
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/features/class-bplde-insights.php",
+            "line": 308
+        }
+    ]
+}

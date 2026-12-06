@@ -1,0 +1,347 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mapsvg-lite-interactive-vector-maps",
+        "name": "MapSVG - Vector maps, Google Maps, Image maps - with AI assistant",
+        "version": "9.0.17",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 38,
+    "coverage": {
+        "files_scanned": 424,
+        "files_skipped": 0,
+        "write_calls_found": 40,
+        "verified": 16,
+        "resolved": 5,
+        "pattern": 2,
+        "dynamic": 17,
+        "resolution_rate": 0.525
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mapsvg_rewrite_flushed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Router.php",
+                        "line": 119
+                    },
+                    {
+                        "file": "php/Router.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "mapsvg_site_auth_current",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Domain/Purchasecode/SiteCredential.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mapsvg_geocode_batch",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Domain/Geocoding/GeocodingQueue.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "php/Domain/Geocoding/GeocodingQueue.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "php/Domain/Geocoding/GeocodingQueue.php",
+                        "line": 184
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mapsvg_ai_csv_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "features/ai_assistant/php/Domain/Ai/AiCsvAttachments.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "mapsvg_ai_regions_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "features/ai_assistant/php/Domain/Ai/AiMapRegions.php",
+                        "line": 35
+                    }
+                ]
+            },
+            {
+                "key": "mapsvg_geocoding_queue",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Domain/Geocoding/GeocodingQueue.php",
+                        "line": 42
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "mapsvg_location",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Core/CollectionController.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "php/Core/CollectionController.php",
+                        "line": 250
+                    },
+                    {
+                        "file": "php/Core/CollectionController.php",
+                        "line": 290
+                    },
+                    {
+                        "file": "php/PostEditorMapLoader/PostEditorMapLoader.php",
+                        "line": 383
+                    },
+                    {
+                        "file": "php/PostEditorMapLoader/PostEditorMapLoader.php",
+                        "line": 562
+                    }
+                ]
+            },
+            {
+                "key": "mapsvg_regions",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/Core/CollectionController.php",
+                        "line": 147
+                    },
+                    {
+                        "file": "php/Core/CollectionController.php",
+                        "line": 259
+                    },
+                    {
+                        "file": "php/PostEditorMapLoader/PostEditorMapLoader.php",
+                        "line": 385
+                    },
+                    {
+                        "file": "php/PostEditorMapLoader/PostEditorMapLoader.php",
+                        "line": 572
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "mapsvg_shortcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/PluginHooks.php",
+                        "line": 211
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%_mapsvg%",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "php/Router.php",
+                        "line": 117
+                    }
+                ]
+            },
+            {
+                "key": "^_mapsvg/([^/]+)/?$",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "php/Router.php",
+                        "line": 116
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "php/Core/DistributionUpdateGuard.php",
+                    "line": 53
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "active_sitewide_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "php/Core/DistributionUpdateGuard.php",
+                    "line": 57
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$indexKey",
+            "file": "features/ai_assistant/php/Domain/Ai/AiCsvAttachments.php",
+            "line": 48
+        },
+        {
+            "function": "add_option",
+            "expression": "$key",
+            "file": "features/ai_assistant/php/Domain/Ai/AiExecutionStore.php",
+            "line": 42
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "features/ai_assistant/php/Domain/Ai/AiImageMaps.php",
+            "line": 63
+        },
+        {
+            "function": "set_transient",
+            "expression": "$indexKey",
+            "file": "features/ai_assistant/php/Domain/Ai/AiMapRegions.php",
+            "line": 34
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "features/ai_assistant/php/Domain/Ai/AiMapRegions.php",
+            "line": 175
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->writeToFolder",
+            "file": "php/Domain/File/FilesRepository.php",
+            "line": 68
+        },
+        {
+            "function": "add_option",
+            "expression": "$key",
+            "file": "php/Domain/Purchasecode/SiteCredential.php",
+            "line": 32
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "php/Domain/Purchasecode/SiteCredential.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "php/Domain/Purchasecode/SiteCredential.php",
+            "line": 111
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "MAPSVG_UPLOADS_DIR",
+            "file": "php/Domain/SVGFile/SvgAssetRegistry.php",
+            "line": 139
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "php/Domain/SVGFile/SvgAssetRegistry.php",
+            "line": 141
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->migrationBackoffKey()",
+            "file": "php/Migrate/Upgrade.php",
+            "line": 66
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "php/Router.php",
+            "line": 430
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$draftsKey",
+            "file": "php/Router.php",
+            "line": 468
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$draftsKey",
+            "file": "php/Router.php",
+            "line": 483
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "php/Router.php",
+            "line": 507
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "MAPSVG_UPLOADS_DIR",
+            "file": "php/WpCli/WpCli.php",
+            "line": 143
+        }
+    ]
+}

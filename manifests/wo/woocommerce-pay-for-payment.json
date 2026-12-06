@@ -1,0 +1,165 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woocommerce-pay-for-payment",
+        "name": "Pay for Payment for WooCommerce – Payment Gateway Fees & Discounts",
+        "version": "3.0.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 65,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 1,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.727
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pay4pay_general",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Settings.php",
+                        "line": 579
+                    },
+                    {
+                        "file": "src/Migration.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "pay4pay_payment_method_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Settings.php",
+                        "line": 593
+                    }
+                ]
+            },
+            {
+                "key": "pay4payment_last_premium",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PlanReview.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "pay4payment_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Migration.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "pay4payment_needs_review",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PlanReview.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "pay4payment_optin_ask",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/UpgradeNotice.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "pay4payment_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Migration.php",
+                        "line": 78
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "uninstall_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Distribution/MarketplaceCoexistence.php",
+                    "line": 102
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "src/Helpers/WooCommerce.php",
+            "line": 663
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "src/Helpers/WooCommerce.php",
+            "line": 669
+        }
+    ]
+}

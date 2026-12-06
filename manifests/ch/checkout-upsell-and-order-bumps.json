@@ -1,0 +1,243 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "checkout-upsell-and-order-bumps",
+        "name": "UpsellWP – Upsell and Related Products Offers for WooCommerce",
+        "version": "2.2.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 182,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 11,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.789
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "cuw_addons_list",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Controllers/Common/AddOns.php",
+                        "line": 41
+                    }
+                ]
+            },
+            {
+                "key": "cuw_recommendations_list",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Controllers/Admin/Page.php",
+                        "line": 362
+                    }
+                ]
+            },
+            {
+                "key": "cuw_review_notice_revenue",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Controllers/Admin/Notice.php",
+                        "line": 107
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "cuw_created_campaign_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 507
+                    }
+                ]
+            },
+            {
+                "key": "cuw_created_for",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 508
+                    }
+                ]
+            },
+            {
+                "key": "cuw_created_order_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 506
+                    }
+                ]
+            },
+            {
+                "key": "cuw_fbt_product_ids",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/FBT.php",
+                        "line": 635
+                    }
+                ]
+            },
+            {
+                "key": "cuw_fbt_products_discount",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/FBT.php",
+                        "line": 652
+                    }
+                ]
+            },
+            {
+                "key": "cuw_fbt_products_from_orders",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/FBT.php",
+                        "line": 564
+                    }
+                ]
+            },
+            {
+                "key": "cuw_fbt_use_custom_products",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/FBT.php",
+                        "line": 643
+                    }
+                ]
+            },
+            {
+                "key": "cuw_used_by",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Helpers/Order.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "cuw_used_order_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Helpers/Order.php",
+                        "line": 264
+                    }
+                ]
+            },
+            {
+                "key": "date_expires",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 403
+                    }
+                ]
+            },
+            {
+                "key": "is_cuw_noc",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 505
+                    }
+                ]
+            },
+            {
+                "key": "usage_limit",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/Campaigns/NOC.php",
+                        "line": 402
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "app/Controllers/Common/Cron.php",
+            "line": 52
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "app/Helpers/Config.php",
+            "line": 85
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "app/Helpers/Config.php",
+            "line": 144
+        },
+        {
+            "function": "dbDelta",
+            "expression": "str_replace($search, $replace, $query)",
+            "file": "app/Models/Model.php",
+            "line": 85
+        }
+    ]
+}

@@ -1,0 +1,537 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "feeds-for-tiktok",
+        "name": "Smash Balloon TikTok Feed",
+        "version": "1.10.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 36,
+    "coverage": {
+        "files_scanned": 101,
+        "files_skipped": 0,
+        "write_calls_found": 60,
+        "verified": 34,
+        "resolved": 13,
+        "pattern": 1,
+        "dynamic": 12,
+        "resolution_rate": 0.783
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "sbtt_global_settings",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sb_abilities_sbtt_gate_epoch",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Abilities/SBTT_Write_Gate.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/Upgrade/Routines/UpgradeRoutine.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_global_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/AjaxHandlerService.php",
+                        "line": 413
+                    },
+                    {
+                        "file": "inc/Common/Services/SettingsManagerService.php",
+                        "line": 146
+                    },
+                    {
+                        "file": "inc/Common/Services/Upgrade/Routines/RegisterWebsiteRoutine.php",
+                        "line": 131
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_islicence_upgraded",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/PluginUpgraderService.php",
+                        "line": 508
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_one_click_upgrade",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/PluginUpgraderService.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_rating_notice",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/ActivationService.php",
+                        "line": 131
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 332
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 338
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 414
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_resize_images_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Feed.php",
+                        "line": 738
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_review_consent",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_active_dates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/EventRecorder.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_events",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/EventRecorder.php",
+                        "line": 40
+                    },
+                    {
+                        "file": "inc/Common/UsageTracking/SmashUsageTracking.php",
+                        "line": 278
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_session_durations",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/EventRecorder.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "inc/Common/UsageTracking/SmashUsageTracking.php",
+                        "line": 298
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_tracking",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/SmashUsageTracking.php",
+                        "line": 229
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_tracking_schedule",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/Core/Scheduler.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_tracking_site_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/Core/RegisterSite.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_source_errors",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/SourceErrors.php",
+                        "line": 91
+                    },
+                    {
+                        "file": "inc/Common/SourceErrors.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_statuses",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/AuthorizationStatusCheck.php",
+                        "line": 106
+                    },
+                    {
+                        "file": "inc/Common/Services/ActivationService.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 210
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 334
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_upgraded_info",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/PluginUpgraderService.php",
+                        "line": 509
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "sbtt_feed_update_routine",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/Upgrade/Routines/FeedUpdateRoutine.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_refresh_token_routine",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/Upgrade/Routines/RefreshTokenRoutine.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_tracking_cron",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/Core/Scheduler.php",
+                        "line": 51
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "sbtt_heic_capability",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Utils/Utils.php",
+                        "line": 994
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_new_source_data_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/AjaxHandlerService.php",
+                        "line": 515
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_register_website_retry",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/Upgrade/Routines/RegisterWebsiteRoutine.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_smash_usage_sending_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/UsageTracking/SmashUsageTracking.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "tiktok_feed_rating_notice_waiting",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/ActivationService.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 336
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "sbtt_ignore_bfcm_sale_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 364
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 387
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 389
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "sbtt_ignore_new_user_sale_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 360
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 391
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 418
+                    },
+                    {
+                        "file": "inc/Common/Services/NewUserService.php",
+                        "line": 425
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "manage_tiktok_feed_options",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Common/Services/ActivationService.php",
+                        "line": 51
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::key($token)",
+            "file": "inc/Common/Abilities/SBTT_State_Token.php",
+            "line": 61
+        },
+        {
+            "function": "set_transient",
+            "expression": "$slot",
+            "file": "inc/Common/Abilities/SBTT_State_Token.php",
+            "line": 112
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Common/Database/FeedCacheTable.php",
+            "line": 90
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Common/Database/FeedLocatorTable.php",
+            "line": 54
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Common/Database/FeedsTable.php",
+            "line": 96
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Common/Database/PostsTable.php",
+            "line": 102
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Common/Database/SourcesTable.php",
+            "line": 101
+        },
+        {
+            "function": "update_option",
+            "expression": "$version_key",
+            "file": "inc/Common/Database/Table.php",
+            "line": 114
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$remote_destination",
+            "file": "inc/Common/Helpers/PluginSilentUpgrader.php",
+            "line": 546
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$upload_dir",
+            "file": "inc/Common/Services/ActivationService.php",
+            "line": 67
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getOptionName()",
+            "file": "inc/Common/Services/NotificationService.php",
+            "line": 260
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getOptionName()",
+            "file": "inc/Common/Services/NotificationService.php",
+            "line": 372
+        }
+    ]
+}

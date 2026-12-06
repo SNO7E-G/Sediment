@@ -1,0 +1,580 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ai-content-generation",
+        "name": "WP Wand",
+        "version": "2.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 88,
+        "files_skipped": 0,
+        "write_calls_found": 65,
+        "verified": 12,
+        "resolved": 27,
+        "pattern": 2,
+        "dynamic": 24,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpwand_activation_redirect",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-wand.php",
+                        "line": 191
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Data/Templates.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_db_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Data/Migrations/MigrationRunner.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_failover_notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/Failover.php",
+                        "line": 598
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_failover_parked",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/Failover.php",
+                        "line": 530
+                    },
+                    {
+                        "file": "src/Generation/Failover.php",
+                        "line": 537
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_free_automation_runs_used",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Data/Migrations/Migration_1_2_0_FreeUsageCounters.php",
+                        "line": 42
+                    },
+                    {
+                        "file": "src/Data/Migrations/Migration_1_3_0_AutomationRunCounter.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 374
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_free_bulk_runs_used",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Data/Migrations/Migration_1_2_0_FreeUsageCounters.php",
+                        "line": 41
+                    },
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 373
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_legacy_update_cache_reset",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/legacy-host.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_openrouter_api_key",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Rest/Controllers/OAuthController.php",
+                        "line": 345
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_openrouter_oauth_connected",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Rest/Controllers/OAuthController.php",
+                        "line": 346
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_pgc_task_completed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/JobRunner.php",
+                        "line": 484
+                    },
+                    {
+                        "file": "src/Rest/Controllers/BulkController.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_pgc_total_automation_generated",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_pgc_total_bulk_generated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/legacy-compat.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_pgc_total_queue",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Rest/Controllers/BulkController.php",
+                        "line": 316
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_review",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/ReviewPrompt.php",
+                        "line": 423
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_schedules",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Automation/Schedules.php",
+                        "line": 108
+                    },
+                    {
+                        "file": "src/Automation/Schedules.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "src/Automation/Schedules.php",
+                        "line": 149
+                    },
+                    {
+                        "file": "src/Data/Migrations/Migration_1_7_0_AutomationPostCounters.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_usage_period_start",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Data/Migrations/Migration_1_2_0_FreeUsageCounters.php",
+                        "line": 47
+                    },
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 366
+                    },
+                    {
+                        "file": "src/Generation/UsageLimits.php",
+                        "line": 381
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpwand_automation_tick",
+                "recurrence": "wpwand_5min",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Automation/AutomationRunner.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_gen_cron_tick",
+                "recurrence": "wpwand_minutely",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Automation/AutomationRunner.php",
+                        "line": 341
+                    },
+                    {
+                        "file": "src/Rest/Controllers/BulkController.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "src/Rest/Controllers/BulkController.php",
+                        "line": 323
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpwand_automation_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Automation/AutomationRunner.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_catalog_fails_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/ModelCatalog.php",
+                        "line": 191
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_oauth_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/OAuthCallback.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_pgc_limit_expiration",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/legacy-compat.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_rate_pause",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/JobRunner.php",
+                        "line": 390
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_review_usage",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/ReviewPrompt.php",
+                        "line": 334
+                    }
+                ]
+            },
+            {
+                "key": "wpwand_tick_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/JobRunner.php",
+                        "line": 328
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wpwand_schedule_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Generation/JobRunner.php",
+                        "line": 547
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_wpwand_openrouter_pkce",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Rest/Controllers/OAuthController.php",
+                        "line": 243
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_last_send'",
+            "file": "inc/Finestics/Insights.php",
+            "line": 199
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "inc/Finestics/Insights.php",
+            "line": 355
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "inc/Finestics/Insights.php",
+            "line": 457
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "inc/Finestics/Insights.php",
+            "line": 458
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "inc/Finestics/Insights.php",
+            "line": 472
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "inc/Finestics/Insights.php",
+            "line": 473
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "inc/Finestics/Insights.php",
+            "line": 645
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$generated_post",
+            "file": "src/Data/Migrations/Migration_1_0_0_BaselineSchema.php",
+            "line": 70
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$history",
+            "file": "src/Data/Migrations/Migration_1_0_0_BaselineSchema.php",
+            "line": 71
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$custom_prompts",
+            "file": "src/Data/Migrations/Migration_1_0_0_BaselineSchema.php",
+            "line": 72
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$jobs",
+            "file": "src/Data/Migrations/Migration_1_1_0_GenJobs.php",
+            "line": 62
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/Data/Migrations/Migration_1_4_0_LegacyProCarryover.php",
+            "line": 60
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/Data/Migrations/Migration_1_5_0_RefundFailedRuns.php",
+            "line": 102
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$generated_post",
+            "file": "src/Data/Migrations/Migration_1_6_0_BulkTemplateAndLength.php",
+            "line": 69
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$history",
+            "file": "src/Data/Migrations/Migration_1_8_0_HistoryTitleAndSource.php",
+            "line": 69
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Generation/ModelCatalog.php",
+            "line": 178
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Generation/ModelCatalog.php",
+            "line": 194
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Generation/ModelCatalog.php",
+            "line": 199
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::last_good_key($provider)",
+            "file": "src/Generation/ModelCatalog.php",
+            "line": 218
+        },
+        {
+            "function": "update_option",
+            "expression": "self::bulk_option()",
+            "file": "src/Generation/UsageLimits.php",
+            "line": 223
+        },
+        {
+            "function": "update_option",
+            "expression": "self::bulk_option()",
+            "file": "src/Generation/UsageLimits.php",
+            "line": 254
+        },
+        {
+            "function": "update_option",
+            "expression": "self::auto_option()",
+            "file": "src/Generation/UsageLimits.php",
+            "line": 300
+        },
+        {
+            "function": "update_option",
+            "expression": "self::auto_option()",
+            "file": "src/Generation/UsageLimits.php",
+            "line": 334
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Rest/Controllers/SettingsController.php",
+            "line": 273
+        }
+    ]
+}

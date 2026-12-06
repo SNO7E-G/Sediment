@@ -1,0 +1,107 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "live-sales-notifications-for-woocommerce",
+        "name": "PiWeb Live sales notification for WooCommerce",
+        "version": "2.3.76",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:44Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 38,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.286
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pi_sales_notification_do_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-pisol-sales-notification-activator.php",
+                        "line": 5
+                    }
+                ]
+            },
+            {
+                "key": "pi_sn_selected_category",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-pisol-sales-notification-activator.php",
+                        "line": 10
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->enable_tracking",
+            "file": "admin/class-analytics.php",
+            "line": 98
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->analytics_start_date",
+            "file": "admin/class-analytics.php",
+            "line": 280
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->saved_value",
+            "file": "includes/review.php",
+            "line": 174
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->activation_date",
+            "file": "includes/review.php",
+            "line": 182
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "public/class-pisol-sales-notification-category.php",
+            "line": 62
+        }
+    ]
+}

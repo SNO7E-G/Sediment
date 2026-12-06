@@ -1,0 +1,161 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "order-status-rules-for-woocommerce",
+        "name": "Scheduled & Automatic Order Status Controller for WooCommerce",
+        "version": "3.9.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:18Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 36,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 7,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.727
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "alg_wc_order_status_rules_process_rules_time_run",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-core.php",
+                        "line": 634
+                    }
+                ]
+            },
+            {
+                "key": "alg_wc_order_status_rules_process_rules_time_schedule",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-crons.php",
+                        "line": 125
+                    },
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-crons.php",
+                        "line": 146
+                    }
+                ]
+            },
+            {
+                "key": "alg_wc_order_status_rules_run_now",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-core.php",
+                        "line": 348
+                    }
+                ]
+            },
+            {
+                "key": "alg_wc_order_status_rules_url_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules.php",
+                        "line": 268
+                    }
+                ]
+            },
+            {
+                "key": "alg_wc_order_status_rules_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules.php",
+                        "line": 274
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "alg_wc_order_status_rules_process_rules",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-crons.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "alg_wc_order_status_rules_process_rules_as",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-order-status-rules-action-scheduler.php",
+                        "line": 88
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$copy_settings_id",
+            "file": "includes/settings/class-alg-wc-settings-order-status-rules.php",
+            "line": 219
+        },
+        {
+            "function": "update_option",
+            "expression": "$id[0]",
+            "file": "includes/settings/class-alg-wc-settings-order-status-rules.php",
+            "line": 230
+        },
+        {
+            "function": "update_option",
+            "expression": "$id[0]",
+            "file": "includes/settings/class-alg-wc-settings-order-status-rules.php",
+            "line": 265
+        }
+    ]
+}

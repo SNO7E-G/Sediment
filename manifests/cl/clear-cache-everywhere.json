@@ -1,0 +1,114 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "clear-cache-everywhere",
+        "name": "Clear Cache Everywhere",
+        "version": "1.2.5.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 1,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "clear_cache_everywhere_delete_on_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cceverywhere_logs_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/logs.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "clear_cache_everywhere_last_results",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/clear-cache.php",
+                        "line": 287
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cceverywhere_purge_logs",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/logs.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "cceverywhere_logs_per_page",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/logs-list-table.php",
+                        "line": 79
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$table} (\\n            id bigint(20) unsigned NOT NULL AUTO_INCREMENT,\\n            action_key varchar(100) NOT NULL,\\n            action_title varchar(191) DEFAULT NULL,\\n            context varchar(50) DEFAULT NULL,\\n            status varchar(20) NOT NULL DEFAULT '',\\n            duration decimal(10,3) DEFAULT NULL,\\n            details longtext DEFAULT NULL,\\n            user_id bigint(20) unsigned DEFAULT NULL,\\n            created_at datetime NOT NULL,\\n            PRIMARY KEY  (id),\\n            KEY action_key (action_key),\\n            KEY context (context),\\n            KEY status (status),\\n            KEY created_at (created_at)\\n        ) {$charset_collate};\"",
+            "file": "inc/logs.php",
+            "line": 149
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "inc/settings.php",
+            "line": 1172
+        }
+    ]
+}

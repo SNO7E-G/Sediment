@@ -1,0 +1,113 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "disk-usage-sunburst",
+        "name": "Disk Usage Sunburst",
+        "version": "2.0.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 10,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.429
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "rbdusb_activated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "rbdusb_cache_generation",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Scanner/FileScanner.php",
+                        "line": 423
+                    }
+                ]
+            },
+            {
+                "key": "rbdusb_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Rest/RestController.php",
+                        "line": 314
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Scanner/FileScanner.php",
+            "line": 115
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$job_dir",
+            "file": "src/Scanner/ScanJobManager.php",
+            "line": 97
+        },
+        {
+            "function": "set_transient",
+            "expression": "(string) $state['cache_key']",
+            "file": "src/Scanner/ScanJobManager.php",
+            "line": 553
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "src/Storage/PrivateStorage.php",
+            "line": 43
+        }
+    ]
+}

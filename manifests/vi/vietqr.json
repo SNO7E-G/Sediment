@@ -1,0 +1,101 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "vietqr",
+        "name": "VietQR",
+        "version": "4.0.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:40Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 8,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.333
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_vietqr_accounts",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-vietqr.php",
+                        "line": 255
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_vietqr_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-vietqr.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "classes/class-wc-gateway-vietqr.php",
+            "line": 45
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "shared/class-payment-box.php",
+            "line": 116
+        },
+        {
+            "function": "update_option",
+            "expression": "$key . '_last_good'",
+            "file": "shared/class-payment-box.php",
+            "line": 117
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "shared/class-payment-box.php",
+            "line": 126
+        }
+    ]
+}

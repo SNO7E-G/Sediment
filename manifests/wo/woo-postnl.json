@@ -1,0 +1,218 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-postnl",
+        "name": "PostNL for WooCommerce",
+        "version": "5.9.14",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 46,
+    "coverage": {
+        "files_scanned": 108,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 3,
+        "resolved": 8,
+        "pattern": 1,
+        "dynamic": 8,
+        "resolution_rate": 0.55
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_postnl_bulk_action_confirmation",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/Bulk.php",
+                        "line": 133
+                    },
+                    {
+                        "file": "src/Order/Bulk.php",
+                        "line": 214
+                    },
+                    {
+                        "file": "src/Order/Bulk.php",
+                        "line": 690
+                    }
+                ]
+            },
+            {
+                "key": "postnl_merchant_codes",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Shipping_Method/PostNL.php",
+                        "line": 391
+                    },
+                    {
+                        "file": "src/Shipping_Method/PostNL.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "postnl_shipping_return_reverted",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Main.php",
+                        "line": 212
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_postnl_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Main.php",
+                        "line": 206
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_postnl_bulk_download_labels_file_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/Bulk.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "postnl_code_verifier",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Frontend/Fill_In_With_Postnl.php",
+                        "line": 233
+                    }
+                ]
+            },
+            {
+                "key": "updated_postnl_orders",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Updater/Order.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "postnl_new_api_key_banner_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Api_Key_Banner.php",
+                        "line": 229
+                    }
+                ]
+            },
+            {
+                "key": "postnl_new_api_key_banner_remind_later",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Api_Key_Banner.php",
+                        "line": 224
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/Admin/Api_Key_Check.php",
+            "line": 117
+        },
+        {
+            "function": "set_transient",
+            "expression": "$throttled",
+            "file": "src/Frontend/Container.php",
+            "line": 592
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "POSTNL_UPLOADS_DIR",
+            "file": "src/Order/Base.php",
+            "line": 859
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_name($key)",
+            "file": "src/Rest_API/SDK/Cache_Adapter.php",
+            "line": 184
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "POSTNL_UPLOADS_DIR",
+            "file": "src/Rest_API/V4/Label/Service.php",
+            "line": 727
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "POSTNL_UPLOADS_DIR",
+            "file": "src/Rest_API/V4/Returns/Service.php",
+            "line": 376
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/Shipping_Method/Settings.php",
+            "line": 1005
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/Shipping_Method/Settings.php",
+            "line": 1106
+        }
+    ]
+}

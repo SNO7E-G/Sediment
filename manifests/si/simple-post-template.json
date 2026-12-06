@@ -1,0 +1,89 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "simple-post-template",
+        "name": "Simple Content Templates for Blog Posts & Pages",
+        "version": "2.2.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "spt_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-advanced-content-templates.php",
+                        "line": 288
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "admin/class-advanced-content-templates-admin.php",
+                    "line": 256
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_settings\"",
+            "file": "lib/wordpress-simple-settings.php",
+            "line": 199
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$this->plugin->post_type",
+            "file": "public/class-advanced-content-templates-public.php",
+            "line": 78
+        }
+    ]
+}

@@ -1,0 +1,157 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "image-source-control-isc",
+        "name": "Image Source Control Lite",
+        "version": "3.15.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:37Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 115,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 7,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.917
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "isc_options",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "isc_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/settings.php",
+                        "line": 126
+                    },
+                    {
+                        "file": "includes/settings.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "isc_storage",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/storage-model.php",
+                        "line": 187
+                    },
+                    {
+                        "file": "includes/storage-model.php",
+                        "line": 205
+                    },
+                    {
+                        "file": "includes/storage-model.php",
+                        "line": 235
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "isc-show-missing-sources-warning",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/model.php",
+                        "line": 299
+                    },
+                    {
+                        "file": "includes/model.php",
+                        "line": 313
+                    }
+                ]
+            },
+            {
+                "key": "isc-unused-attachments-stats",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/unused-images.php",
+                        "line": 121
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "isc_post_images_before_update",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/indexer.php",
+                        "line": 269
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "isc_newsletter_closed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/newsletter.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "isc_newsletter_subscribed",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/newsletter.php",
+                        "line": 108
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/model.php",
+            "line": 619
+        }
+    ]
+}

@@ -1,0 +1,124 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "impressum",
+        "name": "Impressum",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:33Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dismissed-*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-admin.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "dismissed-impressum_validation_notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-admin.php",
+                        "line": 734
+                    }
+                ]
+            },
+            {
+                "key": "impressum_field_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/api/class-settings-controller.php",
+                        "line": 283
+                    },
+                    {
+                        "file": "inc/api/class-settings-controller.php",
+                        "line": 286
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "impressum_twice_daily_cron",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-plugin.php",
+                        "line": 62
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$group",
+            "file": "inc/api/class-settings-controller.php",
+            "line": 321
+        },
+        {
+            "function": "update_option",
+            "expression": "$group",
+            "file": "inc/api/class-settings-controller.php",
+            "line": 324
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->type",
+            "file": "inc/settings/class-setting.php",
+            "line": 156
+        }
+    ]
+}

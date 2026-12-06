@@ -1,0 +1,557 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tainacan",
+        "name": "Tainacan",
+        "version": "1.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 180,
+        "files_skipped": 0,
+        "write_calls_found": 67,
+        "verified": 15,
+        "resolved": 6,
+        "pattern": 10,
+        "dynamic": 36,
+        "resolution_rate": 0.313
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tainacan_admin_ui_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+                        "line": 635
+                    }
+                ]
+            },
+            {
+                "key": "tainacan_bulk_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/background-process/generic-process/class-tainacan-bulk-edit-process.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "tnc_seq_edit_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/api/endpoints/class-tainacan-rest-sequence-edit-controller.php",
+                        "line": 131
+                    }
+                ]
+            },
+            {
+                "key": "tnc_transient_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/background-process/exporter/class-tainacan-exporter-handler.php",
+                        "line": 136
+                    },
+                    {
+                        "file": "classes/background-process/generic-process/class-tainacan-generic-handler.php",
+                        "line": 121
+                    },
+                    {
+                        "file": "classes/background-process/importer/class-tainacan-importer-handler.php",
+                        "line": 188
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "reports_tnc_v2_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/api/endpoints/class-tainacan-rest-reports-controller.php",
+                        "line": 948
+                    }
+                ]
+            },
+            {
+                "key": "tnc_oai_earliest_datestamp",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/oaipmh/class-tainacan-oaipmh-data-provider.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "tnc_oai_token_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/oaipmh/class-tainacan-oaipmh-token-manager.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "tnc_transient_submission_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/api/endpoints/class-tainacan-rest-items-controller.php",
+                        "line": 1446
+                    },
+                    {
+                        "file": "classes/api/endpoints/class-tainacan-rest-items-controller.php",
+                        "line": 1447
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_option_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/repositories/class-tainacan-metadata.php",
+                        "line": 1758
+                    }
+                ]
+            },
+            {
+                "key": "_tnc_bulk",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/background-process/generic-process/class-tainacan-bulk-edit-process.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "classes/background-process/generic-process/class-tainacan-bulk-edit-process.php",
+                        "line": 233
+                    }
+                ]
+            },
+            {
+                "key": "_user_edit_lastr",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/repositories/class-tainacan-repository.php",
+                        "line": 236
+                    }
+                ]
+            },
+            {
+                "key": "document_content_index",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/media-helper/class-tainacan-media.php",
+                        "line": 735
+                    }
+                ]
+            },
+            {
+                "key": "document_content_last_index",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/media-helper/class-tainacan-media.php",
+                        "line": 824
+                    }
+                ]
+            },
+            {
+                "key": "metadata_mapping",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/background-process/importer/class-tainacan-csv.php",
+                        "line": 1309
+                    },
+                    {
+                        "file": "classes/background-process/importer/class-tainacan-flickr-importer.php",
+                        "line": 474
+                    },
+                    {
+                        "file": "classes/background-process/importer/class-tainacan-youtube-importer.php",
+                        "line": 343
+                    }
+                ]
+            },
+            {
+                "key": "metadata_section_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/repositories/class-tainacan-metadata-sections.php",
+                        "line": 366
+                    }
+                ]
+            },
+            {
+                "key": "metadata_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/repositories/class-tainacan-metadata.php",
+                        "line": 834
+                    },
+                    {
+                        "file": "classes/repositories/class-tainacan-metadata.php",
+                        "line": 836
+                    }
+                ]
+            },
+            {
+                "key": "metadata_type_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "migrations.php",
+                        "line": 367
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "tainacan_prefs",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "views/class-tainacan-pages.php",
+                        "line": 459
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "manage_tainacan",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-tainacan-roles.php",
+                        "line": 632
+                    },
+                    {
+                        "file": "classes/class-tainacan-roles.php",
+                        "line": 635
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^tainacan_attachment_html/([0-9]+)/?",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/media-helper/class-tainacan-media.php",
+                        "line": 259
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "capability",
+            "key": "read",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+                    "line": 177
+                },
+                {
+                    "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+                    "line": 341
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attached_file",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/cli/class-tainacan-cli-move-attachments.php",
+                    "line": 138
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_role",
+            "expression": "$role_slug",
+            "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+            "line": 167
+        },
+        {
+            "function": "update_option",
+            "expression": "\\wp_roles()->role_key",
+            "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+            "line": 273
+        },
+        {
+            "function": "add_cap",
+            "expression": "$request['add_cap']",
+            "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+            "line": 292
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "classes/api/endpoints/class-tainacan-rest-roles-controller.php",
+            "line": 329
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_check_identifier",
+            "file": "classes/background-process/class-tainacan-background-process-base.php",
+            "line": 123
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "classes/background-process/class-tainacan-background-process-base.php",
+            "line": 163
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "classes/background-process/class-tainacan-background-process-base.php",
+            "line": 179
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "classes/background-process/class-tainacan-background-process-base.php",
+            "line": 311
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "classes/background-process/class-tainacan-background-process-base.php",
+            "line": 705
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$logs_folder",
+            "file": "classes/background-process/class-tainacan-background-process.php",
+            "line": 632
+        },
+        {
+            "function": "mkdir",
+            "expression": "$upload_dir . $exporter_folder",
+            "file": "classes/background-process/exporter/class-tainacan-exporter.php",
+            "line": 755
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$htaccess_dir",
+            "file": "classes/class-tainacan-private-files.php",
+            "line": 540
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$private_dir",
+            "file": "classes/class-tainacan-private-files.php",
+            "line": 544
+        },
+        {
+            "function": "add_role",
+            "expression": "$role['slug']",
+            "file": "classes/class-tainacan-roles.php",
+            "line": 624
+        },
+        {
+            "function": "add_cap",
+            "expression": "$dep",
+            "file": "classes/class-tainacan-roles.php",
+            "line": 777
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$base_upload_path",
+            "file": "classes/cli/class-tainacan-cli-move-attachments.php",
+            "line": 63
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$new_path_base",
+            "file": "classes/cli/class-tainacan-cli-move-attachments.php",
+            "line": 111
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$cpt_slug",
+            "file": "classes/entities/class-tainacan-collection.php",
+            "line": 170
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->get_db_identifier()",
+            "file": "classes/entities/class-tainacan-taxonomy.php",
+            "line": 100
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Collection::get_post_type()",
+            "file": "classes/repositories/class-tainacan-collections.php",
+            "line": 639
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Filter::get_post_type()",
+            "file": "classes/repositories/class-tainacan-filters.php",
+            "line": 177
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$item_metadata->get_metadatum()->get_id()",
+            "file": "classes/repositories/class-tainacan-item-metadata.php",
+            "line": 62
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$item_metadata->get_metadatum()->get_id()",
+            "file": "classes/repositories/class-tainacan-item-metadata.php",
+            "line": 87
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$item_metadata->get_metadatum()->get_id()",
+            "file": "classes/repositories/class-tainacan-item-metadata.php",
+            "line": 90
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$item_metadata->get_metadatum()->get_id()",
+            "file": "classes/repositories/class-tainacan-item-metadata.php",
+            "line": 109
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$item_metadata->get_metadatum()->get_parent()",
+            "file": "classes/repositories/class-tainacan-item-metadata.php",
+            "line": 276
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "classes/repositories/class-tainacan-items.php",
+            "line": 927
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Log::get_post_type()",
+            "file": "classes/repositories/class-tainacan-logs-deprecated.php",
+            "line": 201
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Log::get_post_type()",
+            "file": "classes/repositories/class-tainacan-logs.php",
+            "line": 180
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Metadata_Section::get_post_type()",
+            "file": "classes/repositories/class-tainacan-metadata-sections.php",
+            "line": 141
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Metadatum::get_post_type()",
+            "file": "classes/repositories/class-tainacan-metadata.php",
+            "line": 294
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$prop",
+            "file": "classes/repositories/class-tainacan-repository.php",
+            "line": 272
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$prop",
+            "file": "classes/repositories/class-tainacan-repository.php",
+            "line": 295
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\Tainacan\\Entities\\Taxonomy::get_post_type()",
+            "file": "classes/repositories/class-tainacan-taxonomies.php",
+            "line": 144
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$prop",
+            "file": "classes/repositories/class-tainacan-terms.php",
+            "line": 166
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "migrations.php",
+            "line": 19
+        }
+    ]
+}

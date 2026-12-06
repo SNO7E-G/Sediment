@@ -1,0 +1,99 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "rss-feed-widget",
+        "name": "RSS Feed Widget",
+        "version": "4.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 17,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "rfw_cache_ver",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rfw-plugin.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "includes/class-rfw-settings.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "rfw_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rfw-plugin.php",
+                        "line": 42
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key . '_e'",
+            "file": "includes/class-rfw-feed.php",
+            "line": 77
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-rfw-feed.php",
+            "line": 82
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/class-rfw-shortcodes.php",
+            "line": 111
+        }
+    ]
+}

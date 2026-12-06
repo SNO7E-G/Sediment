@@ -1,0 +1,226 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "quick-buy-now-button-for-woocommerce",
+        "name": "Quick Buy Now Button for WooCommerce",
+        "version": "1.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:51Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 13,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wbnb_remove_data_on_uninstall",
+        "condition_default": "no"
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wbnb_analytics_aggregated_through",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+                        "line": 132
+                    },
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+                        "line": 210
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_enabled",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_jobs",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 179
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_since",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_enable_product_types",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-woo_buy_now_button_settings.php",
+                        "line": 894
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-woo_buy_now_button.php",
+                        "line": 76
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_wbnb_attr",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 594
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "wbnb_analytics_order_paid",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 693
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_prune",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_prune_batch",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 759
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_rebuild_day",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 720
+                    }
+                ]
+            },
+            {
+                "key": "wbnb_analytics_rollup",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/analytics/class-woo_buy_now_button_analytics.php",
+                        "line": 172
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$events} (\\n  id bigint(20) unsigned NOT NULL AUTO_INCREMENT,\\n  created_gmt datetime NOT NULL,\\n  event tinyint(3) unsigned NOT NULL,\\n  result tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  ref_id bigint(20) unsigned NOT NULL DEFAULT 0,\\n  product_id bigint(20) unsigned NOT NULL DEFAULT 0,\\n  variation_id bigint(20) unsigned NOT NULL DEFAULT 0,\\n  qty int(10) unsigned NOT NULL DEFAULT 0,\\n  source tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  mode tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  device tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  logged_in tinyint(1) unsigned NOT NULL DEFAULT 0,\\n  cart_lines_before smallint(5) unsigned NOT NULL DEFAULT 0,\\n  cart_value_before decimal(19,4) NOT NULL DEFAULT 0,\\n  cart_reset tinyint(1) unsigned NOT NULL DEFAULT 0,\\n  PRIMARY KEY  (id),\\n  KEY created_event (created_gmt,event),\\n  KEY product_created (product_id,created_gmt),\\n  KEY ref_id (ref_id)\\n) {$charset_collate};\"",
+            "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+            "line": 80
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$daily} (\\n  stat_date date NOT NULL,\\n  product_id bigint(20) unsigned NOT NULL,\\n  variation_id bigint(20) unsigned NOT NULL DEFAULT 0,\\n  source tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  mode tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  device tinyint(3) unsigned NOT NULL DEFAULT 0,\\n  attempts int(10) unsigned NOT NULL DEFAULT 0,\\n  failed int(10) unsigned NOT NULL DEFAULT 0,\\n  checkouts int(10) unsigned NOT NULL DEFAULT 0,\\n  orders int(10) unsigned NOT NULL DEFAULT 0,\\n  orders_returning int(10) unsigned NOT NULL DEFAULT 0,\\n  items_qty int(10) unsigned NOT NULL DEFAULT 0,\\n  revenue decimal(19,4) NOT NULL DEFAULT 0,\\n  order_total decimal(19,4) NOT NULL DEFAULT 0,\\n  refunded decimal(19,4) NOT NULL DEFAULT 0,\\n  seconds_to_order bigint(20) unsigned NOT NULL DEFAULT 0,\\n  PRIMARY KEY  (stat_date,product_id,variation_id,source,mode,device),\\n  KEY product_date (product_id,stat_date)\\n) {$charset_collate};\"",
+            "file": "includes/analytics/class-woo_buy_now_button_analytics_store.php",
+            "line": 102
+        }
+    ]
+}

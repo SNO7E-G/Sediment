@@ -1,0 +1,161 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "dhlpwc",
+        "name": "DHL eCommerce for WooCommmerce",
+        "version": "2.2.9",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 144,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 1,
+        "resolved": 2,
+        "pattern": 6,
+        "dynamic": 2,
+        "resolution_rate": 0.273
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dhlpwc_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/model/service/class-dhlpwc-model-service-access-control.php",
+                        "line": 342
+                    }
+                ]
+            },
+            {
+                "key": "dhlpwc_migrate_notice_forever",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/controller/admin/class-dhlpwc-controller-admin-migrate.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_dhlpwc_switch_loading",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/controller/isolated/class-dhlpwc-controller-isolated-load-switcher.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "dhlpwc_bulk_download_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/controller/admin/class-dhlpwc-controller-admin-order.php",
+                        "line": 309
+                    },
+                    {
+                        "file": "includes/controller/admin/class-dhlpwc-controller-admin-order.php",
+                        "line": 512
+                    }
+                ]
+            },
+            {
+                "key": "dhlpwc_connector_cache_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/model/api/class-dhlpwc-model-api-connector.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "dhlpwc_debug_mail_cache_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/model/service/class-dhlpwc-model-service-debug.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "dhlpwc_migrate_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/controller/admin/class-dhlpwc-controller-admin-migrate.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "dhlpwc_postcode_validation_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/model/service/class-dhlpwc-model-service-postcode.php",
+                        "line": 71
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_site_transient",
+            "expression": "$notice_tag",
+            "file": "includes/controller/admin/class-dhlpwc-controller-admin-settings.php",
+            "line": 81
+        },
+        {
+            "function": "update_option",
+            "expression": "\\wc_clean($_POST['notice_tag_forever'])",
+            "file": "includes/controller/admin/class-dhlpwc-controller-admin-settings.php",
+            "line": 118
+        }
+    ]
+}

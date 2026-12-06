@@ -1,0 +1,210 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "blaze-demo-importer",
+        "name": "Blaze Demo Importer",
+        "version": "1.0.18",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 2,
+        "dynamic": 5,
+        "resolution_rate": 0.65
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "elementor_active_kit",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "blaze-demo-importer.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "widget_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "blaze-demo-importer.php",
+                        "line": 506
+                    },
+                    {
+                        "file": "classes/class-widget-importer.php",
+                        "line": 162
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_wp_attachment_is_custom_header",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-customizer-importer.php",
+                        "line": 123
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "page_for_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 614
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "page_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 600
+                },
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 605
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "show_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 599
+                },
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 604
+                },
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 613
+                },
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 619
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "sidebars_widgets",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "blaze-demo-importer.php",
+                    "line": 504
+                },
+                {
+                    "file": "classes/class-widget-importer.php",
+                    "line": 175
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_menu_item_menu_item_parent",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "wordpress-importer/class-wp-import.php",
+                    "line": 1242
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "wordpress-importer/class-wp-import.php",
+                    "line": 1272
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$theme_option",
+            "file": "blaze-demo-importer.php",
+            "line": 327
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->demo_upload_dir()",
+            "file": "blaze-demo-importer.php",
+            "line": 434
+        },
+        {
+            "function": "add_term_meta",
+            "expression": "\\wp_slash($key)",
+            "file": "wordpress-importer/class-wp-import.php",
+            "line": 611
+        },
+        {
+            "function": "add_comment_meta",
+            "expression": "\\wp_slash($meta['key'])",
+            "file": "wordpress-importer/class-wp-import.php",
+            "line": 856
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "\\wp_slash($key)",
+            "file": "wordpress-importer/class-wp-import.php",
+            "line": 889
+        }
+    ]
+}

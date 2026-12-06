@@ -1,0 +1,325 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "shortpixel-image-optimiser",
+        "name": "ShortPixel Image Optimizer",
+        "version": "6.6.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 183,
+        "files_skipped": 0,
+        "write_calls_found": 31,
+        "verified": 14,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.71
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "shortpixel-bulk-logs",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/BulkController.php",
+                        "line": 388
+                    }
+                ]
+            },
+            {
+                "key": "spio_key",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/ApiKeyModel.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "spio_wpmu",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/MultiSettingsModel.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "wp-short-pixel-activation-date",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/SettingsModel.php",
+                        "line": 567
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "spio-refresh-dir",
+                "recurrence": "spio_interval_30min",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/CronController.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "spio-remove-backups",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/CronController.php",
+                        "line": 301
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "shortpixel_remote_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/AdminNoticesController.php",
+                        "line": 573
+                    },
+                    {
+                        "file": "class/Controller/AdminNoticesController.php",
+                        "line": 578
+                    }
+                ]
+            },
+            {
+                "key": "spio_ai_jwt_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/Api/AiController.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "spio_settings_ai_example",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/AjaxController.php",
+                        "line": 2130
+                    }
+                ]
+            },
+            {
+                "key": "spio_settings_ai_example_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/AjaxController.php",
+                        "line": 2129
+                    },
+                    {
+                        "file": "class/Controller/AjaxController.php",
+                        "line": 2259
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_shortpixel_prevent_optimize",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/Image/MediaLibraryModel.php",
+                        "line": 2372
+                    }
+                ]
+            },
+            {
+                "key": "_shortpixel_was_converted",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/Image/MediaLibraryModel.php",
+                        "line": 3491
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "wp_media_library_mode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/EnvironmentModel.php",
+                        "line": 454
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}media_library_mode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Model/AdminNotices/ListviewNotice.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}shortpixel-settings-mode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class/Controller/AjaxController.php",
+                        "line": 2025
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "class/Model/AiDataModel.php",
+                    "line": 444
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_metadata",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "class/Model/Image/MediaLibraryModel.php",
+                    "line": 1056
+                },
+                {
+                    "file": "class/Model/Image/MediaLibraryModel.php",
+                    "line": 1073
+                },
+                {
+                    "file": "class/Model/Image/MediaLibraryModel.php",
+                    "line": 2825
+                },
+                {
+                    "file": "class/Model/Image/MediaLibraryModel.php",
+                    "line": 2840
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "class/Controller/AdminNoticesController.php",
+            "line": 638
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$options['cron_name']",
+            "file": "class/Controller/CronController.php",
+            "line": 368
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::getFolderTableSQL()",
+            "file": "class/Helper/InstallHelper.php",
+            "line": 255
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::getMetaTableSQL()",
+            "file": "class/Helper/InstallHelper.php",
+            "line": 256
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::getPostMetaSQL()",
+            "file": "class/Helper/InstallHelper.php",
+            "line": 257
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::getAIPostSQL()",
+            "file": "class/Helper/InstallHelper.php",
+            "line": 258
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->name",
+            "file": "class/Model/CacheModel.php",
+            "line": 135
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->path",
+            "file": "class/Model/File/DirectoryModel.php",
+            "line": 338
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "class/Model/SettingsModel.php",
+            "line": 210
+        }
+    ]
+}

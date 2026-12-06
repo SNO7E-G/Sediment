@@ -1,0 +1,123 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mailup-email-and-newsletter-subscription-form",
+        "name": "MailUp - Email and Newsletter Subscription Form",
+        "version": "1.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 32,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 7,
+        "resolution_rate": 0.2
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mailup_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-mailup-admin.php",
+                        "line": 405
+                    },
+                    {
+                        "file": "includes/class-mailup-activator.php",
+                        "line": 35
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mailup_oauth_state_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-mailup-admin.php",
+                        "line": 209
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->mailup",
+            "file": "includes/class-mailup-model.php",
+            "line": 76
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->mailup",
+            "file": "includes/class-mailup-model.php",
+            "line": 93
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->mailup",
+            "file": "includes/class-mailup-model.php",
+            "line": 106
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->mailup",
+            "file": "includes/class-mailup-model.php",
+            "line": 121
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->mailup",
+            "file": "includes/class-mailup-model.php",
+            "line": 131
+        },
+        {
+            "function": "add_option",
+            "expression": "$mailup",
+            "file": "includes/class-mailup-tokens.php",
+            "line": 64
+        },
+        {
+            "function": "update_option",
+            "expression": "$mailup",
+            "file": "includes/class-mailup-tokens.php",
+            "line": 67
+        }
+    ]
+}

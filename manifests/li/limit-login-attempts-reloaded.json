@@ -1,0 +1,391 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "limit-login-attempts-reloaded",
+        "name": "Limit Login Attempts Reloaded",
+        "version": "3.4.11",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 7,
+    "coverage": {
+        "files_scanned": 137,
+        "files_skipped": 0,
+        "write_calls_found": 43,
+        "verified": 5,
+        "resolved": 14,
+        "pattern": 1,
+        "dynamic": 23,
+        "resolution_rate": 0.442
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "auto_update_plugins",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Ajax.php",
+                        "line": 1200
+                    }
+                ]
+            },
+            {
+                "key": "llar_login_page_cache_issue",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/LoginPageCacheDetector.php",
+                        "line": 362
+                    },
+                    {
+                        "file": "core/LoginPageCacheDetector.php",
+                        "line": 415
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "llar_mfa_daily_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "limit-login-attempts-reloaded.php",
+                        "line": 270
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "llar_dashboard_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/LimitLoginAttempts.php",
+                        "line": 454
+                    }
+                ]
+            },
+            {
+                "key": "llar_digest_storage_cleanup_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 141
+                    }
+                ]
+            },
+            {
+                "key": "llar_login_cache_self_check",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/LoginPageCacheDetector.php",
+                        "line": 279
+                    }
+                ]
+            },
+            {
+                "key": "llar_mfa_email_confirm_required",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/mfa/MfaManager.php",
+                        "line": 325
+                    }
+                ]
+            },
+            {
+                "key": "llar_php_vulnerable",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/PhpVulnerabilityChecker.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "llar_trial_land_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/TrialLanding.php",
+                        "line": 72
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_llar_digest_day_ts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "_llar_digest_failed_attempts_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "_llar_digest_ip_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 89
+                    },
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 217
+                    },
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "_llar_digest_lockouts_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 87
+                    }
+                ]
+            },
+            {
+                "key": "_llar_digest_username_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 224
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "llar_admin",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/LimitLoginAttempts.php",
+                        "line": 742
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "llar_digest_day",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/digest/DigestStorage.php",
+                        "line": 24
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "core/LimitLoginAttempts.php",
+            "line": 1632
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient_key($token)",
+            "file": "core/LoginFlowTransientStore.php",
+            "line": 114
+        },
+        {
+            "function": "set_transient",
+            "expression": "$active_key",
+            "file": "core/TrialLanding.php",
+            "line": 73
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "core/digest/DigestDispatcher.php",
+            "line": 60
+        },
+        {
+            "function": "set_transient",
+            "expression": "$sent_key",
+            "file": "core/digest/DigestDispatcher.php",
+            "line": 68
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$event_hook",
+            "file": "core/digest/DigestScheduler.php",
+            "line": 90
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "(string) $meta_key",
+            "file": "core/digest/DigestStorage.php",
+            "line": 325
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_key",
+            "file": "core/mfa-flow/MfaFlowLoginHandler.php",
+            "line": 222
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_key",
+            "file": "core/mfa-flow/MfaFlowLoginHandler.php",
+            "line": 284
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\LLAR\\Core\\MfaConstants::TRANSIENT_MFA_DISABLED",
+            "file": "core/mfa-flow/MfaFlowLoginHandler.php",
+            "line": 328
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "core/mfa-flow/SessionStore.php",
+            "line": 105
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "core/mfa-flow/SessionStore.php",
+            "line": 155
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "core/mfa-flow/SessionStore.php",
+            "line": 206
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_name",
+            "file": "core/mfa-flow/SessionStore.php",
+            "line": 236
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "core/mfa-flow/SessionStore.php",
+            "line": 360
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\LLAR\\Core\\MfaConstants::TRANSIENT_MFA_DISABLED",
+            "file": "core/mfa/MfaEndpoint.php",
+            "line": 274
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_pending_rescue_codes_key($user_id)",
+            "file": "core/mfa/MfaManager.php",
+            "line": 60
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\LLAR\\Core\\MfaConstants::TRANSIENT_CHECKBOX_STATE",
+            "file": "core/mfa/MfaManager.php",
+            "line": 339
+        },
+        {
+            "function": "set_transient",
+            "expression": "$token_key",
+            "file": "core/mfa/MfaManager.php",
+            "line": 522
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_key",
+            "file": "core/mfa/MfaManager.php",
+            "line": 617
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_value_key($hash_id)",
+            "file": "core/mfa/rescuepayloadstorage/RescuePayloadOptionsStorage.php",
+            "line": 43
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_expiry_key($hash_id)",
+            "file": "core/mfa/rescuepayloadstorage/RescuePayloadOptionsStorage.php",
+            "line": 44
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_transient_key($hash_id)",
+            "file": "core/mfa/rescuepayloadstorage/RescuePayloadTransientStorage.php",
+            "line": 31
+        }
+    ]
+}

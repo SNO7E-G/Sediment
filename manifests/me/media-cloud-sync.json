@@ -1,0 +1,293 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "media-cloud-sync",
+        "name": "Media Cloud Sync",
+        "version": "1.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:47Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 1655,
+        "files_skipped": 0,
+        "write_calls_found": 37,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 34,
+        "resolution_rate": 0.081
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpmcs_do_activation_redirect",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "wpmcs_pro_update_check",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 67
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wpmcs_dismissed_notices",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 138
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file['base']",
+            "file": "includes/admin.php",
+            "line": 138
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->action_hook",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 27
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_option",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 290
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_option",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 297
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->meta_key . '_proc_lock_' . $type",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 312
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 527
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_key . '_' . $type",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 536
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->meta_key . '_' . $type",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 537
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->control_transient_key . '_' . $type",
+            "file": "includes/base/core/bg-runner.php",
+            "line": 574
+        },
+        {
+            "function": "update_option",
+            "expression": "$meta_name",
+            "file": "includes/base/core/cache.php",
+            "line": 130
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_name",
+            "file": "includes/base/core/cache.php",
+            "line": 130
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_name",
+            "file": "includes/base/core/cache.php",
+            "line": 133
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$queries",
+            "file": "includes/base/core/db.php",
+            "line": 86
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->token . '_db_upgrade_version'",
+            "file": "includes/base/core/db.php",
+            "line": 336
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->token . '_db_version'",
+            "file": "includes/base/core/db.php",
+            "line": 351
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->log_dir",
+            "file": "includes/base/core/logger.php",
+            "line": 17
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path_parts['dirname']",
+            "file": "includes/base/storage/services/service.php",
+            "line": 611
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->state_key",
+            "file": "includes/bulk/sync-to-cloud.php",
+            "line": 154
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->cachePath",
+            "file": "includes/sdk/google/google/auth/src/Cache/FileSystemCacheItemPool.php",
+            "line": 46
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->baseDir",
+            "file": "includes/sdk/google/google/cloud-core/src/Batch/HandleFailureTrait.php",
+            "line": 51
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/sdk/google/monolog/monolog/src/Monolog/Handler/StreamHandler.php",
+            "line": 220
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/sdk/s3/Aws/S3/Transfer.php",
+            "line": 239
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/sdk/s3/JmesPath/CompilerRuntime.php",
+            "line": 31
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->token . '_db_upgrade_version'",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 58
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->token . '_upgrade_queue'",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 83
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->token . '_upgrade_started'",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 95
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->upgrade_queue_key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 135
+        },
+        {
+            "function": "set_transient",
+            "expression": "$total_key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 136
+        },
+        {
+            "function": "set_transient",
+            "expression": "$completed_key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 137
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->upgrade_queue_key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 167
+        },
+        {
+            "function": "set_transient",
+            "expression": "$completed_key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 168
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->token . '_db_upgrade_version'",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 182
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 332
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/upgrade/upgrade.php",
+            "line": 355
+        }
+    ]
+}

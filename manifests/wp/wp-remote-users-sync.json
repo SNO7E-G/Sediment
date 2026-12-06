@@ -1,0 +1,171 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-remote-users-sync",
+        "name": "WP Remote Users Sync",
+        "version": "2.4.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:20Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 7,
+        "resolved": 0,
+        "pattern": 3,
+        "dynamic": 5,
+        "resolution_rate": 0.467
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wprus_plugin_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wprus.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "inc/class-wprus.php",
+                        "line": 348
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wprus_logs_cleanup",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wprus-logger.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "wprus_nonce_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wprus-nonce.php",
+                        "line": 55
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wprus_flush",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wprus-settings.php",
+                        "line": 146
+                    },
+                    {
+                        "file": "inc/class-wprus.php",
+                        "line": 81
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wprus_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/api/class-wprus-api-abstract.php",
+                        "line": 724
+                    },
+                    {
+                        "file": "inc/api/class-wprus-api-abstract.php",
+                        "line": 1223
+                    },
+                    {
+                        "file": "inc/api/class-wprus-api-abstract.php",
+                        "line": 1239
+                    }
+                ]
+            },
+            {
+                "key": "wprus_api_tokens",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/api/class-wprus-api-abstract.php",
+                        "line": 892
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_metadata",
+            "expression": "$meta_key",
+            "file": "inc/api/class-wprus-api-meta.php",
+            "line": 278
+        },
+        {
+            "function": "update_metadata",
+            "expression": "$meta_key",
+            "file": "inc/api/class-wprus-api-meta.php",
+            "line": 287
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/class-wprus.php",
+            "line": 138
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/class-wprus.php",
+            "line": 158
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$pattern",
+            "file": "inc/class-wprus.php",
+            "line": 316
+        }
+    ]
+}

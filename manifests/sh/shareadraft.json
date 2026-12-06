@@ -1,0 +1,191 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "shareadraft",
+        "name": "Share a Draft",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 45,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 0,
+        "resolved": 12,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ShareADraft_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vestigial.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "shareadraft_bulk_revoke_jobs",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-bulklinkrevoker.php",
+                        "line": 304
+                    }
+                ]
+            },
+            {
+                "key": "shareadraft_disabled",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-linktoggle.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "shareadraft_gc_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-linkgarbagecollector.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "shareadraft_gc_last_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-linkgarbagecollector.php",
+                        "line": 180
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "shareadraft_bulk_revoke",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-bulklinkrevoker.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "inc/class-bulklinkrevoker.php",
+                        "line": 245
+                    }
+                ]
+            },
+            {
+                "key": "shareadraft_prune_links",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-linkgarbagecollector.php",
+                        "line": 50
+                    },
+                    {
+                        "file": "inc/class-linkgarbagecollector.php",
+                        "line": 115
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_shareadraft_token",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-postmetatokenrepository.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "_shareadraft_uses",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-postmetatokenrepository.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "inc/class-postmetatokenrepository.php",
+                        "line": 275
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "inc/class-postmetatokenrepository.php",
+            "line": 293
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->challenge_key($token, $email)",
+            "file": "inc/class-recipientverifier.php",
+            "line": 169
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "inc/class-recipientverifier.php",
+            "line": 338
+        }
+    ]
+}

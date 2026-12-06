@@ -1,0 +1,237 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "twitter-tools",
+        "name": "Tools for Twitter",
+        "version": "3.2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 13,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 0,
+        "resolution_rate": 1.0
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "aktt_v3_accounts",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 737
+                    }
+                ]
+            },
+            {
+                "key": "aktt_v3_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 270
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "aktt_backfill_tweets",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 647
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_aktt_30_backfill_needed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "upgrade/3.0.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "_aktt_tweet_blog_post_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 628
+                    }
+                ]
+            },
+            {
+                "key": "_aktt_tweet_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 527
+                    },
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 624
+                    }
+                ]
+            },
+            {
+                "key": "_aktt_tweet_post_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 625
+                    }
+                ]
+            },
+            {
+                "key": "_aktt_tweet_raw_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 528
+                    },
+                    {
+                        "file": "classes/aktt_tweet.php",
+                        "line": 548
+                    }
+                ]
+            },
+            {
+                "key": "_aktt_upgraded_30",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "upgrade/3.0.php",
+                        "line": 204
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "aktt_tweet",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 179
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "aktt_accounts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "aktt_hashtags",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "aktt_mentions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "aktt_types",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/aktt.php",
+                        "line": 254
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/aktt_tweet.php",
+                    "line": 524
+                },
+                {
+                    "file": "classes/aktt_tweet.php",
+                    "line": 621
+                }
+            ]
+        }
+    ],
+    "unresolved": []
+}

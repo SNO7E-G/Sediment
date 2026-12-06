@@ -1,0 +1,392 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "secure-custom-fields",
+        "name": "Secure Custom Fields",
+        "version": "6.9.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 326,
+        "files_skipped": 0,
+        "write_calls_found": 37,
+        "verified": 16,
+        "resolved": 7,
+        "pattern": 3,
+        "dynamic": 11,
+        "resolution_rate": 0.622
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Option.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "acf_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/api-helpers.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "acf_escaped_html_log",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/api-template.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "acf_escaped_html_notice_dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/admin.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "acf_first_activated_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "secure-custom-fields.php",
+                        "line": 830
+                    }
+                ]
+            },
+            {
+                "key": "acf_site_health",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-acf-site-health.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "src/Site_Health/Site_Health.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "acf_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upgrades.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "scf_beta_feature_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/beta-features/class-scf-beta-feature.php",
+                        "line": 80
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "acf_update_site_health_data",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-acf-site-health.php",
+                        "line": 37
+                    },
+                    {
+                        "file": "src/Site_Health/Site_Health.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "src/Site_Health/Site_Health.php",
+                        "line": 52
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "acf_deactivated_notice_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "secure-custom-fields.php",
+                        "line": 928
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_acf",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Datastore/REST_Save.php",
+                        "line": 206
+                    },
+                    {
+                        "file": "includes/Datastore/Revisions.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "_acf_changed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/revisions.php",
+                        "line": 45
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "acf_user_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/api-helpers.php",
+                        "line": 3198
+                    }
+                ]
+            },
+            {
+                "key": "manageedit-acf-post-typecolumnshidden",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/post-types/admin-post-types.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "manageedit-acf-taxonomycolumnshidden",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/post-types/admin-taxonomies.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "manageedit-acf-ui-options-pagecolumnshidden",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/post-types/class-acf-admin-ui-options-pages.php",
+                        "line": 85
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "acf-field",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "secure-custom-fields.php",
+                        "line": 563
+                    }
+                ]
+            },
+            {
+                "key": "acf-field-group",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "secure-custom-fields.php",
+                        "line": 529
+                    }
+                ]
+            },
+            {
+                "key": "acf-post-type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types/class-acf-post-type.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "acf-taxonomy",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types/class-acf-taxonomy.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "acf-ui-options-page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/post-types/class-acf-ui-options-page.php",
+                        "line": 96
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/fields/class-acf-field-gallery.php",
+                    "line": 240
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$object_id . '_' . $name",
+            "file": "includes/Meta/Option.php",
+            "line": 88
+        },
+        {
+            "function": "update_option",
+            "expression": "$object_id . '_' . $field['name']",
+            "file": "includes/Meta/Option.php",
+            "line": 106
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$prefix}{$id}_{$name}\"",
+            "file": "includes/acf-meta-functions.php",
+            "line": 276
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->network_upgrade_needed_transient",
+            "file": "includes/admin/admin-upgrade.php",
+            "line": 156
+        },
+        {
+            "function": "update_option",
+            "expression": "\\acf_get_legacy_block_version_notice_option($context)",
+            "file": "includes/blocks.php",
+            "line": 670
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/deprecated.php",
+            "line": 108
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$post_type_key",
+            "file": "includes/post-types/class-acf-post-type.php",
+            "line": 133
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$post['post_type']",
+            "file": "includes/post-types/class-acf-post-type.php",
+            "line": 743
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy['taxonomy']",
+            "file": "includes/post-types/class-acf-taxonomy.php",
+            "line": 130
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$post['taxonomy']",
+            "file": "includes/post-types/class-acf-taxonomy.php",
+            "line": 617
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "includes/wpml.php",
+            "line": 216
+        }
+    ]
+}

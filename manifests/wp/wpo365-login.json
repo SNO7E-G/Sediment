@@ -1,0 +1,578 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wpo365-login",
+        "name": "WPO365 | LOGIN",
+        "version": "45.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:43Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 84,
+        "files_skipped": 0,
+        "write_calls_found": 63,
+        "verified": 32,
+        "resolved": 19,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.81
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mail_integration_365_plugin_ops",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 368
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_active_extensions",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Extensions_Helpers.php",
+                        "line": 738
+                    },
+                    {
+                        "file": "Core/Extensions_Helpers.php",
+                        "line": 741
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_current_insights_year",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Insights/Event_Service.php",
+                        "line": 590
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_insights_summary",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Insights/Dashboard_Service.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "Insights/Dashboard_Service.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_mail_authorization",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 210
+                    },
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 215
+                    },
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 697
+                    },
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 702
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_mlda_probe",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Media_Library_Protection_Helpers.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_msft_key",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Jwt_Token_Service.php",
+                        "line": 267
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_nonces_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Nonce_Service.php",
+                        "line": 244
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Plugin_Helpers.php",
+                        "line": 618
+                    },
+                    {
+                        "file": "Services/Options_Service.php",
+                        "line": 286
+                    },
+                    {
+                        "file": "Services/Options_Service.php",
+                        "line": 289
+                    },
+                    {
+                        "file": "Services/Options_Service.php",
+                        "line": 330
+                    },
+                    {
+                        "file": "Services/Options_Service.php",
+                        "line": 333
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_wpmu_mode",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Ajax_Service.php",
+                        "line": 838
+                    },
+                    {
+                        "file": "Services/Options_Service.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_x509_certificates",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Saml2_Service.php",
+                        "line": 706
+                    }
+                ]
+            },
+            {
+                "key": "wpo_app_only_access_tokens",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 592
+                    },
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 676
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpo365_get_mail_refresh_token",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 479
+                    }
+                ]
+            },
+            {
+                "key": "wpo_check_password_credentials_expiration",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Password_Credentials_Service.php",
+                        "line": 145
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpo365_debug_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 52
+                    },
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_errors",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 52
+                    },
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_get_mail_refresh_token_hook_ensured",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Mail/Mail_Authorization_Helpers.php",
+                        "line": 480
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_lic_notices",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 52
+                    },
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_nonces_db_retry",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Nonce_Service.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_plugins_updated",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Plugin_Helpers.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_review_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 52
+                    },
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_secrets_expiration_hook_ensured",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Password_Credentials_Service.php",
+                        "line": 146
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "WPO365_AUTH",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Authentication_Service.php",
+                        "line": 203
+                    },
+                    {
+                        "file": "Services/Authentication_Service.php",
+                        "line": 349
+                    }
+                ]
+            },
+            {
+                "key": "WPO365_AUTH_CODE",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 998
+                    }
+                ]
+            },
+            {
+                "key": "aadObjectId",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/User_Service.php",
+                        "line": 768
+                    }
+                ]
+            },
+            {
+                "key": "aadTenantId",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/User_Service.php",
+                        "line": 697
+                    }
+                ]
+            },
+            {
+                "key": "primary_blog",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Core/Wpmu_Helpers.php",
+                        "line": 361
+                    }
+                ]
+            },
+            {
+                "key": "userPrincipalName",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/User_Service.php",
+                        "line": 687
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_idp_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/User_Service.php",
+                        "line": 730
+                    }
+                ]
+            },
+            {
+                "key": "wpo365_rewrite_preferences",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Ajax_Service.php",
+                        "line": 925
+                    }
+                ]
+            },
+            {
+                "key": "wpo_access_tokens",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 392
+                    },
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 457
+                    },
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 493
+                    }
+                ]
+            },
+            {
+                "key": "wpo_refresh_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Services/Access_Token_Service.php",
+                        "line": 932
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^wpo/sso/start/?$",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Services/Router_Service.php",
+                        "line": 199
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "Core/Media_Library_Protection_Helpers.php",
+            "line": 56
+        },
+        {
+            "function": "update_option",
+            "expression": "$failed_request_cache_key",
+            "file": "Core/Plugin_Helpers.php",
+            "line": 743
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "Graph/Apps_Db.php",
+            "line": 246
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "Insights/Event_Service.php",
+            "line": 622
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->wpo365_profile_images_dir",
+            "file": "Services/Files_Service.php",
+            "line": 65
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->wpo365_profile_images_dir",
+            "file": "Services/Files_Service.php",
+            "line": 65
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$cache_key",
+            "file": "Services/Jwt_Token_Service.php",
+            "line": 194
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "Services/Nonce_Service.php",
+            "line": 239
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "Services/Saml2_Service.php",
+            "line": 794
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$wp_meta_key",
+            "file": "Services/Scim_Service.php",
+            "line": 710
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$wp_meta_key",
+            "file": "Services/Scim_Service.php",
+            "line": 717
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "Services/Teams_Token_Service.php",
+            "line": 301
+        }
+    ]
+}

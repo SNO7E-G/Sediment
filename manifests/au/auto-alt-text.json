@@ -1,0 +1,171 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "auto-alt-text",
+        "name": "Auto Alt Text",
+        "version": "3.0.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 190,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 3,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "aatxt_api_key_azure_computer_vision",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/App/Utilities/Encryption.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "aatxt_api_key_azure_translate_instance",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/App/Utilities/Encryption.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "aatxt_api_key_openai",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/App/Utilities/Encryption.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "aatxt_legacy_encryption_migration_done",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/App/Admin/PluginOptions.php",
+                        "line": 326
+                    },
+                    {
+                        "file": "src/App/Admin/PluginOptions.php",
+                        "line": 334
+                    }
+                ]
+            },
+            {
+                "key": "aatxt_preserve_existing_alt_text",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/App/CLI/AutoAltTextCommand.php",
+                        "line": 99
+                    },
+                    {
+                        "file": "src/App/CLI/AutoAltTextCommand.php",
+                        "line": 208
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/App/Admin/BulkActions/GenerateAltTextBulkAction.php",
+                    "line": 54
+                },
+                {
+                    "file": "src/App/CLI/AutoAltTextCommand.php",
+                    "line": 193
+                },
+                {
+                    "file": "src/App/Core/HooksRegistrar.php",
+                    "line": 140
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/App/AIProviders/Decorators/CachingDecorator.php",
+            "line": 151
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/App/Infrastructure/Cache/WordPressTransientCache.php",
+            "line": 20
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/App/Infrastructure/Database/ErrorLogSchema.php",
+            "line": 63
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/App/Infrastructure/Repositories/WordPressConfigRepository.php",
+            "line": 48
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "vendor-prefixed/php-di/php-di/src/Compiler/Compiler.php",
+            "line": 361
+        }
+    ]
+}

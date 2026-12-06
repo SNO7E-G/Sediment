@@ -1,0 +1,275 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "push-notification",
+        "name": "Push Notifications for WP - Self Hosted Web Push Notifications",
+        "version": "1.54",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:14Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 1,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 17,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pn_website_token_ids",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 864
+                    }
+                ]
+            },
+            {
+                "key": "push_notification_auth_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-function.php",
+                        "line": 51
+                    },
+                    {
+                        "file": "inc/admin/class-function.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "push_notification_details_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-function.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "push_notification_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/admin.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "inc/admin/admin.php",
+                        "line": 876
+                    }
+                ]
+            },
+            {
+                "key": "pwaforwp_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "push-notification.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}pn_token_urls",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "push-notification.php",
+                        "line": 267
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [
+            {
+                "key": "push_notification_older_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "push-notification.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "push_notification_pro_checker",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "push-notification.php",
+                        "line": 158
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "buddyboss_pn_notification_token_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 1892
+                    }
+                ]
+            },
+            {
+                "key": "fluent_community_pn_notification_token_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 2228
+                    }
+                ]
+            },
+            {
+                "key": "gravity_pn_notification_token_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 2200
+                    }
+                ]
+            },
+            {
+                "key": "peepso_pn_notification_token_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 2171
+                    }
+                ]
+            },
+            {
+                "key": "pnwoo_notification_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 1424
+                    },
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 2088
+                    }
+                ]
+            },
+            {
+                "key": "um_new_notifications",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/admin.php",
+                        "line": 2195
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "subscribe/pushnotification/?$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/frontend/pn-frontend.php",
+                        "line": 585
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_field['id']",
+            "file": "inc/admin/PnMetaBox.php",
+            "line": 112
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_field['id']",
+            "file": "inc/admin/PnMetaBox.php",
+            "line": 114
+        },
+        {
+            "function": "update_option",
+            "expression": "$date_key",
+            "file": "inc/admin/admin.php",
+            "line": 2023
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "inc/admin/admin.php",
+            "line": 3470
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\pn_bfcm_dismiss_meta_key()",
+            "file": "inc/admin/bfcm-banner.php",
+            "line": 293
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/frontend/pn-frontend.php",
+            "line": 1507
+        }
+    ]
+}

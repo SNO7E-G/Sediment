@@ -1,0 +1,104 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "landingi-landing-pages",
+        "name": "Landingi Landing pages",
+        "version": "4.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 439,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 2,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "landingi_plugin_token",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/LandingiPlugin/Controller/AdminMenuSettings.php",
+                        "line": 36
+                    },
+                    {
+                        "file": "src/LandingiPlugin/Service/PluginInstaller.php",
+                        "line": 23
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "page_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/LandingiPlugin/Controller/AdminMenuImportedLandings.php",
+                    "line": 71
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "show_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/LandingiPlugin/Controller/AdminMenuImportedLandings.php",
+                    "line": 72
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "self::POST_TYPE",
+            "file": "src/Framework/Wrapper/PostTypeTrait.php",
+            "line": 9
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor-prefixed/twig/twig/src/Cache/FilesystemCache.php",
+            "line": 50
+        }
+    ]
+}

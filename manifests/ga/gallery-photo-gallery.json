@@ -1,0 +1,219 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gallery-photo-gallery",
+        "name": "Gallery - Photo Gallery",
+        "version": "6.9.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 43,
+    "coverage": {
+        "files_scanned": 38,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 16,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.762
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "ays_gallery_photo_gallery_upgrade_plugin",
+        "condition_default": "false"
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ays_gallery_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-gallery-photo-gallery-activator.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "ays_gallery_flush_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gallery-photo-gallery-custom-post-type.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "ays_gallery_photo_gallery_upgrade_plugin",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 900
+                    },
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 902
+                    }
+                ]
+            },
+            {
+                "key": "ays_gpg_banner_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 1246
+                    },
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 1259
+                    }
+                ]
+            },
+            {
+                "key": "ays_gpg_sale_btn",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 1225
+                    },
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 270
+                    },
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 295
+                    }
+                ]
+            },
+            {
+                "key": "ays_gpg_sale_btn_for_two_months",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 275
+                    },
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 296
+                    }
+                ]
+            },
+            {
+                "key": "ays_gpg_sale_date",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-gallery-photo-gallery-admin.php",
+                        "line": 1226
+                    },
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 271
+                    },
+                    {
+                        "file": "includes/class-gallery-photo-gallery-data.php",
+                        "line": 276
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "ays-gallery",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gallery-photo-gallery-custom-post-type.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "ays-gallery/([^/]+)/?",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gallery-photo-gallery-custom-post-type.php",
+                        "line": 97
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$remote_destination",
+            "file": "includes/admin/class-gallery-photo-gallery-upgrader.php",
+            "line": 531
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-gallery-photo-gallery-activator.php",
+            "line": 69
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-gallery-photo-gallery-activator.php",
+            "line": 88
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-gallery-photo-gallery-activator.php",
+            "line": 107
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-gallery-photo-gallery-activator.php",
+            "line": 126
+        }
+    ]
+}

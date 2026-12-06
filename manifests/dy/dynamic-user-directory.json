@@ -1,0 +1,99 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "dynamic-user-directory",
+        "name": "Dynamic User Directory",
+        "version": "2.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 4,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 2,
+        "dynamic": 1,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dud_plugin_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin.php",
+                        "line": 392
+                    }
+                ]
+            },
+            {
+                "key": "dud_plugin_settings_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin.php",
+                        "line": 441
+                    },
+                    {
+                        "file": "includes/admin.php",
+                        "line": 453
+                    }
+                ]
+            },
+            {
+                "key": "dud_updated_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin.php",
+                        "line": 2693
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$plugins_dir_path . 'dynamic-user-directory-srch-js'",
+            "file": "includes/admin.php",
+            "line": 3433
+        }
+    ]
+}

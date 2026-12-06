@@ -1,0 +1,147 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fakerpress",
+        "name": "FakerPress",
+        "version": "0.10.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 93,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 1,
+        "resolved": 3,
+        "pattern": 2,
+        "dynamic": 5,
+        "resolution_rate": 0.364
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_fp_activation_error_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "fakerpress.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "fakerpress-plugin-options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FakerPress/Plugin.php",
+                        "line": 358
+                    }
+                ]
+            },
+            {
+                "key": "fakerpress.module_flag.*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FakerPress/Module/Term.php",
+                        "line": 122
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_fakerpress_original_url",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FakerPress/Module/Attachment.php",
+                        "line": 323
+                    },
+                    {
+                        "file": "src/FakerPress/Module/Attachment.php",
+                        "line": 472
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/FakerPress/Module/Attachment.php",
+                    "line": 632
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "static::get_flag()",
+            "file": "src/FakerPress/Module/Attachment.php",
+            "line": 320
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "static::get_flag()",
+            "file": "src/FakerPress/Module/Attachment.php",
+            "line": 469
+        },
+        {
+            "function": "update_comment_meta",
+            "expression": "static::get_flag()",
+            "file": "src/FakerPress/Module/Comment.php",
+            "line": 143
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "static::get_flag()",
+            "file": "src/FakerPress/Module/Post.php",
+            "line": 140
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "static::get_flag()",
+            "file": "src/FakerPress/Module/User.php",
+            "line": 147
+        }
+    ]
+}

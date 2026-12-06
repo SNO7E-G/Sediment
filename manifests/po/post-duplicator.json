@@ -1,0 +1,136 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "post-duplicator",
+        "name": "Post Duplicator",
+        "version": "3.0.19",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 14,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.444
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mtphr_postduplicator_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upgrades.php",
+                        "line": 25
+                    }
+                ]
+            },
+            {
+                "key": "mtphr_postduplicator_version_upgraded_from",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upgrades.php",
+                        "line": 24
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mtphr_post_duplicator_notice_dismissed_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 220
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "duplicate_others_posts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upgrades.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "duplicate_posts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upgrades.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/api.php",
+            "line": 1004
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/mtphr-settings/index.php",
+            "line": 880
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/mtphr-settings/index.php",
+            "line": 1179
+        },
+        {
+            "function": "add_cap",
+            "expression": "$added_capability",
+            "file": "includes/settings.php",
+            "line": 653
+        }
+    ]
+}

@@ -1,0 +1,129 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "frontedit-live-block-editor",
+        "name": "FrontEdit - Live Frontend Block Editor",
+        "version": "1.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 26,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 3,
+        "resolved": 1,
+        "pattern": 2,
+        "dynamic": 1,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mwpsfe_request_email_address",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mwpsfe-content-requests.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "mwpsfe_request_from_email",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mwpsfe-content-requests.php",
+                        "line": 71
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mwpsfe_block_styles_v1",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mwpsfe-block-renderer.php",
+                        "line": 1207
+                    }
+                ]
+            },
+            {
+                "key": "mwpsfe_settings_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mwpsfe-admin.php",
+                        "line": 823
+                    }
+                ]
+            },
+            {
+                "key": "mwpsfe_uuid_map_trans_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mwpsfe-uuid-manager.php",
+                        "line": 811
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_edit_lock",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-mwpsfe-post-lock-service.php",
+                    "line": 136
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$event['hook']",
+            "file": "includes/class-mwpsfe-admin.php",
+            "line": 928
+        }
+    ]
+}

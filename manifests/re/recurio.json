@@ -1,0 +1,914 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "recurio",
+        "name": "Recurio – Ultimate Subscription for WooCommerce",
+        "version": "1.1.9",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 35,
+        "files_skipped": 0,
+        "write_calls_found": 107,
+        "verified": 64,
+        "resolved": 29,
+        "pattern": 2,
+        "dynamic": 12,
+        "resolution_rate": 0.869
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "recurio_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install/class-db-migrations.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "includes/install/class-db-migrations.php",
+                        "line": 45
+                    },
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 39
+                    }
+                ]
+            },
+            {
+                "key": "recurio_flush_rewrite_rules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Settings.php",
+                        "line": 406
+                    },
+                    {
+                        "file": "includes/api/Settings.php",
+                        "line": 418
+                    },
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "recurio_last_changelog_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-changelog-manager.php",
+                        "line": 213
+                    }
+                ]
+            },
+            {
+                "key": "recurio_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Settings.php",
+                        "line": 386
+                    },
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 269
+                    }
+                ]
+            },
+            {
+                "key": "recurio_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 268
+                    }
+                ]
+            },
+            {
+                "key": "recurio_wcs_import_progress",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/ImportExport.php",
+                        "line": 509
+                    },
+                    {
+                        "file": "includes/api/ImportExport.php",
+                        "line": 551
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "recurio_calculate_analytics",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 305
+                    }
+                ]
+            },
+            {
+                "key": "recurio_download_access_grace_period_ended",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-download-access-manager.php",
+                        "line": 71
+                    }
+                ]
+            },
+            {
+                "key": "recurio_predict_churn",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 309
+                    }
+                ]
+            },
+            {
+                "key": "recurio_process_payments",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 301
+                    }
+                ]
+            },
+            {
+                "key": "recurio_renewal_reminder",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-email-notifications.php",
+                        "line": 1040
+                    }
+                ]
+            },
+            {
+                "key": "recurio_send_renewal_reminders",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/install/class-installer.php",
+                        "line": 313
+                    }
+                ]
+            },
+            {
+                "key": "recurio_trial_ending",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-email-notifications.php",
+                        "line": 1028
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "recurio_has_subscription_products",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 112
+                    }
+                ]
+            },
+            {
+                "key": "recurio_news_feed_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/HasThemes_Stories_Widget.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "includes/admin/HasThemes_Stories_Widget.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "includes/admin/HasThemes_Stories_Widget.php",
+                        "line": 92
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_recurio_access_duration_unit",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 701
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_access_duration_value",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 693
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_access_timing",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 684
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_allow_one_time_purchase",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 518
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_badge_text",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 566
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_include_renewal_shipping",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 561
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_last_reminder_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-billing-manager.php",
+                        "line": 995
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_max_payments",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 673
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 676
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_override_subscription",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 229
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_payment_type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 662
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_additional_description",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_billing_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1250
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_freq_dropdown_title",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1213
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 813
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_link_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1214
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_pricing_breakdown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_plan_use_multiple_frequencies",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_show_badge",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 557
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_show_savings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 535
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce.php",
+                        "line": 1966
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_auto_renewal",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 653
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_billing_interval",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 271
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 579
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_billing_period",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 605
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_billing_unit",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 278
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 587
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_discount_type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 523
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_discount_value",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 530
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 328
+                    },
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 333
+                    },
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1215
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 513
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 760
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_ids",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-subscription-engine.php",
+                        "line": 1696
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_length",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 632
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_limit",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 640
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_periods",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 608
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_renewal_reminder",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 647
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_signup_fee",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 257
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 624
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscription_trial_days",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 251
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 615
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_subscriptions_created",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-subscription-engine.php",
+                        "line": 1252
+                    },
+                    {
+                        "file": "includes/core/class-subscription-engine.php",
+                        "line": 1693
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_use_custom_period",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/Plans.php",
+                        "line": 1242
+                    },
+                    {
+                        "file": "includes/integrations/class-variable-subscriptions.php",
+                        "line": 261
+                    },
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 573
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_widget_color",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 551
+                    }
+                ]
+            },
+            {
+                "key": "_recurio_widget_style",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/class-woocommerce-product.php",
+                        "line": 543
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "recurio_changelog_read",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/ChangeLog.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "includes/api/ChangeLog.php",
+                        "line": 436
+                    },
+                    {
+                        "file": "includes/core/class-changelog-manager.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "includes/core/class-changelog-manager.php",
+                        "line": 159
+                    }
+                ]
+            },
+            {
+                "key": "recurio_upgrade_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-pro-manager.php",
+                        "line": 120
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/api/RecommendedPlugins.php",
+            "line": 267
+        },
+        {
+            "function": "add_rewrite_endpoint",
+            "expression": "$endpoint",
+            "file": "includes/api/Settings.php",
+            "line": 403
+        },
+        {
+            "function": "add_rewrite_endpoint",
+            "expression": "$endpoint",
+            "file": "includes/frontend/Customer_Portal.php",
+            "line": 921
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-db-migrations.php",
+            "line": 196
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 121
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 136
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 156
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 175
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 195
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 213
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 235
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/install/class-installer.php",
+            "line": 255
+        }
+    ]
+}

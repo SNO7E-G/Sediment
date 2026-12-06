@@ -1,0 +1,170 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "market-exporter",
+        "name": "Market Exporter",
+        "version": "2.0.23",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 14,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "market_exporter_doing_cron",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-admin.php",
+                        "line": 251
+                    },
+                    {
+                        "file": "includes/class-generator.php",
+                        "line": 71
+                    }
+                ]
+            },
+            {
+                "key": "market_exporter_notice_hide",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-core.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "wooya_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 106
+                    },
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 246
+                    },
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 279
+                    },
+                    {
+                        "file": "includes/class-restapi.php",
+                        "line": 308
+                    }
+                ]
+            },
+            {
+                "key": "wooya_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 60
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "market_exporter_cron",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-admin.php",
+                        "line": 252
+                    },
+                    {
+                        "file": "includes/class-generator.php",
+                        "line": 84
+                    },
+                    {
+                        "file": "includes/class-helper.php",
+                        "line": 111
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wooya-generating-yml",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-generator.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "includes/class-generator.php",
+                        "line": 145
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$folder",
+            "file": "includes/class-fs.php",
+            "line": 303
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$folder",
+            "file": "includes/class-fs.php",
+            "line": 323
+        }
+    ]
+}

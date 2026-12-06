@@ -1,0 +1,89 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ninja-charts",
+        "name": "Ninja Charts - Interactive Charts and Graphs",
+        "version": "3.6.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 125,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 1,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_ninja_charts_installed_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/ActivationHandler.php",
+                        "line": 22
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "ninja_charts_usage_map",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/ChartUsage.php",
+                        "line": 143
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$rk",
+            "file": "app/Http/Controllers/ShortCodeController.php",
+            "line": 44
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/NinjaCharts.php",
+            "line": 41
+        }
+    ]
+}

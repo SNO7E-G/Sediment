@@ -1,0 +1,229 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "blocks-starter-templates",
+        "name": "Blocks Starter Templates – Block Templates & Patterns",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:21Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 54,
+    "coverage": {
+        "files_scanned": 28,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 5,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.722
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bst_canvas_used",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-canvas.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "bst_remote_index",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-remote.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "bst_seen_templates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-news.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "bst_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-plugin.php",
+                        "line": 77
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bst_delete_preview",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-preview.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "bst_prune_previews",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-previews.php",
+                        "line": 227
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bst_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-admin.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "bst_remote_checked",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-remote.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "includes/class-bst-remote.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "bst_theme_canvas",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-canvas.php",
+                        "line": 96
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_bst_preview",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-preview.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "_bst_source",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bst-media.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-bst-preview.php",
+                    "line": 74
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::key($token)",
+            "file": "includes/class-bst-files.php",
+            "line": 148
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::key($token)",
+            "file": "includes/class-bst-files.php",
+            "line": 177
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache['dir']",
+            "file": "includes/class-bst-previews.php",
+            "line": 196
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\dirname($target)",
+            "file": "includes/class-bst-previews.php",
+            "line": 247
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$cache",
+            "file": "includes/class-bst-remote.php",
+            "line": 240
+        }
+    ]
+}

@@ -1,0 +1,226 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "events-block-for-the-events-calendar",
+        "name": "Events Block For The Events Calendar",
+        "version": "1.4.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:20Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 21,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 10,
+        "resolved": 2,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.706
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cpfm_opt_in_choice_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cpfm-feedback/cpfm-feedback-notice.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "ebec-alreadyRated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/feedback-notice/ebec-review-notice.php",
+                        "line": 32
+                    }
+                ]
+            },
+            {
+                "key": "ebec-install-date",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "events-block-for-the-event-calender.php",
+                        "line": 117
+                    }
+                ]
+            },
+            {
+                "key": "ebec-v",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "events-block-for-the-event-calender.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "ebec_activation_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "events-block-for-the-event-calender.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "ebec_initial_save_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "events-block-for-the-event-calender.php",
+                        "line": 113
+                    }
+                ]
+            },
+            {
+                "key": "ebec_migration_done",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ebec-plugin-migration.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "ebec_migration_notice_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ebec-plugin-migration.php",
+                        "line": 603
+                    }
+                ]
+            },
+            {
+                "key": "ect_elb_block_migration_needed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ebec-plugin-migration.php",
+                        "line": 245
+                    }
+                ]
+            },
+            {
+                "key": "ect_elb_legacy_event_block_found",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ebec-plugin-migration.php",
+                        "line": 246
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "ebec_extra_data_update",
+                "recurrence": "every_30_days",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/cpfm-feedback/cron/class-cron.php",
+                        "line": 68
+                    },
+                    {
+                        "file": "events-block-for-the-event-calender.php",
+                        "line": 101
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "ebec_activation_blocked_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ebec-plugin-migration.php",
+                        "line": 229
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$trans_name",
+            "file": "admin/events-addon-page/events-addon-page.php",
+            "line": 870
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "admin/events-addon-page/events-addon-page.php",
+            "line": 871
+        },
+        {
+            "function": "set_transient",
+            "expression": "$trans_name",
+            "file": "admin/events-addon-page/events-addon-page.php",
+            "line": 899
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->main_menu_slug . '-' . $this->plugin_tag",
+            "file": "admin/events-addon-page/events-addon-page.php",
+            "line": 900
+        }
+    ]
+}

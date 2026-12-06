@@ -1,0 +1,88 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "multipart-robotstxt-editor",
+        "name": "Multipart robots.txt editor",
+        "version": "0.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:43Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 5,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.2
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "mprt_plugin",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mprt_remote_content",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "mp-robotstxt.php",
+                        "line": 233
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$group_key",
+            "file": "admin/voce-settings-api.php",
+            "line": 57
+        },
+        {
+            "function": "add_option",
+            "expression": "$group->group_key",
+            "file": "admin/voce-settings-api.php",
+            "line": 95
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->group_key",
+            "file": "admin/voce-settings-api.php",
+            "line": 333
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->group_key",
+            "file": "admin/voce-settings-api.php",
+            "line": 335
+        }
+    ]
+}

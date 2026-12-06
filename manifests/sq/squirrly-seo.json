@@ -1,0 +1,811 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "squirrly-seo",
+        "name": "GEO Plugin by Squirrly SEO",
+        "version": "14.2.15",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:30Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 309,
+        "files_skipped": 0,
+        "write_calls_found": 88,
+        "verified": 47,
+        "resolved": 15,
+        "pattern": 11,
+        "dynamic": 15,
+        "resolution_rate": 0.705
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mcp_jwt_secret",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/SecretManager.php",
+                        "line": 40
+                    },
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/SecretManager.php",
+                        "line": 65
+                    }
+                ]
+            },
+            {
+                "key": "sq_api_transport",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "sq_focuspages_map",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 269
+                    }
+                ]
+            },
+            {
+                "key": "sq_import_job",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/ImportExport.php",
+                        "line": 2037
+                    },
+                    {
+                        "file": "models/ImportExport.php",
+                        "line": 2094
+                    }
+                ]
+            },
+            {
+                "key": "sq_indexnow_log",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/Indexnow.php",
+                        "line": 446
+                    }
+                ]
+            },
+            {
+                "key": "sq_llms",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1025
+                    },
+                    {
+                        "file": "models/Settings.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "sq_llms_full",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1032
+                    },
+                    {
+                        "file": "models/Settings.php",
+                        "line": 110
+                    }
+                ]
+            },
+            {
+                "key": "sq_ml_patterns",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "models/Compatibility.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "sq_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1098
+                    }
+                ]
+            },
+            {
+                "key": "sq_tasks",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/Assistant.php",
+                        "line": 313
+                    },
+                    {
+                        "file": "models/Assistant.php",
+                        "line": 360
+                    },
+                    {
+                        "file": "models/CheckSeo.php",
+                        "line": 1353
+                    },
+                    {
+                        "file": "models/abstract/Assistant.php",
+                        "line": 346
+                    }
+                ]
+            },
+            {
+                "key": "wpmedia_mcp_oauth_rewrite_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Bootstrap.php",
+                        "line": 216
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}qss_searches",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "models/Searches.php",
+                        "line": 319
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}qss_searches_visitors",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "models/Searches.php",
+                        "line": 312
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "sq_indexnow_retry",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/Indexnow.php",
+                        "line": 486
+                    },
+                    {
+                        "file": "models/Indexnow.php",
+                        "line": 94
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mcp_oauth_code_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/ConsentEndpoint.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "mcp_oauth_state_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/AuthorizeEndpoint.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "sq_ability_ver",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/AbilitiesController.php",
+                        "line": 597
+                    }
+                ]
+            },
+            {
+                "key": "sq_activate",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1458
+                    }
+                ]
+            },
+            {
+                "key": "sq_api_transport_retry",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 305
+                    }
+                ]
+            },
+            {
+                "key": "sq_auditpage_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 863
+                    },
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 915
+                    },
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 920
+                    },
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 950
+                    },
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 957
+                    },
+                    {
+                        "file": "models/api/Cloud.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "models/api/Cloud.php",
+                        "line": 260
+                    }
+                ]
+            },
+            {
+                "key": "sq_auditpage_all",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/Audits.php",
+                        "line": 389
+                    },
+                    {
+                        "file": "controllers/Audits.php",
+                        "line": 428
+                    },
+                    {
+                        "file": "controllers/Audits.php",
+                        "line": 490
+                    },
+                    {
+                        "file": "models/api/Cloud.php",
+                        "line": 301
+                    },
+                    {
+                        "file": "models/api/Cloud.php",
+                        "line": 342
+                    }
+                ]
+            },
+            {
+                "key": "sq_briefcase_stats",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 1290
+                    }
+                ]
+            },
+            {
+                "key": "sq_checkin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 878
+                    }
+                ]
+            },
+            {
+                "key": "sq_checkin_clone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 934
+                    }
+                ]
+            },
+            {
+                "key": "sq_checkin_down",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 788
+                    },
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 803
+                    },
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 902
+                    }
+                ]
+            },
+            {
+                "key": "sq_checkin_fallback",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 879
+                    }
+                ]
+            },
+            {
+                "key": "sq_fp_signals_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/FocusPages.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "sq_handshake_attempted",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 848
+                    }
+                ]
+            },
+            {
+                "key": "sq_import",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1459
+                    }
+                ]
+            },
+            {
+                "key": "sq_indexnow_keycheck",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/Indexnow.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "sq_innerlinks_suggestion",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/FocusPages.php",
+                        "line": 568
+                    }
+                ]
+            },
+            {
+                "key": "sq_last_api_debug",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 516
+                    }
+                ]
+            },
+            {
+                "key": "sq_stats",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/RemoteController.php",
+                        "line": 1098
+                    }
+                ]
+            },
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/Rollback.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "wpmedia_mcp_oauth_wellknown_health_check",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Discovery/HealthCheck.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_sq_image_downloaded",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/Post.php",
+                        "line": 197
+                    }
+                ]
+            },
+            {
+                "key": "_sq_old_slug",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/Post.php",
+                        "line": 771
+                    },
+                    {
+                        "file": "controllers/PostsList.php",
+                        "line": 274
+                    }
+                ]
+            },
+            {
+                "key": "_sq_sla",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/Post.php",
+                        "line": 388
+                    }
+                ]
+            },
+            {
+                "key": "_sq_woocommerce",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "models/Compatibility.php",
+                        "line": 732
+                    },
+                    {
+                        "file": "models/ImportExport.php",
+                        "line": 998
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "mcp_refresh_jti_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/TokenEndpoint.php",
+                        "line": 358
+                    }
+                ]
+            },
+            {
+                "key": "sq_auto_sticky",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/helpers/Tools.php",
+                        "line": 1163
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^\\.well-known/jwks\\.json$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Discovery/Endpoints.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "^\\.well-known/oauth-authorization-server$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Discovery/Endpoints.php",
+                        "line": 71
+                    }
+                ]
+            },
+            {
+                "key": "^\\.well-known/oauth-protected-resource$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Discovery/Endpoints.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "^\\.well-known/openid-configuration$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Discovery/Endpoints.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "^oauth/authorize$",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Rewrite.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "^oauth/authorize-callback$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Rewrite.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "^oauth/consent$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Rewrite.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "^oauth/revoke$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Rewrite.php",
+                        "line": 41
+                    }
+                ]
+            },
+            {
+                "key": "^oauth/token$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "mcp/mcp-oauth/inc/Auth/Rewrite.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "models/Rollback.php",
+                    "line": 154
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "classes/AbilitiesController.php",
+            "line": 660
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache",
+            "file": "classes/RemoteController.php",
+            "line": 1570
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache",
+            "file": "classes/RemoteController.php",
+            "line": 1602
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$folder_path",
+            "file": "classes/helpers/Cache.php",
+            "line": 128
+        },
+        {
+            "function": "set_transient",
+            "expression": "$filename",
+            "file": "classes/helpers/Cache.php",
+            "line": 207
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$default",
+            "file": "classes/helpers/Cache.php",
+            "line": 235
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "classes/helpers/Cache.php",
+            "line": 303
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$basedir",
+            "file": "config/paths.php",
+            "line": 59
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "self::session_meta_key()",
+            "file": "mcp/mcp-adapter/includes/Transport/Infrastructure/SessionManager.php",
+            "line": 266
+        },
+        {
+            "function": "set_transient",
+            "expression": "$state_key",
+            "file": "mcp/mcp-oauth/inc/Auth/AuthorizeCallback.php",
+            "line": 98
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->cache_key($url)",
+            "file": "mcp/mcp-oauth/inc/Auth/CimdResolver.php",
+            "line": 363
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "models/ImportExport.php",
+            "line": 1782
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sq_table_query",
+            "file": "models/Qss.php",
+            "line": 300
+        },
+        {
+            "function": "add_role",
+            "expression": "$name",
+            "file": "models/RoleManager.php",
+            "line": 176
+        },
+        {
+            "function": "add_cap",
+            "expression": "$capability",
+            "file": "models/RoleManager.php",
+            "line": 195
+        }
+    ]
+}

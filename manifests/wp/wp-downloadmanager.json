@@ -1,0 +1,123 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-downloadmanager",
+        "name": "WP-DownloadManager",
+        "version": "2.0.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 24,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 0,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_downloadmanager_category_shift_pending",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-downloadmanager-install.php",
+                        "line": 347
+                    }
+                ]
+            },
+            {
+                "key": "wp_downloadmanager_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-downloadmanager-options.php",
+                        "line": 296
+                    },
+                    {
+                        "file": "includes/class-wp-downloadmanager-options.php",
+                        "line": 299
+                    }
+                ]
+            },
+            {
+                "key": "wp_downloadmanager_upgrade_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-downloadmanager-install.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "wp_downloadmanager_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-downloadmanager-options.php",
+                        "line": 396
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "maybe_create_table",
+            "expression": "$wpdb->downloads",
+            "file": "includes/class-wp-downloadmanager-install.php",
+            "line": 225
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/class-wp-downloadmanager-install.php",
+            "line": 385
+        },
+        {
+            "function": "add_cap",
+            "expression": "\\WP_DownloadManager_Admin::capability()",
+            "file": "includes/class-wp-downloadmanager-install.php",
+            "line": 410
+        }
+    ]
+}

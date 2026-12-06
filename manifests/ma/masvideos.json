@@ -1,0 +1,1440 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "masvideos",
+        "name": "MAS Videos",
+        "version": "1.3.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 322,
+        "files_skipped": 0,
+        "write_calls_found": 180,
+        "verified": 113,
+        "resolved": 0,
+        "pattern": 23,
+        "dynamic": 44,
+        "resolution_rate": 0.628
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "MASVIDEOS_REMOVE_ALL_DATA",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_wp_session_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/libraries/class-wp-session.php",
+                        "line": 198
+                    },
+                    {
+                        "file": "includes/libraries/class-wp-session.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "_wp_session_expires_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/libraries/class-wp-session.php",
+                        "line": 96
+                    },
+                    {
+                        "file": "includes/libraries/class-wp-session.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "current_theme_supports_masvideos",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 43
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_admin_notice_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-notices.php",
+                        "line": 166
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_admin_notices",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-notices.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-install.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_episode_columns",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-episode-template-functions.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/masvideos-episode-template-functions.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_episode_rows",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-episode-template-functions.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/masvideos-episode-template-functions.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_meta_box_errors",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-meta-boxes.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_movie_columns",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-movie-template-functions.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/masvideos-movie-template-functions.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_movie_rows",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-movie-template-functions.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/masvideos-movie-template-functions.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_permalinks",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 577
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 596
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 633
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 652
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 689
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 708
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 727
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-permalink-settings.php",
+                        "line": 764
+                    },
+                    {
+                        "file": "includes/masvideos-core-functions.php",
+                        "line": 529
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_person_columns",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-person-template-functions.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/masvideos-person-template-functions.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_person_rows",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-person-template-functions.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/masvideos-person-template-functions.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_queue_flush_rewrite_rules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 44
+                    },
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 1106
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_tv_show_columns",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-tv-show-template-functions.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/masvideos-tv-show-template-functions.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_tv_show_rows",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-tv-show-template-functions.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/masvideos-tv-show-template-functions.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_use_php_sessions",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-session-handler.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-install.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_video_columns",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-video-template-functions.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "includes/masvideos-video-template-functions.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_video_rows",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-video-template-functions.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/masvideos-video-template-functions.php",
+                        "line": 181
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "delete_version_transients",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-cache-helper.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_flush_rewrite_rules",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-attribute-functions.php",
+                        "line": 785
+                    },
+                    {
+                        "file": "includes/masvideos-attribute-functions.php",
+                        "line": 876
+                    }
+                ]
+            },
+            {
+                "key": "wp_session_garbage_collection",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/libraries/wp-session.php",
+                        "line": 180
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_masvideos_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-install.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_count_comments",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-comments.php",
+                        "line": 238
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-install.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "masvideos_layered_nav_counts_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/widgets/class-masvideos-movies-genres-filter-widgets.php",
+                        "line": 280
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-movies-tags-filter-widgets.php",
+                        "line": 292
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-tv-shows-genres-filter-widgets.php",
+                        "line": 280
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-tv-shows-tags-filter-widgets.php",
+                        "line": 292
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-videos-categories-filter-widgets.php",
+                        "line": 280
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-videos-tags-filter-widgets.php",
+                        "line": 292
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-widget-movies-layered-nav.php",
+                        "line": 395
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-widget-tv-shows-layered-nav.php",
+                        "line": 395
+                    },
+                    {
+                        "file": "includes/widgets/class-masvideos-widget-videos-layered-nav.php",
+                        "line": 395
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+                        "line": 494
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+                        "line": 503
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-playlist-data-store-cpt.php",
+                        "line": 328
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-person-data-store-cpt.php",
+                        "line": 461
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+                        "line": 470
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-playlist-data-store-cpt.php",
+                        "line": 328
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+                        "line": 467
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-playlist-data-store-cpt.php",
+                        "line": 328
+                    }
+                ]
+            },
+            {
+                "key": "_episode_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+                        "line": 628
+                    }
+                ]
+            },
+            {
+                "key": "_masvideos_attachment_source",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/import/abstract-masvideos-movie-importer.php",
+                        "line": 628
+                    },
+                    {
+                        "file": "includes/import/abstract-masvideos-person-importer.php",
+                        "line": 436
+                    },
+                    {
+                        "file": "includes/import/abstract-masvideos-tv-show-importer.php",
+                        "line": 849
+                    },
+                    {
+                        "file": "includes/import/abstract-masvideos-video-importer.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "_masvideos_average_rating",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+                        "line": 904
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+                        "line": 913
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+                        "line": 880
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+                        "line": 751
+                    }
+                ]
+            },
+            {
+                "key": "_masvideos_rating_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+                        "line": 925
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+                        "line": 934
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+                        "line": 901
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+                        "line": 772
+                    }
+                ]
+            },
+            {
+                "key": "_masvideos_review_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+                        "line": 915
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+                        "line": 924
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+                        "line": 891
+                    },
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+                        "line": 762
+                    }
+                ]
+            },
+            {
+                "key": "_movie_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+                        "line": 637
+                    }
+                ]
+            },
+            {
+                "key": "_movie_image_gallery",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-movie-images.php",
+                        "line": 65
+                    }
+                ]
+            },
+            {
+                "key": "_person_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-person-data-store-cpt.php",
+                        "line": 589
+                    }
+                ]
+            },
+            {
+                "key": "_tv_show_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+                        "line": 604
+                    }
+                ]
+            },
+            {
+                "key": "_video_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+                        "line": 601
+                    }
+                ]
+            },
+            {
+                "key": "_video_image_gallery",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-video-images.php",
+                        "line": 65
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "dismissed_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-notices.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_history_movie_playlist_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-movie-playlist-functions.php",
+                        "line": 282
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_history_tv_show_playlist_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-tv-show-playlist-functions.php",
+                        "line": 282
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_history_video_playlist_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/masvideos-video-playlist-functions.php",
+                        "line": 282
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_movie_import_mapping",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/importers/class-masvideos-movie-csv-importer-controller.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_person_import_mapping",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/importers/class-masvideos-person-csv-importer-controller.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_tv_show_import_mapping",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/importers/class-masvideos-tv-show-csv-importer-controller.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}masvideos_video_import_mapping",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/importers/class-masvideos-video-csv-importer-controller.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}movie_import_error_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-importers.php",
+                        "line": 597
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}person_import_error_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-importers.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}tv_show_import_error_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-importers.php",
+                        "line": 417
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}video_import_error_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-importers.php",
+                        "line": 507
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "thumbnail_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-masvideos-admin-taxonomies.php",
+                        "line": 139
+                    },
+                    {
+                        "file": "includes/admin/class-masvideos-admin-taxonomies.php",
+                        "line": 244
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [
+            {
+                "key": "rating",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-episode-reviews.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-movie-reviews.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-tv-show-reviews.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/admin/meta-boxes/class-masvideos-meta-box-video-reviews.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/class-masvideos-comments.php",
+                        "line": 109
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "episode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "movie",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 362
+                    }
+                ]
+            },
+            {
+                "key": "movie_playlist",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "person",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 481
+                    }
+                ]
+            },
+            {
+                "key": "tv_show",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "tv_show_playlist",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "video",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "video_playlist",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 297
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "episode_genre",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 567
+                    }
+                ]
+            },
+            {
+                "key": "episode_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 606
+                    }
+                ]
+            },
+            {
+                "key": "episode_visibility",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 551
+                    }
+                ]
+            },
+            {
+                "key": "movie_genre",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 850
+                    }
+                ]
+            },
+            {
+                "key": "movie_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 889
+                    }
+                ]
+            },
+            {
+                "key": "movie_visibility",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 835
+                    }
+                ]
+            },
+            {
+                "key": "person_cat",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 944
+                    }
+                ]
+            },
+            {
+                "key": "person_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 983
+                    }
+                ]
+            },
+            {
+                "key": "person_visibility",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 929
+                    }
+                ]
+            },
+            {
+                "key": "tv_show_genre",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 662
+                    }
+                ]
+            },
+            {
+                "key": "tv_show_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 701
+                    }
+                ]
+            },
+            {
+                "key": "tv_show_visibility",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 647
+                    }
+                ]
+            },
+            {
+                "key": "video_cat",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 756
+                    }
+                ]
+            },
+            {
+                "key": "video_tag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 795
+                    }
+                ]
+            },
+            {
+                "key": "video_visibility",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-masvideos-post-types.php",
+                        "line": 741
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "cron",
+            "key": "importer_scheduled_cleanup",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/admin/importers/class-masvideos-movie-csv-importer-controller.php",
+                    "line": 347
+                },
+                {
+                    "file": "includes/admin/importers/class-masvideos-person-csv-importer-controller.php",
+                    "line": 347
+                },
+                {
+                    "file": "includes/admin/importers/class-masvideos-tmdb-importer-controller.php",
+                    "line": 921
+                },
+                {
+                    "file": "includes/admin/importers/class-masvideos-tv-show-csv-importer-controller.php",
+                    "line": 347
+                },
+                {
+                    "file": "includes/admin/importers/class-masvideos-video-csv-importer-controller.php",
+                    "line": 347
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "register_taxonomy",
+            "expression": "$term['domain']",
+            "file": "includes/admin/class-masvideos-admin-importers.php",
+            "line": 176
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/admin/masvideos-admin-functions.php",
+            "line": 104
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/admin/masvideos-admin-functions.php",
+            "line": 140
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/class-masvideos-cache-helper.php",
+            "line": 103
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::get_schema()",
+            "file": "includes/class-masvideos-install.php",
+            "line": 322
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-masvideos-install.php",
+            "line": 433
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-masvideos-install.php",
+            "line": 438
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$name",
+            "file": "includes/class-masvideos-post-types.php",
+            "line": 1091
+        },
+        {
+            "function": "add_rewrite_endpoint",
+            "expression": "$var",
+            "file": "includes/class-masvideos-query.php",
+            "line": 138
+        },
+        {
+            "function": "add_metadata",
+            "expression": "$meta->key",
+            "file": "includes/data-stores/class-masvideos-data-store-wp.php",
+            "line": 113
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+            "line": 461
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+            "line": 472
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-episode-data-store-cpt.php",
+            "line": 475
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+            "line": 470
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+            "line": 481
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-movie-data-store-cpt.php",
+            "line": 484
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-movie-playlist-data-store-cpt.php",
+            "line": 309
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-person-data-store-cpt.php",
+            "line": 427
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-person-data-store-cpt.php",
+            "line": 439
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-person-data-store-cpt.php",
+            "line": 442
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+            "line": 440
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-tv-show-data-store-cpt.php",
+            "line": 451
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-tv-show-playlist-data-store-cpt.php",
+            "line": 309
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+            "line": 437
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-video-data-store-cpt.php",
+            "line": 448
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/data-stores/class-masvideos-video-playlist-data-store-cpt.php",
+            "line": 309
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\dirname($theme_file)",
+            "file": "includes/emails/class-masvideos-email.php",
+            "line": 884
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "includes/import/abstract-masvideos-movie-importer.php",
+            "line": 681
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "includes/import/abstract-masvideos-person-importer.php",
+            "line": 489
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "includes/import/abstract-masvideos-tv-show-importer.php",
+            "line": 902
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "includes/import/abstract-masvideos-video-importer.php",
+            "line": 471
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-attribute-functions.php",
+            "line": 91
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-episode-functions.php",
+            "line": 304
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-movie-functions.php",
+            "line": 304
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-person-functions.php",
+            "line": 304
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-tv-show-functions.php",
+            "line": 304
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/masvideos-video-functions.php",
+            "line": 304
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-episodes.php",
+            "line": 526
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-movie-playlists.php",
+            "line": 280
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-movies.php",
+            "line": 526
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-tv-show-playlists.php",
+            "line": 280
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-tv-shows.php",
+            "line": 526
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-video-playlists.php",
+            "line": 280
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/shortcodes/class-masvideos-shortcode-videos.php",
+            "line": 527
+        }
+    ]
+}

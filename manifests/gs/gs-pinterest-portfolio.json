@@ -1,0 +1,296 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gs-pinterest-portfolio",
+        "name": "GS Pinterest Portfolio Lite",
+        "version": "1.9.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 2,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 13,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 14,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gsadmin_active_time",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 316
+                    }
+                ]
+            },
+            {
+                "key": "gsadmin_maybe_later",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "gspin_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "gspin_active_time",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "includes/notices.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "gspin_maybe_later",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "gspin_plugin_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/migration.php",
+                        "line": 33
+                    }
+                ]
+            },
+            {
+                "key": "gspin_review_dismiss",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 212
+                    }
+                ]
+            },
+            {
+                "key": "gspin_shortcode_prefs",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/shortcode-builder/builder.php",
+                        "line": 898
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "gs_pinterest_pin_sync_event",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions.php",
+                        "line": 116
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "gsplugins-pro-plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/gs-common-pages/gs-plugins-common-pages.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "gsplugins_free_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/gs-common-pages/gs-plugins-common-pages.php",
+                        "line": 283
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "gspin_ignore_notice279",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/notices.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "gspin_widgets_prompt_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/widgets/widgets.php",
+                        "line": 121
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_last_send'",
+            "file": "appsero/Insights.php",
+            "line": 199
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "appsero/Insights.php",
+            "line": 393
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "appsero/Insights.php",
+            "line": 494
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "appsero/Insights.php",
+            "line": 495
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "appsero/Insights.php",
+            "line": 513
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "appsero/Insights.php",
+            "line": 514
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "appsero/Insights.php",
+            "line": 705
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_skipped'",
+            "file": "appsero/Insights.php",
+            "line": 1054
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_save_option_key($this->main_post_id)",
+            "file": "includes/asset-generator/gs-asset-generator-base.php",
+            "line": 193
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->get_save_key()",
+            "file": "includes/asset-generator/gs-asset-generator-base.php",
+            "line": 195
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/database.php",
+            "line": 66
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key($username, $board)",
+            "file": "includes/pinterest.php",
+            "line": 30
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/pinterest.php",
+            "line": 344
+        },
+        {
+            "function": "set_transient",
+            "expression": "$temp_key",
+            "file": "includes/shortcode-builder/builder.php",
+            "line": 302
+        }
+    ]
+}

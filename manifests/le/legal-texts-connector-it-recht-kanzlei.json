@@ -1,0 +1,124 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "legal-texts-connector-it-recht-kanzlei",
+        "name": "Legal Text Connector of the IT-Recht Kanzlei",
+        "version": "1.0.16",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 32,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 4,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "itrk_lti_auth_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/SettingsPage.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "itrk_lti_interface_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/SettingsPage.php",
+                        "line": 141
+                    }
+                ]
+            },
+            {
+                "key": "itrk_lti_sid",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/SettingsPage.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "itrk_lti_activation_redirect",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "legal-texts-connector-it-recht-kanzlei.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "itrk_lti_portal_session_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/SettingsPage.php",
+                        "line": 150
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$document->getIdentifier()",
+            "file": "src/ItrkLtiHandler.php",
+            "line": 81
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$docLocation",
+            "file": "src/ItrkLtiHandler.php",
+            "line": 101
+        }
+    ]
+}

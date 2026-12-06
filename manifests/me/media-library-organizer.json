@@ -1,0 +1,299 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "media-library-organizer",
+        "name": "Media Library Organizer",
+        "version": "2.1.9",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 31,
+    "coverage": {
+        "files_scanned": 91,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 8,
+        "resolved": 6,
+        "pattern": 2,
+        "dynamic": 12,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_mlo_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/global/class-media-library-organizer-settings.php",
+                        "line": 185
+                    }
+                ]
+            },
+            {
+                "key": "media-library-organizer-import",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 1654
+                    }
+                ]
+            },
+            {
+                "key": "media-library-organizer-import-lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 1776
+                    }
+                ]
+            },
+            {
+                "key": "media-library-organizer-import-mappings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 510
+                    },
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 1716
+                    }
+                ]
+            },
+            {
+                "key": "media-library-organizer-import-queue",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 509
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "media_library_organizer_process_import",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-import.php",
+                        "line": 1749
+                    }
+                ]
+            },
+            {
+                "key": "media_library_organizer_remove_exported_zip",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "addons/tree-view/includes/global/class-media-library-organizer-tree-view-media.php",
+                        "line": 650
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mlo_robin_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-admin.php",
+                        "line": 357
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_mlo_pro_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-admin.php",
+                        "line": 956
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}_mlo_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/global/class-media-library-organizer-user-option.php",
+                        "line": 149
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "_created_at",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-admin.php",
+                        "line": 815
+                    }
+                ]
+            },
+            {
+                "key": "_folder_order",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/global/class-media-library-organizer-abilities.php",
+                        "line": 585
+                    },
+                    {
+                        "file": "includes/global/class-media-library-organizer-rest.php",
+                        "line": 613
+                    }
+                ]
+            },
+            {
+                "key": "_modified_at",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-media-library-organizer-admin.php",
+                        "line": 818
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/global/class-media-library-organizer-attachment.php",
+                    "line": 441
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->plugin->review_name . '-review-request'",
+            "file": "_modules/dashboard/class-wpzincdashboardwidget.php",
+            "line": 718
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin->review_name . '-review-dismissed'",
+            "file": "_modules/dashboard/class-wpzincdashboardwidget.php",
+            "line": 740
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->name . '-version'",
+            "file": "addons/defaults/includes/admin/class-media-library-organizer-defaults-install.php",
+            "line": 72
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->name . '-version'",
+            "file": "addons/output/includes/global/class-media-library-organizer-output-install.php",
+            "line": 51
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key_prefix",
+            "file": "includes/admin/class-media-library-organizer-notices.php",
+            "line": 296
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$temporary_folder",
+            "file": "includes/global/class-media-library-organizer-filesystem.php",
+            "line": 128
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$temporary_folder",
+            "file": "includes/global/class-media-library-organizer-filesystem.php",
+            "line": 153
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->base->plugin->name . '-activation-redirect'",
+            "file": "includes/global/class-media-library-organizer-install.php",
+            "line": 53
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->name . '-version'",
+            "file": "includes/global/class-media-library-organizer-install.php",
+            "line": 59
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->name . '-version'",
+            "file": "includes/global/class-media-library-organizer-install.php",
+            "line": 90
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "includes/global/class-media-library-organizer-taxonomies.php",
+            "line": 124
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$meta_key",
+            "file": "includes/global/class-media-library-organizer-taxonomies.php",
+            "line": 382
+        }
+    ]
+}

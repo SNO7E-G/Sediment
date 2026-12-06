@@ -1,0 +1,100 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "antivirus",
+        "name": "AntiVirus",
+        "version": "1.6.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:05Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 5,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "antivirus",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-antivirus.php",
+                        "line": 114
+                    },
+                    {
+                        "file": "inc/class-antivirus.php",
+                        "line": 197
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "antivirus_daily_cronjob",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-antivirus.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "antivirus-activation-notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-antivirus.php",
+                        "line": 125
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_site_transient",
+            "expression": "$transient",
+            "file": "inc/class-antivirus-checksumverifier.php",
+            "line": 115
+        }
+    ]
+}

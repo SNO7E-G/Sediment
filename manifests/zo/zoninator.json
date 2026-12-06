@@ -1,0 +1,99 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "zoninator",
+        "name": "Zone Manager (Zoninator)",
+        "version": "1.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 62,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [
+            {
+                "key": "zoninator_zones",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Infrastructure/WordPress/Taxonomy.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%zoninator_zones%",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Infrastructure/WordPress/FeedEndpoint.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "^zones/([^/]+)/feed.json/?$",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Infrastructure/WordPress/FeedEndpoint.php",
+                        "line": 55
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_metadata",
+            "expression": "$this->get_meta_key($zone_id)",
+            "file": "src/Infrastructure/WordPress/PostMetaZonePostsRepository.php",
+            "line": 119
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_key($zone_id)",
+            "file": "src/Infrastructure/WordPress/TransientLockStore.php",
+            "line": 45
+        }
+    ]
+}

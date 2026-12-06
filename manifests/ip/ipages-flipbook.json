@@ -1,0 +1,123 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ipages-flipbook",
+        "name": "iPages - FlipBook Image & PDF Viewer",
+        "version": "1.5.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 2,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ipages_flipbook_activated",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "ipages_flipbook_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "ipages_flipbook_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 984
+                    },
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 990
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}ipages_flipbook",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 27
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir_dst_root",
+            "file": "includes/list-table-items.php",
+            "line": 380
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\IPGS_PLUGIN_UPLOAD_DIR",
+            "file": "includes/plugin.php",
+            "line": 521
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$file_root_path",
+            "file": "includes/plugin.php",
+            "line": 945
+        }
+    ]
+}

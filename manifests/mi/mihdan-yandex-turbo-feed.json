@@ -1,0 +1,100 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mihdan-yandex-turbo-feed",
+        "name": "Yandex Turbo Feed",
+        "version": "1.6.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.143
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mihdan_yandex_turbo_feed_unique_public_meta",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-utils.php",
+                        "line": 158
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "self::get_post_type()",
+            "file": "includes/Models/Feed.php",
+            "line": 110
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$exclude",
+            "file": "includes/class-bulk-edit.php",
+            "line": 115
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$remove",
+            "file": "includes/class-bulk-edit.php",
+            "line": 121
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->utils->get_slug() . '_flush_rewrite_rules'",
+            "file": "includes/class-main.php",
+            "line": 699
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->utils->get_slug() . '_version'",
+            "file": "includes/class-main.php",
+            "line": 702
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->utils->get_slug() . '_version'",
+            "file": "includes/class-migrations.php",
+            "line": 112
+        }
+    ]
+}

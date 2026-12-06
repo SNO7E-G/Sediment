@@ -1,0 +1,176 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "addonify-quick-view",
+        "name": "Addonify - Quick View For WooCommerce",
+        "version": "2.0.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 56,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 11,
+        "resolved": 1,
+        "pattern": 3,
+        "dynamic": 1,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "addonify_qv_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-addonify-quick-view-activator.php",
+                        "line": 39
+                    },
+                    {
+                        "file": "includes/class-addonify-quick-view-rest-api.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "includes/functions/settings-v2.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "udp_active_agent_basename",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 154
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "udp_agent_allow_tracking",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/udp/class-udp-agent.php",
+                        "line": 194
+                    }
+                ]
+            },
+            {
+                "key": "udp_agent_tracking_msg_last_shown_at",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/udp/class-udp-agent.php",
+                        "line": 195
+                    }
+                ]
+            },
+            {
+                "key": "udp_installed_agents",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 42
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 196
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 247
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 265
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cc_udp_agent_send_data",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 190
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 217
+                    },
+                    {
+                        "file": "includes/udp/init.php",
+                        "line": 227
+                    }
+                ]
+            },
+            {
+                "key": "udp_agent_cron",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/udp/class-udp-agent.php",
+                        "line": 285
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$setting_value->option_name",
+            "file": "includes/class-addonify-quick-view-rest-api.php",
+            "line": 340
+        }
+    ]
+}

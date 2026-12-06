@@ -1,0 +1,206 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "welcome-email-editor",
+        "name": "Swift SMTP (formerly Welcome Email Editor)",
+        "version": "7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:39Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 45,
+    "coverage": {
+        "files_scanned": 31,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 5,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 0,
+        "resolution_rate": 1.0
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "weed_settings",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "weed_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-backwards-compatibility.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "weed_v5_compatibility",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-backwards-compatibility.php",
+                        "line": 68
+                    },
+                    {
+                        "file": "inc/class-backwards-compatibility.php",
+                        "line": 143
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "weed_delete_old_email_logs",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 95
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "delete_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "delete_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "edit_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "edit_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "edit_others_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "publish_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "read_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "read_private_logs",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 327
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "weed_email_logs",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/logs/class-logs-module.php",
+                        "line": 175
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "modules/settings/class-settings-module.php",
+                    "line": 82
+                }
+            ]
+        }
+    ],
+    "unresolved": []
+}

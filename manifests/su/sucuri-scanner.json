@@ -1,0 +1,283 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "sucuri-scanner",
+        "name": "Sucuri Security - Auditing, Malware Scanner and Hardening",
+        "version": "2.8.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:34Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 61,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 35,
+        "verified": 6,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 18,
+        "resolution_rate": 0.486
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sucuriscan_plug_salt_position_healed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/option.lib.php",
+                        "line": 895
+                    },
+                    {
+                        "file": "src/option.lib.php",
+                        "line": 906
+                    },
+                    {
+                        "file": "src/option.lib.php",
+                        "line": 914
+                    },
+                    {
+                        "file": "src/option.lib.php",
+                        "line": 922
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "sucuriscan_scheduled_scan",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/event.lib.php",
+                        "line": 218
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "sucuriscan_online_users",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/lastlogins-loggedin.php",
+                        "line": 110
+                    },
+                    {
+                        "file": "src/lastlogins-loggedin.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "sucuriscan_preferred_theme",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/pagehandler.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "sucuriscan_topt_backup_codes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/backupcodes.lib.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "src/backupcodes.lib.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "sucuriscan_topt_last_success",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 537
+                    },
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 559
+                    },
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 1316
+                    },
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 1485
+                    },
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 2233
+                    }
+                ]
+            },
+            {
+                "key": "sucuriscan_topt_secret_key",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 931
+                    },
+                    {
+                        "file": "src/topt.lib.php",
+                        "line": 934
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::reveal_transient_key($user_id)",
+            "file": "src/backupcodes.lib.php",
+            "line": 188
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::reveal_redirect_transient_key($user_id)",
+            "file": "src/backupcodes.lib.php",
+            "line": 193
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "src/cache.lib.php",
+            "line": 157
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hookName",
+            "file": "src/event.lib.php",
+            "line": 337
+        },
+        {
+            "function": "mkdir",
+            "expression": "$basedir",
+            "file": "src/integrity.lib.php",
+            "line": 219
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "src/interface.lib.php",
+            "line": 170
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/option.lib.php",
+            "line": 1329
+        },
+        {
+            "function": "update_option",
+            "expression": "$encrypted_storage",
+            "file": "src/option.lib.php",
+            "line": 1405
+        },
+        {
+            "function": "update_option",
+            "expression": "$encrypted_storage",
+            "file": "src/option.lib.php",
+            "line": 1434
+        },
+        {
+            "function": "update_option",
+            "expression": "$encrypted_storage",
+            "file": "src/option.lib.php",
+            "line": 1452
+        },
+        {
+            "function": "update_option",
+            "expression": "$encrypted_storage",
+            "file": "src/option.lib.php",
+            "line": 1504
+        },
+        {
+            "function": "update_option",
+            "expression": "$storage",
+            "file": "src/option.lib.php",
+            "line": 1515
+        },
+        {
+            "function": "update_option",
+            "expression": "self::noSaltEncryptionOption()",
+            "file": "src/option.lib.php",
+            "line": 1517
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "src/option.lib.php",
+            "line": 1830
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$task_name",
+            "file": "src/settings-scanner.php",
+            "line": 84
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$task_name",
+            "file": "src/settings-scanner.php",
+            "line": 126
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient_key($token)",
+            "file": "src/topt.lib.php",
+            "line": 268
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient_key($token)",
+            "file": "src/topt.lib.php",
+            "line": 322
+        }
+    ]
+}

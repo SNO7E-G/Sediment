@@ -1,0 +1,225 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "auto-terms-of-service-and-privacy-policy",
+        "name": "TermsFeed AutoTerms",
+        "version": "3.0.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 270,
+        "files_skipped": 0,
+        "write_calls_found": 26,
+        "verified": 1,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 23,
+        "resolution_rate": 0.115
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [
+            {
+                "key": "manage_wpautoterms_pages",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/cpt/cpt.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "manage_wpautoterms_pages_editor",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/cpt/cpt.php",
+                        "line": 104
+                    }
+                ]
+            }
+        ],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "sidebars_widgets",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "uninstall.php",
+                    "line": 58
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED",
+            "file": "deactivate.php",
+            "line": 23
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . $this->_option_name",
+            "file": "includes/admin/action/set-option.php",
+            "line": 22
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->_option_name",
+            "file": "includes/admin/action/toggle-action.php",
+            "line": 26
+        },
+        {
+            "function": "set_transient",
+            "expression": "$name",
+            "file": "includes/admin/notices.php",
+            "line": 83
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->_persistent_name",
+            "file": "includes/admin/notices.php",
+            "line": 95
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "includes/admin/options.php",
+            "line": 72
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/admin/options.php",
+            "line": 75
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/admin/page/cookieconsent-init.php",
+            "line": 392
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . $option_key",
+            "file": "includes/admin/page/cookieconsent-init.php",
+            "line": 453
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . 'cc_callbacks'",
+            "file": "includes/admin/page/cookieconsent-init.php",
+            "line": 461
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->_transient_name()",
+            "file": "includes/admin/slug-helper.php",
+            "line": 26
+        },
+        {
+            "function": "register_post_type",
+            "expression": "static::type()",
+            "file": "includes/cpt/cpt.php",
+            "line": 97
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . 'cc_selected_version'",
+            "file": "includes/frontend/cookie-consent/cookie-consent.php",
+            "line": 124
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . WPAUTOTERMS_OPTION_ACTIVATED",
+            "file": "includes/upgrade.php",
+            "line": 28
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . \\wpautoterms\\admin\\Menu::VERSION",
+            "file": "includes/upgrade.php",
+            "line": 50
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . static::DEFAULTS_PENDING",
+            "file": "includes/upgrade.php",
+            "line": 53
+        },
+        {
+            "function": "add_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . $k",
+            "file": "includes/upgrade.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . \\wpautoterms\\admin\\Menu::LEGACY_OPTIONS",
+            "file": "includes/upgrade.php",
+            "line": 87
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . $k",
+            "file": "includes/upgrade.php",
+            "line": 98
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . 'update_notice_font'",
+            "file": "includes/upgrade.php",
+            "line": 107
+        },
+        {
+            "function": "update_option",
+            "expression": "WPAUTOTERMS_OPTION_PREFIX . 'cc_callbacks'",
+            "file": "includes/upgrade.php",
+            "line": 117
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/upgrade.php",
+            "line": 126
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/upgrade.php",
+            "line": 159
+        }
+    ]
+}

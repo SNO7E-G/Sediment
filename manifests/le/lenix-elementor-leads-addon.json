@@ -1,0 +1,223 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "lenix-elementor-leads-addon",
+        "name": "Lenix Leads Collector",
+        "version": "2.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:40Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 13,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "elementor_leads_edit_role",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-custom-fields.php",
+                        "line": 1050
+                    }
+                ]
+            },
+            {
+                "key": "elementor_leads_enable_tracking",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-custom-fields.php",
+                        "line": 1027
+                    }
+                ]
+            },
+            {
+                "key": "elementor_leads_retention_days",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-custom-fields.php",
+                        "line": 1032
+                    }
+                ]
+            },
+            {
+                "key": "elementor_leads_view_role",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-custom-fields.php",
+                        "line": 1043
+                    }
+                ]
+            },
+            {
+                "key": "lenix_leads_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-custom-fields.php",
+                        "line": 18
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "lenix_leads_retention_cron",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-lead-tools.php",
+                        "line": 250
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_lenix_lead_source_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/functions.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "lead_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/functions.php",
+                        "line": 397
+                    }
+                ]
+            },
+            {
+                "key": "lead_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/meta-boxes.php",
+                        "line": 247
+                    }
+                ]
+            },
+            {
+                "key": "response_history",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-lead-response.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [
+            {
+                "key": "status_color",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-lenix-lead-status.php",
+                        "line": 59
+                    },
+                    {
+                        "file": "inc/postype-taxonomy.php",
+                        "line": 113
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "elementor_lead",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/postype-taxonomy.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "lead_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/postype-taxonomy.php",
+                        "line": 76
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$fields_sql",
+            "file": "inc/class-lenix-custom-fields.php",
+            "line": 120
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$values_sql",
+            "file": "inc/class-lenix-custom-fields.php",
+            "line": 121
+        }
+    ]
+}

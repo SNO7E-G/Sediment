@@ -1,0 +1,119 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "simple-ldap-login",
+        "name": "Simple LDAP Login",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 36,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 0,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "sll_settings",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sll_pro_license",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/License.php",
+                        "line": 108
+                    },
+                    {
+                        "file": "src/License.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "sll_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings.php",
+                        "line": 558
+                    },
+                    {
+                        "file": "src/Settings.php",
+                        "line": 558
+                    }
+                ]
+            },
+            {
+                "key": "sll_settings_backup_v1",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings.php",
+                        "line": 558
+                    },
+                    {
+                        "file": "src/Settings.php",
+                        "line": 558
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->message_key()",
+            "file": "src/Admin.php",
+            "line": 110
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$ldap_key",
+            "file": "src/Metadata.php",
+            "line": 61
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$wp_key",
+            "file": "src/Metadata.php",
+            "line": 62
+        }
+    ]
+}

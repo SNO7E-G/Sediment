@@ -1,0 +1,132 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "info-cards",
+        "name": "Info Cards",
+        "version": "3.0.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 3,
+        "resolved": 2,
+        "pattern": 1,
+        "dynamic": 1,
+        "resolution_rate": 0.714
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "icbBlocks",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rootPlugin/inc/RestAPI.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "icbDeleteDataOnUninstall",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rootPlugin/inc/RestAPI.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "infocards_analytics_retention",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-infoCards-analytics.php",
+                        "line": 521
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "infocards_daily_retention_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-infoCards-analytics.php",
+                        "line": 52
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "infocards_seen_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-infoCards-analytics.php",
+                        "line": 211
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "icb",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rootPlugin/inc/ShortCode.php",
+                        "line": 26
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/class-infoCards-analytics.php",
+            "line": 246
+        }
+    ]
+}

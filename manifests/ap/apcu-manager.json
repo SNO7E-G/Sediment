@@ -1,0 +1,250 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "apcu-manager",
+        "name": "APCu Manager",
+        "version": "4.7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 28,
+    "coverage": {
+        "files_scanned": 233,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 1,
+        "resolved": 13,
+        "pattern": 2,
+        "dynamic": 2,
+        "resolution_rate": 0.778
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "apcm_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 196
+                    },
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_adminbar",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_analytics",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_autopurge_update",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_display_nag",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_earlyloading",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_gc",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_history",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_metrics",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_nags",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_use_cdn",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "apcm_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-option.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "auto_update_plugins",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system/class-plugin.php",
+                        "line": 130
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "apcm_apcu_gc",
+                "recurrence": "fifteen_minutes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin/class-core.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "apcm_apcu_stats",
+                "recurrence": "five_minutes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin/class-core.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::$pool_name . '_' . $item_name",
+            "file": "includes/system/class-cache.php",
+            "line": 272
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/system/class-favicon.php",
+            "line": 78
+        }
+    ]
+}

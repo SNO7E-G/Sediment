@@ -1,0 +1,354 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fluent-booking",
+        "name": "FluentBooking - Appointment Scheduling & Booking Solution",
+        "version": "2.6.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 395,
+        "files_skipped": 0,
+        "write_calls_found": 35,
+        "verified": 19,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.657
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_fluent_booking_enabled_modules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/Helper.php",
+                        "line": 2358
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_booking_mcp_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/MCP/Support/PermissionGate.php",
+                        "line": 460
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_booking_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Http/Controllers/SettingsController.php",
+                        "line": 115
+                    },
+                    {
+                        "file": "app/Http/Controllers/SettingsController.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_last_m_run",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Scheduler/DailyScheduler.php",
+                        "line": 110
+                    }
+                ]
+            },
+            {
+                "key": "fcom_last_summary_email_send",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/SummaryReportService.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/ActivationHandler.php",
+                        "line": 25
+                    },
+                    {
+                        "file": "boot/app.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking_global_payment_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Http/Controllers/SettingsController.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking_mcp_context_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/MCP/Tools/ContextTools.php",
+                        "line": 186
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking_modules",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Http/Controllers/SettingsController.php",
+                        "line": 258
+                    },
+                    {
+                        "file": "app/Services/Helper.php",
+                        "line": 2414
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "fluent_booking_db_migration_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "boot/app.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "fluent_booking/after_booking_pending_async",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/NotificationHandler.php",
+                        "line": 125
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking/after_booking_scheduled_async",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/NotificationHandler.php",
+                        "line": 97
+                    },
+                    {
+                        "file": "app/Hooks/Handlers/NotificationHandler.php",
+                        "line": 141
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking/booking_schedule_reminder",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/NotificationHandler.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking/daily_tasks",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/ActivationHandler.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "app/Hooks/Handlers/AdminMenuHandler.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking/handle_global_notification_background",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/GlobalNotificationHandler.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking/run_booking_integrations_for_scheduled",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/IntegrationHandlers.php",
+                        "line": 18
+                    }
+                ]
+            },
+            {
+                "key": "fluent_booking_five_minutes_tasks",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/ActivationHandler.php",
+                        "line": 35
+                    },
+                    {
+                        "file": "app/Hooks/Handlers/AdminMenuHandler.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "app/Http/Controllers/ReportController.php",
+            "line": 267
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "app/Modules/MCP/Support/WriteGuard.php",
+            "line": 546
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "app/Modules/MCP/Tools/ContextTools.php",
+            "line": 170
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "app/Services/Helper.php",
+            "line": 2561
+        },
+        {
+            "function": "mkdir",
+            "expression": "$param['path']",
+            "file": "app/Services/Libs/FileSystem.php",
+            "line": 142
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BookingActivityMigrator.php",
+            "line": 41
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BookingHostMigrator.php",
+            "line": 33
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BookingMetaMigrator.php",
+            "line": 37
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BookingMigrator.php",
+            "line": 75
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/CalendarMigrator.php",
+            "line": 50
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/CalendarSlotsMigrator.php",
+            "line": 53
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/MetaMigrator.php",
+            "line": 39
+        }
+    ]
+}

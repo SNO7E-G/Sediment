@@ -1,0 +1,133 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "app-for-cf",
+        "name": "App for Cloudflare®",
+        "version": "1.10.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:18Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 67,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 6,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.778
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "app_for_cf",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Base/Admin.php",
+                        "line": 177
+                    },
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Setup.php",
+                        "line": 120
+                    },
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Traits/WP.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "app_for_cf_network",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Base/Admin.php",
+                        "line": 163
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cfPurgeCache",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Base/Pub.php",
+                        "line": 537
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "acf_int",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Helper/Api.php",
+                        "line": 16
+                    }
+                ]
+            },
+            {
+                "key": "app_for_cf_last_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DigitalPoint/Cloudflare/Traits/WP.php",
+                        "line": 291
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key . wp_get_current_user()->ID",
+            "file": "src/DigitalPoint/Cloudflare/Admin/Controller/Cloudflare.php",
+            "line": 162
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$split[0]",
+            "file": "src/DigitalPoint/Cloudflare/Traits/Repository/WP.php",
+            "line": 52
+        }
+    ]
+}

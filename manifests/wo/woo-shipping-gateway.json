@@ -1,0 +1,310 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-shipping-gateway",
+        "name": "Frenet Shipping Gateway for WooCommerce",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:57Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 27,
+        "verified": 1,
+        "resolved": 13,
+        "pattern": 5,
+        "dynamic": 8,
+        "resolution_rate": 0.519
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_frenet_checkout_fields_seen",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/checkout/class-wc-frenet-field-map.php",
+                        "line": 533
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_labels_auto_since",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-auto.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-auto.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_labels_nfe_carriers",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-service.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_labels_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-settings.php",
+                        "line": 187
+                    },
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-settings.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_statuses_used",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 464
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_tracking_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 555
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_tracking_schedule",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 109
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "frenet_labels_auto_create",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-auto.php",
+                        "line": 499
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_tracking_sync",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 86
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "frenet_labels_deposit_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-admin.php",
+                        "line": 354
+                    }
+                ]
+            },
+            {
+                "key": "frenet_labels_print_failed_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-admin.php",
+                        "line": 747
+                    }
+                ]
+            },
+            {
+                "key": "frenet_labels_setup_flash_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-setup.php",
+                        "line": 458
+                    }
+                ]
+            },
+            {
+                "key": "wc_frenet_cep_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-autofill.php",
+                        "line": 130
+                    }
+                ]
+            },
+            {
+                "key": "wc_frenet_shipping_cache_expired",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woo-shipping-gateway.php",
+                        "line": 247
+                    }
+                ]
+            },
+            {
+                "key": "wc_frenet_tracking_checked_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 267
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "frenet_labels_auto_create",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/labels/class-wc-frenet-labels-auto.php",
+                        "line": 496
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_frenet_tracking_sync",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/tracking/class-wc-frenet-tracking.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-wc-frenet-shipping-simulator.php",
+            "line": 82
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::carriers_key()",
+            "file": "includes/labels/class-wc-frenet-labels-dropoff.php",
+            "line": 38
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/labels/class-wc-frenet-labels-service.php",
+            "line": 154
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "includes/labels/class-wc-frenet-labels-service.php",
+            "line": 866
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "includes/labels/class-wc-frenet-labels-service.php",
+            "line": 871
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::wallet_key() . '_error'",
+            "file": "includes/labels/class-wc-frenet-labels-service.php",
+            "line": 1229
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::wallet_key()",
+            "file": "includes/labels/class-wc-frenet-labels-service.php",
+            "line": 1246
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/tracking/class-wc-frenet-autofill.php",
+            "line": 271
+        }
+    ]
+}

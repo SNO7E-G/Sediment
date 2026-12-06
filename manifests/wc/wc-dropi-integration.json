@@ -1,0 +1,252 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-dropi-integration",
+        "name": "Dropify",
+        "version": "4.7.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:37Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 35,
+        "files_skipped": 0,
+        "write_calls_found": 25,
+        "verified": 21,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.84
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "update_stock_event",
+                "recurrence": "every_four_hours",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/Dropi.php",
+                        "line": 274
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_dropi_product",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 460
+                    }
+                ]
+            },
+            {
+                "key": "_dropi_product_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 461
+                    }
+                ]
+            },
+            {
+                "key": "_dropi_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/Helper.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "clasess/models/OrdersModel.php",
+                        "line": 82
+                    },
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 463
+                    },
+                    {
+                        "file": "wc-dropi-integration.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "_dropi_token_store",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/Helper.php",
+                        "line": 73
+                    },
+                    {
+                        "file": "clasess/models/OrdersModel.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 462
+                    },
+                    {
+                        "file": "wc-dropi-integration.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "_dropi_variation",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 690
+                    }
+                ]
+            },
+            {
+                "key": "_manage_stock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 455
+                    }
+                ]
+            },
+            {
+                "key": "_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 426
+                    },
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 664
+                    }
+                ]
+            },
+            {
+                "key": "_regular_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 427
+                    },
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 655
+                    }
+                ]
+            },
+            {
+                "key": "_sale_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 665
+                    }
+                ]
+            },
+            {
+                "key": "_sku",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "_stock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 454
+                    },
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 680
+                    }
+                ]
+            },
+            {
+                "key": "attribute_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "clasess/models/ProductsModel.php",
+                        "line": 639
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$upload_dir['path']",
+            "file": "clasess/models/ProductsModel.php",
+            "line": 828
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "db_tables/token_db_table.php",
+            "line": 22
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "wc-dropi-integration.php",
+            "line": 39
+        }
+    ]
+}

@@ -1,0 +1,274 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fluent-affiliate",
+        "name": "FluentAffiliate",
+        "version": "1.8.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:56Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 21,
+    "coverage": {
+        "files_scanned": 259,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 12,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 14,
+        "resolution_rate": 0.464
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_fa_mcp_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Modules/MCP/McpGate.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "_fa_referral_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Helper/Utility.php",
+                        "line": 46
+                    },
+                    {
+                        "file": "app/Http/Controllers/IntegrationController.php",
+                        "line": 145
+                    }
+                ]
+            },
+            {
+                "key": "_fla_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/Migrator/BaseMigrator.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "fluent_affiliate_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/ActivationHandler.php",
+                        "line": 20
+                    },
+                    {
+                        "file": "boot/app.php",
+                        "line": 62
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "fluent_affiliate/send_new_referral_notification",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/EmailNotificationHandler.php",
+                        "line": 155
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "fluent_affiliate_db_migration_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "boot/app.php",
+                        "line": 58
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "fluent_affiliate_scheduled_daily_jobs",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "boot/app.php",
+                        "line": 26
+                    },
+                    {
+                        "file": "boot/app.php",
+                        "line": 87
+                    }
+                ]
+            },
+            {
+                "key": "fluent_affiliate_scheduled_hour_jobs",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "boot/app.php",
+                        "line": 21
+                    },
+                    {
+                        "file": "boot/app.php",
+                        "line": 82
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "default_password_nag",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "app/Modules/Auth/AuthHelper.php",
+                    "line": 948
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "locale",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "app/Modules/Auth/AuthHelper.php",
+                    "line": 126
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::verificationChallengeKey($challengeId)",
+            "file": "app/Modules/Auth/AuthHelper.php",
+            "line": 653
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "app/Modules/Auth/AuthHelper.php",
+            "line": 715
+        },
+        {
+            "function": "set_transient",
+            "expression": "$bucket",
+            "file": "app/Modules/Auth/AuthHelper.php",
+            "line": 765
+        },
+        {
+            "function": "add_option",
+            "expression": "self::usedConfirmName($action, $given)",
+            "file": "app/Modules/MCP/McpHelper.php",
+            "line": 485
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->affiliateMapOptionKey()",
+            "file": "app/Services/Migrator/BaseMigrator.php",
+            "line": 291
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::dedupKey($affiliateId, $ip)",
+            "file": "app/Services/VisitService.php",
+            "line": 80
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "app/Services/VisitService.php",
+            "line": 114
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/AffiliatesMigrator.php",
+            "line": 44
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/CustomersMigrator.php",
+            "line": 52
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/MetaMigrator.php",
+            "line": 38
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/PayoutTransactionsMigrator.php",
+            "line": 50
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/PayoutsMigrator.php",
+            "line": 37
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/ReferralsMigrator.php",
+            "line": 74
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/VisitsMigrator.php",
+            "line": 40
+        }
+    ]
+}

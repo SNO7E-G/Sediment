@@ -1,0 +1,121 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "paytrail-for-woocommerce",
+        "name": "Paytrail for WooCommerce",
+        "version": "2.10.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 26,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 1,
+        "resolved": 3,
+        "pattern": 2,
+        "dynamic": 0,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "checkout_transaction_id_processing_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway.php",
+                        "line": 1267
+                    }
+                ]
+            },
+            {
+                "key": "paytrail_add_card_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway.php",
+                        "line": 771
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%paytrail-action%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Router.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "%paytrail-route%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Router.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "paytrail/([^/]*)/([^/]*)/?$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Router.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "actions": [
+            {
+                "key": "paytrail_for_woocommerce_process_callback",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway.php",
+                        "line": 1122
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": []
+}

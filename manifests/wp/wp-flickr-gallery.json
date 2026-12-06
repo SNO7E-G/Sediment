@@ -1,0 +1,124 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-flickr-gallery",
+        "name": "Album Photostream Profile For Flickr",
+        "version": "1.6.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:33Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 8,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 2,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "flickr_api_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-flickr-gallery.php",
+                        "line": 161
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "awl_fg_our_themes_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "our-themes.php",
+                        "line": 39
+                    }
+                ]
+            },
+            {
+                "key": "ig_our_plugins_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "our-plugins.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "flickr_gallery",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-flickr-gallery.php",
+                        "line": 243
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "flickr-get-album.php",
+            "line": 53
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "flickr-get-photostream.php",
+            "line": 45
+        },
+        {
+            "function": "set_transient",
+            "expression": "$album_cache_key",
+            "file": "flickr-post-settings.php",
+            "line": 95
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$awl_fg_post_settings",
+            "file": "wp-flickr-gallery.php",
+            "line": 357
+        }
+    ]
+}

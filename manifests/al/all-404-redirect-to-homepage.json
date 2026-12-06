@@ -1,0 +1,256 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "all-404-redirect-to-homepage",
+        "name": "All 404 Redirect to Homepage",
+        "version": "5.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 21,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 11,
+        "resolved": 12,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.958
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "P404REDIRECT_upgrade_msg",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 347
+                    }
+                ]
+            },
+            {
+                "key": "P404_alert_msg",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 353
+                    }
+                ]
+            },
+            {
+                "key": "P404_email_update",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 45
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "options-404-redirect-group",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 212
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 336
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 556
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 561
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 574
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 581
+                    }
+                ]
+            },
+            {
+                "key": "p404_hits_offset",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 374
+                    },
+                    {
+                        "file": "logging.php",
+                        "line": 120
+                    },
+                    {
+                        "file": "logging.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "p404_migration_status2",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 339
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "p404_daily_email_summary",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 812
+                    }
+                ]
+            },
+            {
+                "key": "p404_monthly_email_summary",
+                "recurrence": "monthly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 816
+                    }
+                ]
+            },
+            {
+                "key": "p404_prune_log",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "logging.php",
+                        "line": 218
+                    }
+                ]
+            },
+            {
+                "key": "p404_prune_log_now",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "logging.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "p404_send_scheduled_email",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 1740
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 1743
+                    },
+                    {
+                        "file": "functions.php",
+                        "line": 1746
+                    }
+                ]
+            },
+            {
+                "key": "p404_weekly_email_summary",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 814
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "p404_log_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "logging.php",
+                        "line": 98
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "functions.php",
+            "line": 101
+        }
+    ]
+}

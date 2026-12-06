@@ -1,0 +1,284 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-migration-duplicator",
+        "name": "WebToffee WP Backup and Migration",
+        "version": "1.6.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:29Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 1,
+    "coverage": {
+        "files_scanned": 92,
+        "files_skipped": 0,
+        "write_calls_found": 29,
+        "verified": 10,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 17,
+        "resolution_rate": 0.379
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_mgdp_log_id",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/modules/logger/logger.php",
+                        "line": 489
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_admin_modules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-wp-migration-duplicator-admin.php",
+                        "line": 338
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_advanced_import_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/modules/import/import.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_cadvanced_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/modules/export/export.php",
+                        "line": 1372
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_cron_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/modules/export/export.php",
+                        "line": 1454
+                    },
+                    {
+                        "file": "admin/modules/export/export.php",
+                        "line": 1692
+                    },
+                    {
+                        "file": "admin/modules/export/export.php",
+                        "line": 1732
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-migration-duplicator.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-migration-duplicator.php",
+                        "line": 533
+                    }
+                ]
+            },
+            {
+                "key": "wt_mgdp_security_cleanup_done",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-migration-duplicator.php",
+                        "line": 70
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}wtmgdp_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-migration-duplicator-activator.php",
+                        "line": 136
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "wt_mgdp_do_cron_*",
+                "recurrence": "wt_mgdp_cron_interval",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/modules/export/export.php",
+                        "line": 1566
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$database_directory",
+            "file": "admin/modules/export/export.php",
+            "line": 290
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\Wp_Migration_Duplicator::$backup_dir",
+            "file": "admin/modules/export/export.php",
+            "line": 360
+        },
+        {
+            "function": "mkdir",
+            "expression": "$target",
+            "file": "admin/modules/export/export.php",
+            "line": 639
+        },
+        {
+            "function": "mkdir",
+            "expression": "$database_directory",
+            "file": "admin/modules/export/export.php",
+            "line": 768
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "admin/modules/googledrive/googledrive.php",
+            "line": 333
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dest",
+            "file": "admin/modules/import/import.php",
+            "line": 1109
+        },
+        {
+            "function": "mkdir",
+            "expression": "$file_chunks_folder",
+            "file": "admin/modules/import/import.php",
+            "line": 2129
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\Wp_Migration_Duplicator::$backup_dir",
+            "file": "admin/modules/import/import.php",
+            "line": 2268
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\Wp_Migration_Duplicator::$backup_dir . '/logs'",
+            "file": "admin/modules/logger/logger.php",
+            "line": 65
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\Wp_Migration_Duplicator::$backup_dir . '/logs'",
+            "file": "admin/modules/logger/logger.php",
+            "line": 469
+        },
+        {
+            "function": "mkdir",
+            "expression": "self::$log_dir",
+            "file": "admin/modules/logger/logger.php",
+            "line": 534
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->start_date_option_name",
+            "file": "admin/modules/review-requiest/class-wt-migrator-plugin-review-request.php",
+            "line": 106
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->banner_state_option_name",
+            "file": "admin/modules/review-requiest/class-wt-migrator-plugin-review-request.php",
+            "line": 114
+        },
+        {
+            "function": "mkdir",
+            "expression": "$upload_dir",
+            "file": "includes/class-wp-migration-duplicator-activator.php",
+            "line": 64
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_settings",
+            "file": "includes/class-wp-migration-duplicator-activator.php",
+            "line": 167
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_settings",
+            "file": "includes/class-wp-migration-duplicator-activator.php",
+            "line": 187
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->should_show_server_info",
+            "file": "includes/class-wp-migration-non-apache-info.php",
+            "line": 129
+        }
+    ]
+}

@@ -1,0 +1,127 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "alma-gateway-for-woocommerce",
+        "name": "Alma - Pay in installments or later for WooCommerce",
+        "version": "6.10.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:05Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 441,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 0,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.727
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "alma_migration_lock",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Infrastructure/Service/MigrationService.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "alma_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Infrastructure/Service/MigrationService.php",
+                        "line": 37
+                    },
+                    {
+                        "file": "includes/Infrastructure/Service/MigrationService.php",
+                        "line": 64
+                    },
+                    {
+                        "file": "includes/Infrastructure/Service/MigrationService.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_alma_config_gateway_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Infrastructure/Repository/ConfigRepository.php",
+                        "line": 73
+                    },
+                    {
+                        "file": "includes/Infrastructure/Repository/ConfigRepository.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "includes/Infrastructure/Repository/ConfigRepository.php",
+                        "line": 102
+                    },
+                    {
+                        "file": "includes/Infrastructure/Service/MigrationService.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Infrastructure/Repository/BusinessEventsRepository.php",
+            "line": 39
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/Infrastructure/Repository/FeePlanRepository.php",
+            "line": 207
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getFeePlansCacheKey()",
+            "file": "includes/Infrastructure/Repository/FeePlanRepository.php",
+            "line": 293
+        }
+    ]
+}

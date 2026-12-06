@@ -1,0 +1,431 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-document-revisions",
+        "name": "WP Document Revisions",
+        "version": "5.8.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 34,
+        "files_skipped": 0,
+        "write_calls_found": 42,
+        "verified": 23,
+        "resolved": 15,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.905
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "document_link_date",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 607
+                    }
+                ]
+            },
+            {
+                "key": "document_slug",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 579
+                    }
+                ]
+            },
+            {
+                "key": "document_upload_directory",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 548
+                    }
+                ]
+            },
+            {
+                "key": "wpdr_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions.php",
+                        "line": 366
+                    },
+                    {
+                        "file": "includes/class-wp-document-revisions.php",
+                        "line": 388
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpdr_extract_text_async",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extractor-scheduler.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "wpdr_generate_ai_summary",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 263
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "settings_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 544
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 575
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 603
+                    }
+                ]
+            },
+            {
+                "key": "wpdr_activation_issue",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions.php",
+                        "line": 369
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_document_attachment_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-validate-structure.php",
+                        "line": 396
+                    },
+                    {
+                        "file": "includes/class-wp-document-revisions-validate-structure.php",
+                        "line": 427
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-editor.php",
+                        "line": 373
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-editor.php",
+                        "line": 544
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-file-handler.php",
+                        "line": 1079
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-file-handler.php",
+                        "line": 1087
+                    },
+                    {
+                        "file": "includes/trait-wp-document-revisions-file-handler.php",
+                        "line": 1139
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_generated_at",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 550
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_input_hash",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 549
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_kind",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 548
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_reviewed_at",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 602
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_reviewed_by",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 601
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_ai_summary_text",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-ai-summary.php",
+                        "line": 547
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_extracted_text",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extractor-cache.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_extracted_text_extractor",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extractor-cache.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_extracted_text_hash",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extractor-cache.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_extraction_failed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extractor-cache.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_no_ai_prefill",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extraction-opt-out.php",
+                        "line": 345
+                    }
+                ]
+            },
+            {
+                "key": "_wpdr_no_text_extraction",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions-text-extraction-opt-out.php",
+                        "line": 322
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "{prefix}document_revisions_feed_key",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/trait-wp-document-revisions-admin-settings.php",
+                        "line": 716
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "document",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions.php",
+                        "line": 1035
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "workflow_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-document-revisions.php",
+                        "line": 1096
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attached_file",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-wp-document-revisions-validate-structure.php",
+                    "line": 615
+                },
+                {
+                    "file": "includes/class-wp-document-revisions-validate-structure.php",
+                    "line": 1685
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_metadata",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/trait-wp-document-revisions-file-handler.php",
+                    "line": 1537
+                },
+                {
+                    "file": "includes/trait-wp-document-revisions-file-handler.php",
+                    "line": 1556
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_old_slug",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/trait-wp-document-revisions-rewrites.php",
+                    "line": 444
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file_dir",
+            "file": "includes/class-wp-document-revisions-validate-structure.php",
+            "line": 539
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/class-wp-document-revisions-validate-structure.php",
+            "line": 1676
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-wp-document-revisions.php",
+            "line": 1331
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "self::REVIEW_DISMISSED_META",
+            "file": "includes/trait-wp-document-revisions-admin-list.php",
+            "line": 436
+        }
+    ]
+}

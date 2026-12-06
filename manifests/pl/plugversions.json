@@ -1,0 +1,87 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "plugversions",
+        "name": "PlugVersions",
+        "version": "0.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:45Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 2,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "plugin_revisions",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "eos_pv_core_versions",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/pr-admin.php",
+                        "line": 493
+                    }
+                ]
+            },
+            {
+                "key": "plugin_revisions",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/pr-admin.php",
+                        "line": 21
+                    },
+                    {
+                        "file": "plugversions.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$backup_dir",
+            "file": "admin/pr-admin.php",
+            "line": 326
+        }
+    ]
+}

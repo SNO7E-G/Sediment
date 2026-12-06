@@ -1,0 +1,191 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "retainful-next-order-coupon-for-woocommerce",
+        "name": "Retainful - WooCommerce Abandoned Cart Recovery, Email Campaigns, Newsletters, Signup Forms & Popups",
+        "version": "2.6.46",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 40,
+    "coverage": {
+        "files_scanned": 31,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 3,
+        "resolved": 12,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.789
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "retainful_license",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/admin/Settings.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "src/admin/Settings.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "src/admin/Settings.php",
+                        "line": 113
+                    }
+                ]
+            },
+            {
+                "key": "retainful_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/admin/Settings.php",
+                        "line": 215
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_rnoc_cart_tracking_started_at",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 60
+                    },
+                    {
+                        "file": "src/Api/AbandonedCart/RestApi.php",
+                        "line": 737
+                    }
+                ]
+            },
+            {
+                "key": "_rnoc_is_pending_recovery",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 1221
+                    },
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 1237
+                    }
+                ]
+            },
+            {
+                "key": "_rnoc_order_note",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 911
+                    }
+                ]
+            },
+            {
+                "key": "_rnoc_user_cart_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 56
+                    },
+                    {
+                        "file": "src/Api/AbandonedCart/Cart.php",
+                        "line": 561
+                    },
+                    {
+                        "file": "src/Api/AbandonedCart/RestApi.php",
+                        "line": 92
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "retainful_category",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Api/Imports/Category.php",
+                        "line": 229
+                    },
+                    {
+                        "file": "src/Api/Imports/Category.php",
+                        "line": 236
+                    },
+                    {
+                        "file": "src/Api/Imports/Category.php",
+                        "line": 243
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "src/Api/NextOrderCoupon/CouponManagement.php",
+            "line": 127
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "src/admin/Settings.php",
+            "line": 633
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "src/admin/Settings.php",
+            "line": 669
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "src/admin/Settings.php",
+            "line": 676
+        }
+    ]
+}

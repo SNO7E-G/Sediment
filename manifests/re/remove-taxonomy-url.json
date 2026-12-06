@@ -1,0 +1,135 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "remove-taxonomy-url",
+        "name": "Remove Taxonomy URL",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 7,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.9
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "rtu_30_notice_dismissed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rtu-admin-notices.php",
+                        "line": 84
+                    },
+                    {
+                        "file": "includes/class-rtu-options.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "rtu_basics",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rtu-options.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "rtu_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rtu-options.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "rtu_last_flushed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-rtu-options.php",
+                        "line": 163
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "rtu_needs_flush",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-remove-taxonomy-url.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "includes/class-rtu-hierarchy-rules.php",
+                        "line": 175
+                    },
+                    {
+                        "file": "includes/class-rtu-options.php",
+                        "line": 248
+                    },
+                    {
+                        "file": "remove-taxonomy-url.php",
+                        "line": 117
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$section['id']",
+            "file": "includes/class-remove-taxonomy-url-settings-api.php",
+            "line": 139
+        }
+    ]
+}

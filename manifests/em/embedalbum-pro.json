@@ -1,0 +1,83 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "embedalbum-pro",
+        "name": "EmbedSocial: AI Builder for Reviews and Social Media Widgets",
+        "version": "1.4.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 4,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "embedsocial_fragment_refresh",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-embedsocial-fragment-client.php",
+                        "line": 589
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::entry_key($ref)",
+            "file": "includes/class-embedsocial-fragment-client.php",
+            "line": 462
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_key",
+            "file": "includes/class-embedsocial-fragment-client.php",
+            "line": 623
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_key",
+            "file": "includes/class-embedsocial-fragment-client.php",
+            "line": 633
+        }
+    ]
+}

@@ -1,0 +1,136 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fix-alt-text",
+        "name": "Fix Alt Text",
+        "version": "1.9.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 48,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.077
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "inc/ajax/Table_AJAX.php",
+                    "line": 191
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->option",
+            "file": "inc/Settings.php",
+            "line": 141
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$from_where_key",
+            "file": "inc/ajax/Table_AJAX.php",
+            "line": 332
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$from_where_key",
+            "file": "inc/ajax/Table_AJAX.php",
+            "line": 347
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$from_where_key",
+            "file": "inc/ajax/Table_AJAX.php",
+            "line": 358
+        },
+        {
+            "function": "mkdir",
+            "expression": "$parent_dir",
+            "file": "library/_helpers-library/inc/Debug_Library.php",
+            "line": 244
+        },
+        {
+            "function": "update_option",
+            "expression": "FIXALTTEXT_SCAN_OPTION",
+            "file": "library/_helpers-library/inc/Migration_Library.php",
+            "line": 88
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->option",
+            "file": "library/_helpers-library/inc/Network_Settings_Library.php",
+            "line": 68
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$cleanup_cron",
+            "file": "library/_helpers-library/inc/Notification_Library.php",
+            "line": 70
+        },
+        {
+            "function": "update_option",
+            "expression": "FIXALTTEXT_NOTIFICATIONS_OPTION",
+            "file": "library/_helpers-library/inc/Notification_Library.php",
+            "line": 146
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "library/_helpers-library/inc/Scan_Process_Library.php",
+            "line": 1568
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "library/_helpers-library/inc/Scan_Process_Library.php",
+            "line": 1881
+        },
+        {
+            "function": "update_option",
+            "expression": "FIXALTTEXT_SCAN_OPTION",
+            "file": "library/_helpers-library/inc/Scans_Library.php",
+            "line": 401
+        }
+    ]
+}

@@ -1,0 +1,210 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "omnibus",
+        "name": "Omnibus — show the lowest price",
+        "version": "3.0.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 23,
+    "coverage": {
+        "files_scanned": 51,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 0,
+        "resolved": 14,
+        "pattern": 0,
+        "dynamic": 8,
+        "resolution_rate": 0.636
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "iworks_omnibus_data_migration_v3",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/class-iworks-omnibus.php",
+                        "line": 379
+                    },
+                    {
+                        "file": "includes/iworks/class-iworks-omnibus.php",
+                        "line": 381
+                    }
+                ]
+            },
+            {
+                "key": "iworks_rates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/rate/rate.php",
+                        "line": 212
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_iwo_last_price_drop_timestamp",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/omnibus/class-iworks-omnibus-integration.php",
+                        "line": 141
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/class-iworks-omnibus-integration.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "_iwo_price_last_change",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-woocommerce.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-woocommerce.php",
+                        "line": 234
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/integration/v4/class-iworks-omnibus-integration-woocommerce.php",
+                        "line": 216
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/integration/v4/class-iworks-omnibus-integration-woocommerce.php",
+                        "line": 226
+                    }
+                ]
+            },
+            {
+                "key": "_iwo_price_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/omnibus/class-iworks-omnibus-integration.php",
+                        "line": 631
+                    }
+                ]
+            },
+            {
+                "key": "_iwo_price_lowest",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/omnibus/class-iworks-omnibus-integration.php",
+                        "line": 134
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-learnpress.php",
+                        "line": 352
+                    },
+                    {
+                        "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-woocommerce.php",
+                        "line": 974
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "iw_omnibus_price_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/omnibus/post-types/class-iworks-omnibus-post-type-price-log.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/iworks/omnibus/class-iworks-omnibus-migration.php",
+            "line": 51
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/iworks/omnibus/class-iworks-omnibus-migration.php",
+            "line": 53
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-woocommerce.php",
+            "line": 1088
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/integration/class-iworks-omnibus-integration-woocommerce.php",
+            "line": 1089
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/integration/v4/class-iworks-omnibus-integration-woocommerce.php",
+            "line": 1033
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/integration/v4/class-iworks-omnibus-integration-woocommerce.php",
+            "line": 1034
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/post-types/class-iworks-omnibus-post-type-price-log.php",
+            "line": 273
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/iworks/omnibus/post-types/class-iworks-omnibus-post-type.php",
+            "line": 59
+        }
+    ]
+}

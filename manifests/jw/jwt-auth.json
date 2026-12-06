@@ -1,0 +1,173 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "jwt-auth",
+        "name": "JWT Auth",
+        "version": "3.0.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.929
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "jwt_auth_db_upgrade_last_user_id",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-setup.php",
+                        "line": 112
+                    }
+                ]
+            },
+            {
+                "key": "jwt_auth_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-setup.php",
+                        "line": 107
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "jwt_auth_purge_expired_refresh_tokens",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-setup.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "jwt_auth_upgrade_refresh_tokens",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-setup.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "class-setup.php",
+                        "line": 113
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "jwt_auth_device",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-devices.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "jwt_auth_pass",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-devices.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "jwt_auth_refresh_tokens",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-auth.php",
+                        "line": 319
+                    },
+                    {
+                        "file": "class-devices.php",
+                        "line": 204
+                    },
+                    {
+                        "file": "class-setup.php",
+                        "line": 146
+                    }
+                ]
+            },
+            {
+                "key": "jwt_auth_refresh_tokens_expires_next",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-auth.php",
+                        "line": 328
+                    },
+                    {
+                        "file": "class-devices.php",
+                        "line": 205
+                    },
+                    {
+                        "file": "class-setup.php",
+                        "line": 147
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_user_meta",
+            "expression": "$this->sanitize_device_key($current_device)",
+            "file": "class-devices.php",
+            "line": 97
+        }
+    ]
+}

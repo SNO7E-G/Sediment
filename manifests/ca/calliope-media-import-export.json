@@ -1,0 +1,217 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "calliope-media-import-export",
+        "name": "Export/Import Media - CSV Media Library Import & Export",
+        "version": "1.9.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.565
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "eim_daily_cleanup_event",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-importer.php",
+                        "line": 120
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_eim_destination_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 751
+                    }
+                ]
+            },
+            {
+                "key": "_eim_file_fingerprint",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-attachment-matcher.php",
+                        "line": 148
+                    },
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 795
+                    }
+                ]
+            },
+            {
+                "key": "_eim_file_hash",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-attachment-matcher.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 800
+                    }
+                ]
+            },
+            {
+                "key": "_eim_source_rel_path",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 766
+                    },
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 783
+                    }
+                ]
+            },
+            {
+                "key": "_eim_source_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 762
+                    },
+                    {
+                        "file": "includes/class-attachment-writer.php",
+                        "line": 778
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-attachment-writer.php",
+                    "line": 199
+                },
+                {
+                    "file": "includes/class-attachment-writer.php",
+                    "line": 494
+                },
+                {
+                    "file": "includes/class-importer.php",
+                    "line": 1624
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$dismissed_option",
+            "file": "admin/class-admin.php",
+            "line": 165
+        },
+        {
+            "function": "add_option",
+            "expression": "$installed_at_option",
+            "file": "admin/class-admin.php",
+            "line": 359
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/class-attachment-writer.php",
+            "line": 709
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/class-attachment-writer.php",
+            "line": 1160
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/class-attachment-writer.php",
+            "line": 1233
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$directory",
+            "file": "includes/class-exporter.php",
+            "line": 395
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "includes/class-filesystem.php",
+            "line": 175
+        },
+        {
+            "function": "add_option",
+            "expression": "$installed_at_option",
+            "file": "includes/class-importer.php",
+            "line": 116
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$temp_dir",
+            "file": "includes/class-temp-file-manager.php",
+            "line": 78
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "includes/class-temp-file-manager.php",
+            "line": 333
+        }
+    ]
+}

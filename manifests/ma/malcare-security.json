@@ -1,0 +1,227 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "malcare-security",
+        "name": "MalCare WordPress Security Plugin - Malware Scanner, Cleaner, Security Firewall",
+        "version": "6.85",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 36,
+    "coverage": {
+        "files_scanned": 110,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 3,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.583
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "auto_plugin_theme_update_emails",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "callback/wings/manage.php",
+                        "line": 495
+                    },
+                    {
+                        "file": "callback/wings/manage.php",
+                        "line": 669
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mc_2fa_attempts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp_2fa/time_otp_login.php",
+                        "line": 95
+                    },
+                    {
+                        "file": "wp_2fa/time_otp_login.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "mc_2fa_email_challenge",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp_2fa/email_otp.php",
+                        "line": 127
+                    },
+                    {
+                        "file": "wp_2fa/email_otp.php",
+                        "line": 212
+                    }
+                ]
+            },
+            {
+                "key": "mc_2fa_email_rate",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp_2fa/email_otp.php",
+                        "line": 143
+                    },
+                    {
+                        "file": "wp_2fa/email_otp.php",
+                        "line": 190
+                    }
+                ]
+            },
+            {
+                "key": "mc_2fa_enabled",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "callback/wings/security.php",
+                        "line": 108
+                    },
+                    {
+                        "file": "callback/wings/security.php",
+                        "line": 278
+                    }
+                ]
+            },
+            {
+                "key": "mc_2fa_method",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "callback/wings/security.php",
+                        "line": 100
+                    },
+                    {
+                        "file": "callback/wings/security.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "mc_2fa_secret",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "callback/wings/security.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "wsk_banner_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp_admin.php",
+                        "line": 70
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "callback/wings/fs_write.php",
+            "line": 56
+        },
+        {
+            "function": "mkdir",
+            "expression": "$target_dir",
+            "file": "callback/wings/fs_write.php",
+            "line": 375
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "callback/wings/security.php",
+            "line": 206
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "callback/wings/security.php",
+            "line": 208
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$tmp_dir",
+            "file": "form_testing/handlers/wp_form.php",
+            "line": 168
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$key",
+            "file": "form_testing/recorder.php",
+            "line": 397
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$query",
+            "file": "wp_db.php",
+            "line": 116
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "wp_settings.php",
+            "line": 27
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "wp_settings.php",
+            "line": 29
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$name",
+            "file": "wp_settings.php",
+            "line": 66
+        }
+    ]
+}

@@ -1,0 +1,244 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cf7-telegram",
+        "name": "Message Bridge for Contact Form 7 and Telegram",
+        "version": "1.2.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 23,
+    "coverage": {
+        "files_scanned": 43,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 2,
+        "resolved": 16,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cf7tg_cleanup_cron_last_error",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 721
+                    },
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 735
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_cleanup_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 458
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_fix_1.0_migration",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_migration_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 260
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_migration_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 604
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_migration_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 481
+                    },
+                    {
+                        "file": "lib/Migrations/LegacyImporter.php",
+                        "line": 575
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "wpcf7_telegram_chats",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/migrations/v0.7.php",
+                        "line": 20
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cf7tg_cleanup",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 576
+                    },
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 583
+                    },
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 590
+                    },
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 594
+                    },
+                    {
+                        "file": "lib/Maintenance.php",
+                        "line": 602
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_migrations",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/Migration.php",
+                        "line": 297
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "cf7tg_bot",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/CPT.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_channel",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/CPT.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "cf7tg_chat",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Controllers/CPT.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$lockKey",
+            "file": "lib/Bot.php",
+            "line": 475
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$full_table_name} ( {$columns} ) {$table_options}\"",
+            "file": "lib/Util.php",
+            "line": 53
+        }
+    ]
+}

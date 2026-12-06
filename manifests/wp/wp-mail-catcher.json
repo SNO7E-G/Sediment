@@ -1,0 +1,87 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-mail-catcher",
+        "name": "Mail logging & Catcher",
+        "version": "2.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mailcatcher_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Models/Settings.php",
+                        "line": 54
+                    },
+                    {
+                        "file": "src/Models/Settings.php",
+                        "line": 60
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Bootstrap.php",
+            "line": 347
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$identifier",
+            "file": "src/CronManager.php",
+            "line": 42
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/DatabaseUpgradeManager.php",
+            "line": 42
+        }
+    ]
+}

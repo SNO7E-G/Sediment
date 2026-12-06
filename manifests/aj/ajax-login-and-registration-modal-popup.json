@@ -1,0 +1,142 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ajax-login-and-registration-modal-popup",
+        "name": "AJAX Login and Registration modal popup + inline form",
+        "version": "2.29",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 54,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 3,
+        "resolved": 1,
+        "pattern": 4,
+        "dynamic": 3,
+        "resolution_rate": 0.364
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "lrm_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/abstracts/class-updater-abstract.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "includes/class-import-export.php",
+                        "line": 125
+                    },
+                    {
+                        "file": "includes/class-import-export.php",
+                        "line": 127
+                    },
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 1415
+                    }
+                ]
+            },
+            {
+                "key": "lrm_beg_message",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-settings.php",
+                        "line": 196
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "lrm_overview_hidden",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-overview.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "wp-last-login",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ajax.php",
+                        "line": 189
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "default_password_nag",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-ajax.php",
+                    "line": 367
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->slug . '_updating'",
+            "file": "includes/abstracts/class-updater-abstract.php",
+            "line": 47
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_version_key",
+            "file": "includes/abstracts/class-updater-abstract.php",
+            "line": 110
+        },
+        {
+            "function": "add_option",
+            "expression": "$new_opt",
+            "file": "includes/abstracts/class-updater-abstract.php",
+            "line": 190
+        }
+    ]
+}

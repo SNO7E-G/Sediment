@@ -1,0 +1,434 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "user-activity-tracking-and-log",
+        "name": "User Activity Tracking and Log",
+        "version": "4.3.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:39Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 48,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 45,
+        "verified": 23,
+        "resolved": 8,
+        "pattern": 4,
+        "dynamic": 10,
+        "resolution_rate": 0.689
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "moove_importer_has_database",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "controllers/class-moove-uat-cron.php",
+                        "line": 159
+                    },
+                    {
+                        "file": "controllers/class-moove-uat-cron.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "moove_importer_has_extras",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "moove_post_act",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "moove-activity.php",
+                        "line": 80
+                    },
+                    {
+                        "file": "views/moove/admin/settings/activity-settings.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "uat_cache_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-cache.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "uat_db_indexes_v2",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 181
+                    }
+                ]
+            },
+            {
+                "key": "uat_db_support_request_url",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "uat_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "moove-activity.php",
+                        "line": 164
+                    }
+                ]
+            },
+            {
+                "key": "uat_delete_abandoned_logs",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "uat_keep_data_on_uninstall",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "views/moove/admin/settings/activity-settings.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "uat_last_checked",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-updater.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "controllers/class-moove-uat-updater.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "uat_new_post_types_notice",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "moove-activity.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "uat_update_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-updater.php",
+                        "line": 113
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}moove_activity_log",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-database-model.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "uat_daily_maintenance",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-cron.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "moove-activity.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "uat_import_legacy_logs",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-controller.php",
+                        "line": 952
+                    },
+                    {
+                        "file": "controllers/class-moove-uat-cron.php",
+                        "line": 202
+                    },
+                    {
+                        "file": "moove-activity.php",
+                        "line": 169
+                    }
+                ]
+            },
+            {
+                "key": "uat_resolve_geo_async",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-controller.php",
+                        "line": 1128
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "plugin_info_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-activity-controller.php",
+                        "line": 926
+                    }
+                ]
+            },
+            {
+                "key": "uat_geo_cooldown_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-moove-activity-shortcodes.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "uat_tok_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-security.php",
+                        "line": 132
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "ma_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-moove-activity-content.php",
+                        "line": 182
+                    },
+                    {
+                        "file": "class-moove-activity-content.php",
+                        "line": 187
+                    },
+                    {
+                        "file": "controllers/class-moove-activity-controller.php",
+                        "line": 1060
+                    },
+                    {
+                        "file": "controllers/class-moove-activity-controller.php",
+                        "line": 1155
+                    }
+                ]
+            },
+            {
+                "key": "ma_disabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-moove-activity-content.php",
+                        "line": 145
+                    },
+                    {
+                        "file": "class-moove-activity-content.php",
+                        "line": 183
+                    },
+                    {
+                        "file": "class-moove-activity-content.php",
+                        "line": 188
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "uat_dismiss_stamp",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-review.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "uat_dismiss_stamp*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/class-moove-uat-review.php",
+                        "line": 78
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "class-moove-activity-content.php",
+            "line": 85
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "class-moove-activity-content.php",
+            "line": 478
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "class-moove-activity-shortcodes.php",
+            "line": 302
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "class-moove-activity-shortcodes.php",
+            "line": 325
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "class-moove-activity-shortcodes.php",
+            "line": 338
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "controllers/class-moove-uat-security.php",
+            "line": 108
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "moove-activity.php",
+            "line": 191
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "moove-functions.php",
+            "line": 78
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "views/moove/admin/settings/licence.php",
+            "line": 44
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "views/moove/admin/settings/licence.php",
+            "line": 67
+        }
+    ]
+}

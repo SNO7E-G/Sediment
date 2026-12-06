@@ -1,0 +1,193 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-google-recaptcha",
+        "name": "Advanced Google reCAPTCHA",
+        "version": "5.43",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:58Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 17,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 1,
+        "resolved": 11,
+        "pattern": 2,
+        "dynamic": 5,
+        "resolution_rate": 0.632
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "wpcaptcha_options",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpcaptcha_meta",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/setup.php",
+                        "line": 413
+                    },
+                    {
+                        "file": "libs/setup.php",
+                        "line": 423
+                    }
+                ]
+            },
+            {
+                "key": "wpcaptcha_notices",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/admin.php",
+                        "line": 129
+                    },
+                    {
+                        "file": "libs/admin.php",
+                        "line": 140
+                    }
+                ]
+            },
+            {
+                "key": "wpcaptcha_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/ajax.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "libs/ajax.php",
+                        "line": 48
+                    },
+                    {
+                        "file": "libs/functions.php",
+                        "line": 903
+                    },
+                    {
+                        "file": "libs/functions.php",
+                        "line": 1406
+                    },
+                    {
+                        "file": "libs/setup.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "wpcaptcha_pointers",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/admin.php",
+                        "line": 286
+                    },
+                    {
+                        "file": "libs/admin.php",
+                        "line": 524
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "settings_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/utility.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "wpcaptcha_unlock_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/functions.php",
+                        "line": 819
+                    }
+                ]
+            },
+            {
+                "key": "wpcaptcha_unlock_count_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/functions.php",
+                        "line": 816
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$wpcaptcha_login_fails",
+            "file": "libs/setup.php",
+            "line": 469
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$wpcaptcha_accesslocks",
+            "file": "libs/setup.php",
+            "line": 481
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "libs/setup.php",
+            "line": 494
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "libs/setup.php",
+            "line": 504
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$htaccess_test_folder",
+            "file": "libs/setup.php",
+            "line": 583
+        }
+    ]
+}

@@ -1,0 +1,499 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-full-stripe-free",
+        "name": "WP Full Pay",
+        "version": "8.6.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:40Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 34,
+    "coverage": {
+        "files_scanned": 939,
+        "files_skipped": 0,
+        "write_calls_found": 55,
+        "verified": 3,
+        "resolved": 16,
+        "pattern": 7,
+        "dynamic": 29,
+        "resolution_rate": 0.345
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "fullstripe_onboarding_wizard",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Admin.php",
+                        "line": 2427
+                    },
+                    {
+                        "file": "inc/Admin/Admin.php",
+                        "line": 2449
+                    }
+                ]
+            },
+            {
+                "key": "fullstripe_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Options.php",
+                        "line": 113
+                    },
+                    {
+                        "file": "inc/Options.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "inc/Options.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "wpfp_user_v1",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Main.php",
+                        "line": 1030
+                    },
+                    {
+                        "file": "inc/Main.php",
+                        "line": 1032
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_checkout_recovery_last_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Checkout/CheckoutSubmissionService.php",
+                        "line": 644
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_checkout_recovery_pass_end_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Checkout/CheckoutSubmissionService.php",
+                        "line": 645
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_platform_credential_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Platform/SiteCredential.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_platform_credential_refused_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Platform/SiteCredential.php",
+                        "line": 264
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_platform_pending_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Platform/SiteCredential.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_stripe_tax_behavior_refused_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/StripeTaxBehaviorNotice.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 537
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_again_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_last_key",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_untracked_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 317
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "fullstripe_check_customer_portal_sessions",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/CustomerPortal/CustomerPortalService.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "fullstripe_process_checkout_submissions",
+                "recurrence": "15min",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Checkout/CheckoutSubmissionService.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "fullstripe_reconcile_payment",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Payments/PaymentReconciler.php",
+                        "line": 57
+                    },
+                    {
+                        "file": "inc/Payments/PaymentReconciler.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 507
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_expiry",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 381
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_subscription_fee_sync_weekly",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Subscriptions/FeeSync.php",
+                        "line": 472
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpfs_transaction_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Menu.php",
+                        "line": 627
+                    }
+                ]
+            },
+            {
+                "key": "wpfs_transaction_volume_notice_check",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Database.php",
+                        "line": 3832
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->getPendingKey($mode)",
+            "file": "inc/Admin/StripeAccessRevocation.php",
+            "line": 209
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::getRetryKey($mode)",
+            "file": "inc/Admin/StripeAccessRevocation.php",
+            "line": 513
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getPendingKey($mode)",
+            "file": "inc/Admin/StripeConnect.php",
+            "line": 184
+        },
+        {
+            "function": "set_transient",
+            "expression": "$throttle",
+            "file": "inc/Admin/StripeConnect.php",
+            "line": 450
+        },
+        {
+            "function": "add_option",
+            "expression": "$noticeKey",
+            "file": "inc/Customer/Customer.php",
+            "line": 2115
+        },
+        {
+            "function": "set_transient",
+            "expression": "$invoiceViewKey",
+            "file": "inc/CustomerPortal/CustomerPortalService.php",
+            "line": 2219
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 117
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 183
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 256
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 309
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 377
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 389
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 452
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 491
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 512
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 529
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 556
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 576
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 638
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 697
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 757
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 779
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/Database.php",
+            "line": 794
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "inc/Database.php",
+            "line": 3015
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "inc/License.php",
+            "line": 164
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::get_namespace() . '_license_fee_recheck'",
+            "file": "inc/License.php",
+            "line": 248
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "inc/Logging/TrackingActivationEndpoint.php",
+            "line": 104
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/Stripe.php",
+            "line": 4057
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "inc/TransactionData/TransactionDataService.php",
+            "line": 285
+        }
+    ]
+}

@@ -1,0 +1,289 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "buddypress-docs",
+        "name": "BuddyPress Docs",
+        "version": "2.2.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 25,
+        "verified": 11,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 6,
+        "resolution_rate": 0.72
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "bp_docs_submit_data_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/query-builder.php",
+                        "line": 676
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_bp_docs_last_pinged",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/edit-lock.php",
+                        "line": 66
+                    },
+                    {
+                        "file": "includes/edit-lock.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "bp_docs_last_editor",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/query-builder.php",
+                        "line": 591
+                    }
+                ]
+            },
+            {
+                "key": "bp_docs_revision_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/query-builder.php",
+                        "line": 610
+                    }
+                ]
+            },
+            {
+                "key": "bp_docs_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions.php",
+                        "line": 669
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 722
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "bp_docs_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions.php",
+                        "line": 405
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "bp_docs_folder",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/addon-folders.php",
+                        "line": 55
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "bp_docs_doc_in_folder",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/addon-folders.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "bp_docs_folder_in_group",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/addon-folders.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "bp_docs_folder_in_user",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/addon-folders.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%%create%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 486
+                    }
+                ]
+            },
+            {
+                "key": "%%delete%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 484
+                    }
+                ]
+            },
+            {
+                "key": "%%edit%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 482
+                    }
+                ]
+            },
+            {
+                "key": "%%history%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 483
+                    }
+                ]
+            },
+            {
+                "key": "%%my-groups%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 487
+                    }
+                ]
+            },
+            {
+                "key": "%%unlink-from-group%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 488
+                    }
+                ]
+            },
+            {
+                "key": "%%untrash%%",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bp-docs.php",
+                        "line": 485
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "$this->post_type_name",
+            "file": "bp-docs.php",
+            "line": 351
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->associated_item_tax_name",
+            "file": "bp-docs.php",
+            "line": 360
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->access_tax_name",
+            "file": "bp-docs.php",
+            "line": 369
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->comment_access_tax_name",
+            "file": "bp-docs.php",
+            "line": 377
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->docs_tag_tax_name",
+            "file": "includes/addon-taxonomy.php",
+            "line": 95
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$test_dir",
+            "file": "includes/attachments.php",
+            "line": 1017
+        }
+    ]
+}

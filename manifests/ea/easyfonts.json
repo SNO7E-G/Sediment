@@ -1,0 +1,296 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "easyfonts",
+        "name": "Easy Fonts",
+        "version": "2.0.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 52,
+    "coverage": {
+        "files_scanned": 26,
+        "files_skipped": 0,
+        "write_calls_found": 27,
+        "verified": 14,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "easyfonts_activated_at",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "easyfonts.php",
+                        "line": 140
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_async_urls",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/RestApi.php",
+                        "line": 704
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_cache_buster",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 53
+                    },
+                    {
+                        "file": "src/Settings.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_global_preload",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Fonts/UsageTracker.php",
+                        "line": 396
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_last_beacon",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/RestApi.php",
+                        "line": 576
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 44
+                    },
+                    {
+                        "file": "src/Settings.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_warm_key",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Settings.php",
+                        "line": 130
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}easyfonts_decisions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}easyfonts_fonts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}easyfonts_usage",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Database/Migrator.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "easyfonts_cleanup",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 63
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "easyfonts_async_bump_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/RestApi.php",
+                        "line": 718
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_metrics_lock",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Fonts/MetricsBackfill.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "easyfonts_schema_checked",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 87
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Fonts/Downloader.php",
+            "line": 183
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Fonts/Downloader.php",
+            "line": 201
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Fonts/Downloader.php",
+            "line": 208
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Fonts/Downloader.php",
+            "line": 212
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "EASYFONTS_CACHE_DIR",
+            "file": "src/Fonts/Storage.php",
+            "line": 30
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "src/Fonts/Storage.php",
+            "line": 211
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock",
+            "file": "src/Frontend/OutputBuffer.php",
+            "line": 214
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Frontend/OutputBuffer.php",
+            "line": 278
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock",
+            "file": "src/Frontend/OutputBuffer.php",
+            "line": 363
+        }
+    ]
+}

@@ -1,0 +1,306 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "stream",
+        "name": "Stream - Activity Log & Audit Trail",
+        "version": "4.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 15,
+    "coverage": {
+        "files_scanned": 105,
+        "files_skipped": 0,
+        "write_calls_found": 32,
+        "verified": 6,
+        "resolved": 13,
+        "pattern": 1,
+        "dynamic": 12,
+        "resolution_rate": 0.594
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_stream_db",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-install.php",
+                        "line": 194
+                    },
+                    {
+                        "file": "classes/class-install.php",
+                        "line": 436
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_db_registered_connectors",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-install.php",
+                        "line": 174
+                    },
+                    {
+                        "file": "classes/class-install.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_large_table_cron_notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-admin-purge.php",
+                        "line": 244
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_network",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-network.php",
+                        "line": 431
+                    },
+                    {
+                        "file": "classes/class-settings.php",
+                        "line": 208
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_plugins_to_delete",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "connectors/class-connector-installer.php",
+                        "line": 396
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_scheduler_backend",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-admin-purge.php",
+                        "line": 412
+                    },
+                    {
+                        "file": "classes/class-admin-purge.php",
+                        "line": 451
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "settings_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-network.php",
+                        "line": 438
+                    }
+                ]
+            },
+            {
+                "key": "wp_stream_scheduler_running",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-cron-scheduler.php",
+                        "line": 173
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "alert_meta",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-alerts-admin-ui.php",
+                        "line": 566
+                    },
+                    {
+                        "file": "classes/class-alerts-list.php",
+                        "line": 438
+                    }
+                ]
+            },
+            {
+                "key": "alert_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-alerts-admin-ui.php",
+                        "line": 551
+                    },
+                    {
+                        "file": "classes/class-alerts-list.php",
+                        "line": 428
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "manage*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-list-table.php",
+                        "line": 185
+                    }
+                ]
+            },
+            {
+                "key": "stream_live_update_records",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-live-update.php",
+                        "line": 63
+                    },
+                    {
+                        "file": "classes/class-live-update.php",
+                        "line": 70
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wp_stream_alerts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-alerts.php",
+                        "line": 281
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_user_meta",
+            "expression": "$this->get_key()",
+            "file": "alerts/class-alert-type-menu-alert.php",
+            "line": 159
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "classes/class-alert.php",
+            "line": 206
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$hook",
+            "file": "classes/class-as-scheduler.php",
+            "line": 39
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "classes/class-as-scheduler.php",
+            "line": 64
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "classes/class-cron-scheduler.php",
+            "line": 79
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "classes/class-cron-scheduler.php",
+            "line": 101
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/class-install.php",
+            "line": 399
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/class-install.php",
+            "line": 411
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/class-install.php",
+            "line": 434
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->plugin->admin->live_update->user_meta_key",
+            "file": "classes/class-list-table.php",
+            "line": 1014
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_key",
+            "file": "classes/class-settings.php",
+            "line": 210
+        },
+        {
+            "function": "set_transient",
+            "expression": "$settings_cache_key",
+            "file": "connectors/class-connector-woocommerce.php",
+            "line": 897
+        }
+    ]
+}

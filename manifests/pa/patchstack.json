@@ -1,0 +1,1433 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "patchstack",
+        "name": "Patchstack Security",
+        "version": "2.3.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 92,
+        "files_skipped": 0,
+        "write_calls_found": 183,
+        "verified": 124,
+        "resolved": 48,
+        "pattern": 1,
+        "dynamic": 10,
+        "resolution_rate": 0.94
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "patchstack_2fa_enforced",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_activation_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 876
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_activation_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 219
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 877
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_api_token",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 559
+                    },
+                    {
+                        "file": "includes/admin/ajax.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_basic_firewall",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 538
+                    },
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 136
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_block_debug_log_access",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_block_fake_bots",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_clientid",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 502
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 511
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 561
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_cron_offset",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/migrations/base.php",
+                        "line": 271
+                    },
+                    {
+                        "file": "includes/migrations/v300.php",
+                        "line": 8
+                    },
+                    {
+                        "file": "includes/migrations/v301.php",
+                        "line": 8
+                    },
+                    {
+                        "file": "includes/migrations/v302.php",
+                        "line": 8
+                    },
+                    {
+                        "file": "includes/migrations/v303.php",
+                        "line": 6
+                    },
+                    {
+                        "file": "includes/migrations/v303.php",
+                        "line": 16
+                    },
+                    {
+                        "file": "includes/migrations/v303.php",
+                        "line": 27
+                    },
+                    {
+                        "file": "includes/migrations/v303.php",
+                        "line": 37
+                    },
+                    {
+                        "file": "includes/migrations/v304.php",
+                        "line": 6
+                    },
+                    {
+                        "file": "includes/migrations/v304.php",
+                        "line": 14
+                    },
+                    {
+                        "file": "includes/migrations/v305.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_environment_hash",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "includes/cron.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_eventlog_lastid",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/migrations/base.php",
+                        "line": 80
+                    },
+                    {
+                        "file": "includes/migrations/base.php",
+                        "line": 270
+                    },
+                    {
+                        "file": "includes/migrations/v301.php",
+                        "line": 32
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_ap_error",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 661
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 671
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 678
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 687
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 695
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 701
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 707
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 737
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 744
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 751
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 760
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 778
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 785
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 789
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 878
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 898
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 1003
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 1010
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 1067
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 1074
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 1085
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_ip_header",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/listener.php",
+                        "line": 813
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 825
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 837
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_log_lastid",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/migrations/base.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "includes/migrations/base.php",
+                        "line": 269
+                    },
+                    {
+                        "file": "includes/migrations/v301.php",
+                        "line": 25
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_rules",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_rules_v3",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "includes/rules.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_firewall_rules_v3_ap",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 129
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_first_activated",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_fixes_present",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 281
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_hits_all_time",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "lib/patchstack/src/Extensions/WordPress/Extension.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_hits_last_30",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "lib/patchstack/src/Extensions/WordPress/Extension.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_htaccess_removal_pending",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_htaccess_rules_hash",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 421
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_image_hotlinking",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_index_views",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_ip_header_computed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/listener.php",
+                        "line": 814
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 826
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 838
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_ip_header_force_compute",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 146
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_last_license_check",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_last_sync",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_latest_vulnerable",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 269
+                    },
+                    {
+                        "file": "includes/upload.php",
+                        "line": 271
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_license_activated",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 522
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 560
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_license_expiry",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_license_free",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 184
+                    },
+                    {
+                        "file": "includes/activation.php",
+                        "line": 204
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_log_schema_attempts",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 402
+                    },
+                    {
+                        "file": "includes/migrations/v305.php",
+                        "line": 31
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_log_schema_retry_after",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 403
+                    },
+                    {
+                        "file": "includes/migrations/v305.php",
+                        "line": 32
+                    },
+                    {
+                        "file": "includes/migrations/v305.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_login_whitelist",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/listener.php",
+                        "line": 749
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_managed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_managed_text",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_network_plugin_updates",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/multisite.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_non_vpatches_present",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_ott_action",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 588
+                    },
+                    {
+                        "file": "includes/api.php",
+                        "line": 342
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 815
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 827
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 839
+                    },
+                    {
+                        "file": "includes/listener.php",
+                        "line": 845
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_prevent_default_file_access",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_proxy_comment_posting",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/htaccess.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_rename_wp_login",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/hide-login.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_rename_wp_login_whitelist",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/hide-login.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "includes/hide-login.php",
+                        "line": 169
+                    },
+                    {
+                        "file": "includes/hide-login.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_secretkey",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 562
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 473
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 492
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_secretkey_nonce",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 563
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 474
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 493
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_show_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_site_id",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_software_data_hash",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 284
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_software_upload_attempted",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 237
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_software_upload_pending",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_software_upload_retries",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_subscription_class",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/core.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_vpatches_present",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_vulnerable_plugins",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/hardening.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "includes/upload.php",
+                        "line": 256
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_vulns_present",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 280
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_whitelist_keys_rules",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_whitelist_rules",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_whitelist_rules_v3",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rules.php",
+                        "line": 156
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "patchstack_check_env",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_migrate",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activation.php",
+                        "line": 382
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_post_dynamic_firewall_rules",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_post_firewall_rules",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_retry_software_upload",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_send_event_logs",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_send_hacker_logs",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_send_ping",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_send_software_data",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_update_license_status",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_update_plugins",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cron.php",
+                        "line": 107
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "patchstack_2fa_save_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login.php",
+                        "line": 401
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_rules_pull_attempted",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/general.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_patchstack_2fa_reset_pending",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 239
+                    },
+                    {
+                        "file": "includes/login.php",
+                        "line": 529
+                    }
+                ]
+            },
+            {
+                "key": "_patchstack_2fa_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login.php",
+                        "line": 275
+                    },
+                    {
+                        "file": "includes/login.php",
+                        "line": 285
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_2fa_enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core.php",
+                        "line": 243
+                    },
+                    {
+                        "file": "includes/login.php",
+                        "line": 488
+                    },
+                    {
+                        "file": "includes/login.php",
+                        "line": 548
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_2fa_secretkey",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login.php",
+                        "line": 543
+                    }
+                ]
+            },
+            {
+                "key": "patchstack_2fa_secretkey_nonce",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login.php",
+                        "line": 544
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$logs_dir",
+            "file": "includes/activation.php",
+            "line": 694
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/admin/options.php",
+            "line": 146
+        },
+        {
+            "function": "add_site_option",
+            "expression": "$name",
+            "file": "includes/admin/options.php",
+            "line": 150
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$name",
+            "file": "includes/core.php",
+            "line": 160
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/core.php",
+            "line": 163
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/listener.php",
+            "line": 556
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/login.php",
+            "line": 682
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/migrations/base.php",
+            "line": 30
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/migrations/base.php",
+            "line": 50
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/migrations/base.php",
+            "line": 73
+        }
+    ]
+}

@@ -1,0 +1,302 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "opt-out-for-google-analytics",
+        "name": "Opt-Out for Google Analytics (DSGVO / GDPR)",
+        "version": "2.7.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 1,
+        "resolved": 16,
+        "pattern": 3,
+        "dynamic": 4,
+        "resolution_rate": 0.708
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wp_page_for_privacy_policy",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_gaoo_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 853
+                    },
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 852
+                    },
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 1413
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_custom_css_status",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 499
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_frontend_check",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 586
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_last_check",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1654
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_last_result",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 752
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_hide_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1554
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_hide_widget",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1555
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_template",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1553
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_webhook_always",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1547
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_webhook_format",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1546
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_webhook_result",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 1266
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_webhook_status",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1545
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_network_webhook_url",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 1542
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin.class.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "_gaoo_webhook_result",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 1269
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "gaoo_cronjob",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 912
+                    }
+                ]
+            },
+            {
+                "key": "gaoo_run_check_now",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 1355
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_gaoo_has_todos",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/utils.class.php",
+                        "line": 962
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "self::TOKEN_OPTION",
+            "file": "inc/api.class.php",
+            "line": 68
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_TOKEN_OPTION",
+            "file": "inc/api.class.php",
+            "line": 102
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::$transient_key_notices",
+            "file": "inc/promo.class.php",
+            "line": 59
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::$transient_key_cache",
+            "file": "inc/promo.class.php",
+            "line": 155
+        }
+    ]
+}

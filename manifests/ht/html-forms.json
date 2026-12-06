@@ -1,0 +1,162 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "html-forms",
+        "name": "HTML Forms",
+        "version": "1.7.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 29,
+    "coverage": {
+        "files_scanned": 32,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 9,
+        "resolved": 1,
+        "pattern": 2,
+        "dynamic": 1,
+        "resolution_rate": 0.769
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "hf_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/functions.php",
+                        "line": 184
+                    }
+                ]
+            },
+            {
+                "key": "hf_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/admin/class-admin.php",
+                        "line": 88
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}hf_submissions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/functions.php",
+                        "line": 520
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_hf_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "migrations/1.1.6-move-save-submissions-setting.php",
+                        "line": 17
+                    },
+                    {
+                        "file": "src/admin/class-admin.php",
+                        "line": 471
+                    }
+                ]
+            },
+            {
+                "key": "hf_message_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/admin/class-admin.php",
+                        "line": 477
+                    },
+                    {
+                        "file": "src/admin/class-admin.php",
+                        "line": 479
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "edit_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "migrations/1.1.1-add-role-cap.php",
+                        "line": 4
+                    },
+                    {
+                        "file": "src/functions.php",
+                        "line": 476
+                    },
+                    {
+                        "file": "src/functions.php",
+                        "line": 502
+                    },
+                    {
+                        "file": "src/functions.php",
+                        "line": 540
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "html-form",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-forms.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "src/admin/class-table.php",
+            "line": 273
+        }
+    ]
+}

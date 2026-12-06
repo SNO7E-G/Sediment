@@ -1,0 +1,100 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "videographywp",
+        "name": "VideographyWP Lite",
+        "version": "1.0.20",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.333
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "cvwp_plugin_options",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "cvwp_about_page_activated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "index.php",
+                        "line": 276
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/admin/libs/cvwp-ajax-actions.php",
+                    "line": 154
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "includes/admin/libs/review-callout.class.php",
+            "line": 88
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->meta_name",
+            "file": "includes/admin/libs/review-callout.class.php",
+            "line": 262
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "includes/libs/class-cvwp-options.php",
+            "line": 125
+        },
+        {
+            "function": "update_metadata",
+            "expression": "$this->option_name",
+            "file": "includes/libs/class-cvwp-options.php",
+            "line": 130
+        }
+    ]
+}

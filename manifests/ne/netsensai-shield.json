@@ -1,0 +1,182 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "netsensai-shield",
+        "name": "NETSENSAI Shield",
+        "version": "1.6.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 9,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.692
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ns_shield_admin_login_change_pending",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/disable_default_admin.php",
+                        "line": 58
+                    },
+                    {
+                        "file": "includes/disable_default_admin.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_installed_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/apply_hsts_header.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_legacy_hsts_active",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/apply_hsts_header.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_legacy_hsts_migration_completed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/apply_hsts_header.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_rewrite_flush_required",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/login_url_functions.php",
+                        "line": 110
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_w3tc_flushed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/w3-total-cache.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_ns_shield_access_details_sending",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/login-url-email.php",
+                        "line": 193
+                    }
+                ]
+            },
+            {
+                "key": "ns_shield_promo_dismissed_sessions",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/integrations/promo-banner.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^*",
+                "confidence": "pattern",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/login_url_functions.php",
+                        "line": 94
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/disable_xml_rpc.php",
+            "line": 32
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\ns_shield_access_details_meta_key()",
+            "file": "includes/integrations/login-url-email.php",
+            "line": 64
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\ns_shield_access_details_meta_key()",
+            "file": "includes/integrations/login-url-email.php",
+            "line": 108
+        }
+    ]
+}

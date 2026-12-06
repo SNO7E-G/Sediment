@@ -1,0 +1,691 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "booking-activities",
+        "name": "Booking Activities",
+        "version": "1.19.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 73,
+        "verified": 70,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.959
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "delete_data_on_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bookacti-5stars-rating-notice-dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-settings.php",
+                        "line": 643
+                    }
+                ]
+            },
+            {
+                "key": "bookacti-install-date",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "booking-activities.php",
+                        "line": 360
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_1_18_notifications_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "model/model-notifications.php",
+                        "line": 774
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_async_notifications",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-notifications.php",
+                        "line": 82
+                    },
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1420
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_cron_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "booking-activities.php",
+                        "line": 364
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "booking-activities.php",
+                        "line": 437
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_latest_emails_sent",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-notifications.php",
+                        "line": 134
+                    },
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1847
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_secret_iv",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions/functions-global.php",
+                        "line": 194
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions/functions-global.php",
+                        "line": 193
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "booking-activities.php",
+                        "line": 368
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bookacti_clean_expired_exports",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 1369
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_clean_latest_notifications",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-notifications.php",
+                        "line": 19
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_cron_send_async_notifications",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1424
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_delete_expired_bookings",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-bookings.php",
+                        "line": 17
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_hourly_event",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-bookings.php",
+                        "line": 14
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_send_async_new_user_notification",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1749
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bookacti_cart_item_not_restored_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-frontend.php",
+                        "line": 1382
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "booking-activities.php",
+                        "line": 350
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_notif_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1435
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_wc_incompatible_collations",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "model/model-woocommerce.php",
+                        "line": 403
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "bookacti_bookings_calendar_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 24
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_bookings_export_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 1507
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_default_template",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-templates.php",
+                        "line": 29
+                    },
+                    {
+                        "file": "view/view-templates.php",
+                        "line": 65
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_expiration_cart",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-frontend.php",
+                        "line": 110
+                    },
+                    {
+                        "file": "functions/functions-woocommerce.php",
+                        "line": 633
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_ical_sequence",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 1681
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_secret_key",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 1415
+                    },
+                    {
+                        "file": "functions/functions-notifications.php",
+                        "line": 1325
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_status_filter",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controller/controller-bookings.php",
+                        "line": 64
+                    },
+                    {
+                        "file": "view/view-bookings.php",
+                        "line": 188
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "bookacti_create_activities",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 645
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1267
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_create_forms",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 650
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1272
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_create_templates",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 642
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1264
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_delete_activities",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 647
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1269
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_delete_bookings",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 649
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1271
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_delete_forms",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 652
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1274
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_delete_templates",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 644
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1266
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_edit_activities",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 646
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1268
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_edit_bookings",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 648
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1270
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_edit_forms",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 651
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1273
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_edit_notifications",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 653
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1275
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_edit_templates",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 643
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1265
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_booking_activities",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 635
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1257
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_booking_activities_settings",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 640
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1262
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_bookings",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 636
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1258
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_forms",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 638
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1260
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_notifications",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 639
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1261
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_manage_templates",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 637
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1259
+                    }
+                ]
+            },
+            {
+                "key": "bookacti_read_templates",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "controller/controller-woocommerce-backend.php",
+                        "line": 641
+                    },
+                    {
+                        "file": "functions/functions-settings.php",
+                        "line": 1263
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "functions/functions-forms.php",
+            "line": 1488
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$table_templates_query . $table_activities_query . $table_templates_activities_query . $table_events_query . $table_event_groups_query . $table_groups_events_query . $table_group_categories_query . $table_forms_query . $table_form_fields_query . $table_bookings_query . $table_booking_groups_query . $table_meta_query . $table_exports_query . $table_permissions_query . $table_notifications_query . $table_notification_channels_query",
+            "file": "model/model-install.php",
+            "line": 228
+        }
+    ]
+}

@@ -1,0 +1,233 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tlp-portfolio",
+        "name": "Radius Portfolio – Filterable Grid, Gallery & Slider Portfolio",
+        "version": "4.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 16,
+    "coverage": {
+        "files_scanned": 45,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 11,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.478
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "rtpf_ny_2025",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 368
+                    }
+                ]
+            },
+            {
+                "key": "rtport_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/init.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "rtport_plugin_activation_time",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 43
+                    }
+                ]
+            },
+            {
+                "key": "rtport_rated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 251
+                    }
+                ]
+            },
+            {
+                "key": "rtport_remind_me",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "rtport_spare_me",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 233
+                    },
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 243
+                    },
+                    {
+                        "file": "lib/classes/TLPPortfolioNotice.php",
+                        "line": 252
+                    }
+                ]
+            },
+            {
+                "key": "rtportfolio_bf_2021",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/RtPortfolioAdmin.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "tlp_portfolio_sc_css_owner",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/classes/TLPPortfolioSCMeta.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "lib/init.php",
+                        "line": 96
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "$TLPportfolio->post_type",
+            "file": "lib/classes/PortfolioInitRegister.php",
+            "line": 84
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$TLPportfolio->taxonomies['tag']",
+            "file": "lib/classes/PortfolioInitRegister.php",
+            "line": 125
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$TLPportfolio->taxonomies['category']",
+            "file": "lib/classes/PortfolioInitRegister.php",
+            "line": 167
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\TLPPortfolio()->getScPostType()",
+            "file": "lib/classes/PortfolioInitRegister.php",
+            "line": 200
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "lib/classes/PortfolioPostMeta.php",
+            "line": 152
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$metaKey",
+            "file": "lib/classes/TLPPortfolioSCMeta.php",
+            "line": 196
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$metaKey",
+            "file": "lib/classes/TLPPortfolioSCMeta.php",
+            "line": 202
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$metaKey",
+            "file": "lib/classes/TLPPortfolioSCMeta.php",
+            "line": 205
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\trailingslashit($upload_basedir) . 'tlp-portfolio'",
+            "file": "lib/classes/TLPPortfolioSCMeta.php",
+            "line": 262
+        },
+        {
+            "function": "update_option",
+            "expression": "$TLPportfolio->options['settings']",
+            "file": "lib/classes/TLPportSettings.php",
+            "line": 83
+        },
+        {
+            "function": "update_option",
+            "expression": "\\TLPPortfolio()->options['installed_version']",
+            "file": "lib/init.php",
+            "line": 285
+        },
+        {
+            "function": "update_option",
+            "expression": "\\TLPPortfolio()->options['settings']",
+            "file": "lib/init.php",
+            "line": 288
+        }
+    ]
+}

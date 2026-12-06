@@ -1,0 +1,174 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "aryo-activity-log",
+        "name": "Activity Log – Monitor User and Agent Changes",
+        "version": "2.19.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:18Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 35,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 8,
+        "resolved": 1,
+        "pattern": 2,
+        "dynamic": 1,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "aal_manual_db_upgrade",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-maintenance.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "activity-log-settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-rest.php",
+                        "line": 237
+                    },
+                    {
+                        "file": "classes/class-aal-settings.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "activity_log_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-maintenance.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "aal/maintenance/clear_old_items",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-api.php",
+                        "line": 42
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "aal_upgrade_failed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-maintenance.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "elementor_image_optimization_campaign",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-admin-ui.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "elementor_site_mailer_campaign",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-admin-ui.php",
+                        "line": 147
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_aal_promotion_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-admin-ui.php",
+                        "line": 126
+                    },
+                    {
+                        "file": "classes/class-aal-rest.php",
+                        "line": 460
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "view_all_aryo_activity_log",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-aal-maintenance.php",
+                        "line": 304
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/class-aal-maintenance.php",
+            "line": 300
+        }
+    ]
+}

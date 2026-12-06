@@ -1,0 +1,155 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mypos-virtual-for-woocommerce",
+        "name": "myPOS Checkout",
+        "version": "1.4.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:42Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 25,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 6,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.7
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "MYPOS_REMOVE_ALL_DATA",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mypos_schema_missing_tables",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-install.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "mypos_schema_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-install.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_mypos_virtual_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-auth.php",
+                        "line": 187
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mypos_check_payment_status",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-mypos.php",
+                        "line": 483
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mypos_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-install.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^mp-auth/(.*)?",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-auth.php",
+                        "line": 43
+                    }
+                ]
+            },
+            {
+                "key": "upsells",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-mypos-upsells.php",
+                        "line": 37
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "self::get_schema()",
+            "file": "includes/class-mypos-install.php",
+            "line": 69
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::get_schema()",
+            "file": "includes/class-mypos-install.php",
+            "line": 124
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "includes/class-wc-gateway-mypos.php",
+            "line": 116
+        }
+    ]
+}

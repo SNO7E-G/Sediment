@@ -1,0 +1,133 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-better-permalinks",
+        "name": "WP Better Permalinks",
+        "version": "4.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 39,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 0,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.818
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wbp_notice_hidden",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/Admin/Notice.php",
+                        "line": 44
+                    },
+                    {
+                        "file": "app/Admin/Notice.php",
+                        "line": 45
+                    },
+                    {
+                        "file": "app/Plugin/Install.php",
+                        "line": 22
+                    }
+                ]
+            },
+            {
+                "key": "wbp_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/Settings/Save.php",
+                        "line": 54
+                    },
+                    {
+                        "file": "app/Settings/Save.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "wbp_terms",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/Settings/Refresh.php",
+                        "line": 32
+                    },
+                    {
+                        "file": "app/Settings/Refresh.php",
+                        "line": 33
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "wbp_term",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Posttype/Cache.php",
+                        "line": 25
+                    },
+                    {
+                        "file": "app/Posttype/Cache.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "app/Taxonomy/Save.php",
+            "line": 34
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "app/Taxonomy/Save.php",
+            "line": 35
+        }
+    ]
+}

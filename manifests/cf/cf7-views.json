@@ -1,0 +1,180 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cf7-views",
+        "name": "CF7 Views",
+        "version": "3.2.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 35,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 6,
+        "resolved": 5,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.733
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cf7_views_entries_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/entries/class-cf7-views-entries-db.php",
+                        "line": 53
+                    },
+                    {
+                        "file": "inc/admin/entries/class-cf7-views-entries-db.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "cf7_views_reviews_installed_on",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/review/class-cf7-views-review.php",
+                        "line": 43
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_cf7_attachment_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-cf7-views-image-upload.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "view_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-cf7-views-ajax.php",
+                        "line": 96
+                    },
+                    {
+                        "file": "inc/admin/class-cf7-views-ajax.php",
+                        "line": 141
+                    },
+                    {
+                        "file": "inc/admin/class-cf7-views-metabox.php",
+                        "line": 115
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_cf7_views_reviews_already_did",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/review/class-cf7-views-review.php",
+                        "line": 198
+                    }
+                ]
+            },
+            {
+                "key": "_cf7_views_reviews_dismissed_triggers",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/review/class-cf7-views-review.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "_cf7_views_reviews_last_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/review/class-cf7-views-review.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "inc/admin/review/class-cf7-views-review.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "cf7-views",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-cf7-views-posttype.php",
+                        "line": 48
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/admin/entries/class-cf7-views-entries-db.php",
+            "line": 92
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cf7_views_dir",
+            "file": "inc/admin/entries/class-cf7-views-entry-capture.php",
+            "line": 148
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$form_dir",
+            "file": "inc/admin/entries/class-cf7-views-entry-capture.php",
+            "line": 163
+        }
+    ]
+}

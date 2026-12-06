@@ -1,0 +1,179 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "themify-popup",
+        "name": "Themify Popup",
+        "version": "1.5.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 41,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 4,
+        "resolved": 2,
+        "pattern": 2,
+        "dynamic": 7,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "themify_popup_css_meta_sanitized",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 614
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/themify-metabox/includes/themify-field-types.php",
+                        "line": 1276
+                    },
+                    {
+                        "file": "includes/themify-metabox/includes/themify-field-types.php",
+                        "line": 1305
+                    }
+                ]
+            },
+            {
+                "key": "popup_height",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 578
+                    }
+                ]
+            },
+            {
+                "key": "popup_limit_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 504
+                    }
+                ]
+            },
+            {
+                "key": "popup_overlay_color",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 593
+                    }
+                ]
+            },
+            {
+                "key": "popup_width",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 578
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "themify_popup",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/system.php",
+                        "line": 52
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$fields",
+            "file": "includes/themify-metabox/includes/themify-field-types.php",
+            "line": 1275
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_text_field($_POST['field_name'])",
+            "file": "includes/themify-metabox/includes/themify-field-types.php",
+            "line": 1304
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$field['name']",
+            "file": "includes/themify-metabox/includes/themify-metabox-core.php",
+            "line": 232
+        },
+        {
+            "function": "add_option",
+            "expression": "$_key",
+            "file": "includes/themify-metabox/includes/themify-metabox-core.php",
+            "line": 732
+        },
+        {
+            "function": "add_option",
+            "expression": "$_key",
+            "file": "includes/themify-metabox/includes/themify-metabox-core.php",
+            "line": 757
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$field['name']",
+            "file": "includes/themify-metabox/includes/themify-term-fields.php",
+            "line": 194
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$field['name']",
+            "file": "includes/themify-metabox/includes/themify-user-fields.php",
+            "line": 134
+        }
+    ]
+}

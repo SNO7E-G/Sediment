@@ -1,0 +1,196 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wpgraphql-smart-cache",
+        "name": "WPGraphQL Smart Cache",
+        "version": "2.6.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 1,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 4,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.929
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpgraphql_smart_cache_document_audit_notice_dismissed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document/Audit.php",
+                        "line": 373
+                    },
+                    {
+                        "file": "src/Document/Audit.php",
+                        "line": 388
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpgraphql_smart_cache_query_garbage_collect",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Settings.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "wpgraphql_smart_cache_query_garbage_collect_deletes",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-graphql-smart-cache.php",
+                        "line": 362
+                    },
+                    {
+                        "file": "wp-graphql-smart-cache.php",
+                        "line": 388
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "graphql_save_graphql_query_validation_error_messages",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/AdminErrors.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "wpgraphql_smart_cache_document_audit_counts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document/Audit.php",
+                        "line": 200
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_graphql_document_source",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document.php",
+                        "line": 1301
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "graphql_document",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document.php",
+                        "line": 134
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "graphql_document_grant",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document/Grant.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "graphql_document_group",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document/Group.php",
+                        "line": 21
+                    }
+                ]
+            },
+            {
+                "key": "graphql_document_http_maxage",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document/MaxAge.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "graphql_query_alias",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Document.php",
+                        "line": 157
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->group_name . '_' . $key",
+            "file": "src/Storage/Transient.php",
+            "line": 38
+        }
+    ]
+}

@@ -1,0 +1,317 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "miniorange-otp-verification",
+        "name": "miniOrange OTP Login, Verification and SMS Notifications",
+        "version": "5.7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 316,
+        "files_skipped": 0,
+        "write_calls_found": 30,
+        "verified": 13,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 14,
+        "resolution_rate": 0.533
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mo_osp_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "api/class-moaddonssettingsabilities.php",
+                        "line": 544
+                    }
+                ]
+            },
+            {
+                "key": "mo_um_pr_enabled_type",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 598
+                    }
+                ]
+            },
+            {
+                "key": "mo_um_pr_only_phone_reset",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 601
+                    }
+                ]
+            },
+            {
+                "key": "mo_um_pr_pass_button_text",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 599
+                    }
+                ]
+            },
+            {
+                "key": "mo_um_pr_pass_enable",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 597
+                    }
+                ]
+            },
+            {
+                "key": "mo_um_pr_passphone_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 600
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "hourly_sync",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/class-moactionhandlerhandler.php",
+                        "line": 635
+                    }
+                ]
+            },
+            {
+                "key": "mo_osp_cleanup_expired",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "addons/otpspampreventer/handler/class-mootpspamstorage.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "billing_phone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-wcprofileform.php",
+                        "line": 141
+                    },
+                    {
+                        "file": "handler/forms/class-woocommerceregistrationform.php",
+                        "line": 531
+                    }
+                ]
+            },
+            {
+                "key": "mo_phone_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-paidmembershipform.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "mov_delay_otp_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-wploginform.php",
+                        "line": 1654
+                    }
+                ]
+            },
+            {
+                "key": "mov_last_verified_dttm",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-wploginform.php",
+                        "line": 1653
+                    }
+                ]
+            },
+            {
+                "key": "password_rst_attempts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-moumpasswordreset.php",
+                        "line": 521
+                    }
+                ]
+            },
+            {
+                "key": "telephone",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "handler/forms/class-defaultwordpressregistrationform.php",
+                        "line": 162
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "default_password_nag",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "handler/forms/class-defaultwordpressregistrationform.php",
+                    "line": 166
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$permanent_key",
+            "file": "addons/otpspampreventer/handler/class-mootpspampreventerhandler.php",
+            "line": 1607
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "addons/otpspampreventer/handler/class-mootpspamstorage.php",
+            "line": 683
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefix . '_enabled'",
+            "file": "api/class-moaddonssettingsabilities.php",
+            "line": 682
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefix . '_template'",
+            "file": "api/class-moaddonssettingsabilities.php",
+            "line": 687
+        },
+        {
+            "function": "update_option",
+            "expression": "$opt",
+            "file": "api/class-moformmanagementabilities.php",
+            "line": 563
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "api/class-moformmanagementabilities.php",
+            "line": 614
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$string_value",
+            "file": "autoload.php",
+            "line": 221
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_phone_key_details()",
+            "file": "handler/forms/class-wploginform.php",
+            "line": 657
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "helper/class-mologger.php",
+            "line": 104
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_name",
+            "file": "helper/class-mophpsessions.php",
+            "line": 609
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$report_dir",
+            "file": "helper/class-moreporting.php",
+            "line": 183
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "helper/class-moreporting.php",
+            "line": 407
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$create_table",
+            "file": "helper/class-moreporting.php",
+            "line": 488
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "miniorange_validation_settings.php",
+            "line": 84
+        }
+    ]
+}

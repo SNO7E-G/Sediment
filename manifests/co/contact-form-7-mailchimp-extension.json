@@ -1,0 +1,528 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "contact-form-7-mailchimp-extension",
+        "name": "Connect Contact Form 7 to Mailchimp, Brevo, MailerLite, Klaviyo, GetResponse, EmailOctopus, Campaign Monitor & Moosend",
+        "version": "26.11.27.02",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:25Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 135,
+        "files_skipped": 0,
+        "write_calls_found": 65,
+        "verified": 5,
+        "resolved": 21,
+        "pattern": 3,
+        "dynamic": 36,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "cmatic",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cmatic",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-cmatic-options-repository.php",
+                        "line": 59
+                    },
+                    {
+                        "file": "includes/services/class-cmatic-options-repository.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_auth_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/auth/class-cmatic-lite-auth-manager.php",
+                        "line": 27
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_initialized",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/core/class-cmatic-activator.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_install_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/core/class-cmatic-install-data.php",
+                        "line": 51
+                    },
+                    {
+                        "file": "includes/core/class-cmatic-install-data.php",
+                        "line": 56
+                    },
+                    {
+                        "file": "includes/core/class-cmatic-install-data.php",
+                        "line": 64
+                    },
+                    {
+                        "file": "includes/core/class-cmatic-install-data.php",
+                        "line": 72
+                    },
+                    {
+                        "file": "includes/core/class-cmatic-install-data.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_license_instance",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-cmatic-pro-syncer.php",
+                        "line": 166
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_lite_first_seen",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/Notices.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_lite_panel_activity",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Telemetry/PanelActivity.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "src/Telemetry/PanelActivity.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_pro_current_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-cmatic-pro-syncer.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_pro_release",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-cmatic-pro-syncer.php",
+                        "line": 259
+                    },
+                    {
+                        "file": "includes/services/class-cmatic-pro-syncer.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_sync_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Submission/Stats.php",
+                        "line": 69
+                    },
+                    {
+                        "file": "src/Submission/Stats.php",
+                        "line": 128
+                    },
+                    {
+                        "file": "src/Submission/Stats.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "signls_sdk_counter_schema_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/signls/src/CounterStore.php",
+                        "line": 100
+                    },
+                    {
+                        "file": "includes/signls/src/CounterStore.php",
+                        "line": 102
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cmatic_daily_cron",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-cmatic-cron.php",
+                        "line": 29
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "cmatic_ab_forms",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/ui/class-cmatic-admin-bar-menu.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_lite_save_refused_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-cmatic-admin-panel.php",
+                        "line": 264
+                    }
+                ]
+            },
+            {
+                "key": "cmatic_oauth_secret_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/class-cmatic-rest-oauth.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_cmatic_mailerlite_degraded_features",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Submission/Degradation.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "cmatic_lite_notice_last",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Notices.php",
+                        "line": 283
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "cron",
+            "key": "wp_maybe_auto_update",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/services/class-cmatic-pro-syncer.php",
+                    "line": 141
+                },
+                {
+                    "file": "src/Core/StayCurrent.php",
+                    "line": 62
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/api/class-cmatic-lite-esp-rest-controller.php",
+            "line": 557
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/api/class-cmatic-lite-esp-rest-controller.php",
+            "line": 566
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/api/class-cmatic-rest-oauth.php",
+            "line": 287
+        },
+        {
+            "function": "set_transient",
+            "expression": "$base",
+            "file": "includes/api/class-cmatic-rest-permissions.php",
+            "line": 71
+        },
+        {
+            "function": "set_transient",
+            "expression": "$target",
+            "file": "includes/api/class-cmatic-rest-permissions.php",
+            "line": 72
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/auth/class-cmatic-lite-auth-manager.php",
+            "line": 45
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/auth/class-cmatic-lite-auth-manager.php",
+            "line": 108
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/services/class-cmatic-cron.php",
+            "line": 59
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "includes/signls/bridge-1-1-7.php",
+            "line": 281
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->routine_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 48
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->refresh_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 62
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->routine_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 89
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->refresh_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 100
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->refresh_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 126
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->refresh_hook",
+            "file": "includes/signls/src/Scheduler.php",
+            "line": 148
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/signls/src/SiteIdentity.php",
+            "line": 156
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/signls/src/SiteIdentity.php",
+            "line": 158
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->delivery_intent_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 64
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->delivery_intent_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 65
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->delivery_intent_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 80
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->delivery_intent_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 81
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->product_version_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 153
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 311
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 313
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->product_version_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 322
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->product_version_option_name",
+            "file": "includes/signls/src/StateStore.php",
+            "line": 324
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/utils/class-cmatic-debug-log.php",
+            "line": 96
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->config['cache_key']",
+            "file": "includes/utils/class-cmatic-remote-fetcher.php",
+            "line": 58
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->config['retry_count_key']",
+            "file": "includes/utils/class-cmatic-remote-fetcher.php",
+            "line": 243
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->config['cron_hook']",
+            "file": "includes/utils/class-cmatic-remote-fetcher.php",
+            "line": 246
+        },
+        {
+            "function": "add_option",
+            "expression": "$claim",
+            "file": "src/Admin/Notices.php",
+            "line": 222
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$key",
+            "file": "src/Admin/Notices.php",
+            "line": 242
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "src/Admin/Notices.php",
+            "line": 244
+        },
+        {
+            "function": "update_option",
+            "expression": "self::provider_option($form_id, $provider)",
+            "file": "src/Provider/CredentialVault.php",
+            "line": 45
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_key",
+            "file": "src/Provider/HttpTransport.php",
+            "line": 122
+        },
+        {
+            "function": "update_option",
+            "expression": "\\Cmatic\\Lite\\Settings\\FormSettings::option_name($form_id)",
+            "file": "src/Settings/FormSettingsRepository.php",
+            "line": 25
+        }
+    ]
+}

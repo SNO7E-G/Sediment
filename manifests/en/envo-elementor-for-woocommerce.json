@@ -1,0 +1,214 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "envo-elementor-for-woocommerce",
+        "name": "Envo's Templates & Widgets for Elementor and WooCommerce",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 7,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "etww_do_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-plugin.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "etww_library",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/library/class-remote.php",
+                        "line": 115
+                    },
+                    {
+                        "file": "includes/library/class-remote.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "etww_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-plugin.php",
+                        "line": 93
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "etww_library_check",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/library/class-news.php",
+                        "line": 31
+                    }
+                ]
+            },
+            {
+                "key": "etww_prune_previews",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/library/class-previews.php",
+                        "line": 28
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_elementor_edit_mode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/library/class-importer.php",
+                        "line": 169
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_template_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/library/class-importer.php",
+                        "line": 170
+                    }
+                ]
+            },
+            {
+                "key": "_etww_library_page",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/library/class-importer.php",
+                        "line": 131
+                    },
+                    {
+                        "file": "includes/library/class-importer.php",
+                        "line": 184
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "etww_library_seen",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/library/class-news.php",
+                        "line": 153
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "page_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/library/class-kit-import.php",
+                    "line": 63
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "show_on_front",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/library/class-kit-import.php",
+                    "line": 62
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/library/class-importer.php",
+                    "line": 171
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$location['dir']",
+            "file": "includes/library/class-previews.php",
+            "line": 121
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$cache",
+            "file": "includes/library/class-remote.php",
+            "line": 361
+        }
+    ]
+}

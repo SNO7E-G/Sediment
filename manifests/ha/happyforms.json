@@ -1,0 +1,154 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "happyforms",
+        "name": "Happyforms (free)",
+        "version": "1.26.17",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:26Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 185,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 1,
+        "resolved": 4,
+        "pattern": 1,
+        "dynamic": 5,
+        "resolution_rate": 0.455
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_happyforms_cleanup_on_deactivate",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/classes/class-deactivation.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "happyforms-tracking",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/classes/class-tracking.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "happyforms_modal_dismissed_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/classes/class-dashboard-modals.php",
+                        "line": 63
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "happyforms-dismissed-notices",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/classes/class-admin-notices.php",
+                        "line": 333
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "happyform",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/classes/class-form-controller.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "happyforms-activity",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-message-controller.php",
+                        "line": 621
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_id",
+            "file": "core/classes/class-admin-notices.php",
+            "line": 82
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_id",
+            "file": "core/classes/class-admin-notices.php",
+            "line": 124
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "core/classes/class-form-controller.php",
+            "line": 652
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "core/helpers/helper-misc.php",
+            "line": 669
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->meta_key",
+            "file": "inc/classes/class-importer-xml.php",
+            "line": 151
+        }
+    ]
+}

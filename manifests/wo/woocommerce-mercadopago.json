@@ -1,0 +1,343 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woocommerce-mercadopago",
+        "name": "Mercado Pago",
+        "version": "8.11.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:14Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 22,
+    "coverage": {
+        "files_scanned": 420,
+        "files_skipped": 0,
+        "write_calls_found": 33,
+        "verified": 6,
+        "resolved": 11,
+        "pattern": 9,
+        "dynamic": 7,
+        "resolution_rate": 0.515
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_mp_execute_activate",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-mercadopago.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "_mp_execute_after_update",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "woocommerce-mercadopago.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "_mp_installation_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Funnel/InstallationStore.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "_mp_installation_key",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Funnel/InstallationStore.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "_mp_installed_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/WoocommerceMercadoPago.php",
+                        "line": 360
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_mercadopago_subscriptions_admin_notices",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Hooks/Subscriptions.php",
+                        "line": 360
+                    },
+                    {
+                        "file": "src/Hooks/Subscriptions.php",
+                        "line": 371
+                    },
+                    {
+                        "file": "src/Hooks/Subscriptions.php",
+                        "line": 388
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mp_reconcile_payment_refund",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderStatus.php",
+                        "line": 1181
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mp_credentials_expired_result",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/AbstractGateway.php",
+                        "line": 1334
+                    }
+                ]
+            },
+            {
+                "key": "mp_health_integrity_checked",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/HealthMonitor/FileIntegrityChecker.php",
+                        "line": 47
+                    }
+                ]
+            },
+            {
+                "key": "mp_health_integrity_metric_sent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/HealthMonitor/FileIntegrityChecker.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "mp_health_script_checked",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/HealthMonitor/ScriptHealthMonitor.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "mp_health_script_metric_sent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/HealthMonitor/ScriptHealthMonitor.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "mp_pix_retry_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/PixStatusRetry.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "mp_pix_retry_signal_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/PixStatusRetry.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "mp_subscription_card_change_inconsistencies",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 695
+                    }
+                ]
+            },
+            {
+                "key": "mp_subscriptions_save_result_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 1378
+                    },
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 1419
+                    },
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 1451
+                    },
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 1459
+                    }
+                ]
+            },
+            {
+                "key": "mp_wcs_pm_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 748
+                    }
+                ]
+            },
+            {
+                "key": "mp_wcs_pm_success_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 552
+                    },
+                    {
+                        "file": "src/Gateways/CustomGateway.php",
+                        "line": 605
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "mp_retry_pix_status",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/PixStatusRetry.php",
+                        "line": 103
+                    },
+                    {
+                        "file": "src/Order/PixStatusRetry.php",
+                        "line": 340
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "sha1($key)",
+            "file": "src/Helpers/Cache.php",
+            "line": 34
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "src/Helpers/Cron.php",
+            "line": 66
+        },
+        {
+            "function": "update_option",
+            "expression": "$optionName",
+            "file": "src/Hooks/Options.php",
+            "line": 49
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/SmartPix/Adapters/WooCommerce/SmartPixStatusEndpoint.php",
+            "line": 207
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/SmartPix/Adapters/WooCommerce/SmartPixStatusEndpoint.php",
+            "line": 359
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/SmartPix/Adapters/WooCommerce/SmartPixStatusEndpoint.php",
+            "line": 433
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/SmartPix/UseCases/SmartPixReconciliation.php",
+            "line": 84
+        }
+    ]
+}

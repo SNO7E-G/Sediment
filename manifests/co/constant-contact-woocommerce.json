@@ -1,0 +1,194 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "constant-contact-woocommerce",
+        "name": "Constant Contact + WooCommerce",
+        "version": "2.4.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 36,
+    "coverage": {
+        "files_scanned": 40,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 2,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cc-woo-is-reviewed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utility/AdminNotifications.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "cc-woo-review-dismissed-count",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utility/AdminNotifications.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "cc_abandoned_checkouts_db_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/AbandonedCheckouts/CheckoutsTable.php",
+                        "line": 82
+                    },
+                    {
+                        "file": "src/AbandonedCheckouts/CheckoutsTable.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "cc_woo_api_user_id",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Meta/ConnectionStatus.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "cc_woo_connected_time",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Meta/ConnectionStatus.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "cc_woo_first_connection",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Meta/ConnectionStatus.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "cc_woo_import_connection_established",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Meta/ConnectionStatus.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "constant_contact_for_woo_has_setup",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/View/Admin/WooTab.php",
+                        "line": 884
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cc_woo_check_expired_checkouts",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 297
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "cc_woo_customer_agrees_to_marketing",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utility/CheckoutBlockNewsletter.php",
+                        "line": 141
+                    },
+                    {
+                        "file": "src/View/Checkout/NewsletterPreferenceCheckbox.php",
+                        "line": 146
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/AbandonedCheckouts/CheckoutsTable.php",
+            "line": 80
+        },
+        {
+            "function": "set_transient",
+            "expression": "static::TRANSIENT_KEY",
+            "file": "src/View/Admin/NoticeAbstract.php",
+            "line": 62
+        }
+    ]
+}

@@ -1,0 +1,243 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ip-location-block",
+        "name": "IP Location Block",
+        "version": "1.4.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 41,
+    "coverage": {
+        "files_scanned": 617,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 0,
+        "resolved": 11,
+        "pattern": 1,
+        "dynamic": 9,
+        "resolution_rate": 0.524
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "clean_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ip_location_block_diagnostic_acknowledgements",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Diagnostics/Diagnostics.php",
+                        "line": 85
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_ignored_addons",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "compat/ProviderFacade.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_metadata",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Validator.php",
+                        "line": 307
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_native_promo_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/NativePromoNotice.php",
+                        "line": 22
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Validator.php",
+                        "line": 284
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_welcome_notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/WelcomeNotice.php",
+                        "line": 139
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "ip_location_block_cache",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Cron/Scheduler.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_cron",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Cron/Scheduler.php",
+                        "line": 67
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "ip_location_block_cron",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Cron/Scheduler.php",
+                        "line": 91
+                    },
+                    {
+                        "file": "src/Cron/Scheduler.php",
+                        "line": 159
+                    }
+                ]
+            },
+            {
+                "key": "ip_location_block_verify_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Providers/ProviderTester.php",
+                        "line": 126
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "ip_location_block_admin_ui",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/ReactAdmin.php",
+                        "line": 212
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "admin/legacy/class-ip-location-block-admin.php",
+            "line": 667
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\IP_Location_Block::PLUGIN_NAME . '-live-log'",
+            "file": "admin/legacy/includes/class-admin-ajax.php",
+            "line": 249
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Providers/NativeQuotaService.php",
+            "line": 89
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->absolute_path($path)",
+            "file": "src/Support/FileSystem.php",
+            "line": 219
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir_path",
+            "file": "src/Support/Util.php",
+            "line": 44
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$sub_dir",
+            "file": "src/Support/Util.php",
+            "line": 56
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$tmpdir",
+            "file": "src/Support/Util.php",
+            "line": 334
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dist",
+            "file": "vendor_prefixed/paragonie/random_compat/other/build_phar.php",
+            "line": 7
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "vendor_prefixed/phpseclib/phpseclib/phpseclib/Net/SFTP/Stream.php",
+            "line": 549
+        }
+    ]
+}

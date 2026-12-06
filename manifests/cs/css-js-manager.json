@@ -1,0 +1,105 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "css-js-manager",
+        "name": "CSS JS Manager, Async JavaScript, Defer Render Blocking CSS",
+        "version": "2.4.49.76",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 28,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "critical_css",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/critical-css-type.php",
+                        "line": 227
+                    }
+                ]
+            },
+            {
+                "key": "critical_css_apply",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/critical-css-type.php",
+                        "line": 180
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "pi_critical_css",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/critical-css-type.php",
+                        "line": 63
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-css-js-manager-activator.php",
+            "line": 57
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->saved_value",
+            "file": "includes/review.php",
+            "line": 203
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->activation_date",
+            "file": "includes/review.php",
+            "line": 211
+        }
+    ]
+}

@@ -1,0 +1,256 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "contact-form-to-any-api",
+        "name": "Contact Form to Any API",
+        "version": "3.0.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 16,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 7,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 7,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cf7_to_any_api_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 652
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_auto_delete_days",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1243
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_auto_delete_logs",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1236
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_before_mail_sent",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1236
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_entry_hide",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1236
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_failure_email_enable",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1236
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_failure_email_recipients",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1251
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_failure_email_throttle",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1257
+                    }
+                ]
+            },
+            {
+                "key": "cf7_to_api_log_hide",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1236
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cf7anyapi_daily_log_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1551
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "cf7_api_failure_email_throttle",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1404
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_cf7api_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1329
+                    },
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 1332
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "cf7_to_any_api",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-cf7-to-any-api-admin.php",
+                        "line": 203
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$options_key",
+            "file": "admin/class-cf7-to-any-api-admin.php",
+            "line": 445
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql1",
+            "file": "admin/class-cf7-to-any-api-admin.php",
+            "line": 682
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql2",
+            "file": "admin/class-cf7-to-any-api-admin.php",
+            "line": 683
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cf7_uploads_dir",
+            "file": "admin/class-cf7-to-any-api-admin.php",
+            "line": 731
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-cf7-to-any-api-activator.php",
+            "line": 75
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql1",
+            "file": "includes/class-cf7-to-any-api-activator.php",
+            "line": 98
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql2",
+            "file": "includes/class-cf7-to-any-api-activator.php",
+            "line": 99
+        }
+    ]
+}

@@ -1,0 +1,122 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "simple-cache",
+        "name": "Simple Cache",
+        "version": "2.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 14,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 5,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.556
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sc_cant_write",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-sc-settings.php",
+                        "line": 132
+                    },
+                    {
+                        "file": "inc/class-sc-settings.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "sc_simple_cache",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-sc-settings.php",
+                        "line": 162
+                    },
+                    {
+                        "file": "inc/class-sc-settings.php",
+                        "line": 164
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "sc_purge_cache",
+                "recurrence": "simple_cache",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-sc-cron.php",
+                        "line": 95
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$config_dir",
+            "file": "inc/class-sc-config.php",
+            "line": 172
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\dirname($cache_dir)",
+            "file": "inc/pre-wp-functions.php",
+            "line": 39
+        },
+        {
+            "function": "mkdir",
+            "expression": "$cache_dir",
+            "file": "inc/pre-wp-functions.php",
+            "line": 47
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "inc/pre-wp-functions.php",
+            "line": 66
+        }
+    ]
+}

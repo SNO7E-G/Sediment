@@ -1,0 +1,251 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-rest-api-log",
+        "name": "REST API Log",
+        "version": "1.7.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:20Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 13,
+    "coverage": {
+        "files_scanned": 38,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 2,
+        "resolved": 11,
+        "pattern": 2,
+        "dynamic": 4,
+        "resolution_rate": 0.684
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp-rest-api-log-db-notice-dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/settings/class-wp-rest-api-log-settings-general.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "wp-rest-api-log-plugin-activated",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-activator.php",
+                        "line": 27
+                    }
+                ]
+            },
+            {
+                "key": "wp-rest-api-log-settings-general",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/settings/class-wp-rest-api-log-settings.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "wp-rest-api-log-settings-headers",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/settings/class-wp-rest-api-log-settings.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "wp-rest-api-log-settings-routes",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/settings/class-wp-rest-api-log-settings.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wp-rest-api-log-purge-old-records",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log.php",
+                        "line": 169
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_http_x_forwarded_for",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_ip-address",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_milliseconds",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_request_body",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_request_user",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_wp_rest_api_log_migrated_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 553
+                    }
+                ]
+            },
+            {
+                "key": "request_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "response_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-db.php",
+                        "line": 289
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wp-rest-api-log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-rest-api-log-post-type.php",
+                        "line": 37
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/class-wp-rest-api-log-db.php",
+            "line": 227
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy",
+            "file": "includes/class-wp-rest-api-log-taxonomies.php",
+            "line": 71
+        },
+        {
+            "function": "update_option",
+            "expression": "$options_key",
+            "file": "includes/settings/class-wp-rest-api-log-settings-base.php",
+            "line": 47
+        },
+        {
+            "function": "update_option",
+            "expression": "$options_key",
+            "file": "includes/settings/class-wp-rest-api-log-settings-base.php",
+            "line": 76
+        }
+    ]
+}

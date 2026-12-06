@@ -1,0 +1,115 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "json-content-importer",
+        "name": "Get Use APIs - JSON Content Importer",
+        "version": "2.0.17",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 14,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.444
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "jci_uninstall_deleteall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "jci_cache_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "options.php",
+                        "line": 291
+                    }
+                ]
+            },
+            {
+                "key": "jci_free_api_access_items",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "getlib.php",
+                        "line": 157
+                    },
+                    {
+                        "file": "getlib.php",
+                        "line": 202
+                    },
+                    {
+                        "file": "getlib.php",
+                        "line": 1341
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cacheBaseFolder",
+            "file": "block/index.php",
+            "line": 31
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cacheFolder",
+            "file": "block/index.php",
+            "line": 45
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->cacheBaseFolder",
+            "file": "class-fileload-cache.php",
+            "line": 35
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->cacheFolder",
+            "file": "class-fileload-cache.php",
+            "line": 51
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "options.php",
+            "line": 69
+        }
+    ]
+}

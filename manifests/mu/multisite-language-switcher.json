@@ -1,0 +1,124 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "multisite-language-switcher",
+        "name": "Multisite Language Switcher",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:44Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 79,
+    "coverage": {
+        "files_scanned": 119,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "msls_last_import_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/ContentImport/LogWriters/AdminNoticeLogger.php",
+                        "line": 117
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_msls_linked",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/ContentImport/Importers/PostThumbnail/Linking.php",
+                        "line": 126
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "msls_translation_picker_last_source",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/RestApi.php",
+                        "line": 81
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "WPLANG",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/Admin/Admin.php",
+                    "line": 531
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/ContentImport/Importers/PostMeta/Duplicating.php",
+            "line": 47
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/ContentImport/Importers/PostThumbnail/Linking.php",
+            "line": 123
+        },
+        {
+            "function": "add_term_meta",
+            "expression": "$key",
+            "file": "includes/ContentImport/Importers/Terms/ShallowDuplicating.php",
+            "line": 128
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->name",
+            "file": "includes/Options/Options.php",
+            "line": 191
+        }
+    ]
+}

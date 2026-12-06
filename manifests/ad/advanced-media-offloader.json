@@ -1,0 +1,516 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-media-offloader",
+        "name": "Advanced Media Offloader",
+        "version": "4.7.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:30Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 95,
+        "files_skipped": 0,
+        "write_calls_found": 54,
+        "verified": 18,
+        "resolved": 20,
+        "pattern": 2,
+        "dynamic": 14,
+        "resolution_rate": 0.704
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "advmo_bulk_offload_cancelled",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Bulk/BulkOffloadService.php",
+                        "line": 166
+                    }
+                ]
+            },
+            {
+                "key": "advmo_bulk_offload_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "utility-functions.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "advmo_bulk_offload_last_update",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "utility-functions.php",
+                        "line": 263
+                    }
+                ]
+            },
+            {
+                "key": "advmo_bulk_offload_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Bulk/BulkRunStore.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "advmo_credentials",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/GeneralSettings.php",
+                        "line": 1114
+                    },
+                    {
+                        "file": "utility-functions.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "advmo_first_activated_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "advanced-media-offloader.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "advmo_last_connection_status",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Storage/ConnectionStatusStore.php",
+                        "line": 27
+                    }
+                ]
+            },
+            {
+                "key": "advmo_pending_cleanup_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/AttachmentUploadObserver.php",
+                        "line": 87
+                    }
+                ]
+            },
+            {
+                "key": "advmo_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/GeneralSettings.php",
+                        "line": 1023
+                    }
+                ]
+            },
+            {
+                "key": "advmo_show_welcome_notice",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "advanced-media-offloader.php",
+                        "line": 187
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "advmo_check_stalled_processes",
+                "recurrence": "advmo_fifteen_min",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/BulkOffloadHandler.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "advmo_retry_pending_local_cleanup",
+                "recurrence": "advmo_pending_cleanup_fifteen_min",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Observers/AttachmentUploadObserver.php",
+                        "line": 46
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "advmo_delete_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/AttachmentDeleteObserver.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "advmo_image_edit_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/AttachmentUpdateObserver.php",
+                        "line": 418
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_advmo_ewww_deferred_retention",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_ewww_optimized_precommit",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 886
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_ewww_optimized_preoffload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_ewww_recovery_queued",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 1028
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_image_operation_in_progress",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_imagify_deferred_retention",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_imagify_image_edit_queued",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 585
+                    },
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 700
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_imagify_optimized_preoffload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 210
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_local_cleanup_pending",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Observers/EWWWCompatObserver.php",
+                        "line": 807
+                    },
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 488
+                    },
+                    {
+                        "file": "includes/Observers/ImagifyCompatObserver.php",
+                        "line": 852
+                    },
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 1614
+                    },
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 2024
+                    }
+                ]
+            },
+            {
+                "key": "_advmo_regeneration_hydrated_files",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "advmo_error_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/BulkOffloadHandler.php",
+                        "line": 269
+                    },
+                    {
+                        "file": "includes/CLI/OffloadCommand.php",
+                        "line": 354
+                    },
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 1910
+                    },
+                    {
+                        "file": "includes/Traits/OffloaderTrait.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "includes/Traits/OffloaderTrait.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "src/Bulk/BulkTaskRunner.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "advmo_object_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Traits/OffloaderTrait.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "advmo_offloaded",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 1397
+                    }
+                ]
+            },
+            {
+                "key": "advmo_retention_policy",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/CloudAttachmentUploader.php",
+                        "line": 1397
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_metadata",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/Observers/ThumbnailRegenerationObserver.php",
+                    "line": 1138
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "includes/Abstracts/S3_Provider.php",
+            "line": 109
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 154
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 174
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 215
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 246
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 441
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/Abstracts/WP_Background_Processing/WP_Background_Process.php",
+            "line": 777
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/Services/CloudAttachmentUploader.php",
+            "line": 1397
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->generate_key()",
+            "file": "src/Bulk/BulkProcess.php",
+            "line": 19
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Bulk/BulkProcess.php",
+            "line": 28
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_status_key()",
+            "file": "src/Bulk/BulkProcess.php",
+            "line": 61
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_status_key()",
+            "file": "src/Bulk/BulkProcess.php",
+            "line": 112
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "src/Bulk/BulkProcess.php",
+            "line": 141
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "src/Media/AttachedFileCache.php",
+            "line": 164
+        }
+    ]
+}

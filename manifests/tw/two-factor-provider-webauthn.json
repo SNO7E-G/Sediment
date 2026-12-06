@@ -1,0 +1,70 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "two-factor-provider-webauthn",
+        "name": "WebAuthn Provider for Two Factor",
+        "version": "2.6.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 24,
+        "files_skipped": 0,
+        "write_calls_found": 3,
+        "verified": 0,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.0
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::key($user_id, $ceremony)",
+            "file": "inc/class-context-store.php",
+            "line": 31
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::VERSION_KEY",
+            "file": "inc/class-schema.php",
+            "line": 47
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/class-schema.php",
+            "line": 88
+        }
+    ]
+}

@@ -1,0 +1,155 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "eu-order-withdrawal-button-for-woocommerce",
+        "name": "EU Order Withdrawal Button for WooCommerce",
+        "version": "2.4.9",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:33Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 84,
+    "coverage": {
+        "files_scanned": 44,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 6,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.545
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "EU_OWB_REMOVE_ALL_DATA",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "eu_owb_woocommerce_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Install.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "eu_owb_woocommerce_guest_order_validation",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Install.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "eu_owb_woocommerce_mandatory_fields",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Install.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "eu_owb_woocommerce_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Install.php",
+                        "line": 44
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_customer_user",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/DataStores/WithdrawalOrderCPT.php",
+                        "line": 290
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "is_customer_note",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/WithdrawalOrder.php",
+                        "line": 824
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Ajax.php",
+            "line": 678
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Ajax.php",
+            "line": 701
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "src/DataStores/WithdrawalOrderCPT.php",
+            "line": 284
+        },
+        {
+            "function": "add_option",
+            "expression": "$setting['id']",
+            "file": "src/Install.php",
+            "line": 223
+        },
+        {
+            "function": "update_comment_meta",
+            "expression": "sanitize_key($key)",
+            "file": "src/WithdrawalOrder.php",
+            "line": 838
+        }
+    ]
+}

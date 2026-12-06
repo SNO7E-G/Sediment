@@ -1,0 +1,120 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "merge-minify-refresh",
+        "name": "Merge + Minify + Refresh",
+        "version": "2.19",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:56Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 13,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 5,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.833
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mmr-http2push-css",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "merge-minify-refresh.php",
+                        "line": 200
+                    }
+                ]
+            },
+            {
+                "key": "mmr-http2push-js",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "merge-minify-refresh.php",
+                        "line": 201
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mmr_minify",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "merge-minify-refresh.php",
+                        "line": 733
+                    }
+                ]
+            },
+            {
+                "key": "mmr_minify_check",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "merge-minify-refresh.php",
+                        "line": 170
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mmr_stale_sweep",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "merge-minify-refresh.php",
+                        "line": 261
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "\\MMR_CACHE_DIR",
+            "file": "merge-minify-refresh.php",
+            "line": 132
+        }
+    ]
+}

@@ -1,0 +1,317 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wplr-sync",
+        "name": "Photo Engine (WP/LR Sync)",
+        "version": "6.6.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 8,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 32,
+        "verified": 17,
+        "resolved": 0,
+        "pattern": 2,
+        "dynamic": 13,
+        "resolution_rate": 0.531
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "litespeed.conf.cache-rest",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "common/issues.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "meowapps_analysis_consented",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "common/rest.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "meowapps_analysis_last",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "common/rest.php",
+                        "line": 165
+                    }
+                ]
+            },
+            {
+                "key": "meowapps_news",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "common/news.php",
+                        "line": 60
+                    },
+                    {
+                        "file": "common/news.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "common/news.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "wplr_library_show_hierarchy",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/rest.php",
+                        "line": 640
+                    }
+                ]
+            },
+            {
+                "key": "wplr_plugins",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/core.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "wplr_public_api",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/rest.php",
+                        "line": 642
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wplr-media-size-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/core.php",
+                        "line": 1397
+                    },
+                    {
+                        "file": "classes/core.php",
+                        "line": 1506
+                    }
+                ]
+            },
+            {
+                "key": "wplr_auth_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/admin.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_media_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/core.php",
+                        "line": 1423
+                    }
+                ]
+            },
+            {
+                "key": "_wplr_phash",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/core.php",
+                        "line": 1625
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "wplr_auth_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/core.php",
+                        "line": 283
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [
+            {
+                "key": "attachment_keyword",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/keywords.php",
+                        "line": 40
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/core.php",
+                    "line": 1095
+                },
+                {
+                    "file": "classes/core.php",
+                    "line": 1472
+                },
+                {
+                    "file": "classes/rest.php",
+                    "line": 1141
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$fail_key",
+            "file": "classes/api.php",
+            "line": 134
+        },
+        {
+            "function": "set_transient",
+            "expression": "$fail_key",
+            "file": "classes/api.php",
+            "line": 146
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\trailingslashit($this->get_upload_root()) . \"wplr-tmp\"",
+            "file": "classes/core.php",
+            "line": 2238
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/init.php",
+            "line": 17
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/init.php",
+            "line": 32
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/init.php",
+            "line": 42
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/init.php",
+            "line": 52
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "classes/rest.php",
+            "line": 619
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "common/news.php",
+            "line": 30
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix . '_rating_date'",
+            "file": "common/ratings.php",
+            "line": 46
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefix . '_rating_date'",
+            "file": "common/ratings.php",
+            "line": 90
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "common/rest.php",
+            "line": 218
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "common/rest.php",
+            "line": 293
+        }
+    ]
+}

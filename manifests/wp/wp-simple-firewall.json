@@ -1,0 +1,393 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-simple-firewall",
+        "name": "Shield Security",
+        "version": "22.5.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 2591,
+        "files_skipped": 0,
+        "write_calls_found": 55,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 53,
+        "resolution_rate": 0.036
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Modules/Plugin/Processor.php",
+                    "line": 127
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "session_tokens",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Modules/UserManagement/Lib/Session/DeleteSession.php",
+                    "line": 21
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/ActionRouter/Actions/Render/PluginAdminPages/InvestigateCountCache.php",
+            "line": 35
+        },
+        {
+            "function": "add_option",
+            "expression": "$key",
+            "file": "src/Components/CompCons/ImportExport/Diagnostics/ObservationStore.php",
+            "line": 58
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Components/CompCons/ImportExport/Diagnostics/ObservationStore.php",
+            "line": 60
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$cronHook",
+            "file": "src/Components/CompCons/ImportExport/ImportExportController.php",
+            "line": 345
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->notifyCooldownKey($masterUrl)",
+            "file": "src/Components/CompCons/ImportExport/ImportExportController.php",
+            "line": 411
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->hook()",
+            "file": "src/Components/CompCons/ImportExport/Sites/QueueScheduler.php",
+            "line": 51
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/Components/CompCons/ImportExport/Sites/QueueScheduler.php",
+            "line": 67
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/Components/CompCons/InstantAlertsCon.php",
+            "line": 35
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$muDir",
+            "file": "src/Components/CompCons/MU/MUHandler.php",
+            "line": 93
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->transientKey()",
+            "file": "src/Components/CompCons/SiteQuery/SiteQueryCache.php",
+            "line": 59
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$this->paths->forFlag()",
+            "file": "src/Controller/Controller.php",
+            "line": 321
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$localesLookup",
+            "file": "src/Controller/I18n/TranslationDownloadController.php",
+            "line": 49
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$localesDownload",
+            "file": "src/Controller/I18n/TranslationDownloadController.php",
+            "line": 58
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/Controller/Updates/HandleUpgrade.php",
+            "line": 35
+        },
+        {
+            "function": "add_option",
+            "expression": "$cursorKey",
+            "file": "src/Events/ConsolidateAllEvents.php",
+            "line": 90
+        },
+        {
+            "function": "update_option",
+            "expression": "$cursorKey",
+            "file": "src/Events/ConsolidateAllEvents.php",
+            "line": 91
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Events/ConsolidateAllEvents.php",
+            "line": 102
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$primerHook",
+            "file": "src/Modules/AuditTrail/Lib/AuditCon.php",
+            "line": 107
+        },
+        {
+            "function": "add_comment_meta",
+            "expression": "self::con()->prefix('spam_' . $spamCode)",
+            "file": "src/Modules/CommentsFilter/Scan/Scanner.php",
+            "line": 180
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->cronHook()",
+            "file": "src/Modules/HackGuard/Lib/AssetCoordinator/AssetCoordinator.php",
+            "line": 396
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->optionKey()",
+            "file": "src/Modules/HackGuard/Lib/AssetCoordinator/AssetCoordinator.php",
+            "line": 748
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey()",
+            "file": "src/Modules/HackGuard/Lib/AssetCoordinator/AssetCoordinator.php",
+            "line": 749
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->getCronHook()",
+            "file": "src/Modules/HackGuard/Lib/FileLocker/FileLockerController.php",
+            "line": 192
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Modules/HackGuard/Lib/Snapshots/Store.php",
+            "line": 310
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$postScanHook",
+            "file": "src/Modules/HackGuard/Scan/Queue/CompleteQueue.php",
+            "line": 41
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->hook()",
+            "file": "src/Modules/HackGuard/Scan/Queue/QueueWatchdog.php",
+            "line": 170
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Modules/HackGuard/Scan/ScansBlockedCheck.php",
+            "line": 67
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/Modules/HackGuard/Scan/ScansController.php",
+            "line": 75
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->cronSignalsPushKey()",
+            "file": "src/Modules/IPs/Lib/CrowdSec/CrowdSecController.php",
+            "line": 88
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::buildTransientKey($group)",
+            "file": "src/Modules/IPs/Lib/IpRules/IpRulesCache.php",
+            "line": 88
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$con->prefix('adhoc_cron_license_check')",
+            "file": "src/Modules/License/Lib/LicenseHandler.php",
+            "line": 51
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "src/Rest/Worpdrive/Host/ShieldWorpdriveFilesystem.php",
+            "line": 15
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Rest/Worpdrive/Host/ShieldWorpdriveFilesystem.php",
+            "line": 79
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Rest/Worpdrive/Host/ShieldWorpdriveFilesystem.php",
+            "line": 114
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->p->key",
+            "file": "src/Rules/Responses/UserSetMeta.php",
+            "line": 13
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Scans/Afs/Processing/FileScanOptimiser.php",
+            "line": 244
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->hook()",
+            "file": "src/Scans/Afs/Processing/MalaiEarlyRecheck.php",
+            "line": 73
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Tables/DataTables/LoadData/BaseBuildTableData.php",
+            "line": 93
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Utilities/CacheDirHandler.php",
+            "line": 127
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$finalDir",
+            "file": "src/Utilities/CacheDirHandler.php",
+            "line": 160
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$file",
+            "file": "src/WpCli/Cmds/ConfigExport.php",
+            "line": 55
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$file",
+            "file": "src/WpCli/Cmds/ConfigExport.php",
+            "line": 56
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor_prefixed/monolog/monolog/src/Monolog/Handler/StreamHandler.php",
+            "line": 248
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "vendor_prefixed/symfony/config/Builder/ConfigBuilderGenerator.php",
+            "line": 84
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetFile)",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 44
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetDir)",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 356
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$targetDir",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 581
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$target",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 595
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 698
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor_prefixed/symfony/filesystem/Filesystem.php",
+            "line": 741
+        },
+        {
+            "function": "mkdir",
+            "expression": "$pathname",
+            "file": "vendor_prefixed/thecodingmachine/safe/src/functions.php",
+            "line": 141
+        },
+        {
+            "function": "mkdir",
+            "expression": "$pathname",
+            "file": "vendor_prefixed/thecodingmachine/safe/src/functions.php",
+            "line": 142
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor_prefixed/twig/twig/src/Cache/FilesystemCache.php",
+            "line": 50
+        }
+    ]
+}

@@ -1,0 +1,125 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "file-manager",
+        "name": "Bit File Manager",
+        "version": "7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 68,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.091
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bitapps_fm_old_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Http/Controllers/TelemetryPopupController.php",
+                        "line": 33
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 150
+        },
+        {
+            "function": "update_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 164
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$trashDir",
+            "file": "backend/app/Http/Controllers/FileManagerController.php",
+            "line": 139
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\BitApps\\FM\\Config::uploadBaseDir()",
+            "file": "backend/app/Plugin.php",
+            "line": 440
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$rootPath",
+            "file": "backend/app/Providers/PermissionsProvider.php",
+            "line": 255
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "backend/app/Providers/PhpSyntaxChecker.php",
+            "line": 84
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$baseDir",
+            "file": "backend/functions/global.php",
+            "line": 26
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$baseDir . \\DIRECTORY_SEPARATOR . '.tmb'",
+            "file": "backend/functions/global.php",
+            "line": 27
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$baseDir . \\DIRECTORY_SEPARATOR . '.tmp'",
+            "file": "backend/functions/global.php",
+            "line": 28
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$trashDir",
+            "file": "backend/functions/global.php",
+            "line": 29
+        }
+    ]
+}

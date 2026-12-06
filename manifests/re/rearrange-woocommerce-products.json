@@ -1,0 +1,214 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "rearrange-woocommerce-products",
+        "name": "Rearrange Products for WooCommerce",
+        "version": "6.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 34,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 8,
+        "resolved": 4,
+        "pattern": 1,
+        "dynamic": 5,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "rwpp_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Database.php",
+                        "line": 357
+                    },
+                    {
+                        "file": "includes/Helpers.php",
+                        "line": 311
+                    },
+                    {
+                        "file": "rearrange-woocommerce-products.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "rearrange-woocommerce-products.php",
+                        "line": 162
+                    }
+                ]
+            },
+            {
+                "key": "rwpp_migration_mode",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Helpers.php",
+                        "line": 330
+                    }
+                ]
+            },
+            {
+                "key": "rwpp_wpml_resync_pending",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 587
+                    }
+                ]
+            },
+            {
+                "key": "rwpp_wpml_resync_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 583
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "rwpp_wpml_resync",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 589
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "rwpp_sortorder_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 1463
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "rwpp_products_view",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 1668
+                    }
+                ]
+            },
+            {
+                "key": "rwpp_upsell_hint_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Upsell.php",
+                        "line": 259
+                    }
+                ]
+            },
+            {
+                "key": "rwpp_upsell_save_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Upsell.php",
+                        "line": 243
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "rwpp_stock_push",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/StockPush.php",
+                        "line": 168
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Database.php",
+            "line": 64
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Database.php",
+            "line": 1006
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Database.php",
+            "line": 1037
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/Plugin.php",
+            "line": 1425
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/Plugin.php",
+            "line": 1580
+        }
+    ]
+}

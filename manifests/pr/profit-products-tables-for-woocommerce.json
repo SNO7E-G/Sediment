@@ -1,0 +1,226 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "profit-products-tables-for-woocommerce",
+        "name": "Active Woot Products Tables for WooCommerce",
+        "version": "2.1.9",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 38,
+    "coverage": {
+        "files_scanned": 48,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 2,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 11,
+        "resolution_rate": 0.542
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "woot_settings",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woot_db_ver",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "install.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "woot_manage_rate_alert",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/rate_alert.php",
+                        "line": 32
+                    },
+                    {
+                        "file": "lib/rate_alert.php",
+                        "line": 122
+                    },
+                    {
+                        "file": "lib/rate_alert.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "woot_mime_types_association",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "ext/woot-attachments/index.php",
+                        "line": 1339
+                    }
+                ]
+            },
+            {
+                "key": "woot_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/settings.php",
+                        "line": 304
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "woot_attachments",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "ext/woot-attachments/index.php",
+                        "line": 615
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "woot_compare",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "ext/woot-compare/index.php",
+                        "line": 127
+                    },
+                    {
+                        "file": "ext/woot-compare/index.php",
+                        "line": 371
+                    },
+                    {
+                        "file": "ext/woot-compare/index.php",
+                        "line": 387
+                    }
+                ]
+            },
+            {
+                "key": "woot_favourites",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "ext/woot-favourites/index.php",
+                        "line": 136
+                    },
+                    {
+                        "file": "ext/woot-favourites/index.php",
+                        "line": 349
+                    },
+                    {
+                        "file": "ext/woot-favourites/index.php",
+                        "line": 365
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_key",
+            "file": "ext/woot-compare/lib/storage.php",
+            "line": 58
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_key",
+            "file": "ext/woot-favourites/lib/storage.php",
+            "line": 43
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "index.php",
+            "line": 1952
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$slug}_dismiss_rate_alert\"",
+            "file": "index.php",
+            "line": 1979
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$slug}_later_rate_alert\"",
+            "file": "index.php",
+            "line": 1983
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$slug}_later_rate_alert\"",
+            "file": "index.php",
+            "line": 1999
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "install.php",
+            "line": 45
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "install.php",
+            "line": 70
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "install.php",
+            "line": 89
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "install.php",
+            "line": 105
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_key",
+            "file": "lib/storage.php",
+            "line": 58
+        }
+    ]
+}

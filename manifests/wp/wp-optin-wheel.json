@@ -1,0 +1,123 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-optin-wheel",
+        "name": "WP Optin Wheel - Gamified Optin Email Marketing Tool for WordPress and WooCommerce",
+        "version": "1.5.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 77,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 5,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wof-lite-dev-version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "class-wheel-of-fortune.php",
+                        "line": 200
+                    }
+                ]
+            },
+            {
+                "key": "wof_log_name",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "code/services/class-log-service.php",
+                        "line": 13
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "code/services/class-wheel-service.php",
+                        "line": 285
+                    },
+                    {
+                        "file": "code/services/class-wheel-service.php",
+                        "line": 296
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wof_lite_wheel",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-wheel-of-fortune.php",
+                        "line": 155
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "class-wheel-of-fortune.php",
+            "line": 198
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "code/services/class-log-service.php",
+            "line": 26
+        },
+        {
+            "function": "update_option",
+            "expression": "\\MABEL_WOF_LITE\\Core\\Common\\Managers\\Config_Manager::$settings_key",
+            "file": "core/common/managers/class-settings-manager.php",
+            "line": 55
+        }
+    ]
+}

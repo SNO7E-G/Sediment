@@ -1,0 +1,241 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-database-cleaner",
+        "name": "Advanced Database Cleaner",
+        "version": "4.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 42,
+    "coverage": {
+        "files_scanned": 89,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 7,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.737
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "aDBc_clean_schedule",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-adbc-common-utils.php",
+                        "line": 565
+                    }
+                ]
+            },
+            {
+                "key": "aDBc_optimize_schedule",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-adbc-common-utils.php",
+                        "line": 574
+                    }
+                ]
+            },
+            {
+                "key": "adbc_conflict_notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/class-adbc-admin-init.php",
+                        "line": 906
+                    }
+                ]
+            },
+            {
+                "key": "adbc_mcp_config",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-settings.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "adbc_mcp_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-settings.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "adbc_plugin_automation",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/class-adbc-automation.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "adbc_plugin_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/class-adbc-settings.php",
+                        "line": 304
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "adbc_cron_automation",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/classes/class-adbc-automation.php",
+                        "line": 214
+                    },
+                    {
+                        "file": "includes/classes/class-adbc-automation.php",
+                        "line": 216
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "adbc_mcp_cimd_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-admin.php",
+                        "line": 354
+                    }
+                ]
+            },
+            {
+                "key": "adbc_plugin_innodb_conversion_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/models/class-adbc-tables.php",
+                        "line": 1122
+                    }
+                ]
+            },
+            {
+                "key": "adbc_plugin_tables_to_repair",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/models/class-adbc-tables.php",
+                        "line": 416
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "adbc_mcp_housekeeping",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-jobs.php",
+                        "line": 22
+                    },
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-jobs.php",
+                        "line": 261
+                    }
+                ]
+            },
+            {
+                "key": "adbc_mcp_run_job",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/mcp/src/class-adbc-mcp-jobs.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/classes/autoload/class-adbc-autoload-store.php",
+            "line": 46
+        },
+        {
+            "function": "add_option",
+            "expression": "self::key($kind, (string) $row['id'])",
+            "file": "includes/mcp/src/class-adbc-mcp-store.php",
+            "line": 92
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/utils/class-adbc-change-log.php",
+            "line": 355
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$folder_path",
+            "file": "includes/utils/class-adbc-files.php",
+            "line": 245
+        }
+    ]
+}

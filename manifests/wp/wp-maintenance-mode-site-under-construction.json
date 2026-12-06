@@ -1,0 +1,123 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-maintenance-mode-site-under-construction",
+        "name": "WP Maintenance Mode & Site Under Construction",
+        "version": "5.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:44Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 21,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "MM_And_SUC_Free_options",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "MM_And_SUC_Free_options",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "maintenance.php",
+                        "line": 312
+                    },
+                    {
+                        "file": "maintenance.php",
+                        "line": 774
+                    }
+                ]
+            },
+            {
+                "key": "mm_suc_p_messages_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-mm-suc-p-messages.php",
+                        "line": 63
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mm_suc_p_templates",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-mm-suc-p-template-registry.php",
+                        "line": 151
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mm_suc_p_dismiss_rating",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/settings.php",
+                        "line": 1123
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "admin/settings.php",
+            "line": 556
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-mm-suc-p-messages.php",
+            "line": 61
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "template.php",
+            "line": 490
+        }
+    ]
+}

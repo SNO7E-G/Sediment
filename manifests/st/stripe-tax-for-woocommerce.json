@@ -1,0 +1,237 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "stripe-tax-for-woocommerce",
+        "name": "Stripe Tax - Sales tax automation for WooCommerce",
+        "version": "2.2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 9,
+    "coverage": {
+        "files_scanned": 371,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 12,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.842
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "stripe_string_tax_rate_id_fixer_num_processed_orders",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-stringtaxrateidfixerscheduledaction.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "stripe_tax_migration",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 1573
+                    },
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 1579
+                    }
+                ]
+            },
+            {
+                "key": "stripe_tax_string_tax_rate_id_fixer_as_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-stringtaxrateidfixerscheduledaction.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_calc_taxes",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-pluginactivate.php",
+                        "line": 324
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_tax_display_cart",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 538
+                    },
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 541
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_tax_display_shop",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 537
+                    },
+                    {
+                        "file": "WordPress/class-hooks.php",
+                        "line": 540
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "stripe_tax_calculate_tax_cleanup_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Stripe/class-calculatetax.php",
+                        "line": 1155
+                    }
+                ]
+            },
+            {
+                "key": "stripe_tax_for_woocommerce_activate",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-pluginactivate.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "stripe_tax_for_woocommerce_settings_update_error_flag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Stripe/class-stripetaxpluginhelper.php",
+                        "line": 1852
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_stripe_tax_last_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-hook-handlers.php",
+                        "line": 151
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "stripe_tax_for_woocommerce_sandbox_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-adminajax.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "tax_exemption",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Stripe/class-taxexemptions.php",
+                        "line": 83
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "stripe_string_tax_rate_id_fixer",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "WordPress/class-stringtaxrateidfixerscheduledaction.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache",
+            "file": "Stripe/class-taxhealthcheck.php",
+            "line": 160
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_persistent_cache_key($include_scheduled)",
+            "file": "Stripe/class-taxregistrations.php",
+            "line": 143
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_persistent_cache_key()",
+            "file": "Stripe/class-taxsettings.php",
+            "line": 180
+        }
+    ]
+}

@@ -1,0 +1,578 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-backitup",
+        "name": "WP BackItUp Community Edition",
+        "version": "2.2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 52,
+        "files_skipped": 0,
+        "write_calls_found": 63,
+        "verified": 33,
+        "resolved": 12,
+        "pattern": 0,
+        "dynamic": 18,
+        "resolution_rate": 0.714
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp-backitup_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_database.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "lib/includes/update_database.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_event_logging_enabled",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_database.php",
+                        "line": 256
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_last_restore",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-restore-notice.php",
+                        "line": 57
+                    },
+                    {
+                        "file": "lib/includes/class-restore-notice.php",
+                        "line": 125
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_license_customer_email",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 145
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_license_customer_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_license_product_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_logging",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2712
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2751
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2757
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2763
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2769
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_logs_cutoff",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2706
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_major_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 40
+                    },
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_minor_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 41
+                    },
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 63
+                    },
+                    {
+                        "file": "lib/includes/update_plugin.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_new_install",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2735
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpbackitup_aggregate_content_changes",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2622
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_aggregate_security",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2637
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_check_updates",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2627
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_cleanup_old_events",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2632
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_queue_scheduled_jobs",
+                "recurrence": "every_5_minutes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-scheduler.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2593
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_wpbackitup_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 2588
+                    }
+                ]
+            },
+            {
+                "key": "error-support-email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1764
+                    }
+                ]
+            },
+            {
+                "key": "error-support-ticket",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1773
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1776
+                    }
+                ]
+            },
+            {
+                "key": "log_hash_key",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-logger.php",
+                        "line": 615
+                    }
+                ]
+            },
+            {
+                "key": "support_body",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1757
+                    }
+                ]
+            },
+            {
+                "key": "support_email",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1757
+                    }
+                ]
+            },
+            {
+                "key": "support_ticket_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1757
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_admin_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-license.php",
+                        "line": 516
+                    },
+                    {
+                        "file": "lib/includes/class-license.php",
+                        "line": 536
+                    },
+                    {
+                        "file": "lib/includes/class-license.php",
+                        "line": 643
+                    },
+                    {
+                        "file": "lib/includes/class-wpbackitup-admin.php",
+                        "line": 1316
+                    }
+                ]
+            },
+            {
+                "key": "wpbackitup_logs_exposure",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-exposure-check.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wpbackitup_exposure_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/includes/class-exposure-check.php",
+                        "line": 161
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wp-backitup_backup",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-backitup.php",
+                        "line": 177
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_cleanup",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-backitup.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "wp-backitup_restore",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-backitup.php",
+                        "line": 191
+                    }
+                ]
+            },
+            {
+                "key": "wpb_safe-file",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-backitup.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "wpb_safe-metrics",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-backitup.php",
+                        "line": 162
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "lib/background-processing/class-background-process.php",
+            "line": 112
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "lib/background-processing/class-background-process.php",
+            "line": 128
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "lib/background-processing/class-background-process.php",
+            "line": 255
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "lib/background-processing/class-background-process.php",
+            "line": 491
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->initial_time_key",
+            "file": "lib/includes/class-admin-notice.php",
+            "line": 426
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/includes/class-event-database.php",
+            "line": 81
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "lib/includes/class-filesystem.php",
+            "line": 45
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "lib/includes/class-filesystem.php",
+            "line": 636
+        },
+        {
+            "function": "update_option",
+            "expression": "$job_setting",
+            "file": "lib/includes/class-job.php",
+            "line": 1140
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "lib/includes/class-logger.php",
+            "line": 333
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "lib/includes/class-utility.php",
+            "line": 291
+        },
+        {
+            "function": "mkdir",
+            "expression": "$upload_path",
+            "file": "lib/includes/handler_upload.php",
+            "line": 100
+        },
+        {
+            "function": "mkdir",
+            "expression": "$backup_archive_folder",
+            "file": "lib/includes/handler_upload.php",
+            "line": 170
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/includes/update_database.php",
+            "line": 352
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/includes/update_database.php",
+            "line": 370
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/includes/update_database.php",
+            "line": 388
+        },
+        {
+            "function": "mkdir",
+            "expression": "$backup_dir",
+            "file": "views/backup.php",
+            "line": 44
+        },
+        {
+            "function": "mkdir",
+            "expression": "$backup_archive_folder",
+            "file": "views/backup.php",
+            "line": 134
+        }
+    ]
+}

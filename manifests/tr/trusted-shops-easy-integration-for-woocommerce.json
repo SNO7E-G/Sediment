@@ -1,0 +1,108 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "trusted-shops-easy-integration-for-woocommerce",
+        "name": "Trusted Shops Easy Integration for WooCommerce",
+        "version": "2.1.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 1,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ts_easy_integration_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Package.php",
+                        "line": 1321
+                    }
+                ]
+            },
+            {
+                "key": "ts_easy_integration_has_encryption_error",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/SecretsHelper.php",
+                        "line": 297
+                    }
+                ]
+            },
+            {
+                "key": "ts_easy_integration_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install.php",
+                        "line": 14
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "ts_easy_integration_delete_export",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Ajax.php",
+                        "line": 542
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "src/Package.php",
+            "line": 1280
+        }
+    ]
+}

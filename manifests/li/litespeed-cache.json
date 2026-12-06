@@ -1,0 +1,198 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "litespeed-cache",
+        "name": "LiteSpeed Cache",
+        "version": "7.9.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:18Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 214,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 4,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "litespeed.data.upgrading",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/data.cls.php",
+                        "line": 270
+                    },
+                    {
+                        "file": "src/data.cls.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "litespeed_wcml_crawler_currencies",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "thirdparty/wcml.cls.php",
+                        "line": 398
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "litespeed_task_health",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/task.cls.php",
+                        "line": 192
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "lscwp_network_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/activation.cls.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "src/activation.cls.php",
+                        "line": 254
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attached_file",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/media.cls.php",
+                    "line": 183
+                },
+                {
+                    "file": "src/media.cls.php",
+                    "line": 296
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$folder",
+            "file": "src/file.cls.php",
+            "line": 158
+        },
+        {
+            "function": "mkdir",
+            "expression": "$folder",
+            "file": "src/file.cls.php",
+            "line": 330
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$folder",
+            "file": "src/file.cls.php",
+            "line": 386
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "self::DB_SIZE",
+            "file": "src/img-optm-notify.trait.php",
+            "line": 217
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$name",
+            "file": "src/metabox.cls.php",
+            "line": 178
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$tmp_dir",
+            "file": "src/optimizer.cls.php",
+            "line": 116
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "src/root.cls.php",
+            "line": 116
+        },
+        {
+            "function": "add_option",
+            "expression": "self::name($id)",
+            "file": "src/root.cls.php",
+            "line": 608
+        },
+        {
+            "function": "add_site_option",
+            "expression": "self::name($id)",
+            "file": "src/root.cls.php",
+            "line": 617
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "src/root.cls.php",
+            "line": 629
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$name",
+            "file": "src/root.cls.php",
+            "line": 644
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$trigger['name']",
+            "file": "src/task.cls.php",
+            "line": 175
+        }
+    ]
+}

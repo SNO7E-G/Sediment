@@ -1,0 +1,315 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "pinterest-for-woocommerce",
+        "name": "Pinterest for WooCommerce",
+        "version": "1.6.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 136,
+        "files_skipped": 0,
+        "write_calls_found": 32,
+        "verified": 1,
+        "resolved": 12,
+        "pattern": 0,
+        "dynamic": 19,
+        "resolution_rate": 0.406
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "pinterest_for_woocommerce",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pinterest_for_woocommerce_ads_modal_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/API/UserInteraction.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "src/PluginUpdate.php",
+                        "line": 342
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_ads_notice_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/API/UserInteraction.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_billing_setup_flow_entered",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/API/UserInteraction.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_capi_modal_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/API/UserInteraction.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_feed_dirty",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FeedGenerator.php",
+                        "line": 774
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_feed_generation_cycle_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/FeedGenerator.php",
+                        "line": 430
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "pinterest-for-woocommerce_currencies_list",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ProductsXmlFeed.php",
+                        "line": 742
+                    }
+                ]
+            },
+            {
+                "key": "wp_rest",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-pinterest-for-woocommerce.php",
+                        "line": 1049
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "pinterest-for-woocommerce-create-commerce-integration-retry",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/CommerceIntegration.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_daily_heartbeat",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Heartbeat.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_hourly_heartbeat",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Heartbeat.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "pinterest_for_woocommerce_weekly_heartbeat",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Heartbeat.php",
+                        "line": 77
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "class-pinterest-for-woocommerce.php",
+            "line": 697
+        },
+        {
+            "function": "update_option",
+            "expression": "\\PINTEREST_FOR_WOOCOMMERCE_PINTEREST_API_VERSION",
+            "file": "class-pinterest-for-woocommerce.php",
+            "line": 710
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/API/Base.php",
+            "line": 241
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::ADS_CREDIT_CAMPAIGN_TRANSIENT",
+            "file": "src/AdCredits.php",
+            "line": 207
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::CHECK_BILLING_SETUP_OFTEN",
+            "file": "src/Billing.php",
+            "line": 103
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::CHECK_BILLING_SETUP_ONCE_PER_HOUR",
+            "file": "src/Billing.php",
+            "line": 125
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "self::ACTION_START_FEED_GENERATOR",
+            "file": "src/FeedGenerator.php",
+            "line": 339
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_NAME",
+            "file": "src/FeedOwnership.php",
+            "line": 63
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_NAME",
+            "file": "src/FeedOwnership.php",
+            "line": 86
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "self::ACTION_HANDLE_FEED_REGISTRATION",
+            "file": "src/FeedRegistration.php",
+            "line": 68
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Feeds.php",
+            "line": 180
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Merchants.php",
+            "line": 178
+        },
+        {
+            "function": "update_option",
+            "expression": "self::INIT_TIMESTAMP",
+            "file": "src/Notes/MarketingNotifications.php",
+            "line": 111
+        },
+        {
+            "function": "update_option",
+            "expression": "self::PLUGIN_UPDATE_VERSION_OPTION",
+            "file": "src/PluginUpdate.php",
+            "line": 112
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "self::TOKEN_UPDATE_RETRY_HOOK",
+            "file": "src/PluginUpdate.php",
+            "line": 397
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "src/PluginUpdate.php",
+            "line": 420
+        },
+        {
+            "function": "update_option",
+            "expression": "self::PINTEREST_FOR_WOOCOMMERCE_FEEDS_DATA_PREFIX . $key",
+            "file": "src/ProductFeedStatus.php",
+            "line": 89
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Tracking/Tag.php",
+            "line": 245
+        },
+        {
+            "function": "update_option",
+            "expression": "self::ACCOUNT_CONNECTION_TIMESTAMP",
+            "file": "src/Utilities/Utilities.php",
+            "line": 31
+        }
+    ]
+}

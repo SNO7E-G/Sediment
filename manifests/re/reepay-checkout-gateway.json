@@ -1,0 +1,418 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "reepay-checkout-gateway",
+        "name": "Frisbii Pay",
+        "version": "1.8.24",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 133,
+        "files_skipped": 0,
+        "write_calls_found": 46,
+        "verified": 27,
+        "resolved": 10,
+        "pattern": 2,
+        "dynamic": 7,
+        "resolution_rate": 0.804
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "reepay_csv_data_migration_mobilepay_to_vipps",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/MigrationMobilepayToVipps.php",
+                        "line": 200
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_check_date",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 141
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_generation",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_last_checked",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_live_check_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersFinder.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_result",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 145
+                    },
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 186
+                    }
+                ]
+            },
+            {
+                "key": "reepay_webhook_lock_db_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/WebhookLock.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_reepay_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin/LifeCycle.php",
+                        "line": 39
+                    },
+                    {
+                        "file": "includes/Plugin/UpdateDB.php",
+                        "line": 125
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "reepay_unsettled_orders_cron_check",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/UnsettledOrdersMonitor.php",
+                        "line": 111
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "gateways_reepay",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Gateways/ReepayGateway.php",
+                        "line": 420
+                    }
+                ]
+            },
+            {
+                "key": "reepay_api_action_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/Admin.php",
+                        "line": 47
+                    },
+                    {
+                        "file": "includes/Api.php",
+                        "line": 1193
+                    },
+                    {
+                        "file": "includes/Api.php",
+                        "line": 1244
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 804
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 810
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 1102
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 1107
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 1141
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 1147
+                    }
+                ]
+            },
+            {
+                "key": "reepay_api_action_success",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/Admin.php",
+                        "line": 56
+                    },
+                    {
+                        "file": "includes/Api.php",
+                        "line": 1206
+                    },
+                    {
+                        "file": "includes/Api.php",
+                        "line": 1271
+                    }
+                ]
+            },
+            {
+                "key": "reepay_mobilepay_gateway_settings_saved_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Gateways/Mobilepay.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "reepay_mobilepay_subscriptions_gateway_settings_saved_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Gateways/MobilepaySubscriptions.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "reepay_order_complete_should_settle_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Ajax.php",
+                        "line": 327
+                    },
+                    {
+                        "file": "includes/OrderFlow/OrderCapture.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "reepay_payment_window_configurations",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Gateways/ReepayCheckout.php",
+                        "line": 119
+                    }
+                ]
+            },
+            {
+                "key": "reepay_webhook_settings_secret",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/OrderFlow/Webhook.php",
+                        "line": 358
+                    },
+                    {
+                        "file": "includes/OrderFlow/Webhook.php",
+                        "line": 375
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_reepay_enable_age_verification",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/MetaBoxes/Product.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "_reepay_minimum_age",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/MetaBoxes/Product.php",
+                        "line": 133
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "reepay_customer_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/ReepayCustomer.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "includes/Api.php",
+                        "line": 1528
+                    },
+                    {
+                        "file": "includes/Functions/customer.php",
+                        "line": 31
+                    },
+                    {
+                        "file": "includes/OrderFlow/Webhook.php",
+                        "line": 1005
+                    }
+                ]
+            },
+            {
+                "key": "reepay_hpos_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/Admin.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "reepay_unsettled_orders_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/UnsettledOrdersNotice.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_user_meta",
+            "expression": "$key",
+            "file": "includes/Api/Controller/MetaFieldsController.php",
+            "line": 538
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$key",
+            "file": "includes/Api/Controller/MetaFieldsController.php",
+            "line": 558
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$key",
+            "file": "includes/Api/Controller/MetaFieldsController.php",
+            "line": 560
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Gateways/ReepayGateway.php",
+            "line": 466
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/OrderFlow/Webhook.php",
+            "line": 236
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/OrderFlow/Webhook.php",
+            "line": 288
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$table} (\\n\\t\\t\\torder_id bigint(20) unsigned NOT NULL,\\n\\t\\t\\ttoken char(36) NOT NULL,\\n\\t\\t\\texpires_at bigint(20) unsigned NOT NULL,\\n\\t\\t\\tPRIMARY KEY  (order_id)\\n\\t\\t) {$charset};\"",
+            "file": "includes/OrderFlow/WebhookLock.php",
+            "line": 84
+        }
+    ]
+}

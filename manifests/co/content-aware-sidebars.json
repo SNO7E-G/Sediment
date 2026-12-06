@@ -1,0 +1,635 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "content-aware-sidebars",
+        "name": "Content Aware Sidebars",
+        "version": "3.21.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 223,
+        "files_skipped": 0,
+        "write_calls_found": 71,
+        "verified": 27,
+        "resolved": 19,
+        "pattern": 7,
+        "dynamic": 18,
+        "resolution_rate": 0.648
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_ca_condition_type_cache",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 32
+                    },
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 202
+                    },
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 226
+                    },
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 798
+                    }
+                ]
+            },
+            {
+                "key": "_ca_post_type_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 1220
+                    }
+                ]
+            },
+            {
+                "key": "cas_pro",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "freemius.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "fs_active_plugins",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/fs-essential-functions.php",
+                        "line": 282
+                    },
+                    {
+                        "file": "lib/freemius/includes/fs-essential-functions.php",
+                        "line": 416
+                    },
+                    {
+                        "file": "lib/freemius/start.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "lib/freemius/start.php",
+                        "line": 318
+                    },
+                    {
+                        "file": "lib/freemius/start.php",
+                        "line": 363
+                    },
+                    {
+                        "file": "lib/freemius/start.php",
+                        "line": 528
+                    },
+                    {
+                        "file": "lib/freemius/start.php",
+                        "line": 572
+                    }
+                ]
+            },
+            {
+                "key": "fs_debug_mode",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/config.php",
+                        "line": 311
+                    },
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 508
+                    }
+                ]
+            },
+            {
+                "key": "fs_storage_logger",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/class-fs-logger.php",
+                        "line": 361
+                    }
+                ]
+            },
+            {
+                "key": "widget_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/sidebar-edit.php",
+                        "line": 909
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}fs_logger",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/class-fs-logger.php",
+                        "line": 339
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "cas/event/deactivate",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/sidebar-edit.php",
+                        "line": 524
+                    }
+                ]
+            },
+            {
+                "key": "fs_debug_turn_off_logging_hook",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 296
+                    }
+                ]
+            },
+            {
+                "key": "wpca/cache_condition_types",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 175
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_fs_api_connection_retry_counter",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 21124
+                    }
+                ]
+            },
+            {
+                "key": "fs_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 7589
+                    },
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 20774
+                    },
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 20780
+                    }
+                ]
+            },
+            {
+                "key": "fs_snooze_period",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 2748
+                    },
+                    {
+                        "file": "lib/freemius/includes/class-freemius.php",
+                        "line": 2750
+                    }
+                ]
+            },
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 89
+                    },
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "update_themes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_ca_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/wp-content-aware-engine/meta.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "lib/wp-content-aware-engine/meta.php",
+                        "line": 168
+                    },
+                    {
+                        "file": "lib/wp-content-aware-engine/module/post_type.php",
+                        "line": 522
+                    }
+                ]
+            },
+            {
+                "key": "_ca_autoselect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 145
+                    }
+                ]
+            },
+            {
+                "key": "_ca_deactivate_time",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/sidebar-edit.php",
+                        "line": 525
+                    }
+                ]
+            },
+            {
+                "key": "_ca_host",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/quick_select.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "_ca_post_type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/quick_select.php",
+                        "line": 184
+                    }
+                ]
+            },
+            {
+                "key": "_ca_taxonomy",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "_cas_authors",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_cas_language",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_cas_page_templates",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_cas_post_types",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_cas_static",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_cas_taxonomies",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/db-updates.php",
+                        "line": 377
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "{prefix}_ca_cas_review",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin.php",
+                        "line": 191
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "condition_group",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/wp-content-aware-engine/core.php",
+                        "line": 251
+                    }
+                ]
+            },
+            {
+                "key": "sidebar",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "sidebar.php",
+                        "line": 258
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "lib/freemius/includes/class-fs-plugin-updater.php",
+                    "line": 1286
+                },
+                {
+                    "file": "lib/freemius/includes/fs-essential-functions.php",
+                    "line": 335
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "active_sitewide_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "lib/freemius/includes/fs-essential-functions.php",
+                    "line": 358
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "uninstall_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "lib/freemius/includes/class-freemius.php",
+                    "line": 1896
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_edit_last",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "admin/sidebar-edit.php",
+                    "line": 499
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->get_action_tag($action_tag)",
+            "file": "lib/freemius/includes/class-freemius.php",
+            "line": 6333
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->get_action_tag($action_tag)",
+            "file": "lib/freemius/includes/class-freemius.php",
+            "line": 6340
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "lib/freemius/includes/class-freemius.php",
+            "line": 24860
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->_lock_id",
+            "file": "lib/freemius/includes/class-fs-lock.php",
+            "line": 57
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->_lock_id",
+            "file": "lib/freemius/includes/class-fs-lock.php",
+            "line": 77
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_key",
+            "file": "lib/freemius/includes/class-fs-plugin-updater.php",
+            "line": 819
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_key",
+            "file": "lib/freemius/includes/class-fs-plugin-updater.php",
+            "line": 851
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "lib/freemius/includes/managers/class-fs-debug-manager.php",
+            "line": 265
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$option_name",
+            "file": "lib/freemius/includes/managers/class-fs-option-manager.php",
+            "line": 410
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$option_name",
+            "file": "lib/freemius/includes/managers/class-fs-option-manager.php",
+            "line": 412
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "lib/freemius/includes/managers/class-fs-option-manager.php",
+            "line": 414
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "lib/wp-content-aware-engine/core.php",
+            "line": 842
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "lib/wp-content-aware-engine/module/base.php",
+            "line": 212
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "lib/wp-content-aware-engine/module/post_type.php",
+            "line": 438
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "lib/wp-content-aware-engine/module/taxonomy.php",
+            "line": 476
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "lib/wp-content-aware-engine/module/taxonomy.php",
+            "line": 501
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->version_key",
+            "file": "lib/wp-db-updater/wp-db-updater.php",
+            "line": 186
+        },
+        {
+            "function": "update_user_option",
+            "expression": "$this->_meta_key",
+            "file": "lib/wp-pointer-tour/wp-pointer-tour.php",
+            "line": 142
+        }
+    ]
+}

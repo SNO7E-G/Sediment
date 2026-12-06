@@ -1,0 +1,338 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-fields-factory",
+        "name": "WC Fields Factory",
+        "version": "4.1.13",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 4,
+    "coverage": {
+        "files_scanned": 37,
+        "files_skipped": 0,
+        "write_calls_found": 41,
+        "verified": 10,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 30,
+        "resolution_rate": 0.244
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "taxonomy_product_cat_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_admin_fields.php",
+                        "line": 227
+                    }
+                ]
+            },
+            {
+                "key": "wcff_ask_rate_dissmiss",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_ajax.php",
+                        "line": 419
+                    }
+                ]
+            },
+            {
+                "key": "wcff_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_options.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "includes/wcff_options.php",
+                        "line": 65
+                    },
+                    {
+                        "file": "wcff.php",
+                        "line": 89
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "wccaf_location_rules",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_dao.php",
+                        "line": 1980
+                    },
+                    {
+                        "file": "wcff.php",
+                        "line": 180
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wccaf",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_setup.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "wcccf",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_setup.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "wccpf",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_setup.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "wccvf",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wcff_setup.php",
+                        "line": 160
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$_meta[\"key\"]",
+            "file": "includes/wcff_admin_fields.php",
+            "line": 225
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$field_meta[\"key\"]",
+            "file": "includes/wcff_checkout_fields.php",
+            "line": 130
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'condition_rules'",
+            "file": "includes/wcff_dao.php",
+            "line": 240
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'location_rules'",
+            "file": "includes/wcff_dao.php",
+            "line": 246
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'layout_meta'",
+            "file": "includes/wcff_dao.php",
+            "line": 252
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'target_stock_status'",
+            "file": "includes/wcff_dao.php",
+            "line": 257
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'custom_product_data_tab_title'",
+            "file": "includes/wcff_dao.php",
+            "line": 262
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'custom_product_data_tab_priority'",
+            "file": "includes/wcff_dao.php",
+            "line": 267
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'use_custom_layout'",
+            "file": "includes/wcff_dao.php",
+            "line": 272
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'use_custom_layout'",
+            "file": "includes/wcff_dao.php",
+            "line": 275
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'field_location_on_product'",
+            "file": "includes/wcff_dao.php",
+            "line": 281
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'product_tab_title'",
+            "file": "includes/wcff_dao.php",
+            "line": 285
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'product_tab_priority'",
+            "file": "includes/wcff_dao.php",
+            "line": 286
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'field_location_on_archive'",
+            "file": "includes/wcff_dao.php",
+            "line": 293
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'is_this_group_clonable'",
+            "file": "includes/wcff_dao.php",
+            "line": 299
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'show_group_title'",
+            "file": "includes/wcff_dao.php",
+            "line": 305
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'fields_label_alignement'",
+            "file": "includes/wcff_dao.php",
+            "line": 311
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'is_this_group_for_authorized_only'",
+            "file": "includes/wcff_dao.php",
+            "line": 317
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'wcff_group_preference_target_roles'",
+            "file": "includes/wcff_dao.php",
+            "line": 323
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/wcff_dao.php",
+            "line": 358
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->wcff_key_prefix . 'condition_rules'",
+            "file": "includes/wcff_dao.php",
+            "line": 383
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'condition_rules'",
+            "file": "includes/wcff_dao.php",
+            "line": 900
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'condition_rules'",
+            "file": "includes/wcff_dao.php",
+            "line": 939
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . $id",
+            "file": "includes/wcff_dao.php",
+            "line": 1169
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$_payload[\"key\"]",
+            "file": "includes/wcff_dao.php",
+            "line": 1187
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$_key",
+            "file": "includes/wcff_dao.php",
+            "line": 1214
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . $id",
+            "file": "includes/wcff_dao.php",
+            "line": 1326
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->wcff_key_prefix . 'layout_meta'",
+            "file": "includes/wcff_dao.php",
+            "line": 1380
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fkey",
+            "file": "includes/wcff_dao.php",
+            "line": 1971
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fkey",
+            "file": "wcff.php",
+            "line": 169
+        }
+    ]
+}

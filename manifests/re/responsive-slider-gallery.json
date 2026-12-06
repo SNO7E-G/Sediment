@@ -1,0 +1,106 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "responsive-slider-gallery",
+        "name": "Responsive Slider Gallery",
+        "version": "1.5.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 9,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 1,
+        "resolved": 1,
+        "pattern": 4,
+        "dynamic": 1,
+        "resolution_rate": 0.286
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "ig_our_plugins_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "our-plugins.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "awl_slider_settings_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "shortcode.php",
+                        "line": 64
+                    },
+                    {
+                        "file": "shortcode.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "slider-settings.php",
+                        "line": 62
+                    },
+                    {
+                        "file": "slider-settings.php",
+                        "line": 68
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "responsive_slider",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "responsive-slider-gallery.php",
+                        "line": 234
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$awl_slider_shortcode_setting",
+            "file": "responsive-slider-gallery.php",
+            "line": 408
+        }
+    ]
+}

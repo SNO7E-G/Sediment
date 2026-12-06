@@ -1,0 +1,221 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "global-payments-woocommerce",
+        "name": "GlobalPayments Gateway Provider for WooCommerce",
+        "version": "1.24.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 34,
+    "coverage": {
+        "files_scanned": 86,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 14,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 8,
+        "resolution_rate": 0.609
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "globalpayments_plugin_deferred_admin_notices",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "globalpayments-gateway-provider-for-woocommerce.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "globalpayments-gateway-provider-for-woocommerce.php",
+                        "line": 120
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_globalpayments_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "globalpayments-gateway-provider-for-woocommerce.php",
+                        "line": 138
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_globalpayments_apm_provider",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Traits/HppTrait.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "_globalpayments_payment_action",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PaymentMethods/Apm/Paypal.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "src/PaymentMethods/BuyNowPayLater/AbstractBuyNowPayLater.php",
+                        "line": 119
+                    },
+                    {
+                        "file": "src/PaymentMethods/OpenBanking/OpenBanking.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "_globalpayments_payment_captured",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/AbstractGateway.php",
+                        "line": 1027
+                    },
+                    {
+                        "file": "src/Gateways/AbstractGateway.php",
+                        "line": 1257
+                    },
+                    {
+                        "file": "src/Gateways/GeniusGateway.php",
+                        "line": 298
+                    },
+                    {
+                        "file": "src/PaymentMethods/AbstractAsyncPaymentMethod.php",
+                        "line": 274
+                    },
+                    {
+                        "file": "src/PaymentMethods/Apm/Paypal.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "src/PaymentMethods/DigitalWallets/AbstractDigitalWallet.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "_securesubmit_original_reported_total",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/HeartlandGiftCards/HeartlandGiftCardOrder.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "_securesubmit_used_card_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/HeartlandGiftCards/HeartlandGiftCardOrder.php",
+                        "line": 104
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "sprintf('_globalpayments_%s', $key)",
+            "file": "src/Gateways/DiUiApms/BankSelect.php",
+            "line": 99
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "sprintf('_globalpayments_%s', $key)",
+            "file": "src/Gateways/DiUiApms/Blik.php",
+            "line": 99
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "src/Gateways/GpApiGateway.php",
+            "line": 1202
+        },
+        {
+            "function": "set_transient",
+            "expression": "$hourly_key",
+            "file": "src/Gateways/GpApiGateway.php",
+            "line": 1212
+        },
+        {
+            "function": "set_transient",
+            "expression": "$usage_key",
+            "file": "src/Gateways/GpApiGateway.php",
+            "line": 1216
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "sprintf('_globalpayments_%s', $key)",
+            "file": "src/Gateways/Handlers/AbstractHandler.php",
+            "line": 49
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "src/Gateways/TransitGateway.php",
+            "line": 278
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "sprintf('_%s_%s', $this->id, $key)",
+            "file": "src/PaymentMethods/DigitalWallets/ClickToPay.php",
+            "line": 227
+        }
+    ]
+}

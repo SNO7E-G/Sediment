@@ -1,0 +1,211 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "siteleads",
+        "name": "SiteLeads",
+        "version": "1.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 5,
+    "coverage": {
+        "files_scanned": 43,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 7,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.813
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "__siteleads_instance_flags",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Core/Flags.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "_siteleads_dismissible_notices",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Core/NotificationsManager.php",
+                        "line": 340
+                    },
+                    {
+                        "file": "lib/Core/NotificationsManager.php",
+                        "line": 357
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Core/Activation.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_ai_api_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/Rest.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_ai_key_identifier",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/Rest.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_created_default_widget",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/Widgets/FCWidgetsManager.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "lib/Features/Widgets/FCWidgetsManager.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_site_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/Widgets/FCWidgets.php",
+                        "line": 407
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "SiteLeads\\Core\\NotificationsManager::init",
+                "recurrence": "twicedaily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Core/NotificationsManager.php",
+                        "line": 18
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "siteleads_agent_preview_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/FCPreviewWidget.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "siteleads_preview_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Features/FCPreviewWidget.php",
+                        "line": 35
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "siteleads-settings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/Admin/Admin.php",
+                        "line": 360
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "lib/Admin/Admin.php",
+            "line": 100
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/Core/Activation.php",
+            "line": 128
+        },
+        {
+            "function": "set_transient",
+            "expression": "static::getTransientKey()",
+            "file": "lib/Core/NotificationsManager.php",
+            "line": 122
+        }
+    ]
+}

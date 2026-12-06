@@ -1,0 +1,269 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tiny-compress-images",
+        "name": "TinyPNG Image Optimization – Image Compression JPEG & PNG | Convert to WebP & AVIF",
+        "version": "3.9.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 55,
+        "files_skipped": 0,
+        "write_calls_found": 31,
+        "verified": 0,
+        "resolved": 8,
+        "pattern": 3,
+        "dynamic": 20,
+        "resolution_rate": 0.258
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tinypng_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-migrate.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "tiny_bulk_queue_worker_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-background-optimize.php",
+                        "line": 332
+                    },
+                    {
+                        "file": "src/class-tiny-background-optimize.php",
+                        "line": 367
+                    }
+                ]
+            },
+            {
+                "key": "tiny_rpc_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-plugin.php",
+                        "line": 457
+                    }
+                ]
+            },
+            {
+                "key": "tinypng_migration_backoff",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-migrate.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_tiny_compress_images",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-image.php",
+                        "line": 523
+                    },
+                    {
+                        "file": "src/compatibility/wpml/class-tiny-wpml.php",
+                        "line": 51
+                    },
+                    {
+                        "file": "src/compatibility/wpml/class-tiny-wpml.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "_tinywp_queue_result",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-background-optimize.php",
+                        "line": 484
+                    }
+                ]
+            },
+            {
+                "key": "_tinywp_queue_status",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/class-tiny-background-optimize.php",
+                        "line": 460
+                    },
+                    {
+                        "file": "src/class-tiny-background-optimize.php",
+                        "line": 485
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "src/class-tiny-diagnostics.php",
+            "line": 220
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$backup_dir",
+            "file": "src/class-tiny-image.php",
+            "line": 877
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$log_dir",
+            "file": "src/class-tiny-logger.php",
+            "line": 186
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_option_key()",
+            "file": "src/class-tiny-notices.php",
+            "line": 87
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_user_meta_key()",
+            "file": "src/class-tiny-notices.php",
+            "line": 110
+        },
+        {
+            "function": "update_option",
+            "expression": "$onboarding_status_field",
+            "file": "src/class-tiny-onboarding.php",
+            "line": 172
+        },
+        {
+            "function": "update_option",
+            "expression": "$timing_name",
+            "file": "src/class-tiny-onboarding.php",
+            "line": 228
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('convert_format')",
+            "file": "src/class-tiny-onboarding.php",
+            "line": 230
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('compression_timing')",
+            "file": "src/class-tiny-settings.php",
+            "line": 401
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('compression_timing')",
+            "file": "src/class-tiny-settings.php",
+            "line": 404
+        },
+        {
+            "function": "update_option",
+            "expression": "$field",
+            "file": "src/class-tiny-settings.php",
+            "line": 793
+        },
+        {
+            "function": "update_option",
+            "expression": "$field",
+            "file": "src/class-tiny-settings.php",
+            "line": 798
+        },
+        {
+            "function": "update_option",
+            "expression": "$field",
+            "file": "src/class-tiny-settings.php",
+            "line": 803
+        },
+        {
+            "function": "update_option",
+            "expression": "$field",
+            "file": "src/class-tiny-settings.php",
+            "line": 808
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('api_key_pending')",
+            "file": "src/class-tiny-settings.php",
+            "line": 926
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('api_key')",
+            "file": "src/class-tiny-settings.php",
+            "line": 927
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('status')",
+            "file": "src/class-tiny-settings.php",
+            "line": 928
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('email_address')",
+            "file": "src/class-tiny-settings.php",
+            "line": 929
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('api_key_pending')",
+            "file": "src/class-tiny-settings.php",
+            "line": 977
+        },
+        {
+            "function": "update_option",
+            "expression": "self::get_prefixed_name('api_key')",
+            "file": "src/class-tiny-settings.php",
+            "line": 978
+        }
+    ]
+}

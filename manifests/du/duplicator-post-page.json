@@ -1,0 +1,150 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "duplicator-post-page",
+        "name": "Quick Copy – Duplicate Posts & Pages",
+        "version": "1.3.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 2,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.778
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "duplicator_post_page_installed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "duplicator-post-page.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "duplicator_post_page_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "duplicator-post-page.php",
+                        "line": 209
+                    }
+                ]
+            },
+            {
+                "key": "wpshark_sdk_feed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/wpshark-remote-notices/src/Feed/Repository.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "wpshark_sdk_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/wpshark-remote-notices/src/Feed/Repository.php",
+                        "line": 115
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpshark_sdk_refresh",
+                "recurrence": "wpshark_sdk_six_hours",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/wpshark-remote-notices/src/Sdk.php",
+                        "line": 170
+                    }
+                ]
+            },
+            {
+                "key": "wpshark_sdk_refresh_now",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/wpshark-remote-notices/src/Sdk.php",
+                        "line": 218
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wpshark_sdk_dismissed",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/wpshark-remote-notices/src/Rest/DismissController.php",
+                        "line": 73
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/Duplicator.php",
+            "line": 224
+        },
+        {
+            "function": "update_option",
+            "expression": "$product->consent_option",
+            "file": "libs/wpshark-remote-notices/src/Consent.php",
+            "line": 51
+        }
+    ]
+}

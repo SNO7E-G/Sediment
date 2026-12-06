@@ -1,0 +1,134 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "booking-manager",
+        "name": "Booking Manager",
+        "version": "2.1.22",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 65,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 3,
+        "dynamic": 5,
+        "resolution_rate": 0.2
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpbm_listing_template",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/wpbm-core.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "wpbm_protected_directory_name_level1",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/wpbm-core.php",
+                        "line": 152
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "{prefix}wpbm_custom_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/wpbm-ajax.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}wpbm_win_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/any/wpbm-class-dismiss.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "core/wpbm-ajax.php",
+                        "line": 100
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->init_option['transient-wpbm_activation_redirect']",
+            "file": "core/any/activation.php",
+            "line": 228
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "core/wpbm-core.php",
+            "line": 152
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "core/wpbm-core.php",
+            "line": 168
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file['base']",
+            "file": "core/wpbm-debug.php",
+            "line": 172
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file['base']",
+            "file": "core/wpbm-upload.php",
+            "line": 269
+        }
+    ]
+}

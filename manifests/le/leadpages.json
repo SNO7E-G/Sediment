@@ -1,0 +1,100 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "leadpages",
+        "name": "Leadpages",
+        "version": "1.6.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:43Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 42,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.143
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_leadpages_replaced",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/rest/pages/Controller.php",
+                        "line": 456
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$name",
+            "file": "includes/Cache.php",
+            "line": 67
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/models/Options.php",
+            "line": 77
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/models/Page.php",
+            "line": 95
+        },
+        {
+            "function": "update_option",
+            "expression": "\\Leadpages\\models\\Options::$legacy_import_failure",
+            "file": "includes/rest/legacy/Controller.php",
+            "line": 190
+        },
+        {
+            "function": "update_option",
+            "expression": "\\Leadpages\\models\\Options::$legacy_import",
+            "file": "includes/rest/legacy/Controller.php",
+            "line": 223
+        },
+        {
+            "function": "update_option",
+            "expression": "\\Leadpages\\models\\Options::$legacy_import_failure",
+            "file": "includes/rest/legacy/Controller.php",
+            "line": 242
+        }
+    ]
+}

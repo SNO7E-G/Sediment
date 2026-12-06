@@ -1,0 +1,406 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "media-sweep",
+        "name": "Media Sweep",
+        "version": "1.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:42Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 61,
+    "coverage": {
+        "files_scanned": 168,
+        "files_skipped": 0,
+        "write_calls_found": 41,
+        "verified": 5,
+        "resolved": 20,
+        "pattern": 1,
+        "dynamic": 15,
+        "resolution_rate": 0.61
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "media_sweep_settings",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "media_sweep_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-settings.php",
+                        "line": 57
+                    },
+                    {
+                        "file": "includes/services/class-settings.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "mswp_att_index_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-attachment-index.php",
+                        "line": 452
+                    }
+                ]
+            },
+            {
+                "key": "mswp_change_log",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/trash/class-change-log.php",
+                        "line": 102
+                    },
+                    {
+                        "file": "includes/services/trash/class-change-log.php",
+                        "line": 118
+                    },
+                    {
+                        "file": "includes/services/trash/class-change-log.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "includes/services/trash/class-change-log.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "includes/services/trash/class-change-log.php",
+                        "line": 438
+                    }
+                ]
+            },
+            {
+                "key": "mswp_db_schema_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/database/class-database-module.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "mswp_seen_image_sizes",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-image-size-registry.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "mswp_seen_image_sizes_checked",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-image-size-registry.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "mswp_shared_files_scan_marker",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/database/class-database-module.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "mswp_trash_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/trash/class-legacy-migrator.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "mswp_trash_migration",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/trash/class-legacy-migrator.php",
+                        "line": 197
+                    }
+                ]
+            },
+            {
+                "key": "mswp_trash_protection_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-trash-helper.php",
+                        "line": 142
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "media_sweep_auto_delete_trash",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-scheduler-service.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "media_sweep_auto_delete_trash_more",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/class-scheduler-service.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "media_sweep_clean_scan_refs",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-reference-store.php",
+                        "line": 569
+                    }
+                ]
+            },
+            {
+                "key": "media_sweep_trash_repair",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/services/trash/class-repair.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "wpcreatix_bridge_client_tick",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/bridge-client/src/Scheduler.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpcreatix_bridge_client_fallback",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/bridge-client/src/Scheduler.php",
+                        "line": 195
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mswp_review_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-review-notice.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "mswp_review_notice_first_seen",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-review-notice.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "mswp_review_notice_permanent_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-review-notice.php",
+                        "line": 262
+                    },
+                    {
+                        "file": "includes/rest-api/v1/class-promo-controller.php",
+                        "line": 133
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/services/trash/class-rebuilder.php",
+                    "line": 125
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/abilities/class-sweep-plan.php",
+            "line": 117
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$schema",
+            "file": "includes/abstracts/class-table.php",
+            "line": 46
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "self::dismissed_meta_key($slug)",
+            "file": "includes/rest-api/v1/class-promo-controller.php",
+            "line": 120
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/services/class-attachment-index.php",
+            "line": 495
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "includes/services/class-scan-runner-service.php",
+            "line": 122
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "dirname($to)",
+            "file": "includes/services/trash/class-quarantine.php",
+            "line": 306
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "dirname($to)",
+            "file": "includes/services/trash/class-quarantine.php",
+            "line": 388
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "dirname($step['to'])",
+            "file": "includes/services/trash/class-restorer.php",
+            "line": 440
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "dirname($to)",
+            "file": "includes/services/trash/class-size-quarantine.php",
+            "line": 540
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$trash_dir",
+            "file": "includes/utils/class-trash-helper.php",
+            "line": 69
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/utils/class-trash-helper.php",
+            "line": 189
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$restore_dir",
+            "file": "includes/utils/class-trash-helper.php",
+            "line": 266
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$name",
+            "file": "lib/bridge-client/src/Store.php",
+            "line": 105
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "lib/bridge-client/src/Store.php",
+            "line": 110
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "lib/bridge-client/src/Store.php",
+            "line": 114
+        }
+    ]
+}

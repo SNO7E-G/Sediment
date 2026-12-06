@@ -1,0 +1,158 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "code-profiler",
+        "name": "Code Profiler",
+        "version": "1.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 8,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "code-profiler",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/class-ajax.php",
+                        "line": 539
+                    },
+                    {
+                        "file": "lib/class-wp-cron.php",
+                        "line": 197
+                    },
+                    {
+                        "file": "lib/class-wp-cron.php",
+                        "line": 199
+                    },
+                    {
+                        "file": "lib/helper.php",
+                        "line": 142
+                    },
+                    {
+                        "file": "lib/helper.php",
+                        "line": 249
+                    },
+                    {
+                        "file": "lib/helper.php",
+                        "line": 394
+                    },
+                    {
+                        "file": "lib/menu_settings.php",
+                        "line": 411
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "codeprofiler_wpcron",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/class-wp-cron.php",
+                        "line": 55
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "doing_cron",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/class-ajax.php",
+                        "line": 162
+                    },
+                    {
+                        "file": "wp-cron.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": [
+            {
+                "key": "{mu_plugins}/0----code-profiler.php",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/helper.php",
+                        "line": 305
+                    },
+                    {
+                        "file": "lib/helper.php",
+                        "line": 316
+                    }
+                ]
+            }
+        ]
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "lib/class-stream.php",
+            "line": 266
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "lib/class-stream.php",
+            "line": 268
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\CODE_PROFILER_UPLOAD_DIR",
+            "file": "lib/helper.php",
+            "line": 262
+        },
+        {
+            "function": "mkdir",
+            "expression": "$tmp_folder",
+            "file": "lib/helper.php",
+            "line": 873
+        }
+    ]
+}

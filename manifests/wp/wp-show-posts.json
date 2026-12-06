@@ -1,0 +1,82 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-show-posts",
+        "name": "WP Show Posts",
+        "version": "1.1.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:46Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 54,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wp_show_posts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/post-type.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$this->name",
+            "file": "admin/butterbean/inc/class-setting.php",
+            "line": 203
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->name",
+            "file": "admin/butterbean/inc/settings/class-setting-array.php",
+            "line": 74
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->name",
+            "file": "admin/butterbean/inc/settings/class-setting-multiple.php",
+            "line": 139
+        }
+    ]
+}

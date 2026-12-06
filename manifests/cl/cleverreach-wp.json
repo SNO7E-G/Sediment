@@ -1,0 +1,103 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cleverreach-wp",
+        "name": "CleverReach® WP",
+        "version": "1.5.29",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 80,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cleverreach-wp-update-checked",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-plugin.php",
+                        "line": 586
+                    },
+                    {
+                        "file": "class-plugin.php",
+                        "line": 603
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_cleverreach-wp",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Controllers/class-clever-reach-cf7-controller.php",
+                        "line": 461
+                    },
+                    {
+                        "file": "Controllers/class-clever-reach-cf7-controller.php",
+                        "line": 555
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$folder_name",
+            "file": "Components/InfrastructureServices/class-logger-service.php",
+            "line": 58
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\CleverReach\\WordPress\\Components\\Utility\\Database::get_newsletter_column()",
+            "file": "Components/Repositories/class-recipient-repository.php",
+            "line": 108
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::get_transient_name($state)",
+            "file": "Components/Utility/class-oauth-state.php",
+            "line": 48
+        }
+    ]
+}

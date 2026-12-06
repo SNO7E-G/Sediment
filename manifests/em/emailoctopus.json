@@ -1,0 +1,155 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "emailoctopus",
+        "name": "EmailOctopus",
+        "version": "3.1.11",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 38,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 9,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.9
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "emailoctopus_api_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Ajax/Update_Settings.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "emailoctopus_api_disconnect_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "emailoctopus_api_refresh_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "emailoctopus_form_settings_saved_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 240
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_emailoctopus_form_automatic_display",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "_emailoctopus_form_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "src/Form.php",
+                        "line": 239
+                    }
+                ]
+            },
+            {
+                "key": "_emailoctopus_form_post_types",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin.php",
+                        "line": 237
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "emailoctopus_form",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 115
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Utils.php",
+            "line": 285
+        }
+    ]
+}

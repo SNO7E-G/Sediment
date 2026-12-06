@@ -1,0 +1,137 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "bit-smtp",
+        "name": "Bit SMTP",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 330,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 8,
+        "resolution_rate": 0.273
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bit_smtp_connection_health",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Mail/Health/ConnectionHealthStore.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "bit_smtp_health_last_probe_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Providers/CoreServiceProvider.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "bit_smtp_preferences",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/db/Migrations/BitSmtpAlertingPreferencesUpgrade.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 170
+        },
+        {
+            "function": "update_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 184
+        },
+        {
+            "function": "update_option",
+            "expression": "self::ALLOW_OPTION",
+            "file": "backend/app/HTTP/Services/TelemetryConsentService.php",
+            "line": 72
+        },
+        {
+            "function": "update_option",
+            "expression": "self::NOTICE_DISMISSED_OPTION",
+            "file": "backend/app/HTTP/Services/TelemetryConsentService.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "self::ANSWERED_OPTION",
+            "file": "backend/app/HTTP/Services/TelemetryConsentService.php",
+            "line": 111
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "backend/app/HTTP/Tracking/TrackingRouter.php",
+            "line": 133
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "backend/app/Mail/Notifications/AlertScheduler.php",
+            "line": 19
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "backend/app/Mail/Webhook/Signatures/SnsSignatureVerifier.php",
+            "line": 110
+        }
+    ]
+}

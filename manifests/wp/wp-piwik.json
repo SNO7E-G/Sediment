@@ -1,0 +1,172 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-piwik",
+        "name": "Connect Matomo",
+        "version": "1.1.12",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 66,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 1,
+        "resolved": 4,
+        "pattern": 5,
+        "dynamic": 4,
+        "resolution_rate": 0.357
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp-piwik-*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 199
+                    },
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 291
+                    }
+                ]
+            },
+            {
+                "key": "wp-piwik-manually",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 519
+                    }
+                ]
+            },
+            {
+                "key": "wp-piwik-notices",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik.php",
+                        "line": 1824
+                    },
+                    {
+                        "file": "classes/WP_Piwik.php",
+                        "line": 1826
+                    }
+                ]
+            },
+            {
+                "key": "wp-piwik_global-*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 193
+                    },
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 195
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wp-piwik_c_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Request.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "wp-piwik_read_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 213
+                    }
+                ]
+            },
+            {
+                "key": "wp-piwik_stealth",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/WP_Piwik/Settings.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$option",
+            "file": "classes/WP_Piwik.php",
+            "line": 1824
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "classes/WP_Piwik.php",
+            "line": 1826
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$str_meta_key",
+            "file": "classes/WP_Piwik/Template/MetaBoxCustomVars.php",
+            "line": 64
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$str_meta_key",
+            "file": "classes/WP_Piwik/Template/MetaBoxCustomVars.php",
+            "line": 67
+        }
+    ]
+}

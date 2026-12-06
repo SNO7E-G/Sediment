@@ -1,0 +1,144 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "seo-redirection",
+        "name": "SEO Redirection",
+        "version": "9.20",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 48,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 4,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "keep_data",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "nsr_upgrade_message",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 1479
+                    },
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 1601
+                    }
+                ]
+            },
+            {
+                "key": "wp-seo-redirection-group",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 1234
+                    },
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 1275
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "sr_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 1530
+                    }
+                ]
+            },
+            {
+                "key": "wpsr_404_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "seo-redirection.php",
+                        "line": 283
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_gruop()",
+            "file": "common/util.php",
+            "line": 141
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->get_option_gruop()",
+            "file": "common/util.php",
+            "line": 151
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::get_option_group()",
+            "file": "custom/lib/cf.SR_redirect_cache.class.php",
+            "line": 43
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "self::get_option_group()",
+            "file": "custom/lib/cf.SR_redirect_cache.class.php",
+            "line": 46
+        },
+        {
+            "function": "add_site_option",
+            "expression": "self::get_option_group()",
+            "file": "custom/lib/cf.SR_redirect_cache.class.php",
+            "line": 60
+        },
+        {
+            "function": "add_blog_option",
+            "expression": "self::get_option_group()",
+            "file": "custom/lib/cf.SR_redirect_cache.class.php",
+            "line": 69
+        }
+    ]
+}

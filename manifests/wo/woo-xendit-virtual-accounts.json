@@ -1,0 +1,191 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-xendit-virtual-accounts",
+        "name": "Xendit Payment",
+        "version": "8.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 40,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 4,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_xendit_gateway_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/class-wc-xendit-payment-session.php",
+                        "line": 260
+                    },
+                    {
+                        "file": "libs/class/class-wc-xendit-oauth-handler.php",
+                        "line": 170
+                    },
+                    {
+                        "file": "libs/helpers/class-wc-oauth-data.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_xendit_oauth_data",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/helpers/class-wc-oauth-data.php",
+                        "line": 42
+                    },
+                    {
+                        "file": "libs/helpers/class-wc-oauth-data.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_xendit_oauth_validation_key",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/helpers/class-wc-oauth-data.php",
+                        "line": 92
+                    },
+                    {
+                        "file": "libs/helpers/class-wc-oauth-data.php",
+                        "line": 92
+                    }
+                ]
+            },
+            {
+                "key": "xendit_notification_jwks_last_good",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/helpers/class-wc-xendit-jwks-provider.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "xendit_site_data_exec",
+                "recurrence": "every_month",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "libs/cronjob/wc-cron-xendit-site-data.php",
+                        "line": 66
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "xendit_merchant_info",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/class-wc-xendit-payment-session.php",
+                        "line": 237
+                    },
+                    {
+                        "file": "libs/class-wc-xendit-payment-session.php",
+                        "line": 255
+                    }
+                ]
+            },
+            {
+                "key": "xendit_notification_jwks",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/helpers/class-wc-xendit-jwks-provider.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "xendit_notification_jwks_refresh_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/helpers/class-wc-xendit-jwks-provider.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "xendit_oauth_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/class/class-wc-xendit-oauth-handler.php",
+                        "line": 91
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "libs/class-wc-xendit-payment-session.php",
+            "line": 652
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "libs/class-wc-xendit-payment-session.php",
+            "line": 664
+        }
+    ]
+}

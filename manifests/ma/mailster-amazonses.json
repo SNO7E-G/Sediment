@@ -1,0 +1,180 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mailster-amazonses",
+        "name": "Mailster AmazonSES Integration",
+        "version": "3.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 681,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 7,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 11,
+        "resolution_rate": 0.389
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_transient__mailster_send_period",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 502
+                    },
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 552
+                    }
+                ]
+            },
+            {
+                "key": "_transient__mailster_send_period_timeout",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 501
+                    },
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 551
+                    }
+                ]
+            },
+            {
+                "key": "mailster_amazonsns_last_response",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 705
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mailster_amazonses_cron",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 510
+                    },
+                    {
+                        "file": "classes/amazonses.class.php",
+                        "line": 807
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$resumeDir",
+            "file": "vendor-prefixed/aws/aws-sdk-php/src/S3/S3Transfer/Models/AbstractResumableTransfer.php",
+            "line": 86
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->destinationDirectory",
+            "file": "vendor-prefixed/aws/aws-sdk-php/src/S3/S3Transfer/Models/DownloadDirectoryRequest.php",
+            "line": 131
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "vendor-prefixed/aws/aws-sdk-php/src/S3/S3Transfer/Utils/FileDownloadHandler.php",
+            "line": 309
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor-prefixed/aws/aws-sdk-php/src/S3/Transfer.php",
+            "line": 299
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor-prefixed/mtdowling/jmespath.php/src/CompilerRuntime.php",
+            "line": 35
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetFile)",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 46
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetDir)",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 362
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$targetDir",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 580
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$target",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 594
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 698
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor-prefixed/symfony/filesystem/Filesystem.php",
+            "line": 743
+        }
+    ]
+}

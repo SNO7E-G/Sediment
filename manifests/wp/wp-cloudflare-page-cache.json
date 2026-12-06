@@ -1,0 +1,384 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-cloudflare-page-cache",
+        "name": "Super Page Cache",
+        "version": "5.3.11",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 12,
+    "coverage": {
+        "files_scanned": 62,
+        "files_skipped": 0,
+        "write_calls_found": 36,
+        "verified": 8,
+        "resolved": 18,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.722
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cf_rule_update_failed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Services/Cloudflare_Integration.php",
+                        "line": 397
+                    },
+                    {
+                        "file": "src/Services/Cloudflare_Integration.php",
+                        "line": 566
+                    }
+                ]
+            },
+            {
+                "key": "cf_will_run_free_to_pro_migrations",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bootstrap.php",
+                        "line": 303
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_advanced_cache_write_failed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Modules/Fallback_Cache.php",
+                        "line": 226
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_config",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "migrations/2026_04_27_000000_legacy_pre_5_1_2_cleanup.php",
+                        "line": 28
+                    },
+                    {
+                        "file": "src/Services/Settings_Store.php",
+                        "line": 574
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_dashboard_redirect",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bootstrap.php",
+                        "line": 411
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_encryption_sentinel",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/Settings_Store.php",
+                        "line": 957
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_fc_ttl_registry",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "migrations/2026_04_27_000000_legacy_pre_5_1_2_cleanup.php",
+                        "line": 35
+                    },
+                    {
+                        "file": "src/Modules/Fallback_Cache.php",
+                        "line": 722
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_legacy_multisite_dir_purged",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "migrations/2026_07_13_000000_split_multisite_subdirectory_content_dir.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_preloader_lock",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Modules/Preloader_Process.php",
+                        "line": 34
+                    },
+                    {
+                        "file": "src/Modules/Preloader_Process.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_previous_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "bootstrap.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_purge_cache_lock",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Services/Purge_Queue.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "src/Services/Purge_Queue.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "bootstrap.php",
+                        "line": 246
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "spc_delete_unused_cached_page_list",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Html_Cache.php",
+                        "line": 330
+                    }
+                ]
+            },
+            {
+                "key": "swcfpc_cache_purge_cron",
+                "recurrence": "swcfpc_purge_cache_cron_interval",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Services/Purge_Queue.php",
+                        "line": 159
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "spc_cf_analytics",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/Cloudflare_Client.php",
+                        "line": 892
+                    }
+                ]
+            },
+            {
+                "key": "spc_database_optimization_counts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Database_Optimization.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "spc_docs_api_cache",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Dashboard.php",
+                        "line": 573
+                    }
+                ]
+            },
+            {
+                "key": "spc_robin_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Dashboard.php",
+                        "line": 385
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "spc/prune_metric_files",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Metrics_Cleanup.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "spc_preloader_completed",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Preloader_Process.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "spc_preloader_job",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Preloader_Process.php",
+                        "line": 58
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "\\SPC_METRICS_DIR",
+            "file": "assets/advanced-cache.php",
+            "line": 78
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Models/Asset_Rules.php",
+            "line": 40
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "src/Modules/Database_Optimization.php",
+            "line": 144
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache_path",
+            "file": "src/Modules/Fallback_Cache.php",
+            "line": 693
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache_path",
+            "file": "src/Modules/Html_Cache.php",
+            "line": 214
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$control['meta_key']",
+            "file": "src/Modules/Page_Settings_Metabox.php",
+            "line": 192
+        },
+        {
+            "function": "update_option",
+            "expression": "self::REGISTRY[$notice]",
+            "file": "src/Services/Notices_Handler.php",
+            "line": 40
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache_path",
+            "file": "src/Services/Purge_Queue.php",
+            "line": 40
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "src/Utils/Helpers.php",
+            "line": 536
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "src/Utils/Helpers.php",
+            "line": 542
+        }
+    ]
+}

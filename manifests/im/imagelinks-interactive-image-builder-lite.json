@@ -1,0 +1,164 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "imagelinks-interactive-image-builder-lite",
+        "name": "ImageLinks - Interactive Image Builder with Hotspots",
+        "version": "1.7.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 5,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "imagelinks_activated",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "imagelinks_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 24
+                    }
+                ]
+            },
+            {
+                "key": "imagelinks_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 1011
+                    },
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 1017
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}imagelinks",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 22
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "imagelinks_picpoints_promo_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 459
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%imagelinks%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "^imagelinks/([^/]*)/?",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 87
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\IMAGELINKS_PLUGIN_UPLOAD_DIR",
+            "file": "includes/plugin.php",
+            "line": 371
+        },
+        {
+            "function": "mkdir",
+            "expression": "$file_root_path",
+            "file": "includes/plugin.php",
+            "line": 564
+        },
+        {
+            "function": "mkdir",
+            "expression": "$file_root_path",
+            "file": "includes/plugin.php",
+            "line": 875
+        },
+        {
+            "function": "mkdir",
+            "expression": "$file_root_path",
+            "file": "includes/plugin.php",
+            "line": 921
+        }
+    ]
+}

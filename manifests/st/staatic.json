@@ -1,0 +1,213 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "staatic",
+        "name": "Staatic - Static Site Generator",
+        "version": "1.15.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 28,
+    "coverage": {
+        "files_scanned": 347,
+        "files_skipped": 0,
+        "write_calls_found": 25,
+        "verified": 14,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "staatic_active_preview_publication_id",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Module/RegisterOptions.php",
+                        "line": 14
+                    }
+                ]
+            },
+            {
+                "key": "staatic_active_publication_id",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Module/RegisterOptions.php",
+                        "line": 13
+                    }
+                ]
+            },
+            {
+                "key": "staatic_current_publication_id",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Cli/PublishCommand.php",
+                        "line": 121
+                    },
+                    {
+                        "file": "src/Cli/PublishesFromCli.php",
+                        "line": 145
+                    },
+                    {
+                        "file": "src/Cli/RedeployCommand.php",
+                        "line": 103
+                    },
+                    {
+                        "file": "src/Module/Admin/Page/PublishPage.php",
+                        "line": 80
+                    },
+                    {
+                        "file": "src/Module/RegisterOptions.php",
+                        "line": 11
+                    },
+                    {
+                        "file": "src/Publication/BackgroundPublisher.php",
+                        "line": 156
+                    },
+                    {
+                        "file": "src/Publication/BackgroundPublisher.php",
+                        "line": 372
+                    },
+                    {
+                        "file": "src/Publication/BackgroundPublisher.php",
+                        "line": 393
+                    },
+                    {
+                        "file": "src/Publication/PublicationManager.php",
+                        "line": 139
+                    },
+                    {
+                        "file": "src/Publication/Task/FinishTask.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "staatic_latest_publication_id",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Module/RegisterOptions.php",
+                        "line": 12
+                    },
+                    {
+                        "file": "src/Publication/PublicationManager.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "cron",
+            "key": "wp_maybe_auto_update",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "src/Module/DeferAutomaticUpdates.php",
+                    "line": 197
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Cache/TransientCache.php",
+            "line": 58
+        },
+        {
+            "function": "mkdir",
+            "expression": "$resourceDirectory",
+            "file": "src/Factory/ResourceRepositoryFactory.php",
+            "line": 40
+        },
+        {
+            "function": "update_option",
+            "expression": "$newName",
+            "file": "src/Migrations/AbstractMigration.php",
+            "line": 37
+        },
+        {
+            "function": "add_cap",
+            "expression": "$capability",
+            "file": "src/Migrations/AbstractMigration.php",
+            "line": 51
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionName()",
+            "file": "src/Migrations/MigrationCoordinator.php",
+            "line": 229
+        },
+        {
+            "function": "mkdir",
+            "expression": "$targetDirectory",
+            "file": "src/Module/Deployer/FilesystemDeployer/FilesystemDeployerModule.php",
+            "line": 236
+        },
+        {
+            "function": "mkdir",
+            "expression": "$stagingDirectory",
+            "file": "src/Module/Deployer/FilesystemDeployer/FilesystemDeployerModule.php",
+            "line": 253
+        },
+        {
+            "function": "update_option",
+            "expression": "$activePublicationOption",
+            "file": "src/Publication/Task/FinishTask.php",
+            "line": 50
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "src/Publication/Task/SetupTask.php",
+            "line": 71
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "src/Service/Polyfill.php",
+            "line": 77
+        }
+    ]
+}

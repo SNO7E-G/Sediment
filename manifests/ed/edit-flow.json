@@ -1,0 +1,203 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "edit-flow",
+        "name": "Edit Flow",
+        "version": "0.11.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 23,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 3,
+        "resolved": 7,
+        "pattern": 2,
+        "dynamic": 4,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "edit_flow_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "edit_flow.php",
+                        "line": 429
+                    },
+                    {
+                        "file": "edit_flow.php",
+                        "line": 445
+                    }
+                ]
+            },
+            {
+                "key": "edit_flow_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "edit_flow.php",
+                        "line": 261
+                    },
+                    {
+                        "file": "edit_flow.php",
+                        "line": 263
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "ef_send_scheduled_email",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/notifications/notifications.php",
+                        "line": 1370
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "notified",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/editorial-comments/editorial-comments.php",
+                        "line": 525
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "dashboard-note",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/dashboard/widgets/dashboard-notepad.php",
+                        "line": 53
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "ef_editorial_meta",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/editorial-metadata/editorial-metadata.php",
+                        "line": 363
+                    }
+                ]
+            },
+            {
+                "key": "ef_usergroup",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/user-groups/user-groups.php",
+                        "line": 263
+                    }
+                ]
+            },
+            {
+                "key": "following_users",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/notifications/notifications.php",
+                        "line": 237
+                    }
+                ]
+            },
+            {
+                "key": "post_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/custom-status/custom-status.php",
+                        "line": 282
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "cron",
+            "key": "publish_future_post",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "modules/calendar/calendar.php",
+                    "line": 645
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "common/php/class-module.php",
+            "line": 413
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "common/php/class-module.php",
+            "line": 732
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$post_meta_key",
+            "file": "modules/calendar/calendar.php",
+            "line": 2308
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "modules/editorial-metadata/editorial-metadata.php",
+            "line": 761
+        }
+    ]
+}

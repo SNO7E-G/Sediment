@@ -1,0 +1,191 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tracking-script-manager",
+        "name": "Tracking Script Manager",
+        "version": "2.0.15",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 7,
+    "coverage": {
+        "files_scanned": 10,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 12,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tsm_is_processing",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 111
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "r8_tsm_active",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 598
+                    },
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 602
+                    },
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 780
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_encoded_save",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 753
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_script_code",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 752
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_script_expiry_info",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 792
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_script_location",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 786
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_script_order",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 783
+                    }
+                ]
+            },
+            {
+                "key": "r8_tsm_script_page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 802
+                    },
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 804
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "r8_tracking_scripts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tracking-scripts-manager.php",
+                        "line": 695
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "classes/wp-background-process.php",
+            "line": 103
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "classes/wp-background-process.php",
+            "line": 119
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "classes/wp-background-process.php",
+            "line": 237
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "classes/wp-background-process.php",
+            "line": 459
+        }
+    ]
+}

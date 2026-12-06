@@ -1,0 +1,686 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "revenue",
+        "name": "WowRevenue - Product Bundles & Bulk Discounts",
+        "version": "3.1.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:31Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 239,
+        "files_skipped": 0,
+        "write_calls_found": 73,
+        "verified": 40,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 23,
+        "resolution_rate": 0.685
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "revenue_settings",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "revenue_bundle_parent_product_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/db/class-install.php",
+                        "line": 915
+                    },
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 800
+                    },
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 841
+                    }
+                ]
+            },
+            {
+                "key": "revenue_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/db/class-install.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "revenue_installed_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/db/class-install.php",
+                        "line": 367
+                    }
+                ]
+            },
+            {
+                "key": "revenue_legacy_editor_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/class-editor-settings.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "revenue_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/db/class-options-db.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "includes/legacy-v2/class-revenue-functions.php",
+                        "line": 2140
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "revenue_analytics_cleanup",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-analytics-cron-service.php",
+                        "line": 83
+                    }
+                ]
+            },
+            {
+                "key": "revenue_analytics_flush_buffer",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-analytics-cron-service.php",
+                        "line": 75
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_backorders",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 835
+                    }
+                ]
+            },
+            {
+                "key": "_downloadable",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 818
+                    }
+                ]
+            },
+            {
+                "key": "_featured",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 823
+                    }
+                ]
+            },
+            {
+                "key": "_height",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 827
+                    }
+                ]
+            },
+            {
+                "key": "_length",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 825
+                    }
+                ]
+            },
+            {
+                "key": "_manage_stock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 834
+                    }
+                ]
+            },
+            {
+                "key": "_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 832
+                    }
+                ]
+            },
+            {
+                "key": "_product_attributes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 829
+                    }
+                ]
+            },
+            {
+                "key": "_purchase_note",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 822
+                    }
+                ]
+            },
+            {
+                "key": "_regular_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 820
+                    }
+                ]
+            },
+            {
+                "key": "_revx_campaign_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-link-service.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/services/class-wow-bundle-link-service.php",
+                        "line": 743
+                    },
+                    {
+                        "file": "includes/services/class-wow-mix-match-link-service.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "_revx_custom_coupon_text",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-next-order-coupon.php",
+                        "line": 597
+                    }
+                ]
+            },
+            {
+                "key": "_revx_link_origin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-link-service.php",
+                        "line": 266
+                    },
+                    {
+                        "file": "includes/services/class-wow-mix-match-link-service.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "_revx_max_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-price-sync.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "includes/services/class-wow-mix-match-price-sync.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "_revx_max_regular_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-price-sync.php",
+                        "line": 165
+                    },
+                    {
+                        "file": "includes/services/class-wow-mix-match-price-sync.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "_revx_next_order_coupon_enable",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-next-order-coupon.php",
+                        "line": 426
+                    },
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-next-order-coupon.php",
+                        "line": 626
+                    }
+                ]
+            },
+            {
+                "key": "_revx_pre_bundle_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-link-service.php",
+                        "line": 234
+                    },
+                    {
+                        "file": "includes/services/class-wow-mix-match-link-service.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "_sale_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 821
+                    }
+                ]
+            },
+            {
+                "key": "_sale_price_dates_from",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 830
+                    }
+                ]
+            },
+            {
+                "key": "_sale_price_dates_to",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 831
+                    }
+                ]
+            },
+            {
+                "key": "_sku",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 828
+                    }
+                ]
+            },
+            {
+                "key": "_sold_individually",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 833
+                    }
+                ]
+            },
+            {
+                "key": "_stock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 836
+                    }
+                ]
+            },
+            {
+                "key": "_stock_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 816
+                    }
+                ]
+            },
+            {
+                "key": "_virtual",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 819
+                    }
+                ]
+            },
+            {
+                "key": "_weight",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 824
+                    }
+                ]
+            },
+            {
+                "key": "_width",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 826
+                    }
+                ]
+            },
+            {
+                "key": "total_sales",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/legacy-v2/campaigns/class-revenue-bundle-discount.php",
+                        "line": 817
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "revx_dataview_preferences",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/utils/class-view-preferences.php",
+                        "line": 111
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "revenue_resync_bundle_price",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-price-sync.php",
+                        "line": 597
+                    }
+                ]
+            },
+            {
+                "key": "revenue_resync_bundle_prices_batch",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-bundle-price-sync.php",
+                        "line": 584
+                    }
+                ]
+            },
+            {
+                "key": "revenue_resync_mix_match_price",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-mix-match-price-sync.php",
+                        "line": 601
+                    }
+                ]
+            },
+            {
+                "key": "revenue_resync_mix_match_prices_batch",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/services/class-wow-mix-match-price-sync.php",
+                        "line": 588
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$transient_timeout",
+            "file": "includes/class-xpo.php",
+            "line": 152
+        },
+        {
+            "function": "update_option",
+            "expression": "$transient_option",
+            "file": "includes/class-xpo.php",
+            "line": 157
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 432
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 435
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 456
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 459
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 486
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 499
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 524
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 536
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 1059
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/db/class-install.php",
+            "line": 1060
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "includes/legacy-v2/campaigns/class-revenue-next-order-coupon.php",
+            "line": 946
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$campaign_id . '_views_counter'",
+            "file": "includes/legacy-v2/campaigns/class-revenue-stock-scarcity.php",
+            "line": 80
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_sold_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 84
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_quantity_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 89
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_view_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 94
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_user_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 99
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_general_quantity_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 156
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_general_quantity_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 164
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_quantity_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 238
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$fixed_quantity_meta_key",
+            "file": "includes/legacy-v2/campaigns/views/stock-scarcity/template1.php",
+            "line": 256
+        },
+        {
+            "function": "update_option",
+            "expression": "$definition['term_option']",
+            "file": "includes/products/class-product-type-registrar.php",
+            "line": 206
+        }
+    ]
+}

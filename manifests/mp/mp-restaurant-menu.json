@@ -1,0 +1,825 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mp-restaurant-menu",
+        "name": "Restaurant Menu",
+        "version": "2.4.15",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:59Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 207,
+        "files_skipped": 0,
+        "write_calls_found": 85,
+        "verified": 58,
+        "resolved": 2,
+        "pattern": 8,
+        "dynamic": 17,
+        "resolution_rate": 0.706
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_wp_session_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session-utils.php",
+                        "line": 65
+                    },
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session.php",
+                        "line": 157
+                    },
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "_wp_session_expires_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session-utils.php",
+                        "line": 66
+                    },
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "classes/libs/wp_session/class-wp-session.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "mprm_capabilities_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "restaurant-menu.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "mprm_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/upgrade/class-install.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "mprm_earnings_total",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 611
+                    },
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 651
+                    },
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 674
+                    }
+                ]
+            },
+            {
+                "key": "mprm_install_page",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/controllers/class-controller-settings.php",
+                        "line": 102
+                    },
+                    {
+                        "file": "classes/controllers/class-controller-settings.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "mprm_last_payment_number",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "mprm_payment_totals_upgraded",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 1841
+                    }
+                ]
+            },
+            {
+                "key": "mprm_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-media.php",
+                        "line": 275
+                    },
+                    {
+                        "file": "classes/models/settings/class-settings.php",
+                        "line": 41
+                    },
+                    {
+                        "file": "classes/models/settings/class-settings.php",
+                        "line": 162
+                    },
+                    {
+                        "file": "classes/models/settings/class-settings.php",
+                        "line": 1768
+                    }
+                ]
+            },
+            {
+                "key": "mprm_taxonomy_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/class-menu-category.php",
+                        "line": 177
+                    }
+                ]
+            },
+            {
+                "key": "mprm_use_php_sessions",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-session.php",
+                        "line": 275
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wp_session_garbage_collection",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/libs/wp_session/wp-session.php",
+                        "line": 158
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "mp_restaurant_add_ons_feed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/class-extensions.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "mprm_earnings_total",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-payments.php",
+                        "line": 649
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_mprm_discount_uses",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-discount.php",
+                        "line": 326
+                    },
+                    {
+                        "file": "classes/models/shop/class-discount.php",
+                        "line": 358
+                    }
+                ]
+            },
+            {
+                "key": "_mprm_menu_item_earnings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/class-menu-item.php",
+                        "line": 651
+                    }
+                ]
+            },
+            {
+                "key": "_mprm_menu_item_sales",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/class-menu-item.php",
+                        "line": 651
+                    }
+                ]
+            },
+            {
+                "key": "_mprm_order_user_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-order.php",
+                        "line": 1689
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_mprm_user_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-purchase.php",
+                        "line": 879
+                    }
+                ]
+            },
+            {
+                "key": "mprm_cart_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-cart.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "mprm_saved_cart",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/shop/class-cart.php",
+                        "line": 245
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "mprm_taxonomy_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/models/class-menu-category.php",
+                        "line": 179
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [
+            {
+                "key": "mprm_customer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "mprm_manager",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 45
+                    }
+                ]
+            }
+        ],
+        "capabilities": [
+            {
+                "key": "manage_restaurant_menu",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 96
+                    },
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "manage_restaurant_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "manage_restaurant_terms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 97
+                    },
+                    {
+                        "file": "classes/class-capability.php",
+                        "line": 101
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "capability",
+            "key": "delete_others_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_others_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_published_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "delete_published_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_others_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_others_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_published_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "edit_published_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "manage_categories",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "manage_links",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "moderate_comments",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "publish_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "publish_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                },
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 76
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read_private_pages",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "read_private_posts",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "capability",
+            "key": "upload_files",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/class-capability.php",
+                    "line": 45
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_menu_item_menu_item_parent",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/models/class-import.php",
+                    "line": 735
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/models/class-import.php",
+                    "line": 764
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "classes/class-capability.php",
+            "line": 108
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "classes/class-capability.php",
+            "line": 109
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$menu_item_post_type",
+            "file": "classes/class-media.php",
+            "line": 1611
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$this->get_post_type('order')",
+            "file": "classes/class-media.php",
+            "line": 1648
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->get_tax_name('menu_category')",
+            "file": "classes/class-media.php",
+            "line": 1719
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->get_tax_name('menu_tag')",
+            "file": "classes/class-media.php",
+            "line": 1745
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->get_tax_name('ingredient')",
+            "file": "classes/class-media.php",
+            "line": 1777
+        },
+        {
+            "function": "add_comment_meta",
+            "expression": "$meta['key']",
+            "file": "classes/models/class-import.php",
+            "line": 519
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "classes/models/class-import.php",
+            "line": 565
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "classes/models/class-menu-item.php",
+            "line": 651
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "classes/models/shop/class-order.php",
+            "line": 1696
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "classes/models/shop/class-payments.php",
+            "line": 919
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "classes/models/shop/class-payments.php",
+            "line": 970
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$params['post_type']",
+            "file": "classes/modules/class-post.php",
+            "line": 123
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$metabox['name']",
+            "file": "classes/modules/class-post.php",
+            "line": 225
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$params['taxonomy']",
+            "file": "classes/modules/class-taxonomy.php",
+            "line": 56
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "classes/upgrade/class-install.php",
+            "line": 84
+        }
+    ]
+}

@@ -1,0 +1,220 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "license-envato",
+        "name": "License For Envato",
+        "version": "1.4.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 5,
+        "resolved": 6,
+        "pattern": 1,
+        "dynamic": 8,
+        "resolution_rate": 0.55
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "LICENSE_ENVATO_VERSION",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Activation.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_installed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Activation.php",
+                        "line": 31
+                    },
+                    {
+                        "file": "includes/Admin/ReviewNotice.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_itemname_column_added",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Activation.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_pro_upsell_snoozed_until",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/ProUpsellNotice.php",
+                        "line": 85
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_review_dismissed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/ReviewNotice.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_review_later",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/ReviewNotice.php",
+                        "line": 99
+                    },
+                    {
+                        "file": "includes/Admin/ReviewNotice.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_token_valid",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/API/EnvatoLicenseApiCall.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "includes/API/EnvatoLicenseApiCall.php",
+                        "line": 268
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "license_envato_more_plugins",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/MorePlugins.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "license_envato_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions.php",
+                        "line": 16
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$user_option_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 43
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 47
+        },
+        {
+            "function": "add_option",
+            "expression": "$option_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 171
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 171
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 270
+        },
+        {
+            "function": "set_transient",
+            "expression": "$bad_code_key",
+            "file": "includes/API/EnvatoLicenseApiCall.php",
+            "line": 448
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/API/EnvatoLicenseRestApi.php",
+            "line": 107
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$schema",
+            "file": "includes/Activation.php",
+            "line": 67
+        }
+    ]
+}

@@ -1,0 +1,4345 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "user-registration",
+        "name": "User Registration & Membership",
+        "version": "5.3.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 428,
+        "files_skipped": 0,
+        "write_calls_found": 522,
+        "verified": 416,
+        "resolved": 14,
+        "pattern": 21,
+        "dynamic": 71,
+        "resolution_rate": 0.824
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "user_registration_enabled_features",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "elementor_element_cache_ttl",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/class-urcr-frontend.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "global_paypal_setting_migration",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 87
+                    }
+                ]
+            },
+            {
+                "key": "membership_migration_finished",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 151
+                    }
+                ]
+            },
+            {
+                "key": "ur_link_existing_users_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2709
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2716
+                    }
+                ]
+            },
+            {
+                "key": "ur_login_page_processed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/functions-ur-admin.php",
+                        "line": 1223
+                    }
+                ]
+            },
+            {
+                "key": "ur_login_page_redirect_sync_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 10265
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 1303
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 1309
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_default_membership_field_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 801
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1007
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2484
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2506
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 858
+                    },
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 429
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_order",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 699
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_payment_gateways",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 1233
+                    }
+                ]
+            },
+            {
+                "key": "ur_payment_gateways",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "modules/payment-history/Orders.php",
+                        "line": 423
+                    },
+                    {
+                        "file": "modules/payment-history/Orders.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "ur_profile_picture_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 3801
+                    }
+                ]
+            },
+            {
+                "key": "ur_secret_iv",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4387
+                    }
+                ]
+            },
+            {
+                "key": "ur_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4386
+                    }
+                ]
+            },
+            {
+                "key": "ur_size_to_limit_length_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 3849
+                    }
+                ]
+            },
+            {
+                "key": "ur_translations_migration_done",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 292
+                    }
+                ]
+            },
+            {
+                "key": "urcr_global_restriction_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1254
+                    }
+                ]
+            },
+            {
+                "key": "urcr_is_global",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1257
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1428
+                    }
+                ]
+            },
+            {
+                "key": "urcr_memberships_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1557
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1568
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1615
+                    }
+                ]
+            },
+            {
+                "key": "urcr_migrated_membership_ids",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Functions/CoreFunctions.php",
+                        "line": 1194
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1610
+                    }
+                ]
+            },
+            {
+                "key": "urcr_migrated_post_page_ids",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1422
+                    }
+                ]
+            },
+            {
+                "key": "urcr_post_page_restrictions_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1312
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1334
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1426
+                    }
+                ]
+            },
+            {
+                "key": "urm_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2113
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2114
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2116
+                    }
+                ]
+            },
+            {
+                "key": "urm_bank_connection_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1713
+                    }
+                ]
+            },
+            {
+                "key": "urm_enable_no_conflict",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 8408
+                    }
+                ]
+            },
+            {
+                "key": "urm_enable_no_conflict_migration_completed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 8411
+                    }
+                ]
+            },
+            {
+                "key": "urm_enabled_payment_gateways",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1864
+                    }
+                ]
+            },
+            {
+                "key": "urm_global_paypal_settings_migrated_",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2120
+                    }
+                ]
+            },
+            {
+                "key": "urm_group_module_installation_flag",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 344
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/MembershipGroups/MembershipGroups.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "urm_initial_registration_type",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 588
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_legacy_abilities_user",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 256
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_legacy_ecommerce_addons_user",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_legacy_payment_fields_user",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 337
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_legacy_paypal_user",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 147
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 11747
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_new_installation",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "urm_last_missed_payment_events_check_sync_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1796
+                    }
+                ]
+            },
+            {
+                "key": "urm_last_paypal_backfill_sync_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1874
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1905
+                    }
+                ]
+            },
+            {
+                "key": "urm_last_stripe_payment_backfill_sync_time",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1861
+                    }
+                ]
+            },
+            {
+                "key": "urm_membership_default_form_page_id",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 602
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 800
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1000
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1033
+                    }
+                ]
+            },
+            {
+                "key": "urm_onboarding_completed_at",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2047
+                    }
+                ]
+            },
+            {
+                "key": "urm_onboarding_current_step",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2168
+                    }
+                ]
+            },
+            {
+                "key": "urm_onboarding_membership_ids",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 950
+                    }
+                ]
+            },
+            {
+                "key": "urm_onboarding_membership_type",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 533
+                    }
+                ]
+            },
+            {
+                "key": "urm_onboarding_snapshot",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2324
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_backfill_seed_pending",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1872
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_connection_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1714
+                    }
+                ]
+            },
+            {
+                "key": "urm_stripe_connection_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1715
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1841
+                    }
+                ]
+            },
+            {
+                "key": "urmc_mailchimp_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/abstracts/abstract-ur-form-field.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1439
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1448
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_activated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 364
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_admin_footer_text_rated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1423
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_admin_notice_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/notifications/class-ur-admin-notices.php",
+                        "line": 813
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_admin_notices",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/notifications/class-ur-admin-notices.php",
+                        "line": 622
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 319
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_allow_usage_notice_shown",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_allow_usage_tracking",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 536
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 210
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_bank_enabled",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1716
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_invisible_recaptcha_v2",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 383
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_enable_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-ur-settings-captcha.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_invisible_site_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 384
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_invisible_site_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 385
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 386
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_key_hcaptcha",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 391
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_key_v3",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 388
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 387
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_secret_hcaptcha",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 392
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_site_secret_v3",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 389
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_threshold_score_v3",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 390
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_captcha_setting_recaptcha_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-ur-settings-captcha.php",
+                        "line": 68
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 382
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_content_restriction_enable",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 349
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 463
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 586
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 687
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_content_restriction_message",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 673
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 513
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_default_form_page_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 803
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2481
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 621
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_default_membership_form_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 874
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 918
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_default_wordpress_login_skipped",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2639
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_email_setting_disable_email",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2613
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_enable_abilities",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 259
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_enable_auto_generated_password_email",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 393
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_enable_log",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2960
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_enabled_features",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 255
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 586
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1254
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1729
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 353
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 466
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 590
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 690
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 733
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-modules.php",
+                        "line": 810
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 155
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2910
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 453
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 474
+                    },
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 482
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/MembershipGroups/MembershipGroups.php",
+                        "line": 125
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_failed_installing_extensions_message",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-plugin-updater.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_first_time_activation_flag",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2044
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 606
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 9531
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_setting_default_user_role",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 456
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2028
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_general_setting_login_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 444
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_general_setting_registration_label",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "templates/myaccount/form-login.php",
+                        "line": 346
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_bank_details",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1734
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/paypal/class-ur-paypal-module.php",
+                        "line": 322
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_live_client_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1742
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_live_client_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1743
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_live_email_address",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1741
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_mode",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1737
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_test_client_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1739
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_test_client_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1740
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_global_paypal_test_email_address",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1738
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_install_pages_notice_removed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/notifications/class-ur-admin-notices.php",
+                        "line": 699
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_installation_date",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 371
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_legacy_payment_fields_notice_dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2677
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_login_options_login_redirect_url",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 726
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-settings.php",
+                        "line": 2049
+                    },
+                    {
+                        "file": "includes/admin/functions-ur-admin.php",
+                        "line": 335
+                    },
+                    {
+                        "file": "includes/admin/functions-ur-admin.php",
+                        "line": 375
+                    },
+                    {
+                        "file": "includes/admin/functions-ur-admin.php",
+                        "line": 1222
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1148
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1240
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 10220
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_login_options_prevent_core_login",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 660
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2592
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_login_page_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/functions-ur-admin.php",
+                        "line": 1221
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1140
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1239
+                    },
+                    {
+                        "file": "includes/functions-ur-account.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 10207
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_member_registration_page_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 603
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 722
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_membership_field_added_to_default_form",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2485
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2532
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_membership_field_skipped",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2668
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_membership_installed_flag",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 587
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 737
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 152
+                    },
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 483
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_migration_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 443
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_myaccount_change_password_endpoint",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 226
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_onboarding_skipped",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2045
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2088
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-menus.php",
+                        "line": 1219
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 9532
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 9538
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_onboarding_skipped_step",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2089
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 9535
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_onboarding_skipped_steps",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2085
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_payment_currency",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1649
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_payment_setup_skipped",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2659
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_paypal_enabled",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1717
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_php_deprecated_notice_last_prompt_date",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1987
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_php_deprecated_notice_prompt_count",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1988
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_queue_flush_rewrite_rules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-post-types.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_quick_setup_completed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 426
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_registration_form",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 804
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1036
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_registration_page_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-settings.php",
+                        "line": 2046
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_review_notice_dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 266
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_send_usage_last_run",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/stats/class-ur-stats.php",
+                        "line": 489
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_spam_protection_skipped",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2649
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stats_last_data",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/stats/class-ur-stats.php",
+                        "line": 624
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_enabled",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1718
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1842
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_live_publishable_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1749
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1845
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_live_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1750
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1846
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_test_mode",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1746
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_test_publishable_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1747
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1843
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_stripe_test_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1748
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1844
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_successful_test_mail",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 594
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_updated_at",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 365
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 367
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_updates_admin_email",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 539
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_user_favorite_templates",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-form-templates.php",
+                        "line": 284
+                    },
+                    {
+                        "file": "includes/log-handlers/RestApi/controllers/version1/class-ur-form-templates.php",
+                        "line": 247
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_users_listing_viewed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 475
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 511
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 249
+                    },
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 453
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "urm_daily_membership_ended_check",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "urm_daily_membership_expiration_check",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "urm_daily_membership_expiring_soon_check",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "urm_daily_membership_renewal_check",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "urm_daily_payment_retry_check",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "urm_missed_payment_events_check",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "urm_run_delayed_subscription",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 85
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_cleanup_logs",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 347
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_cleanup_sessions",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 348
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_flush_rewrite_rules",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-settings.php",
+                        "line": 471
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_usage_stats_scheduled_events",
+                "recurrence": "biweekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-cron.php",
+                        "line": 72
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_ur_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 193
+                    }
+                ]
+            },
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/updater/class-ur-addon-updater.php",
+                        "line": 289
+                    },
+                    {
+                        "file": "includes/admin/updater/class-ur-plugin-updater-api.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "ur_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "ur_password_resetted_flag",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 865
+                    }
+                ]
+            },
+            {
+                "key": "ur_pro_license_plan",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-plugin-updater.php",
+                        "line": 479
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4277
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4281
+                    }
+                ]
+            },
+            {
+                "key": "ur_rp_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 69
+                    },
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "ur_spam_users_detected_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 8974
+                    }
+                ]
+            },
+            {
+                "key": "ur_template_section_list",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-form-templates.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "urm_backfill_running",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1784
+                    }
+                ]
+            },
+            {
+                "key": "urm_pending_login_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 575
+                    }
+                ]
+            },
+            {
+                "key": "urm_users_not_from_urm_forms",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 505
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_free_activated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "user-registration.php",
+                        "line": 735
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_mail_send_failed_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-emailer.php",
+                        "line": 331
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_pro_activated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "user-registration.php",
+                        "line": 723
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_templates_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-form-templates.php",
+                        "line": 118
+                    },
+                    {
+                        "file": "includes/log-handlers/RestApi/controllers/version1/class-ur-form-templates.php",
+                        "line": 108
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_ur_membership_access_rules",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 1216
+                    }
+                ]
+            },
+            {
+                "key": "_urm_paypal_latest_plan_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 4370
+                    }
+                ]
+            },
+            {
+                "key": "_urm_paypal_product_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 4413
+                    }
+                ]
+            },
+            {
+                "key": "panels_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/class-urcr-frontend.php",
+                        "line": 1575
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 891
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "urcr_allow_to",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 289
+                    }
+                ]
+            },
+            {
+                "key": "urcr_is_global",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1256
+                    }
+                ]
+            },
+            {
+                "key": "urcr_is_migrated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1201
+                    }
+                ]
+            },
+            {
+                "key": "urcr_membership_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Functions/CoreFunctions.php",
+                        "line": 1186
+                    },
+                    {
+                        "file": "includes/Functions/CoreFunctions.php",
+                        "line": 1304
+                    }
+                ]
+            },
+            {
+                "key": "urcr_meta_checkbox",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 284
+                    }
+                ]
+            },
+            {
+                "key": "urcr_meta_content",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 295
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 20
+                    }
+                ]
+            },
+            {
+                "key": "urcr_meta_memberships",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 293
+                    }
+                ]
+            },
+            {
+                "key": "urcr_meta_override_global_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 287
+                    },
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 20
+                    }
+                ]
+            },
+            {
+                "key": "urcr_meta_roles",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/admin/class-urcr-admin-meta-boxes.php",
+                        "line": 291
+                    }
+                ]
+            },
+            {
+                "key": "urcr_migrated_rule_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/functions-urcr-core.php",
+                        "line": 1417
+                    }
+                ]
+            },
+            {
+                "key": "urcr_rule_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Functions/CoreFunctions.php",
+                        "line": 1185
+                    },
+                    {
+                        "file": "includes/Functions/CoreFunctions.php",
+                        "line": 1303
+                    },
+                    {
+                        "file": "modules/content-restriction/includes/RestApi/controllers/version1/class-urcr-content-access-rules.php",
+                        "line": 278
+                    },
+                    {
+                        "file": "modules/content-restriction/includes/RestApi/controllers/version1/class-urcr-content-access-rules.php",
+                        "line": 632
+                    }
+                ]
+            },
+            {
+                "key": "urm_form_group_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 916
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Forms/FormFields.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "urm_member_emails",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 406
+                    }
+                ]
+            },
+            {
+                "key": "urm_member_ids",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 407
+                    }
+                ]
+            },
+            {
+                "key": "urm_membership_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 408
+                    }
+                ]
+            },
+            {
+                "key": "urm_order_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 403
+                    }
+                ]
+            },
+            {
+                "key": "urm_subscription_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 404
+                    }
+                ]
+            },
+            {
+                "key": "urm_team_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 391
+                    }
+                ]
+            },
+            {
+                "key": "urm_team_leader_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 405
+                    }
+                ]
+            },
+            {
+                "key": "urm_team_seats",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 401
+                    }
+                ]
+            },
+            {
+                "key": "urm_tier_info",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 394
+                    }
+                ]
+            },
+            {
+                "key": "urm_used_seats",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 402
+                    }
+                ]
+            },
+            {
+                "key": "urmg_default_group",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 917
+                    }
+                ]
+            },
+            {
+                "key": "urmg_memberships",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-install.php",
+                        "line": 915
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipGroupService.php",
+                        "line": 286
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_enable_theme_style",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 653
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_row_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 967
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_row_ids",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 964
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_setting",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 466
+                    },
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 2039
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_setting_redirect_after_registration",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 634
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 364
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 508
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 511
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 514
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_setting_redirect_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 286
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_form_setting_redirect_page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                        "line": 635
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 512
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 517
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_imported_form_template_slug",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 1163
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_override_paypal_global_settings",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin.php",
+                        "line": 83
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "__pending_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 180
+                    }
+                ]
+            },
+            {
+                "key": "ur_admin_approval_after_email_confirmation",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-user-list-manager.php",
+                        "line": 158
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-list-manager.php",
+                        "line": 169
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 105
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 114
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 622
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 765
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 1546
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 1683
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 412
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 423
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 944
+                    }
+                ]
+            },
+            {
+                "key": "ur_auto_enable_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "ur_confirm_approval_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-email-approval.php",
+                        "line": 192
+                    }
+                ]
+            },
+            {
+                "key": "ur_confirm_denial_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-email-approval.php",
+                        "line": 211
+                    }
+                ]
+            },
+            {
+                "key": "ur_confirm_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-user-list-manager.php",
+                        "line": 155
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-list-manager.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-list-manager.php",
+                        "line": 773
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 107
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 116
+                    },
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 125
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 619
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 762
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 1543
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 1680
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 258
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 408
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 420
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 941
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 943
+                    }
+                ]
+            },
+            {
+                "key": "ur_confirm_email_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 409
+                    }
+                ]
+            },
+            {
+                "key": "ur_coupon_discount",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/MembersRepository.php",
+                        "line": 48
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembersService.php",
+                        "line": 273
+                    }
+                ]
+            },
+            {
+                "key": "ur_coupon_discount_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/MembersRepository.php",
+                        "line": 47
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembersService.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "ur_deferred_after_register_args",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 527
+                    }
+                ]
+            },
+            {
+                "key": "ur_deferred_after_register_fired",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 410
+                    }
+                ]
+            },
+            {
+                "key": "ur_disable_users",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 674
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-members-menu.php",
+                        "line": 1333
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 644
+                    },
+                    {
+                        "file": "includes/admin/settings/class-ur-users-menu.php",
+                        "line": 1596
+                    },
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "ur_first_access",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 369
+                    }
+                ]
+            },
+            {
+                "key": "ur_form_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 2786
+                    },
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 533
+                    },
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 2106
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/MembershipRepository.php",
+                        "line": 239
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/MembershipRepository.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "ur_login_option",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 544
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_confirm_welcome_sent",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 372
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_expiry_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 2738
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_registration_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 888
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_welcome_email_sent",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 1759
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/PaypalService.php",
+                        "line": 897
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 1322
+                    },
+                    {
+                        "file": "modules/payment-history/AJAX.php",
+                        "line": 527
+                    }
+                ]
+            },
+            {
+                "key": "ur_payment_customer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 779
+                    }
+                ]
+            },
+            {
+                "key": "ur_payment_invoices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/payment-history/AJAX.php",
+                        "line": 301
+                    }
+                ]
+            },
+            {
+                "key": "ur_payment_notes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/payment-history/AJAX.php",
+                        "line": 310
+                    }
+                ]
+            },
+            {
+                "key": "ur_payment_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/payment-history/AJAX.php",
+                        "line": 306
+                    }
+                ]
+            },
+            {
+                "key": "ur_registered_language",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 565
+                    }
+                ]
+            },
+            {
+                "key": "ur_registration_source",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/MembersRepository.php",
+                        "line": 42
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembersService.php",
+                        "line": 238
+                    }
+                ]
+            },
+            {
+                "key": "ur_requires_payment",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 557
+                    }
+                ]
+            },
+            {
+                "key": "ur_stripe_subscription_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 2593
+                    }
+                ]
+            },
+            {
+                "key": "ur_user_ip",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 938
+                    },
+                    {
+                        "file": "includes/frontend/class-ur-frontend-form-handler.php",
+                        "line": 541
+                    }
+                ]
+            },
+            {
+                "key": "ur_user_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-user-manager.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 413
+                    },
+                    {
+                        "file": "includes/class-ur-email-confirmation.php",
+                        "line": 424
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 945
+                    }
+                ]
+            },
+            {
+                "key": "urm_dismissed_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1487
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_member_renewing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1361
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_payment_retrying",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1667
+                    }
+                ]
+            },
+            {
+                "key": "urm_is_user_upgraded",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 996
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 1859
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/PaypalService.php",
+                        "line": 508
+                    }
+                ]
+            },
+            {
+                "key": "urm_last_renewed_on",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1395
+                    }
+                ]
+            },
+            {
+                "key": "urm_membership_process",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 591
+                    },
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 608
+                    },
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 995
+                    },
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 1001
+                    },
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 1988
+                    },
+                    {
+                        "file": "modules/membership/includes/AJAX.php",
+                        "line": 2353
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 1856
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/PaypalService.php",
+                        "line": 505
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 1365
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 3683
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 647
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 792
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1292
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1337
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 1404
+                    },
+                    {
+                        "file": "modules/membership/includes/Frontend/Frontend.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "modules/payment-history/Admin/OrderService.php",
+                        "line": 312
+                    }
+                ]
+            },
+            {
+                "key": "urm_next_subscription_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/PaymentService.php",
+                        "line": 92
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/PaymentService.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_dispute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 2567
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_order_capture_response",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 1450
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_scheduled_cancel_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 4257
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_subscription_paypal_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 870
+                    }
+                ]
+            },
+            {
+                "key": "urm_paypal_verification_token",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 395
+                    },
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/PaypalService.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "urm_pending_cancel_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Repositories/SubscriptionRepository.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "urm_pending_role",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembersService.php",
+                        "line": 248
+                    }
+                ]
+            },
+            {
+                "key": "urm_previous_order_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+                        "line": 733
+                    }
+                ]
+            },
+            {
+                "key": "urm_previous_subscription_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/PaymentService.php",
+                        "line": 88
+                    }
+                ]
+            },
+            {
+                "key": "urm_renewal_behaviour_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/functions-ur-modules.php",
+                        "line": 570
+                    }
+                ]
+            },
+            {
+                "key": "urm_retry_unrecoverable_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 4320
+                    }
+                ]
+            },
+            {
+                "key": "urm_scheduled_paypal_subscription_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+                        "line": 875
+                    }
+                ]
+            },
+            {
+                "key": "urm_stripe_dispute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 3496
+                    }
+                ]
+            },
+            {
+                "key": "urm_stripe_replaced_subscription",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 1411
+                    }
+                ]
+            },
+            {
+                "key": "urm_stripe_schedule_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+                        "line": 1775
+                    }
+                ]
+            },
+            {
+                "key": "urm_team_ids",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+                        "line": 418
+                    }
+                ]
+            },
+            {
+                "key": "user-registration_form_embed",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-ur-admin-embed-wizard.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 349
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 7768
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_account_deletion_date",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-smart-tags.php",
+                        "line": 1371
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_email_confirm_key",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-smart-tags.php",
+                        "line": 591
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_membership_cancellation_date",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-smart-tags.php",
+                        "line": 1399
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_pending_email",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 411
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_pending_email_expiration",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-form-handler.php",
+                        "line": 412
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_profile_pic_id",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 260
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_profile_pic_url",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-ajax.php",
+                        "line": 1523
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 3796
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4624
+                    },
+                    {
+                        "file": "includes/functions-ur-core.php",
+                        "line": 4695
+                    },
+                    {
+                        "file": "includes/functions-ur-update.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_profile_updated_date",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-smart-tags.php",
+                        "line": 1360
+                    }
+                ]
+            },
+            {
+                "key": "user_registration_single_item_payment_date",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-smart-tags.php",
+                        "line": 1429
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "ur_membership",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 1032
+                    }
+                ]
+            },
+            {
+                "key": "ur_membership_groups",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/membership/includes/Admin.php",
+                        "line": 1083
+                    }
+                ]
+            },
+            {
+                "key": "urcr_access_rule",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/content-restriction/class-urcr-post-types.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "user_registration",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-ur-post-types.php",
+                        "line": 46
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "ur-membership",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend.php",
+                        "line": 621
+                    }
+                ]
+            },
+            {
+                "key": "urm-course-portal",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/masteriyo/includes/Frontend.php",
+                        "line": 313
+                    }
+                ]
+            },
+            {
+                "key": "urm-courses",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/masteriyo/includes/Frontend.php",
+                        "line": 312
+                    }
+                ]
+            },
+            {
+                "key": "urm-payments",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-ur-frontend.php",
+                        "line": 611
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "users_can_register",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+                    "line": 659
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "description",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/functions-ur-update.php",
+                    "line": 78
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "first_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/functions-ur-update.php",
+                    "line": 66
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "last_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/functions-ur-update.php",
+                    "line": 72
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "nickname",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/functions-ur-update.php",
+                    "line": 84
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$page['option']",
+            "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+            "line": 632
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_data['meta_key']",
+            "file": "includes/RestApi/controllers/version1/class-ur-getting-started.php",
+            "line": 1123
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/abstracts/abstract-ur-list-table.php",
+            "line": 375
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/abstracts/abstract-ur-list-table.php",
+            "line": 376
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/admin/class-ur-admin-import-export-forms.php",
+            "line": 217
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\sanitize_text_field($key)",
+            "file": "includes/admin/class-ur-admin-profile.php",
+            "line": 525
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\sanitize_text_field($key)",
+            "file": "includes/admin/class-ur-admin-profile.php",
+            "line": 530
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\sanitize_text_field($key)",
+            "file": "includes/admin/class-ur-admin-profile.php",
+            "line": 534
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/admin/class-ur-admin-settings.php",
+            "line": 2051
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/admin/functions-ur-admin.php",
+            "line": 333
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/admin/functions-ur-admin.php",
+            "line": 373
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_text_field($field_data['id'])",
+            "file": "includes/admin/functions-ur-admin.php",
+            "line": 492
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_text_field($field_data['id'])",
+            "file": "includes/admin/functions-ur-admin.php",
+            "line": 496
+        },
+        {
+            "function": "update_option",
+            "expression": "$cache_key",
+            "file": "includes/admin/updater/class-ur-addon-updater.php",
+            "line": 691
+        },
+        {
+            "function": "add_option",
+            "expression": "$key",
+            "file": "includes/class-ur-ajax.php",
+            "line": 1885
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/class-ur-ajax.php",
+            "line": 1888
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/class-ur-background-updater.php",
+            "line": 70
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$update_key",
+            "file": "includes/class-ur-form-handler.php",
+            "line": 306
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$update_key",
+            "file": "includes/class-ur-form-handler.php",
+            "line": 308
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$update_key",
+            "file": "includes/class-ur-form-handler.php",
+            "line": 311
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$update_key",
+            "file": "includes/class-ur-form-handler.php",
+            "line": 314
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/class-ur-form-handler.php",
+            "line": 1176
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "includes/class-ur-install.php",
+            "line": 175
+        },
+        {
+            "function": "add_option",
+            "expression": "$value['id']",
+            "file": "includes/class-ur-install.php",
+            "line": 590
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-ur-install.php",
+            "line": 657
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-ur-install.php",
+            "line": 721
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file['base']",
+            "file": "includes/class-ur-install.php",
+            "line": 836
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug . '_hide_key_notice'",
+            "file": "includes/class-ur-plugin-updater.php",
+            "line": 147
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug . '_errors'",
+            "file": "includes/class-ur-plugin-updater.php",
+            "line": 295
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug . '_license_active'",
+            "file": "includes/class-ur-plugin-updater.php",
+            "line": 406
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug . '_license_key'",
+            "file": "includes/class-ur-plugin-updater.php",
+            "line": 463
+        },
+        {
+            "function": "add_rewrite_endpoint",
+            "expression": "$var",
+            "file": "includes/class-ur-query.php",
+            "line": 119
+        },
+        {
+            "function": "set_transient",
+            "expression": "$form_errors_key",
+            "file": "includes/frontend/class-ur-frontend-form-handler.php",
+            "line": 468
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$field_name",
+            "file": "includes/frontend/class-ur-frontend-form-handler.php",
+            "line": 526
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$data->field_name",
+            "file": "includes/frontend/class-ur-frontend-form-handler.php",
+            "line": 530
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "includes/functions-ur-core.php",
+            "line": 4523
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$tmp_root",
+            "file": "includes/functions-ur-core.php",
+            "line": 4548
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$upload_path",
+            "file": "includes/functions-ur-core.php",
+            "line": 4603
+        },
+        {
+            "function": "set_transient",
+            "expression": "$error_key",
+            "file": "includes/functions-ur-core.php",
+            "line": 5847
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$action . '_token' . $user_id",
+            "file": "includes/functions-ur-core.php",
+            "line": 6377
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$action . '_token_expiration' . $user_id",
+            "file": "includes/functions-ur-core.php",
+            "line": 6378
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$field_name",
+            "file": "includes/functions-ur-core.php",
+            "line": 6746
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/functions-ur-core.php",
+            "line": 11252
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/functions-ur-core.php",
+            "line": 11636
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/functions-ur-core.php",
+            "line": 12207
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metadata->meta_key",
+            "file": "includes/functions-ur-update.php",
+            "line": 38
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metadata->meta_key",
+            "file": "includes/functions-ur-update.php",
+            "line": 40
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "includes/libraries/wp-background-process.php",
+            "line": 100
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "includes/libraries/wp-background-process.php",
+            "line": 116
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "includes/libraries/wp-background-process.php",
+            "line": 239
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/libraries/wp-background-process.php",
+            "line": 464
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->menu_item_prefix . $field_id",
+            "file": "includes/menu-items/abstract-ur-nav-menu-item.php",
+            "line": 123
+        },
+        {
+            "function": "update_option",
+            "expression": "$page['option']",
+            "file": "modules/functions-ur-modules.php",
+            "line": 475
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$datum['meta_key']",
+            "file": "modules/membership/includes/AJAX.php",
+            "line": 151
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$datum['meta_key']",
+            "file": "modules/membership/includes/AJAX.php",
+            "line": 259
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "modules/membership/includes/AJAX.php",
+            "line": 810
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta['meta_key']",
+            "file": "modules/membership/includes/Admin/Services/MembershipGroupService.php",
+            "line": 251
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta['meta_key']",
+            "file": "modules/membership/includes/Admin/Services/MembershipGroupService.php",
+            "line": 253
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$datum['meta_key']",
+            "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+            "line": 962
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$data['post_meta_data']['ur_membership']['meta_key']",
+            "file": "modules/membership/includes/Admin/Services/MembershipService.php",
+            "line": 980
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+            "line": 4241
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$plan_meta_key",
+            "file": "modules/membership/includes/Admin/Services/Paypal/NewPaypalService.php",
+            "line": 4369
+        },
+        {
+            "function": "update_option",
+            "expression": "$webhook_secret_option",
+            "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+            "line": 259
+        },
+        {
+            "function": "update_option",
+            "expression": "$webhook_id_option",
+            "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+            "line": 261
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "modules/membership/includes/Admin/Services/Stripe/StripeService.php",
+            "line": 5145
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$sent_key",
+            "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+            "line": 305
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$payment_key",
+            "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+            "line": 1113
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$sent_key",
+            "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+            "line": 1463
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$sent_key",
+            "file": "modules/membership/includes/Admin/Services/SubscriptionService.php",
+            "line": 1489
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_id",
+            "file": "modules/membership/includes/Frontend/Frontend.php",
+            "line": 319
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "user-registration.php",
+            "line": 627
+        }
+    ]
+}

@@ -1,0 +1,144 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-email",
+        "name": "WP-EMail",
+        "version": "3.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 2,
+        "resolved": 4,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.545
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_email_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-email-options.php",
+                        "line": 391
+                    },
+                    {
+                        "file": "includes/class-wp-email-options.php",
+                        "line": 396
+                    },
+                    {
+                        "file": "includes/class-wp-email-options.php",
+                        "line": 558
+                    }
+                ]
+            },
+            {
+                "key": "wp_email_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-email-options.php",
+                        "line": 593
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wp_email_captcha_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-email-captcha.php",
+                        "line": 165
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-email.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "emailpopup",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-email.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$pointer",
+            "file": "includes/class-wp-email-captcha.php",
+            "line": 202
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-wp-email-form.php",
+            "line": 238
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$wpdb->email} (\\n\\t\\t\\t\\temail_id bigint(20) unsigned NOT NULL auto_increment,\\n\\t\\t\\t\\temail_yourname varchar(200) NOT NULL default '',\\n\\t\\t\\t\\temail_youremail varchar(200) NOT NULL default '',\\n\\t\\t\\t\\temail_yourremarks text NOT NULL,\\n\\t\\t\\t\\temail_friendname varchar(200) NOT NULL default '',\\n\\t\\t\\t\\temail_friendemail varchar(200) NOT NULL default '',\\n\\t\\t\\t\\temail_postid bigint(20) unsigned NOT NULL default 0,\\n\\t\\t\\t\\temail_posttitle text NOT NULL,\\n\\t\\t\\t\\temail_timestamp varchar(20) NOT NULL default '',\\n\\t\\t\\t\\temail_ip varchar(100) NOT NULL default '',\\n\\t\\t\\t\\temail_host varchar(200) NOT NULL default '',\\n\\t\\t\\t\\temail_status varchar(20) NOT NULL default '',\\n\\t\\t\\t\\tPRIMARY KEY  (email_id),\\n\\t\\t\\t\\tKEY email_postid (email_postid),\\n\\t\\t\\t\\tKEY email_status (email_status),\\n\\t\\t\\t\\tKEY email_ip (email_ip)\\n\\t\\t\\t) {$charset_collate};\"",
+            "file": "includes/class-wp-email-logs.php",
+            "line": 80
+        },
+        {
+            "function": "add_cap",
+            "expression": "\\WP_Email_Admin::capability()",
+            "file": "includes/class-wp-email.php",
+            "line": 440
+        }
+    ]
+}

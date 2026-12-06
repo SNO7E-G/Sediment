@@ -1,0 +1,118 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-testimonial-carousel-for-elementor",
+        "name": "Advanced Testimonial Carousel For Elementor",
+        "version": "4.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 34,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 5,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "atcfe_google_reviews_api_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Handlers/ActivationHandler.php",
+                        "line": 16
+                    },
+                    {
+                        "file": "app/Http/Controllers/GoogleReviewsSettingsController.php",
+                        "line": 116
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}atcfe_google_places",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Database/Migrations/GooglePlacesMigrator.php",
+                        "line": 19
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}atcfe_google_reviews",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "Database/Migrations/GoogleReviewsMigrator.php",
+                        "line": 19
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "atc-notice-dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "advanced-testimonial-carousel-for-elementor.php",
+                        "line": 338
+                    },
+                    {
+                        "file": "advanced-testimonial-carousel-for-elementor.php",
+                        "line": 364
+                    },
+                    {
+                        "file": "advanced-testimonial-carousel-for-elementor.php",
+                        "line": 480
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "app/Http/Controllers/GoogleReviewsSettingsController.php",
+            "line": 177
+        }
+    ]
+}

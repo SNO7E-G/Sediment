@@ -1,0 +1,337 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "yotpo-social-reviews-for-woocommerce",
+        "name": "Yotpo Product Reviews",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:49Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 56,
+    "coverage": {
+        "files_scanned": 38,
+        "files_skipped": 0,
+        "write_calls_found": 34,
+        "verified": 10,
+        "resolved": 13,
+        "pattern": 0,
+        "dynamic": 11,
+        "resolution_rate": 0.676
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "native_star_ratings_enabled",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "wc_yotpo.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_just_installed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "wc_yotpo.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_order_backfill",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-order-backfill.php",
+                        "line": 245
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_order_sync",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-order-sync.php",
+                        "line": 294
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_product_sync",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-sync-state.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_v3_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/yotpo-api/class-yotpo-v3-client.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_enable_review_rating",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/utils/wc-yotpo-settings-functions.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "lib/utils/wc-yotpo-settings-functions.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "wc_yotpo.php",
+                        "line": 155
+                    },
+                    {
+                        "file": "wc_yotpo.php",
+                        "line": 392
+                    }
+                ]
+            },
+            {
+                "key": "yotpo_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/utils/wc-yotpo-settings-functions.php",
+                        "line": 211
+                    },
+                    {
+                        "file": "templates/wc-yotpo-settings.php",
+                        "line": 331
+                    },
+                    {
+                        "file": "templates/wc-yotpo-settings.php",
+                        "line": 369
+                    },
+                    {
+                        "file": "wc_yotpo.php",
+                        "line": 152
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wc_yotpo_order_sweep_check",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-order-backfill.php",
+                        "line": 285
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_product_sync_paused_until",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-sync-jobs.php",
+                        "line": 496
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_product_sync_recheck",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-sync-jobs.php",
+                        "line": 102
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_yotpo_v3_blocklisted",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-catalog-api.php",
+                        "line": 367
+                    }
+                ]
+            },
+            {
+                "key": "_yotpo_v3_product_id",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-catalog-api.php",
+                        "line": 185
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "wc_yotpo_order_sweep",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-order-backfill.php",
+                        "line": 287
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_sync_product_batch",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-sync-jobs.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "lib/sync/class-yotpo-sync-jobs.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "wc_yotpo_sync_tagged_products",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/sync/class-yotpo-sync-jobs.php",
+                        "line": 246
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$spec['hash']",
+            "file": "lib/sync/class-yotpo-catalog-api.php",
+            "line": 82
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$spec['meta']",
+            "file": "lib/sync/class-yotpo-catalog-api.php",
+            "line": 126
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$spec['meta']",
+            "file": "lib/sync/class-yotpo-catalog-api.php",
+            "line": 300
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$spec['hash']",
+            "file": "lib/sync/class-yotpo-catalog-api.php",
+            "line": 302
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$spec['meta']",
+            "file": "lib/sync/class-yotpo-catalog-api.php",
+            "line": 424
+        },
+        {
+            "function": "add_option",
+            "expression": "$lock_option",
+            "file": "lib/sync/class-yotpo-option-lock.php",
+            "line": 51
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::absent_key($order)",
+            "file": "lib/sync/class-yotpo-order-api.php",
+            "line": 117
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::settled_key($order)",
+            "file": "lib/sync/class-yotpo-order-backfill.php",
+            "line": 523
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "lib/sync/class-yotpo-sync-jobs.php",
+            "line": 625
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$hook",
+            "file": "lib/sync/class-yotpo-sync-jobs.php",
+            "line": 627
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "wc_yotpo.php",
+            "line": 470
+        }
+    ]
+}

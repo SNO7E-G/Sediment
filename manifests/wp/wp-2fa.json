@@ -1,0 +1,711 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-2fa",
+        "name": "WP 2FA - Two-factor authentication for WordPress",
+        "version": "4.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:50Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 295,
+        "files_skipped": 0,
+        "write_calls_found": 92,
+        "verified": 1,
+        "resolved": 31,
+        "pattern": 10,
+        "dynamic": 50,
+        "resolution_rate": 0.348
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_transient_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-authentication.php",
+                        "line": 405
+                    }
+                ]
+            },
+            {
+                "key": "_transient_timeout_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-authentication.php",
+                        "line": 404
+                    }
+                ]
+            },
+            {
+                "key": "wp2fa_fs_license_last_valid",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Licensing/class-freemius-provider.php",
+                        "line": 941
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-freemius-provider.php",
+                        "line": 995
+                    }
+                ]
+            },
+            {
+                "key": "wp2fa_licensing_provider",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 447
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 450
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 491
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 494
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 504
+                    },
+                    {
+                        "file": "includes/classes/Licensing/class-licensing-factory.php",
+                        "line": 635
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa__extra_event_banner_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+                        "line": 453
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa__install_date",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa__survey_banner_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+                        "line": 700
+                    },
+                    {
+                        "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+                        "line": 721
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa__survey_taken",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+                        "line": 698
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_file_version_hash",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Utils/class-upgrade-guard.php",
+                        "line": 117
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wp_2fa_debug_log_cleanup",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Utils/class-debugging.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "includes/classes/Utils/class-debugging.php",
+                        "line": 187
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_reset_code_quota_cleanup",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-reset-password.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_sms_setup_quota_cleanup",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-code-guard.php",
+                        "line": 184
+                    },
+                    {
+                        "file": "includes/classes/Authenticator/class-code-guard.php",
+                        "line": 242
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wp_2fa_bulk_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/class-user-listing.php",
+                        "line": 261
+                    },
+                    {
+                        "file": "includes/classes/Admin/class-user-listing.php",
+                        "line": 274
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_code_login_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/class-setup-wizard.php",
+                        "line": 731
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_flyout_config_timeout",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Fly-Out/class-flyout.php",
+                        "line": 347
+                    },
+                    {
+                        "file": "includes/classes/Admin/Fly-Out/class-flyout.php",
+                        "line": 356
+                    },
+                    {
+                        "file": "includes/classes/Admin/Fly-Out/class-flyout.php",
+                        "line": 364
+                    },
+                    {
+                        "file": "includes/classes/Admin/Fly-Out/class-flyout.php",
+                        "line": 372
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_manual_update",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Utils/class-upgrade-guard.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_new_custom_page_created*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/SettingsPages/class-settings-page-policies.php",
+                        "line": 702
+                    },
+                    {
+                        "file": "includes/classes/Admin/SettingsPages/class-settings-page-policies.php",
+                        "line": 703
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/class-settings-page.php",
+                        "line": 624
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_pending_email_recipient_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/class-setup-wizard.php",
+                        "line": 733
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_upgrading",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Utils/class-upgrade-guard.php",
+                        "line": 125
+                    },
+                    {
+                        "file": "includes/classes/Utils/class-upgrade-guard.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "includes/classes/Utils/class-upgrade-guard.php",
+                        "line": 362
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wp_2fa_backup_codes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/Methods/class-backup-codes.php",
+                        "line": 237
+                    },
+                    {
+                        "file": "includes/classes/Admin/Migrations/class-wordfence-login-security.php",
+                        "line": 428
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_last_totp_step",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-authentication.php",
+                        "line": 371
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_nonce",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-login.php",
+                        "line": 1622
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_required_intro_seen",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Admin/class-wizard-integration.php",
+                        "line": 686
+                    }
+                ]
+            },
+            {
+                "key": "wp_2fa_sms_setup_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/Authenticator/class-code-guard.php",
+                        "line": 106
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::CONFIG_TRANSIENT_NAME",
+            "file": "includes/classes/Admin/Fly-Out/class-flyout.php",
+            "line": 376
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/classes/Admin/Helpers/class-ajax-helper.php",
+            "line": 89
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/classes/Admin/Helpers/class-ajax-helper.php",
+            "line": 134
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/classes/Admin/Helpers/class-ajax-helper.php",
+            "line": 169
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/classes/Admin/Helpers/class-ajax-helper.php",
+            "line": 444
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/classes/Admin/Helpers/class-file-writer.php",
+            "line": 756
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$result",
+            "file": "includes/classes/Admin/Helpers/class-file-writer.php",
+            "line": 826
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta",
+            "file": "includes/classes/Admin/Helpers/class-user-helper.php",
+            "line": 872
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache_dir",
+            "file": "includes/classes/Admin/Helpers/class-wp-helper.php",
+            "line": 1024
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-ajax-passkeys.php",
+            "line": 334
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\WP2FA\\Passkeys\\Source_Repository::PASSKEYS_META . $request_id",
+            "file": "includes/classes/Admin/Methods/passkeys/class-ajax-passkeys.php",
+            "line": 511
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-ajax-passkeys.php",
+            "line": 752
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-api-register.php",
+            "line": 392
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\WP2FA\\Passkeys\\Source_Repository::PASSKEYS_META . $request_id",
+            "file": "includes/classes/Admin/Methods/passkeys/class-api-signin.php",
+            "line": 131
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-api-signin.php",
+            "line": 347
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\WP2FA\\Passkeys\\Source_Repository::REGISTRATION_CHALLENGE_PREFIX . $user->ID",
+            "file": "includes/classes/Admin/Methods/passkeys/class-authenticate-server.php",
+            "line": 54
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-passkeys-rate-limiter.php",
+            "line": 241
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "self::session_key_for($user_id)",
+            "file": "includes/classes/Admin/Methods/passkeys/class-pending-2fa-helper.php",
+            "line": 306
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "includes/classes/Admin/Methods/passkeys/class-source-repository.php",
+            "line": 189
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "includes/classes/Authenticator/class-code-guard.php",
+            "line": 152
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 163
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 211
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 326
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 511
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 704
+        },
+        {
+            "function": "update_site_option",
+            "expression": "self::ACTIVATION_FAILED_FLAG",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 802
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "self::PROGRESS_TRANSIENT",
+            "file": "includes/classes/Licensing/class-edd-network-licensing.php",
+            "line": 957
+        },
+        {
+            "function": "update_option",
+            "expression": "self::$failed_request_cache_key",
+            "file": "includes/classes/Licensing/class-edd-plugin-updater.php",
+            "line": 534
+        },
+        {
+            "function": "update_option",
+            "expression": "$cache_key",
+            "file": "includes/classes/Licensing/class-edd-plugin-updater.php",
+            "line": 686
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$name",
+            "file": "includes/classes/Licensing/class-edd-provider.php",
+            "line": 251
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/classes/Licensing/class-edd-provider.php",
+            "line": 254
+        },
+        {
+            "function": "set_transient",
+            "expression": "$name",
+            "file": "includes/classes/Licensing/class-edd-provider.php",
+            "line": 308
+        },
+        {
+            "function": "set_transient",
+            "expression": "$name",
+            "file": "includes/classes/Licensing/class-edd-provider.php",
+            "line": 312
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 944
+        },
+        {
+            "function": "set_transient",
+            "expression": "$option_name",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 947
+        },
+        {
+            "function": "set_transient",
+            "expression": "$option_name",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 967
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 973
+        },
+        {
+            "function": "set_transient",
+            "expression": "$option_name",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 976
+        },
+        {
+            "function": "update_option",
+            "expression": "self::FS_WP2FAP_OPTION",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 1036
+        },
+        {
+            "function": "update_option",
+            "expression": "self::FS_WP2FAP_OPTION",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 1060
+        },
+        {
+            "function": "update_option",
+            "expression": "self::FS_WP2FAP_OPTION",
+            "file": "includes/classes/Licensing/class-freemius-provider.php",
+            "line": 1082
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/classes/Licensing/class-licensing-factory.php",
+            "line": 1460
+        },
+        {
+            "function": "update_site_option",
+            "expression": "\\WP2FA\\Licensing\\EDD_Network_Licensing::NETWORK_ACTIVATIONS_OPTION",
+            "file": "includes/classes/Licensing/class-licensing-factory.php",
+            "line": 1631
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/classes/Utils/class-debugging.php",
+            "line": 244
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$logging_dir",
+            "file": "includes/classes/Utils/class-debugging.php",
+            "line": 385
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/classes/Utils/class-migration.php",
+            "line": 1012
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$option_name",
+            "file": "includes/classes/Utils/class-migration.php",
+            "line": 1015
+        },
+        {
+            "function": "update_network_option",
+            "expression": "$prefixed_setting_name",
+            "file": "includes/classes/Utils/class-settings-utils.php",
+            "line": 153
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefixed_setting_name",
+            "file": "includes/classes/Utils/class-settings-utils.php",
+            "line": 153
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/classes/class-wp2fa.php",
+            "line": 1448
+        }
+    ]
+}

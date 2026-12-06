@@ -1,0 +1,255 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-payment-gateway-paysera",
+        "name": "Paysera Payment Gateway for WooCommerce",
+        "version": "3.13.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:37Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 35,
+    "coverage": {
+        "files_scanned": 1010,
+        "files_skipped": 0,
+        "write_calls_found": 26,
+        "verified": 5,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.615
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "PAYSERA_DB_VERSION",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Helper/DatabaseHelper.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "paysera_delivery_extra_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "paysera_delivery_gateways_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 157
+                    },
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 186
+                    },
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "paysera_delivery_gateways_titles",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 195
+                    }
+                ]
+            },
+            {
+                "key": "paysera_delivery_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Action/PayseraDeliveryActions.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "src/Service/SettingsSynchronizer.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "paysera_payment_main_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Service/SettingsSynchronizer.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "paysera_admin_notices",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Service/AdminNotice.php",
+                        "line": 39
+                    },
+                    {
+                        "file": "src/Service/AdminNotice.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "paysera_plugins_deactivation_message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "paysera.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "paysera.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "paysera_plugins_needs_deactivation",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "paysera.php",
+                        "line": 99
+                    },
+                    {
+                        "file": "paysera.php",
+                        "line": 226
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "paysera_new_delivery_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PayseraInit.php",
+                        "line": 182
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$newOptionName",
+            "file": "src/Helper/DatabaseHelper.php",
+            "line": 73
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Service/TransientNoticeMessenger.php",
+            "line": 45
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Service/TransientNoticeMessenger.php",
+            "line": 164
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "vendor-scoped/symfony/config/Builder/ConfigBuilderGenerator.php",
+            "line": 73
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetFile)",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 40
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\dirname($targetDir)",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 314
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$targetDir",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 501
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$target",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 512
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 586
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "vendor-scoped/symfony/filesystem/Filesystem.php",
+            "line": 621
+        }
+    ]
+}

@@ -1,0 +1,120 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "estonian-shipping-methods-for-woocommerce",
+        "name": "Estonian Shipping Methods for WooCommerce",
+        "version": "1.13.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:58Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 1,
+        "dynamic": 5,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wc_estonian_shipping_methods_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-estonian-shipping-upgrade.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-estonian-shipping-upgrade.php",
+                        "line": 114
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "wc_esm_cleveron_office_create_external_order",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/methods/class-wc-estonian-shipping-method-cleveron-office.php",
+                        "line": 240
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->get_terminals_cache_transient_name()",
+            "file": "includes/abstracts/class-wc-estonian-shipping-method-terminals.php",
+            "line": 574
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_terminals_fallback_transient_name()",
+            "file": "includes/abstracts/class-wc-estonian-shipping-method-terminals.php",
+            "line": 578
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_terminals_failure_transient_name()",
+            "file": "includes/abstracts/class-wc-estonian-shipping-method-terminals.php",
+            "line": 617
+        },
+        {
+            "function": "update_option",
+            "expression": "$new_key",
+            "file": "includes/class-wc-estonian-shipping-upgrade.php",
+            "line": 168
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "includes/class-wc-estonian-shipping-upgrade.php",
+            "line": 253
+        }
+    ]
+}

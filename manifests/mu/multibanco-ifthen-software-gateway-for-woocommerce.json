@@ -1,0 +1,238 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "multibanco-ifthen-software-gateway-for-woocommerce",
+        "name": "Multibanco, MB WAY, Credit card, Apple Pay, Google Pay, Payshop, and PIX (ifthenpay) for WooCommerce",
+        "version": "12.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 27,
+        "verified": 2,
+        "resolved": 1,
+        "pattern": 6,
+        "dynamic": 18,
+        "resolution_rate": 0.111
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ifthen_for_woocommerce_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-wc-ifthen-webdados.php",
+                        "line": 300
+                    }
+                ]
+            },
+            {
+                "key": "multibanco_last_incremental_expire_ref",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-wc-ifthen-webdados.php",
+                        "line": 1509
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-wc-creditcard-ifthen-webdados.php",
+                        "line": 193
+                    },
+                    {
+                        "file": "class-wc-gateway-ifthen-webdados.php",
+                        "line": 198
+                    },
+                    {
+                        "file": "class-wc-mbway-ifthen-webdados.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "class-wc-multibanco-ifthen-webdados.php",
+                        "line": 191
+                    },
+                    {
+                        "file": "class-wc-payshop-ifthen-webdados.php",
+                        "line": 184
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "mbifthen_activation_redirect_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "multibanco_ifthen_for_woocommerce.php",
+                        "line": 120
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "wc_ifthen_hourly_cron",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "class-wc-ifthen-webdados.php",
+                        "line": 359
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-creditcard-ifthen-webdados.php",
+            "line": 76
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-creditcard-ifthen-webdados.php",
+            "line": 189
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-creditcard-ifthen-webdados.php",
+            "line": 587
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_gateways'",
+            "file": "class-wc-gateway-ifthen-webdados.php",
+            "line": 646
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "class-wc-gateway-ifthen-webdados.php",
+            "line": 662
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_gateway_methods'",
+            "file": "class-wc-gateway-ifthen-webdados.php",
+            "line": 674
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "class-wc-gateway-ifthen-webdados.php",
+            "line": 693
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "class-wc-gateway-ifthen-webdados.php",
+            "line": 770
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$method_id . '_newmethod_notice_dismiss_until'",
+            "file": "class-wc-ifthen-webdados.php",
+            "line": 4138
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-mbway-ifthen-webdados.php",
+            "line": 87
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-mbway-ifthen-webdados.php",
+            "line": 191
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-mbway-ifthen-webdados.php",
+            "line": 680
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-multibanco-ifthen-webdados.php",
+            "line": 83
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-multibanco-ifthen-webdados.php",
+            "line": 187
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-multibanco-ifthen-webdados.php",
+            "line": 842
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-payshop-ifthen-webdados.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-payshop-ifthen-webdados.php",
+            "line": 180
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->id . '_callback_email_sent'",
+            "file": "class-wc-payshop-ifthen-webdados.php",
+            "line": 657
+        }
+    ]
+}

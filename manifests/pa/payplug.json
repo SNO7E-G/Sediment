@@ -1,0 +1,274 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "payplug",
+        "name": "PayPlug pour WooCommerce (Officiel)",
+        "version": "3.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:41Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 62,
+    "coverage": {
+        "files_scanned": 112,
+        "files_skipped": 0,
+        "write_calls_found": 30,
+        "verified": 15,
+        "resolved": 4,
+        "pattern": 3,
+        "dynamic": 8,
+        "resolution_rate": 0.633
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "woocommerce_payplug_settings",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "payplug_upc_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upc/Adapters/WooCommerceConfigurationRepository.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "payplug_upc_ipn_route_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Front/UpcWebhook.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_payplug_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/PayplugWoocommerceHelper.php",
+                        "line": 817
+                    },
+                    {
+                        "file": "src/Service/Configuration.php",
+                        "line": 682
+                    },
+                    {
+                        "file": "src/Service/Configuration.php",
+                        "line": 722
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}woocommerce_payplug_lock",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Model/Lock.php",
+                        "line": 21
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}woocommerce_payplug_uhf_cards",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Model/UhfCard.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [
+            {
+                "key": "payplug_upc_redirect_html_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upc/PaymentCaptureOutcomeApplier.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "upc_token_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upc/Adapters/WooCommerceTokenCache.php",
+                        "line": 18
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_payplug_metadata",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PayplugWoocommerceHelper.php",
+                        "line": 549
+                    }
+                ]
+            },
+            {
+                "key": "_transaction_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Controller/ApplePay.php",
+                        "line": 611
+                    },
+                    {
+                        "file": "src/Controller/PayplugGenericGateway.php",
+                        "line": 225
+                    },
+                    {
+                        "file": "src/Controller/PayplugGenericGateway.php",
+                        "line": 338
+                    },
+                    {
+                        "file": "src/Gateway/PPRO/Scalapay.php",
+                        "line": 260
+                    },
+                    {
+                        "file": "src/Gateway/PayplugCreditCard.php",
+                        "line": 538
+                    },
+                    {
+                        "file": "src/Gateway/PayplugGateway.php",
+                        "line": 807
+                    },
+                    {
+                        "file": "src/Gateway/PayplugGateway.php",
+                        "line": 942
+                    },
+                    {
+                        "file": "src/Gateway/PayplugGateway.php",
+                        "line": 1044
+                    },
+                    {
+                        "file": "src/Gateway/PayplugGatewayOney3x.php",
+                        "line": 390
+                    },
+                    {
+                        "file": "src/PayplugWoocommerceRequest.php",
+                        "line": 752
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "payplug_addresses_hash",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/PayplugAddressData.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "^payplug/v2/ipn/?$",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Front/UpcWebhook.php",
+                        "line": 64
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$payplug_gateway->get_option_key()",
+            "file": "src/Admin/Ajax.php",
+            "line": 449
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$refund_meta_key",
+            "file": "src/Controller/PayplugGenericGateway.php",
+            "line": 469
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$refund_meta_key",
+            "file": "src/Gateway/PayplugGateway.php",
+            "line": 1161
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_key()",
+            "file": "src/Gateway/PayplugPermissions.php",
+            "line": 113
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$refund_meta_key",
+            "file": "src/Gateway/PayplugResponse.php",
+            "line": 301
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/PayplugWoocommerceHelper.php",
+            "line": 602
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::get_transient_key(self::get_payplug_options())",
+            "file": "src/PayplugWoocommerceHelper.php",
+            "line": 897
+        },
+        {
+            "function": "set_transient",
+            "expression": "$throttle_key",
+            "file": "src/Upc/PaymentReconciler.php",
+            "line": 58
+        }
+    ]
+}

@@ -1,0 +1,529 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "storegrowth-sales-booster",
+        "name": "StoreGrowth",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 340,
+        "files_skipped": 0,
+        "write_calls_found": 59,
+        "verified": 11,
+        "resolved": 13,
+        "pattern": 1,
+        "dynamic": 34,
+        "resolution_rate": 0.407
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "spsg_active_module_ids",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/BaseModule.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "spsg_analytics_db_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/Schema.php",
+                        "line": 145
+                    }
+                ]
+            },
+            {
+                "key": "spsg_bogo_general_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/bogo/includes/Ajax.php",
+                        "line": 326
+                    }
+                ]
+            },
+            {
+                "key": "spsg_bogo_legacy_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/bogo/includes/BogoMigration.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "spsg_db_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Upgrader.php",
+                        "line": 250
+                    }
+                ]
+            },
+            {
+                "key": "spsg_discount_banner_flags",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/progressive-discount-banner/includes/Providers/BootstrapServiceProvider.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "spsg_ini_completion",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Ajax.php",
+                        "line": 122
+                    }
+                ]
+            },
+            {
+                "key": "spsg_offer_limit_choices",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Offers/OfferLimits.php",
+                        "line": 237
+                    }
+                ]
+            },
+            {
+                "key": "spsg_order_bump_legacy_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/upsell-order-bump/includes/Database/LegacyMigration.php",
+                        "line": 150
+                    }
+                ]
+            },
+            {
+                "key": "spsg_progressive_discount_banner_backup",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/progressive-discount-banner/includes/Settings/ProgressiveDiscountBannerSettings.php",
+                        "line": 412
+                    }
+                ]
+            },
+            {
+                "key": "spsg_progressive_discount_banner_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Migrations/V_3_1_0.php",
+                        "line": 63
+                    },
+                    {
+                        "file": "modules/progressive-discount-banner/includes/Providers/BootstrapServiceProvider.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "modules/progressive-discount-banner/includes/Providers/BootstrapServiceProvider.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "spsg_remove_data_on_uninstall",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/REST/SettingsController.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "storegrowth_activation_redirect",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "storegrowth-sales-booster.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}spsg_analytics_daily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/Schema.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}spsg_offer_lookup",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/Schema.php",
+                        "line": 101
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [
+            {
+                "key": "spsg_bogo_product_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/bogo/includes/OrderBogo.php",
+                        "line": 1846
+                    }
+                ]
+            },
+            {
+                "key": "spsg_sales_pop_popup_info",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/sales-pop/includes/EnqueueScript.php",
+                        "line": 252
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_spsg_countdown_timer_discount_amount",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/countdown-timer/includes/CommonHooks.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "_spsg_countdown_timer_discount_end",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/countdown-timer/includes/CommonHooks.php",
+                        "line": 222
+                    }
+                ]
+            },
+            {
+                "key": "_spsg_countdown_timer_discount_start",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/countdown-timer/includes/CommonHooks.php",
+                        "line": 221
+                    }
+                ]
+            },
+            {
+                "key": "_spsg_direct_checkout_button_layout",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "modules/direct-checkout/includes/CommonHooks.php",
+                        "line": 183
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "storegrowth_analytics_backfill",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Analytics/Backfill.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "includes/Analytics/Backfill.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/Settings/SettingsService.php",
+            "line": 550
+        },
+        {
+            "function": "update_option",
+            "expression": "$schema->get_option_name()",
+            "file": "includes/Settings/SettingsService.php",
+            "line": 555
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "integrations/includes/Dokan/Dashboard/Dashboard.php",
+            "line": 166
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_last_send'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 195
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 390
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 555
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 556
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_allow_tracking'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 571
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_notice'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 572
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook_name",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 746
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->client->slug . '_tracking_skipped'",
+            "file": "lib/packages/Appsero/Insights.php",
+            "line": 1096
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_key",
+            "file": "lib/packages/Appsero/License.php",
+            "line": 369
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_key",
+            "file": "lib/packages/Appsero/License.php",
+            "line": 653
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_key",
+            "file": "lib/packages/Appsero/License.php",
+            "line": 677
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->schedule_hook",
+            "file": "lib/packages/Appsero/License.php",
+            "line": 757
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->schedule_hook",
+            "file": "lib/packages/Appsero/License.php",
+            "line": 759
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->cache_key",
+            "file": "lib/packages/Appsero/Updater.php",
+            "line": 184
+        },
+        {
+            "function": "update_option",
+            "expression": "$prefix . '_dismissed_notices'",
+            "file": "lib/packages/WeDevs/WPKit/AdminNotification/NoticeRESTController.php",
+            "line": 124
+        },
+        {
+            "function": "update_option",
+            "expression": "$batch_key",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BackgroundProcess.php",
+            "line": 85
+        },
+        {
+            "function": "update_option",
+            "expression": "$total_key",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BackgroundProcess.php",
+            "line": 90
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->get_cron_hook()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BackgroundProcess.php",
+            "line": 100
+        },
+        {
+            "function": "update_option",
+            "expression": "$batch_key",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BackgroundProcess.php",
+            "line": 134
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->get_cron_hook()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BackgroundProcess.php",
+            "line": 137
+        },
+        {
+            "function": "update_option",
+            "expression": "static::get_db_version_key()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/BaseMigration.php",
+            "line": 78
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->upgrading_option_key",
+            "file": "lib/packages/WeDevs/WPKit/Migration/MigrationManager.php",
+            "line": 90
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_log_option_key()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/MigrationManager.php",
+            "line": 184
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_log_option_key()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/MigrationManager.php",
+            "line": 199
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_log_option_key()",
+            "file": "lib/packages/WeDevs/WPKit/Migration/MigrationManager.php",
+            "line": 217
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->db_version_key",
+            "file": "lib/packages/WeDevs/WPKit/Migration/MigrationRegistry.php",
+            "line": 132
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/packages/WeDevs/WPKit/Migration/Schema.php",
+            "line": 33
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "lib/packages/WeDevs/WPKit/Settings/BaseSettingsRESTController.php",
+            "line": 290
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "modules/bogo/includes/BogoDataManager.php",
+            "line": 964
+        },
+        {
+            "function": "update_option",
+            "expression": "self::option()",
+            "file": "modules/bogo/includes/CategoryMessages.php",
+            "line": 304
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "modules/upsell-order-bump/includes/Database/Migration.php",
+            "line": 69
+        }
+    ]
+}

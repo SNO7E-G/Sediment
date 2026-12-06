@@ -1,0 +1,121 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "auto-post-thumbnail",
+        "name": "Auto Featured Image - Auto Post Thumbnail",
+        "version": "5.0.11",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 30,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.625
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "apt_robin_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Admin/Main.php",
+                        "line": 242
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "apt_created",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/Apt.php",
+                        "line": 476
+                    },
+                    {
+                        "file": "src/Services/Apt.php",
+                        "line": 653
+                    }
+                ]
+            },
+            {
+                "key": "apt_thumb",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Services/Apt.php",
+                        "line": 106
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Services/Apt.php",
+                    "line": 103
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$base_path",
+            "file": "src/Logger.php",
+            "line": 241
+        },
+        {
+            "function": "update_option",
+            "expression": "\\AutoPostThumbnail\\Loader::get_product_key() . '_logger_flag'",
+            "file": "src/Routes/Settings.php",
+            "line": 239
+        },
+        {
+            "function": "update_option",
+            "expression": "$qualified_name",
+            "file": "src/Settings.php",
+            "line": 73
+        }
+    ]
+}

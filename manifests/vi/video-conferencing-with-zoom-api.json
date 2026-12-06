@@ -1,0 +1,838 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "video-conferencing-with-zoom-api",
+        "name": "Video Conferencing with Zoom",
+        "version": "4.7.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:32Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 97,
+        "files_skipped": 0,
+        "write_calls_found": 101,
+        "verified": 85,
+        "resolved": 6,
+        "pattern": 4,
+        "dynamic": 6,
+        "resolution_rate": 0.901
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_vczapi_dismiss_notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 345
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Helpers/Encryption.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_sync_meetings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_user_webinars_for_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Shortcodes/Webinars.php",
+                        "line": 261
+                    },
+                    {
+                        "file": "includes/Shortcodes/Webinars.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_zoom_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 269
+                    }
+                ]
+            },
+            {
+                "key": "_zvc_user_lists",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Bootstrap.php",
+                        "line": 319
+                    },
+                    {
+                        "file": "includes/Bootstrap.php",
+                        "line": 332
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 222
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 238
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 297
+                    }
+                ]
+            },
+            {
+                "key": "_zvc_user_lists_expiry_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Bootstrap.php",
+                        "line": 320
+                    },
+                    {
+                        "file": "includes/Bootstrap.php",
+                        "line": 333
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 239
+                    },
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 298
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_disable_invite",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 285
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_dismiss_sdk_not_active_notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_global_oauth_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/api/S2SOAuth.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_oauth_account_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_oauth_client_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_oauth_client_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_sdk_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_sdk_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_user_meetings_for_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Shortcodes/Meetings.php",
+                        "line": 718
+                    },
+                    {
+                        "file": "includes/Shortcodes/Meetings.php",
+                        "line": 719
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_custom_date_time_format",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 279
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_date_time_format",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 278
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_default_lang_jvb",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 287
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_disable_auto_meeting_pwd",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 288
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_disable_jvb",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 286
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_donot_delete_on_zoom",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 273
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_embed_pwd_join_link",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 282
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_full_month_format",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 280
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_hide_in_jvb",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 284
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_hide_shortcode_join_links",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 283
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_meeting_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 347
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 350
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 371
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "zoom_api_twenty_fourhour_format",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 281
+                    }
+                ]
+            },
+            {
+                "key": "zoom_ended_meeting_text",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "zoom_going_tostart_meeting_text",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 276
+                    }
+                ]
+            },
+            {
+                "key": "zoom_past_join_links",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 274
+                    }
+                ]
+            },
+            {
+                "key": "zoom_show_author",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 275
+                    }
+                ]
+            },
+            {
+                "key": "zoom_vanity_url",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-settings.php",
+                        "line": 272
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "vczapi_refresh_long_term_meeting_cron",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 100
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_meeting_field_start_date_utc",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 649
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 651
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 172
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "_meeting_fields",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 641
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 167
+                    }
+                ]
+            },
+            {
+                "key": "_meeting_zoom_details",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 126
+                    },
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 142
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 360
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-ajax.php",
+                        "line": 379
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 687
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 693
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 699
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 705
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 729
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 735
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 743
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 750
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 177
+                    }
+                ]
+            },
+            {
+                "key": "_meeting_zoom_join_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 127
+                    },
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 143
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 688
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 700
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 730
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 744
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "_meeting_zoom_meeting_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 690
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 702
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 732
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 746
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 180
+                    }
+                ]
+            },
+            {
+                "key": "_meeting_zoom_start_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 128
+                    },
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 689
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 701
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 731
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 745
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-sync.php",
+                        "line": 179
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_last_zoom_refresh_timestamp",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 129
+                    },
+                    {
+                        "file": "includes/admin/Cron.php",
+                        "line": 145
+                    }
+                ]
+            },
+            {
+                "key": "_vczapi_meeting_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 643
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "user_zoom_hostid",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-users.php",
+                        "line": 73
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-users.php",
+                        "line": 98
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-users.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "vczapi_user_zoom_email_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-users.php",
+                        "line": 108
+                    },
+                    {
+                        "file": "includes/admin/class-zvc-admin-users.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "zoom-meetings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 376
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "zoom-meeting",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-zvc-admin-post-type.php",
+                        "line": 324
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "ZVC_LOG_DIR",
+            "file": "includes/Data/Logger.php",
+            "line": 239
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/Shortcodes/Helpers.php",
+            "line": 26
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key . '_expiry_time'",
+            "file": "includes/Shortcodes/Helpers.php",
+            "line": 27
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/Shortcodes/Helpers.php",
+            "line": 44
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key . '_expiry_time'",
+            "file": "includes/Shortcodes/Helpers.php",
+            "line": 45
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/admin/class-zvc-admin-ajax.php",
+            "line": 300
+        }
+    ]
+}

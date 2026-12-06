@@ -1,0 +1,131 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "3d-image-gallery",
+        "name": "Image Gallery Block",
+        "version": "2.4.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 17,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 3,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.444
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "igb_delete_data_on_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bigb_activation_redirect",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "index.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "igb_delete_data_on_uninstall",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/SubMenu.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "igb_responsive_ver",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/responsive-images.php",
+                        "line": 45
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "image-gallery",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/PostType.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_dismiss_meta_key()",
+            "file": "includes/bfcm-notice.php",
+            "line": 243
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_dismiss_meta_key()",
+            "file": "includes/bfcm-notice.php",
+            "line": 263
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/responsive-images.php",
+            "line": 102
+        },
+        {
+            "function": "update_option",
+            "expression": "$cfg['option']",
+            "file": "includes/review-notice.php",
+            "line": 71
+        },
+        {
+            "function": "update_option",
+            "expression": "$cfg['cooldown_option']",
+            "file": "includes/review-notice.php",
+            "line": 114
+        }
+    ]
+}

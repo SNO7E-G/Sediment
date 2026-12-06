@@ -1,0 +1,302 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "getpaid-stripe-payments",
+        "name": "GetPaid Stripe Payments",
+        "version": "2.3.32",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 6,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 31,
+        "verified": 16,
+        "resolved": 0,
+        "pattern": 4,
+        "dynamic": 11,
+        "resolution_rate": 0.516
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "getpaid_stripe_migrated_keys",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-admin.php",
+                        "line": 430
+                    }
+                ]
+            },
+            {
+                "key": "wpinv_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "uninstall.php",
+                        "line": 41
+                    }
+                ]
+            },
+            {
+                "key": "wpinv_stripe_redirected_to_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 1690
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "getpaid_stripe_checkout_session_id_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-session.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "getpaid_stripe_checkout_session_url_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-session.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "getpaid_stripe_setup_intent_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-setup-intent.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "getpaid_stripe_setup_intent_secret_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-setup-intent.php",
+                        "line": 63
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_gp_stripe_charge_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-ipn-handler.php",
+                        "line": 940
+                    }
+                ]
+            },
+            {
+                "key": "_gp_stripe_intent_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 1734
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-ipn-handler.php",
+                        "line": 939
+                    }
+                ]
+            },
+            {
+                "key": "_gp_stripe_intent_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 446
+                    }
+                ]
+            },
+            {
+                "key": "_gp_stripe_process_intent",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 370
+                    }
+                ]
+            },
+            {
+                "key": "getpaid_stripe_payment_profile_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 521
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 691
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-ipn-handler.php",
+                        "line": 1403
+                    }
+                ]
+            },
+            {
+                "key": "wpinv_associated_stripe_invoice_item",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-subscription.php",
+                        "line": 235
+                    }
+                ]
+            },
+            {
+                "key": "wpinv_stripe_intent_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-getpaid-stripe-gateway.php",
+                        "line": 445
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-ipn-handler.php",
+                        "line": 1454
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-payment-intent.php",
+                        "line": 183
+                    },
+                    {
+                        "file": "includes/class-getpaid-stripe-subscription.php",
+                        "line": 373
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_customer_profile_meta_key()",
+            "file": "includes/class-getpaid-stripe-customer.php",
+            "line": 222
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$product->get_item_profile_meta_name()",
+            "file": "includes/class-getpaid-stripe-gateway.php",
+            "line": 727
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$product->get_item_profile_meta_name()",
+            "file": "includes/class-getpaid-stripe-gateway.php",
+            "line": 793
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/class-getpaid-stripe-gateway.php",
+            "line": 1248
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/class-getpaid-stripe-gateway.php",
+            "line": 1255
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/class-getpaid-stripe-ipn-handler.php",
+            "line": 744
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$event_key",
+            "file": "includes/class-getpaid-stripe-ipn-handler.php",
+            "line": 1149
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$total_key",
+            "file": "includes/class-getpaid-stripe-ipn-handler.php",
+            "line": 1193
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$legacy_key",
+            "file": "includes/class-getpaid-stripe-ipn-handler.php",
+            "line": 1194
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$event_key",
+            "file": "includes/class-getpaid-stripe-ipn-handler.php",
+            "line": 1197
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$product->get_item_profile_meta_name()",
+            "file": "includes/class-getpaid-stripe-session.php",
+            "line": 105
+        }
+    ]
+}

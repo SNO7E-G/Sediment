@@ -1,0 +1,323 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "real-time-auto-find-and-replace",
+        "name": "Better Find and Replace",
+        "version": "2.0.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 117,
+        "files_skipped": 0,
+        "write_calls_found": 31,
+        "verified": 9,
+        "resolved": 11,
+        "pattern": 2,
+        "dynamic": 9,
+        "resolution_rate": 0.645
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bfar_code_inserts",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/CodeInsert/Snippets.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "bfr_404_budget",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/NotFoundRepository.php",
+                        "line": 249
+                    }
+                ]
+            },
+            {
+                "key": "bfr_404_enabled",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/NotFoundRepository.php",
+                        "line": 86
+                    },
+                    {
+                        "file": "core/Maintenance/Data/Schema/Tables.php",
+                        "line": 169
+                    }
+                ]
+            },
+            {
+                "key": "bfr_maintenance_db_error",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/Schema/Tables.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "bfr_maintenance_db_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/Schema/Tables.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "bfr_maintenance_pruned_on",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/NotFound/Retention.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "bfr_redirect_count",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/RedirectRepository.php",
+                        "line": 391
+                    },
+                    {
+                        "file": "core/Maintenance/Data/Schema/Tables.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "cs_ai_config",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/admin/functions/ai/Settings.php",
+                        "line": 48
+                    },
+                    {
+                        "file": "core/admin/functions/ai/Settings.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "rtafar_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/install/Activate.php",
+                        "line": 54
+                    },
+                    {
+                        "file": "core/install/Activate.php",
+                        "line": 122
+                    }
+                ]
+            },
+            {
+                "key": "rtafar_plugin_install_date",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/admin/notices/RtafarNotices.php",
+                        "line": 56
+                    },
+                    {
+                        "file": "core/install/Activate.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "rtafar_plugin_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/install/Activate.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "core/install/Activate.php",
+                        "line": 131
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bfr_maintenance_queue_tick",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Queue/CronDriver.php",
+                        "line": 52
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bfr_maintenance_summary",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Maintenance/Data/Summary.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "rtafar_ai_oauth_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/admin/functions/ai/OAuth/StateStore.php",
+                        "line": 22
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "{prefix}rtafar_ai_oauth_meta_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/admin/functions/ai/OAuth/Manager.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "core/admin/functions/MediaImageReplacer.php",
+                    "line": 254
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "core/Maintenance/Data/Schema/Tables.php",
+            "line": 123
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "core/Maintenance/Duplicate/Cloner.php",
+            "line": 201
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "self::HOOK",
+            "file": "core/Maintenance/Queue/ActionSchedulerDriver.php",
+            "line": 60
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "self::HOOK",
+            "file": "core/Maintenance/Queue/ActionSchedulerDriver.php",
+            "line": 65
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "core/actions/RTAFAR_WP_Hooks.php",
+            "line": 305
+        },
+        {
+            "function": "update_option",
+            "expression": "CS_NOTICE_ID . 'ed_' . $dismiss_option",
+            "file": "core/admin/builders/NoticeBuilder.php",
+            "line": 57
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "dirname($old_file_path)",
+            "file": "core/admin/functions/MediaImageReplacer.php",
+            "line": 178
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "core/install/Activate.php",
+            "line": 45
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "core/install/Activate.php",
+            "line": 106
+        }
+    ]
+}

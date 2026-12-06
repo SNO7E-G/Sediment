@@ -1,0 +1,125 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-cron-manager",
+        "name": "Advanced Cron Manager",
+        "version": "2.8.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 43,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 0,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.778
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "acm_settings",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "acm_paused_events",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Cron/EventsLibrary.php",
+                        "line": 250
+                    },
+                    {
+                        "file": "inc/Cron/EventsLibrary.php",
+                        "line": 264
+                    },
+                    {
+                        "file": "inc/Cron/EventsLibrary.php",
+                        "line": 273
+                    }
+                ]
+            },
+            {
+                "key": "acm_schedules",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Cron/SchedulesLibrary.php",
+                        "line": 194
+                    },
+                    {
+                        "file": "inc/Cron/SchedulesLibrary.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "acm_server_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Server/Settings.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "acm_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Settings.php",
+                        "line": 130
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "inc/Cron/EventsLibrary.php",
+            "line": 120
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "inc/Cron/EventsLibrary.php",
+            "line": 122
+        }
+    ]
+}

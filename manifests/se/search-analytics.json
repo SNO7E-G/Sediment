@@ -1,0 +1,145 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "search-analytics",
+        "name": "Search Analytics for WP - Site Search Tracking",
+        "version": "1.6.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 1,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.7
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mwtsa_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class.install.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "mwtsa_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class.options.php",
+                        "line": 92
+                    },
+                    {
+                        "file": "includes/class.options.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "mwtsa_version_info",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class.install.php",
+                        "line": 66
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mwtsa_deactivation_feedback_snooze",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/includes/class.deactivation-feedback.php",
+                        "line": 153
+                    }
+                ]
+            },
+            {
+                "key": "mwtsa_review_notice",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/includes/class.review-notice.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "mwtsa_search_steer_line",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/includes/class.search-steer.php",
+                        "line": 24
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class.install.php",
+            "line": 137
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/class.process-query.php",
+            "line": 131
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::last_search_key()",
+            "file": "includes/class.process-query.php",
+            "line": 268
+        }
+    ]
+}

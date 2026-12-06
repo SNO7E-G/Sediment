@@ -1,0 +1,145 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-font-uploader",
+        "name": "Wbcom Designs - Custom Font Uploader",
+        "version": "2.5.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 14,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 7,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.636
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cfu_general_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cfup-general-settings.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "cfupgooglefonts_data",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cfup-googlefont-settings.php",
+                        "line": 33
+                    }
+                ]
+            },
+            {
+                "key": "font_file_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cfup-customfont-settings.php",
+                        "line": 64
+                    },
+                    {
+                        "file": "inc/cfup-functions.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "googlefont_file_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cfup-googlefont-settings.php",
+                        "line": 60
+                    },
+                    {
+                        "file": "inc/cfup-functions.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_cfu_is_new_install",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "custom-font-uploader.php",
+                        "line": 104
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\CUSTOM_FONT_UPLOADER_UPLOADS_DIR_PATH",
+            "file": "admin/cfup-customfont-settings.php",
+            "line": 51
+        },
+        {
+            "function": "add_site_option",
+            "expression": "$this->date_option",
+            "file": "admin/class-cfup-admin-feedback.php",
+            "line": 86
+        },
+        {
+            "function": "add_site_option",
+            "expression": "$this->nobug_option",
+            "file": "admin/class-cfup-admin-feedback.php",
+            "line": 241
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cfu_upload_dir",
+            "file": "custom-font-uploader.php",
+            "line": 66
+        }
+    ]
+}

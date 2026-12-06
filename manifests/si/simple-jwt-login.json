@@ -1,0 +1,184 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "simple-jwt-login",
+        "name": "Simple JWT Login - JWT Authentication for REST API",
+        "version": "4.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 52,
+    "coverage": {
+        "files_scanned": 243,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 6,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.438
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "simple_jwt_login_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 67
+                    },
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "simple_jwt_login_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 147
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "simple_jwt_login_cleanup_audit_logs",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "simple_jwt_login_cleanup_refresh_tokens",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "simple_jwt_login_cleanup_revoked_tokens",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "simple_jwt_login_cleanup_webhook_logs",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin/Lifecycle.php",
+                        "line": 75
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Repositories/ApiKey/ApiKeyRepository.php",
+            "line": 289
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Repositories/AuditLog/AuditLogRepository.php",
+            "line": 244
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Repositories/RefreshToken/RefreshTokenRepository.php",
+            "line": 165
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Repositories/RevokedToken/RevokedTokenRepository.php",
+            "line": 197
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Repositories/WebhookLog/WebhookLogRepository.php",
+            "line": 184
+        },
+        {
+            "function": "add_option",
+            "expression": "$optionName",
+            "file": "src/Repositories/Wordpress/WordPressRepository.php",
+            "line": 275
+        },
+        {
+            "function": "update_option",
+            "expression": "$optionName",
+            "file": "src/Repositories/Wordpress/WordPressRepository.php",
+            "line": 286
+        },
+        {
+            "function": "add_user_meta",
+            "expression": "$metaKey",
+            "file": "src/Repositories/Wordpress/WordPressRepository.php",
+            "line": 493
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "src/Repositories/Wordpress/WordPressRepository.php",
+            "line": 504
+        }
+    ]
+}

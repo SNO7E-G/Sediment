@@ -1,0 +1,230 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "notification",
+        "name": "Notification",
+        "version": "9.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:39Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 363,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 4,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 12,
+        "resolution_rate": 0.455
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "notification_general",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "notification_data_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Core/Upgrade.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "notification_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Core/Upgrade.php",
+                        "line": 169
+                    }
+                ]
+            },
+            {
+                "key": "notification_licenses",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Core/License.php",
+                        "line": 222
+                    },
+                    {
+                        "file": "src/Core/License.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "notification_triggers",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Upgrade.php",
+                        "line": 412
+                    }
+                ]
+            },
+            {
+                "key": "notification_wizard_dismissed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/Wizard.php",
+                        "line": 350
+                    },
+                    {
+                        "file": "src/Admin/Wizard.php",
+                        "line": 352
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "notification_background_processing",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Processor.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "notification_check_licenses",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Core/Cron.php",
+                        "line": 139
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "notification",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/PostType.php",
+                        "line": 67
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->key",
+            "file": "compat/src-deprecated/Utils/Cache/Transient.php",
+            "line": 48
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_key()",
+            "file": "dependencies/micropackage/cache/src/Driver/Transient.php",
+            "line": 38
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "dependencies/micropackage/filesystem/src/Filesystem.php",
+            "line": 146
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->path($path)",
+            "file": "dependencies/micropackage/filesystem/src/Filesystem.php",
+            "line": 157
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$eventName",
+            "file": "src/Core/Cron.php",
+            "line": 106
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getFailedRequestCacheKey()",
+            "file": "src/Core/License.php",
+            "line": 423
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "''",
+            "file": "src/Core/Sync.php",
+            "line": 195
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Core/Upgrade.php",
+            "line": 167
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->failedRequestCacheKey",
+            "file": "src/Utils/EDDUpdater.php",
+            "line": 541
+        },
+        {
+            "function": "update_option",
+            "expression": "$cacheKey",
+            "file": "src/Utils/EDDUpdater.php",
+            "line": 702
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->handle . '_' . $section",
+            "file": "src/Utils/Settings.php",
+            "line": 200
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->handle . '_' . $sectionSlug",
+            "file": "src/Utils/Settings.php",
+            "line": 363
+        }
+    ]
+}

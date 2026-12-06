@@ -1,0 +1,592 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gdpr-compliant-recaptcha-for-all-forms",
+        "name": "Invisible Anti-Spam & CAPTCHA — reCAPTCHA Alternative for All Forms",
+        "version": "6.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 83,
+        "files_skipped": 0,
+        "write_calls_found": 81,
+        "verified": 1,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 71,
+        "resolution_rate": 0.123
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [
+            {
+                "key": "{prefix}recaptcha_gdpr_details_rgd",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "recaptcha-gdpr-compliant.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}recaptcha_gdpr_message_rgm",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "recaptcha-gdpr-compliant.php",
+                        "line": 192
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}recaptcha_gdpr_stamp_rgs",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "recaptcha-gdpr-compliant.php",
+                        "line": 311
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "delete_old_messages_event",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-message-cleanup.php",
+                        "line": 101
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "gdpr_pow_credential_cleanup_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-credential-cleanup.php",
+                        "line": 131
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_pow_echo_values",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-echo-store.php",
+                        "line": 193
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_pow_overbroad_pattern_block",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-overbroad-pattern-guard.php",
+                        "line": 390
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_pow_review_stock_seen",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-review-request.php",
+                        "line": 330
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_pow_scope_added",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-scope-sync.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_pow_user_email_hashes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-echo-store.php",
+                        "line": 132
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_ABILITIES_LOG",
+            "file": "includes/class-agent-access.php",
+            "line": 438
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_PARAMETER_PATTERN",
+            "file": "includes/class-blocked-values-migration.php",
+            "line": 103
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_BLOCKED_VALUES_MIGRATED",
+            "file": "includes/class-blocked-values-migration.php",
+            "line": 111
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_BLOCKED_VALUES",
+            "file": "includes/class-blocked-values-migration.php",
+            "line": 249
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_PARAMETER_PATTERN",
+            "file": "includes/class-cart-seed-removal.php",
+            "line": 66
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_SEEDED_PATTERNS",
+            "file": "includes/class-cart-seed-removal.php",
+            "line": 74
+        },
+        {
+            "function": "update_option",
+            "expression": "self::DONE",
+            "file": "includes/class-cart-seed-removal.php",
+            "line": 78
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_CREDENTIAL_CLEANUP",
+            "file": "includes/class-credential-cleanup.php",
+            "line": 600
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_CREDENTIAL_SUGGESTIONS",
+            "file": "includes/class-credential-learning.php",
+            "line": 112
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_CREDENTIAL_FIELDS",
+            "file": "includes/class-credential-learning.php",
+            "line": 154
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_CREDENTIAL_SUGGESTIONS",
+            "file": "includes/class-credential-learning.php",
+            "line": 173
+        },
+        {
+            "function": "update_option",
+            "expression": "self::PENDING",
+            "file": "includes/class-gibberish-notice.php",
+            "line": 52
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_FIRST_SEEN_AT",
+            "file": "includes/class-review-request.php",
+            "line": 112
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_REVIEW_REQUEST_DONE",
+            "file": "includes/class-review-request.php",
+            "line": 314
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_SPAM_HIGH_WATER",
+            "file": "includes/class-review-request.php",
+            "line": 334
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OBSERVED",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 96
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_BLOCK_CHECKOUT_FORMS",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 193
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_BLOCK_REGISTRATION_FORMS",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 195
+        },
+        {
+            "function": "update_option",
+            "expression": "self::MIGRATION_NOTICE",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 199
+        },
+        {
+            "function": "update_option",
+            "expression": "self::MIGRATED",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 201
+        },
+        {
+            "function": "add_option",
+            "expression": "self::MIGRATED",
+            "file": "includes/class-risk-enforcement.php",
+            "line": 233
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/class-scope-add.php",
+            "line": 401
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_ABILITIES_LOG",
+            "file": "includes/class-scope-add.php",
+            "line": 443
+        },
+        {
+            "function": "update_option",
+            "expression": "$ledger_key",
+            "file": "includes/class-scope-sync.php",
+            "line": 139
+        },
+        {
+            "function": "update_option",
+            "expression": "$ledger_key",
+            "file": "includes/class-scope-sync.php",
+            "line": 149
+        },
+        {
+            "function": "update_option",
+            "expression": "$scope_key",
+            "file": "includes/class-scope-sync.php",
+            "line": 152
+        },
+        {
+            "function": "update_option",
+            "expression": "$scope_key",
+            "file": "includes/class-scope-sync.php",
+            "line": 211
+        },
+        {
+            "function": "update_option",
+            "expression": "$ledger_key",
+            "file": "includes/class-scope-sync.php",
+            "line": 213
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_SCOPE_NOTICE_DISMISSED",
+            "file": "includes/class-scope-sync.php",
+            "line": 215
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_SCOPE_NOTICE_DISMISSED",
+            "file": "includes/class-scope-sync.php",
+            "line": 222
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_INSTALLED",
+            "file": "includes/class-settings-menu.php",
+            "line": 218
+        },
+        {
+            "function": "update_option",
+            "expression": "$id",
+            "file": "includes/class-settings-menu.php",
+            "line": 222
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_PROXY_CANDIDATE",
+            "file": "includes/class-settings-menu.php",
+            "line": 390
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_TRUSTED_PROXIES",
+            "file": "includes/class-settings-menu.php",
+            "line": 435
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-stamp.php",
+            "line": 1459
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_FP_MATCHED_TOTAL",
+            "file": "includes/class-stamp.php",
+            "line": 2095
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_FP_MISMATCHED_TOTAL",
+            "file": "includes/class-stamp.php",
+            "line": 2097
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_FP_LAST_MISMATCH_AT",
+            "file": "includes/class-stamp.php",
+            "line": 2098
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_STORE_FAILED_TOTAL",
+            "file": "includes/class-stamp.php",
+            "line": 2203
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_STORE_LAST_FAILED_AT",
+            "file": "includes/class-stamp.php",
+            "line": 2204
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_STORE_LAST_ERROR",
+            "file": "includes/class-stamp.php",
+            "line": 2205
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/class-text-option-value.php",
+            "line": 145
+        },
+        {
+            "function": "update_option",
+            "expression": "self::REPAIRED",
+            "file": "includes/class-text-option-value.php",
+            "line": 148
+        },
+        {
+            "function": "update_option",
+            "expression": "self::DONE",
+            "file": "includes/class-translation-request.php",
+            "line": 268
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_REST_ROUTES",
+            "file": "includes/class-ws-form-route-narrowing.php",
+            "line": 71
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_SEEDED_ROUTES",
+            "file": "includes/class-ws-form-route-narrowing.php",
+            "line": 79
+        },
+        {
+            "function": "update_option",
+            "expression": "self::DONE",
+            "file": "includes/class-ws-form-route-narrowing.php",
+            "line": 83
+        },
+        {
+            "function": "update_option",
+            "expression": "$plan['setting']",
+            "file": "includes/trait-ability-actions.php",
+            "line": 162
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_EXPLICIT_ACTION",
+            "file": "includes/trait-analysis-endpoints.php",
+            "line": 147
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_PARAMETER_PATTERN",
+            "file": "includes/trait-analysis-endpoints.php",
+            "line": 150
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_HIDE_ACTION",
+            "file": "includes/trait-message-actions.php",
+            "line": 94
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_EXPLICIT_ACTION",
+            "file": "includes/trait-message-actions.php",
+            "line": 96
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_HIDE_PATTERN",
+            "file": "includes/trait-message-actions.php",
+            "line": 161
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_PARAMETER_PATTERN",
+            "file": "includes/trait-message-actions.php",
+            "line": 163
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_BLOCKED_VALUES",
+            "file": "includes/trait-message-actions.php",
+            "line": 262
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_REST_ROUTES",
+            "file": "includes/trait-message-actions.php",
+            "line": 327
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_GIBBERISH_FIELDS",
+            "file": "includes/trait-message-gibberish.php",
+            "line": 167
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/trait-option-counters.php",
+            "line": 342
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/trait-settings-save.php",
+            "line": 420
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/trait-settings-save.php",
+            "line": 422
+        },
+        {
+            "function": "mkdir",
+            "expression": "$log_path",
+            "file": "includes/trait-stamp-fail2ban.php",
+            "line": 43
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_TRUSTED_PROXIES",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 508
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_TRUST_PRIVATE_PROXY",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 511
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_MAX_USES",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 512
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_UNDER_ATTACK_MODE",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 513
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_UNDER_ATTACK_QUARANTINE",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 514
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_CREDENTIAL_FIELDS",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 515
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_ABILITIES_WRITE",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 517
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_ABILITIES_UNSAFE",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 518
+        },
+        {
+            "function": "add_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_ABILITIES_READ_SUBMISSIONS",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 519
+        },
+        {
+            "function": "update_option",
+            "expression": "\\VENDOR\\RECAPTCHA_GDPR_COMPLIANT\\Option::POW_VERSION",
+            "file": "recaptcha-gdpr-compliant.php",
+            "line": 529
+        }
+    ]
+}

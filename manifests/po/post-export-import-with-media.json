@@ -1,0 +1,606 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "post-export-import-with-media",
+        "name": "Post Export Import with Media",
+        "version": "1.19.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 9,
+    "coverage": {
+        "files_scanned": 46,
+        "files_skipped": 0,
+        "write_calls_found": 78,
+        "verified": 31,
+        "resolved": 2,
+        "pattern": 10,
+        "dynamic": 35,
+        "resolution_rate": 0.423
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "peiwm_media_audit_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-media-audit-controller.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "wpseo_taxonomy_meta",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-term-seo-compat.php",
+                        "line": 304
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "peiwm_regen_thumbnail",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 1400
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "peiwm_batch_export_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-batch-processor.php",
+                        "line": 105
+                    },
+                    {
+                        "file": "includes/class-batch-processor.php",
+                        "line": 310
+                    }
+                ]
+            },
+            {
+                "key": "peiwm_batch_export_media_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-batch-processor.php",
+                        "line": 626
+                    }
+                ]
+            },
+            {
+                "key": "peiwm_batch_import_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-batch-processor.php",
+                        "line": 895
+                    },
+                    {
+                        "file": "includes/class-batch-processor.php",
+                        "line": 1009
+                    }
+                ]
+            },
+            {
+                "key": "peiwm_ecosystem_meta_v3",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-generic-recommendations.php",
+                        "line": 274
+                    }
+                ]
+            },
+            {
+                "key": "peiwm_email_log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-post-handler.php",
+                        "line": 1934
+                    }
+                ]
+            },
+            {
+                "key": "peiwm_media_batch_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 541
+                    },
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 641
+                    },
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 785
+                    },
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 849
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_peiwm_needs_thumbnail_regen",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 1394
+                    }
+                ]
+            },
+            {
+                "key": "_peiwm_pending_translations",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-page-handler.php",
+                        "line": 1623
+                    },
+                    {
+                        "file": "includes/class-post-handler.php",
+                        "line": 2164
+                    }
+                ]
+            },
+            {
+                "key": "_peiwm_post_versions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-post-diff-handler.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "_rankmira_primary_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-rankmira-compat.php",
+                        "line": 375
+                    }
+                ]
+            },
+            {
+                "key": "_rankmira_score",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-rankmira-compat.php",
+                        "line": 431
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "peiwm_manage",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-main.php",
+                        "line": 550
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "peiwm_regen_thumbnail",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-media-handler.php",
+                        "line": 1398
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "sidebars_widgets",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-widgets-menus-handler.php",
+                    "line": 513
+                },
+                {
+                    "file": "includes/class-widgets-menus-handler.php",
+                    "line": 552
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attached_file",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-ajax-handler.php",
+                    "line": 456
+                },
+                {
+                    "file": "includes/class-media-handler.php",
+                    "line": 1375
+                },
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 1364
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 1585
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-cpt-acf-exporter.php",
+                    "line": 1246
+                },
+                {
+                    "file": "includes/class-cpt-acf-exporter.php",
+                    "line": 1336
+                },
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 1100
+                },
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 1215
+                },
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 1337
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 1019
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 1415
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 1721
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 404
+                },
+                {
+                    "file": "includes/class-page-handler.php",
+                    "line": 406
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 525
+                },
+                {
+                    "file": "includes/class-post-handler.php",
+                    "line": 527
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "description",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-user-handler.php",
+                    "line": 243
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "first_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-user-handler.php",
+                    "line": 241
+                }
+            ]
+        },
+        {
+            "type": "user_meta",
+            "key": "last_name",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/class-user-handler.php",
+                    "line": 242
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-admin-download-buttons.php",
+            "line": 370
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-admin-download-buttons.php",
+            "line": 429
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-batch-processor.php",
+            "line": 229
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-batch-processor.php",
+            "line": 413
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-batch-processor.php",
+            "line": 689
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_key($field_name)",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 787
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 1196
+        },
+        {
+            "function": "set_transient",
+            "expression": "$batch_id",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 1444
+        },
+        {
+            "function": "set_transient",
+            "expression": "$batch_id",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 1503
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 1514
+        },
+        {
+            "function": "set_transient",
+            "expression": "$batch_id",
+            "file": "includes/class-cpt-acf-exporter.php",
+            "line": 1587
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-media-audit-controller.php",
+            "line": 114
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 209
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 414
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_path",
+            "file": "includes/class-media-handler.php",
+            "line": 487
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 493
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 610
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_path",
+            "file": "includes/class-media-handler.php",
+            "line": 742
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 756
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$target_dir",
+            "file": "includes/class-media-handler.php",
+            "line": 1299
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$safe_key",
+            "file": "includes/class-media-handler.php",
+            "line": 1420
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/class-meta-transfer.php",
+            "line": 218
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$safe_key",
+            "file": "includes/class-page-handler.php",
+            "line": 935
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-rankmira-compat.php",
+            "line": 362
+        },
+        {
+            "function": "update_option",
+            "expression": "$safe_option_name",
+            "file": "includes/class-settings-handler.php",
+            "line": 319
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$key",
+            "file": "includes/class-term-seo-compat.php",
+            "line": 238
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 387
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 443
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 554
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$extract_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 583
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dst",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 685
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 751
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$extract_dir",
+            "file": "includes/class-themes-plugins-handler.php",
+            "line": 782
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$export_dir",
+            "file": "includes/class-user-handler.php",
+            "line": 99
+        },
+        {
+            "function": "update_option",
+            "expression": "$widget_type",
+            "file": "includes/class-widgets-menus-handler.php",
+            "line": 528
+        }
+    ]
+}

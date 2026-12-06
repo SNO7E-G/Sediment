@@ -1,0 +1,217 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "payoneer-checkout",
+        "name": "Payoneer Checkout",
+        "version": "4.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 42,
+    "coverage": {
+        "files_scanned": 34,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 8,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.545
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "payoneer-checkout_merchants",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Settings.php",
+                        "line": 1057
+                    }
+                ]
+            },
+            {
+                "key": "payoneer_checkout_legacy_signature",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Settings.php",
+                        "line": 1023
+                    },
+                    {
+                        "file": "includes/Install.php",
+                        "line": 185
+                    },
+                    {
+                        "file": "includes/Install.php",
+                        "line": 207
+                    }
+                ]
+            },
+            {
+                "key": "payoneer_plugin_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Install.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "payoneercheckout_flush_rewrites",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Rewrites.php",
+                        "line": 44
+                    },
+                    {
+                        "file": "includes/Rewrites.php",
+                        "line": 55
+                    },
+                    {
+                        "file": "includes/Rewrites.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_gateway_order",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 681
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_payoneer-checkout_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Settings.php",
+                        "line": 1022
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_payoneer_checkout_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Install.php",
+                        "line": 184
+                    },
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 315
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->user_notice_key()",
+            "file": "includes/Admin/LogsExport.php",
+            "line": 594
+        },
+        {
+            "function": "set_transient",
+            "expression": "$dedup_key",
+            "file": "includes/Payment/WebhookHandler.php",
+            "line": 119
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/Plugin.php",
+            "line": 566
+        },
+        {
+            "function": "set_transient",
+            "expression": "$debounce_key",
+            "file": "includes/Plugin.php",
+            "line": 1453
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/Plugin.php",
+            "line": 1559
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/Plugin.php",
+            "line": 1577
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/Plugin.php",
+            "line": 1711
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key . '_networks'",
+            "file": "includes/Plugin.php",
+            "line": 1712
+        },
+        {
+            "function": "update_option",
+            "expression": "self::networks_option_key($is_test)",
+            "file": "includes/Plugin.php",
+            "line": 1779
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "includes/Plugin.php",
+            "line": 1840
+        }
+    ]
+}

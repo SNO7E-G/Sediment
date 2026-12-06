@@ -1,0 +1,359 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "easy-woocommerce-discounts",
+        "name": "Discount Rules and Dynamic Pricing for WooCommerce",
+        "version": "9.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:57Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 139,
+        "files_skipped": 0,
+        "write_calls_found": 38,
+        "verified": 13,
+        "resolved": 3,
+        "pattern": 1,
+        "dynamic": 21,
+        "resolution_rate": 0.421
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "asnp_ewd_review",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helpers/class-wccs-helpers.php",
+                        "line": 605
+                    }
+                ]
+            },
+            {
+                "key": "asnp_wccs_dp_transient_keys",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-products.php",
+                        "line": 918
+                    }
+                ]
+            },
+            {
+                "key": "asnp_wccs_snapshot_keys",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/cache/class-wccs-rules-cache.php",
+                        "line": 560
+                    },
+                    {
+                        "file": "includes/cache/class-wccs-rules-cache.php",
+                        "line": 591
+                    }
+                ]
+            },
+            {
+                "key": "wccs_install_timestamp",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "wccs_price_cache_generation",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-clear-cache.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "wccs_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/menus/class-wccs-admin-settings-menu.php",
+                        "line": 61
+                    },
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "includes/class-wccs-settings.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "wccs_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "wccs_version_upgraded_from",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_conditions_admin_notices",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-wccs-admin-notices.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_conditions_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 394
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "asnp_wccs_daily_cache_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-clear-cache.php",
+                        "line": 65
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "asnp_wccs_updating_prices_running",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-background-batch-price-updater.php",
+                        "line": 164
+                    }
+                ]
+            },
+            {
+                "key": "wccs_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wccs-activator.php",
+                        "line": 151
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "dismissed_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-wccs-admin-notices.php",
+                        "line": 106
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$name . '_added'",
+            "file": "admin/class-wccs-admin.php",
+            "line": 224
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/cache/class-wccs-rules-cache.php",
+            "line": 291
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "includes/cache/class-wccs-rules-cache.php",
+            "line": 293
+        },
+        {
+            "function": "update_option",
+            "expression": "$cache_key",
+            "file": "includes/cache/class-wccs-rules-cache.php",
+            "line": 538
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/class-wccs-background-analytics.php",
+            "line": 68
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/class-wccs-background-price-updater.php",
+            "line": 85
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "includes/class-wccs-background-updater.php",
+            "line": 78
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-analytics.php",
+            "line": 200
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-analytics.php",
+            "line": 202
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-cache.php",
+            "line": 476
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-cache.php",
+            "line": 478
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-condition-meta.php",
+            "line": 181
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-condition-meta.php",
+            "line": 183
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-conditions.php",
+            "line": 505
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-conditions.php",
+            "line": 507
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-rule-usage-logs.php",
+            "line": 205
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-rule-usage-logs.php",
+            "line": 207
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wccs-db-user-usage-logs.php",
+            "line": 120
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table_name . '_db_version'",
+            "file": "includes/class-wccs-db-user-usage-logs.php",
+            "line": 122
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-wccs-products.php",
+            "line": 900
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/helpers/class-wccs-product-helpers.php",
+            "line": 304
+        }
+    ]
+}

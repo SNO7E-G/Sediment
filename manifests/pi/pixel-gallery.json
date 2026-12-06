@@ -1,0 +1,207 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "pixel-gallery",
+        "name": "Pixel Gallery",
+        "version": "2.3.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:46Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 34,
+    "coverage": {
+        "files_scanned": 236,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 5,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 7,
+        "resolution_rate": 0.588
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bdt_biggopti_dismissals",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin-biggopti.php",
+                        "line": 378
+                    },
+                    {
+                        "file": "admin/admin-biggopti.php",
+                        "line": 453
+                    }
+                ]
+            },
+            {
+                "key": "bdthemes_dismissed_biggopties",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/bdthemes-deals-biggopti.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "bdtpg_setup_wizard_completed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/setup-wizard/init.php",
+                        "line": 184
+                    }
+                ]
+            },
+            {
+                "key": "bdtpg_subscribe_optin",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/setup-wizard/init.php",
+                        "line": 344
+                    }
+                ]
+            },
+            {
+                "key": "bdtpg_subscribed_email",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/setup-wizard/init.php",
+                        "line": 413
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bdtpg_fetch_remote_plugins_cron",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/setup-wizard/class-remote-data-handler.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "pixel_gallery_cleanup_asset_sets",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-asset-combiner.php",
+                        "line": 849
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bdtpg_remote_plugins_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/setup-wizard/class-remote-data-handler.php",
+                        "line": 209
+                    }
+                ]
+            },
+            {
+                "key": "pixel_gallery_asset_sets_failed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-asset-combiner.php",
+                        "line": 773
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$id",
+            "file": "admin/admin-biggopti.php",
+            "line": 368
+        },
+        {
+            "function": "set_transient",
+            "expression": "$id",
+            "file": "admin/admin-biggopti.php",
+            "line": 370
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "admin/admin-feeds.php",
+            "line": 101
+        },
+        {
+            "function": "add_option",
+            "expression": "$section['id']",
+            "file": "admin/class-settings-api.php",
+            "line": 199
+        },
+        {
+            "function": "update_option",
+            "expression": "$module_id",
+            "file": "admin/class-settings-api.php",
+            "line": 1096
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/class-asset-combiner.php",
+            "line": 723
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::template_import_key($import['session'])",
+            "file": "includes/setup-wizard/init.php",
+            "line": 799
+        }
+    ]
+}

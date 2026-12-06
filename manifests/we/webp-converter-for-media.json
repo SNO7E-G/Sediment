@@ -1,0 +1,160 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "webp-converter-for-media",
+        "name": "Converter for Media",
+        "version": "6.7.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 233,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 0,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "webpc_cron_paths",
+                "recurrence": "webpc_cron_paths",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronEventGenerator.php",
+                        "line": 52
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "webpc_cron_locked",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "webpc_cron_paths",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 22
+                    }
+                ]
+            },
+            {
+                "key": "webpc_cron_paths_skipped",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "webpc_cron_request_id",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 72
+                    },
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "webpc_cron_request_response",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Conversion/Cron/CronStatusManager.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "webpc_error_detector",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Error/ErrorDetectorAggregator.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "src/Conversion/OutputPathGenerator.php",
+            "line": 143
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "src/Plugin/Activation/OutputDirectoryGenerator.php",
+            "line": 16
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$option_name",
+            "file": "src/Service/OptionsAccessManager.php",
+            "line": 30
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "src/Service/OptionsAccessManager.php",
+            "line": 32
+        }
+    ]
+}

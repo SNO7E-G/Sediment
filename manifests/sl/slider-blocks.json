@@ -1,0 +1,231 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "slider-blocks",
+        "name": "GutSlider - All in One Slider Blocks for Gutenberg",
+        "version": "3.5.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:51Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 8,
+    "coverage": {
+        "files_scanned": 40,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 5,
+        "resolved": 9,
+        "pattern": 1,
+        "dynamic": 4,
+        "resolution_rate": 0.737
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gutslider_blocks",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin.php",
+                        "line": 1080
+                    },
+                    {
+                        "file": "includes/Api/BlocksApi.php",
+                        "line": 147
+                    },
+                    {
+                        "file": "includes/Api/BlocksApi.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_blocks_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Api/BlocksApi.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_installed_at",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/notices.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_onboarding",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin.php",
+                        "line": 661
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_post_slider_cache_v",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Blocks/PostSlider.php",
+                        "line": 1247
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin.php",
+                        "line": 1122
+                    }
+                ]
+            },
+            {
+                "key": "gutsliderblocks_do_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 116
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "gutslider_patterns_cache",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Blocks/Pattern.php",
+                        "line": 135
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_usage_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/admin.php",
+                        "line": 431
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "gbk_cartlet_card_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/cartlet-card.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "gutslider_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/notices.php",
+                        "line": 240
+                    }
+                ]
+            }
+        ],
+        "term_meta": [
+            {
+                "key": "gutslider_color",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Blocks/TermColors.php",
+                        "line": 35
+                    },
+                    {
+                        "file": "includes/Blocks/TermColors.php",
+                        "line": 121
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "self::block_option_key($name)",
+            "file": "admin/admin.php",
+            "line": 1038
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/Blocks/PostSlider.php",
+            "line": 466
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Blocks/VideoEmbeds.php",
+            "line": 349
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->upload_dir",
+            "file": "includes/Style/DynamicStyle.php",
+            "line": 250
+        }
+    ]
+}

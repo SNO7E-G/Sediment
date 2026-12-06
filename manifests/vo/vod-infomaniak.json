@@ -1,0 +1,173 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "vod-infomaniak",
+        "name": "VOD Infomaniak",
+        "version": "1.5.17",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:32Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 7,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.684
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "vod_api_version",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "vod_api_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "vod.api.php",
+                        "line": 594
+                    },
+                    {
+                        "file": "vod.api.php",
+                        "line": 596
+                    }
+                ]
+            },
+            {
+                "key": "vod_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vod.class.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 1526
+                    }
+                ]
+            },
+            {
+                "key": "vod_infomaniak",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "vod.class.php",
+                        "line": 82
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 205
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 701
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 766
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 861
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 1040
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 1065
+                    },
+                    {
+                        "file": "vod.class.php",
+                        "line": 1080
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "vod_last_import",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "vod.class.php",
+                        "line": 1289
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql_player",
+            "file": "vod.class.php",
+            "line": 1457
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_folder",
+            "file": "vod.class.php",
+            "line": 1468
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_video",
+            "file": "vod.class.php",
+            "line": 1488
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_playlist",
+            "file": "vod.class.php",
+            "line": 1502
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_upload",
+            "file": "vod.class.php",
+            "line": 1513
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_share",
+            "file": "vod.class.php",
+            "line": 1524
+        }
+    ]
+}

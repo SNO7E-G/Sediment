@@ -1,0 +1,135 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "interactive-us-map",
+        "name": "US Map",
+        "version": "3.2.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 47,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 0,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wpmp_replace_free",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpmp_edition_notices",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-editions.php",
+                        "line": 285
+                    }
+                ]
+            },
+            {
+                "key": "wpmp_replace_free",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-editions.php",
+                        "line": 161
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_wpmp_draft",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-store.php",
+                        "line": 254
+                    }
+                ]
+            },
+            {
+                "key": "_wpmp_instance",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-store.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "_wpmp_product",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-store.php",
+                        "line": 173
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wpmp_map",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/includes/class-store.php",
+                        "line": 29
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "self::delete_option_name($product->id)",
+            "file": "engine/includes/class-rest.php",
+            "line": 201
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "engine/includes/class-store.php",
+            "line": 128
+        }
+    ]
+}

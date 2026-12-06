@@ -1,0 +1,878 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-twitter-feeds",
+        "name": "Smash Balloon X (Twitter) Feed",
+        "version": "2.12.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 177,
+        "files_skipped": 0,
+        "write_calls_found": 122,
+        "verified": 103,
+        "resolved": 11,
+        "pattern": 1,
+        "dynamic": 7,
+        "resolution_rate": 0.934
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ctf_api_call_log",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/SmashTwitter/CronUpdaterManager.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "ctf_cache_list",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/CtfFeed.php",
+                        "line": 927
+                    }
+                ]
+            },
+            {
+                "key": "ctf_check_license_api_when_expires",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 273
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 283
+                    }
+                ]
+            },
+            {
+                "key": "ctf_cron_report",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "ctf_cron_start_jitter",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "ctf_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 307
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 312
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 317
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 409
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 422
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 438
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Db.php",
+                        "line": 413
+                    }
+                ]
+            },
+            {
+                "key": "ctf_legacy_feed_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 354
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Saver.php",
+                        "line": 233
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Saver.php",
+                        "line": 603
+                    }
+                ]
+            },
+            {
+                "key": "ctf_license_data",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 126
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 230
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 276
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 276
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 314
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 423
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 820
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Upgrader.php",
+                        "line": 177
+                    }
+                ]
+            },
+            {
+                "key": "ctf_license_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 104
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 279
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Upgrader.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "ctf_license_last_check_timestamp",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 821
+                    }
+                ]
+            },
+            {
+                "key": "ctf_license_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 281
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 321
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 424
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Upgrader.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "ctf_license_status_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 433
+                    }
+                ]
+            },
+            {
+                "key": "ctf_notifications",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 423
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 454
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 815
+                    }
+                ]
+            },
+            {
+                "key": "ctf_one_click_upgrade",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Upgrader.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "ctf_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 264
+                    },
+                    {
+                        "file": "inc/Abilities/Services/CTF_Global_Settings_Service.php",
+                        "line": 129
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 1290
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Builder.php",
+                        "line": 784
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Builder.php",
+                        "line": 814
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Builder.php",
+                        "line": 1976
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Saver_Manager.php",
+                        "line": 769
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Feed_Saver_Manager.php",
+                        "line": 832
+                    },
+                    {
+                        "file": "inc/SmashTwitter/AuthRoutine.php",
+                        "line": 46
+                    }
+                ]
+            },
+            {
+                "key": "ctf_rating_notice",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 300
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 344
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 302
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 525
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 531
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 562
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 785
+                    }
+                ]
+            },
+            {
+                "key": "ctf_review_consent",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 298
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_usage_active_dates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/EventRecorder.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_usage_events",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/EventRecorder.php",
+                        "line": 45
+                    },
+                    {
+                        "file": "inc/UsageTracking/SmashUsageTracking.php",
+                        "line": 131
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_usage_session_durations",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/EventRecorder.php",
+                        "line": 86
+                    },
+                    {
+                        "file": "inc/UsageTracking/SmashUsageTracking.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_usage_tracking_schedule",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/Core/Scheduler.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_usage_tracking_site_token",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/Core/RegisterSite.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "ctf_statuses",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 303
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 408
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 436
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 449
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 304
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 527
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 564
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 787
+                    },
+                    {
+                        "file": "inc/Builder/CTF_Db.php",
+                        "line": 443
+                    },
+                    {
+                        "file": "inc/CTF_Feed_Locator.php",
+                        "line": 216
+                    },
+                    {
+                        "file": "inc/SmashTwitter/CronUpdaterManager.php",
+                        "line": 107
+                    },
+                    {
+                        "file": "inc/SmashTwitter/CronUpdaterManager.php",
+                        "line": 116
+                    },
+                    {
+                        "file": "inc/SmashTwitter/CronUpdaterManager.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "inc/SmashTwitter/ErrorReport.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "ctf_theme_styles",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Builder/CTF_Theme_CSS.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "ctf_usage_tracking",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 939
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Global_Settings.php",
+                        "line": 204
+                    },
+                    {
+                        "file": "inc/UsageTracking/SmashUsageTracking.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "ctf_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "sb_abilities_ctf_gate_epoch",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Abilities/CTF_Write_Gate.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "sb_ctf_cached_usernames",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/V2/CtfOauthConnect.php",
+                        "line": 123
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "ctf_cron_additional_batch",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "ctf_feed_update",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 412
+                    },
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 165
+                    },
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "inc/SB_Twitter_Cron_Updater.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "ctf_free_smash_usage_tracking_cron",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/UsageTracking/Core/Scheduler.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "ctf_smash_twitter_feed_update",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/SmashTwitter/CronUpdaterManager.php",
+                        "line": 337
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "custom_twitter_feeds_rating_notice_waiting",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 299
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 343
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 530
+                    }
+                ]
+            },
+            {
+                "key": "instagram_feed_dismiss_lite",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "sb_twitter_oauth_bearer_access_token_cache",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/V2/TwitterHelperApi.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "twitter_feed_dismiss_lite",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin-hooks.php",
+                        "line": 379
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "ctf_ignore_bfcm_sale_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 544
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 553
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 555
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 572
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 795
+                    }
+                ]
+            },
+            {
+                "key": "ctf_ignore_dashboard_license_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 132
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Admin_Notices.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "ctf_ignore_new_user_sale_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 538
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 557
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 566
+                    },
+                    {
+                        "file": "inc/Admin/CTF_New_User.php",
+                        "line": 575
+                    },
+                    {
+                        "file": "inc/Admin/CTF_Notifications.php",
+                        "line": 789
+                    }
+                ]
+            },
+            {
+                "key": "ctf_onboarding",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Builder/CTF_Feed_Builder.php",
+                        "line": 2198
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "manage_twitter_feed_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 274
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 416
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 927
+                    },
+                    {
+                        "file": "custom-twitter-feed.php",
+                        "line": 942
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "self::key($token)",
+            "file": "inc/Abilities/CTF_State_Token.php",
+            "line": 53
+        },
+        {
+            "function": "set_transient",
+            "expression": "$slot",
+            "file": "inc/Abilities/CTF_State_Token.php",
+            "line": 115
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name()",
+            "file": "inc/Admin/CTF_New_User.php",
+            "line": 237
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name()",
+            "file": "inc/Admin/CTF_New_User.php",
+            "line": 267
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$remote_destination",
+            "file": "inc/Admin/PluginSilentUpgrader.php",
+            "line": 532
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->backup_feed_transient_name",
+            "file": "inc/CTF_Feed.php",
+            "line": 1323
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->backup_header_transient_name",
+            "file": "inc/CTF_Feed.php",
+            "line": 1343
+        }
+    ]
+}

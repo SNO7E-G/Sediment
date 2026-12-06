@@ -1,0 +1,122 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-polls",
+        "name": "WP-Polls",
+        "version": "3.0.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:41Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 58,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_polls_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-polls-install.php",
+                        "line": 597
+                    },
+                    {
+                        "file": "includes/class-wp-polls-options.php",
+                        "line": 408
+                    },
+                    {
+                        "file": "includes/class-wp-polls-options.php",
+                        "line": 411
+                    }
+                ]
+            },
+            {
+                "key": "wp_polls_upgrade_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-polls-install.php",
+                        "line": 194
+                    }
+                ]
+            },
+            {
+                "key": "wp_polls_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-polls-options.php",
+                        "line": 250
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "polls_cron",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-polls.php",
+                        "line": 330
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_cap",
+            "expression": "\\WP_Polls_Admin::capability()",
+            "file": "includes/class-wp-polls-install.php",
+            "line": 393
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wp-polls-install.php",
+            "line": 536
+        }
+    ]
+}

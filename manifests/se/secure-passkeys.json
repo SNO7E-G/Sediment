@@ -1,0 +1,105 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "secure-passkeys",
+        "name": "Secure Passkeys",
+        "version": "1.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 84,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.429
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "secure_passkeys_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/utils/secure-passkeys-helper.php",
+                        "line": 408
+                    }
+                ]
+            },
+            {
+                "key": "secure_passkeys_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/utils/secure-passkeys-helper.php",
+                        "line": 292
+                    },
+                    {
+                        "file": "src/utils/secure-passkeys-helper.php",
+                        "line": 294
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$query",
+            "file": "src/core/secure-passkeys-migrations.php",
+            "line": 35
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->hook",
+            "file": "src/core/secure-passkeys-scheduler.php",
+            "line": 96
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/utils/secure-passkeys-helper.php",
+            "line": 21
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "src/utils/secure-passkeys-helper.php",
+            "line": 80
+        }
+    ]
+}

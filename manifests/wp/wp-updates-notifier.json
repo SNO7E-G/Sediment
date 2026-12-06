@@ -1,0 +1,138 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-updates-notifier",
+        "name": "WP Updates Notifier",
+        "version": "2.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 57,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 0,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.889
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sc_wpun_channels",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-channel-store.php",
+                        "line": 722
+                    },
+                    {
+                        "file": "includes/class-channel-store.php",
+                        "line": 724
+                    }
+                ]
+            },
+            {
+                "key": "sc_wpun_state",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-state.php",
+                        "line": 57
+                    },
+                    {
+                        "file": "includes/class-state.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "sc_wpun_update_check",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-scheduler.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "sc_wpun_channel_form",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-channel-form.php",
+                        "line": 1087
+                    }
+                ]
+            },
+            {
+                "key": "sc_wpun_dismissed_slack_notice",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-slack-notice.php",
+                        "line": 207
+                    }
+                ]
+            },
+            {
+                "key": "sc_wpun_notice",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-notices.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$field",
+            "file": "includes/class-settings.php",
+            "line": 530
+        }
+    ]
+}

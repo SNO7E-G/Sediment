@@ -1,0 +1,293 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "online-active-users",
+        "name": "Online Active Users",
+        "version": "3.5.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:08Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 81,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 26,
+        "verified": 14,
+        "resolved": 8,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.846
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wpoau_transient_keys",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpoau_geolocation_consent",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-geolocation.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_offer_feed_cache",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-offer-feed.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_offer_feed_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-offer-feed.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_transient_keys",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 304
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_cache",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 248
+                    },
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 250
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpoau_offer_feed_refresh",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-offer-feed.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_refresh",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 263
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "users_status",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 53
+                    },
+                    {
+                        "file": "inc/class-wpoau-privacy.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "online-active-users.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_developer_public_ip",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 340
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_geo_lookup_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 379
+                    },
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 385
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_geo_saved_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-geolocation.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_backoff",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 117
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_cache_error_logged",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_updates_schedule_error_logged",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-dashboard-updates.php",
+                        "line": 268
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "last_seen",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 54
+                    },
+                    {
+                        "file": "inc/class-wpoau-active-users.php",
+                        "line": 103
+                    },
+                    {
+                        "file": "online-active-users.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "wpoau_promo_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wpoau-promo.php",
+                        "line": 154
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/class-wpoau-active-users.php",
+            "line": 378
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/class-wpoau-active-users.php",
+            "line": 384
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/class-wpoau-active-users.php",
+            "line": 394
+        }
+    ]
+}

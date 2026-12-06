@@ -1,0 +1,154 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "bit-social",
+        "name": "Bit Social",
+        "version": "1.23.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:20Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 95,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 11,
+        "resolution_rate": 0.214
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bit_social_backfill_log_runs",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Utils/LogRunBackfill.php",
+                        "line": 456
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bit_social_log_run_backfill_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Utils/LogRunBackfill.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "bit_social_schedule_maintenance",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/app/Plugin.php",
+                        "line": 294
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 290
+        },
+        {
+            "function": "update_option",
+            "expression": "self::withPrefix($option)",
+            "file": "backend/app/Config.php",
+            "line": 304
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "self::PENDING_META",
+            "file": "backend/app/HTTP/Controllers/AutoPostController.php",
+            "line": 178
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "self::FINALIZE_HOOK",
+            "file": "backend/app/HTTP/Controllers/AutoPostController.php",
+            "line": 204
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "backend/app/HTTP/Controllers/LogController.php",
+            "line": 299
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$actionHook",
+            "file": "backend/app/HTTP/Controllers/ScheduleController.php",
+            "line": 551
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$actionHook",
+            "file": "backend/app/HTTP/Controllers/ShareNowController.php",
+            "line": 284
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$actionHook",
+            "file": "backend/app/HTTP/Services/Schedule/CustomSchedule.php",
+            "line": 301
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$actionHook",
+            "file": "backend/app/HTTP/Services/Schedule/CustomSchedule.php",
+            "line": 369
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$actionHook",
+            "file": "backend/app/HTTP/Services/Schedule/CustomSchedule.php",
+            "line": 510
+        },
+        {
+            "function": "add_option",
+            "expression": "self::key($scheduleId)",
+            "file": "backend/app/Utils/PublishLock.php",
+            "line": 87
+        }
+    ]
+}

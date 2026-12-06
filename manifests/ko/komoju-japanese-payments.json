@@ -1,0 +1,153 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "komoju-japanese-payments",
+        "name": "KOMOJU Payments",
+        "version": "3.3.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 56,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 9,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 0,
+        "resolution_rate": 1.0
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "komoju_woocommerce_payment_types",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "komoju_woocommerce_connected_merchant_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-ipn-handler.php",
+                        "line": 143
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_just_connected_merchant_name",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-ipn-handler.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_nonce",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-wc-settings-page-komoju.php",
+                        "line": 319
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_payment_methods",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "class-wc-settings-page-komoju.php",
+                        "line": 429
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_publishable_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-ipn-handler.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_secret_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-ipn-handler.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "komoju_woocommerce_webhook_secret",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-ipn-handler.php",
+                        "line": 125
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "komoju_capture_payment_async",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-gateway-komoju-response.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "includes/class-wc-gateway-komoju-response.php",
+                        "line": 194
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": []
+}

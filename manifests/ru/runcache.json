@@ -1,0 +1,233 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "runcache",
+        "name": "RunCache – Full-Page, Object, and Edge Caching",
+        "version": "1.3.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 22,
+    "coverage": {
+        "files_scanned": 44,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 4,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "runcache_edge_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/RunCache.php",
+                        "line": 656
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "runcache_cleanup_old_queues",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Preloader.php",
+                        "line": 1481
+                    }
+                ]
+            },
+            {
+                "key": "runcache_preload_process",
+                "recurrence": "every_minute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Preloader.php",
+                        "line": 1411
+                    }
+                ]
+            },
+            {
+                "key": "runcache_scheduled_cleanup",
+                "recurrence": "runcache_cleanup_hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Core/Purger.php",
+                        "line": 1756
+                    }
+                ]
+            },
+            {
+                "key": "runcache_scheduled_preload",
+                "recurrence": "runcache_preload_interval",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Preloader.php",
+                        "line": 1372
+                    }
+                ]
+            },
+            {
+                "key": "runcache_scheduled_purge",
+                "recurrence": "runcache_purge_interval",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Purger.php",
+                        "line": 1812
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "runcache_cli_purge",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Integrations/LiteSpeed.php",
+                        "line": 566
+                    }
+                ]
+            },
+            {
+                "key": "runcache_fastcgi_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Integrations/FastCGI.php",
+                        "line": 192
+                    }
+                ]
+            },
+            {
+                "key": "runcache_server_type",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Support/Server.php",
+                        "line": 361
+                    }
+                ]
+            },
+            {
+                "key": "runcache_stats",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Core/Stats.php",
+                        "line": 74
+                    },
+                    {
+                        "file": "src/Core/Stats.php",
+                        "line": 84
+                    },
+                    {
+                        "file": "src/Core/Stats.php",
+                        "line": 91
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$cache_dir",
+            "file": "includes/runcache-page-php.php",
+            "line": 229
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cache_dir",
+            "file": "src/Core/PageCache.php",
+            "line": 300
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$option_name",
+            "file": "src/Core/Setting.php",
+            "line": 159
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "src/Core/Setting.php",
+            "line": 161
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$fastcgi_dir",
+            "file": "src/Integrations/FastCGI.php",
+            "line": 373
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Integrations/LiteSpeed.php",
+            "line": 754
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Integrations/Traits/FilesystemCacheStats.php",
+            "line": 92
+        },
+        {
+            "function": "mkdir",
+            "expression": "$path",
+            "file": "src/Support/File.php",
+            "line": 517
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "src/Support/File.php",
+            "line": 558
+        }
+    ]
+}

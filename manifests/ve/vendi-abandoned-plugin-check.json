@@ -1,0 +1,153 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "vendi-abandoned-plugin-check",
+        "name": "Vendi Abandoned Plugin Check",
+        "version": "5.0.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 1,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 0,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "vendi_abandoned_plugin_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 113
+                    }
+                ]
+            },
+            {
+                "key": "vendi_option_name_last_daily_run",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 358
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "vendi_cron_plugin_health_check_batching",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 517
+                    }
+                ]
+            },
+            {
+                "key": "vendi_cron_plugin_health_check_daily",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 356
+                    },
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 514
+                    }
+                ]
+            },
+            {
+                "key": "vendi_cron_plugin_health_check_watcher",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 386
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "vendi_tran_name_plugin_timestamps",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 510
+                    }
+                ]
+            },
+            {
+                "key": "vendi_tran_name_plugins_to_batch",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "vendi-abandoned-plugin-check.php",
+                        "line": 516
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$concurrentDirectory = \\VENDI_APC_LOG_PATH",
+            "file": "vendi-abandoned-plugin-check.php",
+            "line": 699
+        },
+        {
+            "function": "mkdir",
+            "expression": "$concurrentDirectory = \\VENDI_APC_LOG_PATH",
+            "file": "vendi-abandoned-plugin-check.php",
+            "line": 704
+        }
+    ]
+}

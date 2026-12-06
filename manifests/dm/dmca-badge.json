@@ -1,0 +1,189 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "dmca-badge",
+        "name": "DMCA Website Protection Badge",
+        "version": "2.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 55,
+    "coverage": {
+        "files_scanned": 68,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 8,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dmca_badge_backups",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-test-page.php",
+                        "line": 301
+                    }
+                ]
+            },
+            {
+                "key": "dmca_badge_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-plugin.php",
+                        "line": 173
+                    },
+                    {
+                        "file": "classes/class-test-page.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "imperative_activation_error",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libraries/imperative/imperative.php",
+                        "line": 577
+                    },
+                    {
+                        "file": "libraries/sidecar/imperative/imperative.php",
+                        "line": 539
+                    }
+                ]
+            },
+            {
+                "key": "widget_dmca_widget_badge",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-plugin.php",
+                        "line": 2872
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "badges_urls",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-plugin.php",
+                        "line": 1294
+                    }
+                ]
+            },
+            {
+                "key": "dmca_login_token",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "dmca-badge.php",
+                        "line": 357
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "dmca_submission_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "dmca-badge.php",
+                        "line": 466
+                    },
+                    {
+                        "file": "dmca-badge.php",
+                        "line": 468
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_badge_urls",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libraries/sidecar/classes/class-admin-page.php",
+                        "line": 330
+                    }
+                ]
+            },
+            {
+                "key": "dmca_account_id",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-plugin.php",
+                        "line": 1984
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$archive_option_name",
+            "file": "classes/class-plugin.php",
+            "line": 2837
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "libraries/sidecar/classes/class-plugin-settings.php",
+            "line": 477
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->HAS_SHORTCODE_KEY",
+            "file": "libraries/sidecar/classes/class-shortcode.php",
+            "line": 184
+        }
+    ]
+}

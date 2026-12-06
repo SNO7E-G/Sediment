@@ -1,0 +1,114 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-memory-usage",
+        "name": "WP-Memory-Usage",
+        "version": "2.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 3,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpmu_storage_backend",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/threshold-alerts.php",
+                        "line": 859
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpmu_cleanup_hook",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/threshold-alerts.php",
+                        "line": 543
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/threshold-alerts.php",
+            "line": 96
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "includes/threshold-alerts.php",
+            "line": 663
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "includes/threshold-alerts.php",
+            "line": 691
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "includes/threshold-alerts.php",
+            "line": 723
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "includes/threshold-alerts.php",
+            "line": 750
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$log_dir",
+            "file": "includes/threshold-alerts.php",
+            "line": 1866
+        }
+    ]
+}

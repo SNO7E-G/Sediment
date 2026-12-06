@@ -1,0 +1,182 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-redsys-gateway-light",
+        "name": "Payment Gateway for Redsys & WooCommerce Lite",
+        "version": "7.1.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:32Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 8,
+        "dynamic": 3,
+        "resolution_rate": 0.267
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "hide-new-version-redsys-notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woocommerce-redsys.php",
+                        "line": 245
+                    }
+                ]
+            },
+            {
+                "key": "telegram-redsys-notice",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woocommerce-redsys.php",
+                        "line": 294
+                    }
+                ]
+            },
+            {
+                "key": "token_type_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-redsys-global-lite.php",
+                        "line": 300
+                    }
+                ]
+            },
+            {
+                "key": "txnid_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-redsys-global-lite.php",
+                        "line": 289
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce-redsys-rate",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woocommerce-redsys.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce-redsys-version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "woocommerce-redsys.php",
+                        "line": 154
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "redsys_signature_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-bizum-redsys.php",
+                        "line": 885
+                    },
+                    {
+                        "file": "classes/class-wc-gateway-googlepay-redirection-redsys.php",
+                        "line": 695
+                    }
+                ]
+            },
+            {
+                "key": "redys_order_temp_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-wc-gateway-bizum-redsys.php",
+                        "line": 1732
+                    },
+                    {
+                        "file": "classes/class-wc-gateway-googlepay-redirection-redsys.php",
+                        "line": 1527
+                    },
+                    {
+                        "file": "classes/class-wc-gateway-redsys-global-lite.php",
+                        "line": 1224
+                    },
+                    {
+                        "file": "classes/class-wc-gateway-redsys.php",
+                        "line": 1326
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$order_id . '_redsys_refund'",
+            "file": "classes/class-wc-gateway-bizum-redsys.php",
+            "line": 1668
+        },
+        {
+            "function": "set_transient",
+            "expression": "$order_id . '_redsys_refund'",
+            "file": "classes/class-wc-gateway-googlepay-redirection-redsys.php",
+            "line": 1463
+        },
+        {
+            "function": "set_transient",
+            "expression": "$order_id . '_redsys_refund'",
+            "file": "classes/class-wc-gateway-redsys.php",
+            "line": 1260
+        }
+    ]
+}

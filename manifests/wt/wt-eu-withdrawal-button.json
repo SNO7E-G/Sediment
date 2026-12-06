@@ -1,0 +1,219 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wt-eu-withdrawal-button",
+        "name": "WebToffee EU Order Withdrawal Button for WooCommerce",
+        "version": "1.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:59Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 67,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 6,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.85
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wbte_ewb_settings",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wbte_ewb_bfcm_2026_dismissed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-wbte-ewb-admin-assets.php",
+                        "line": 280
+                    }
+                ]
+            },
+            {
+                "key": "wbte_ewb_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wbte-ewb-install.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "wbte_ewb_plugin_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wbte-ewb-activator.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "wbte_ewb_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wbte-ewb-install.php",
+                        "line": 142
+                    },
+                    {
+                        "file": "includes/class-wbte-ewb-install.php",
+                        "line": 262
+                    },
+                    {
+                        "file": "includes/class-wbte-ewb-install.php",
+                        "line": 282
+                    },
+                    {
+                        "file": "includes/class-wbte-ewb-settings.php",
+                        "line": 648
+                    }
+                ]
+            },
+            {
+                "key": "wt_euwb_install_time",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 97
+                    },
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "wt_euwb_review_banner_remind_after",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 229
+                    }
+                ]
+            },
+            {
+                "key": "wt_euwb_review_banner_status",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 228
+                    },
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 317
+                    }
+                ]
+            },
+            {
+                "key": "wt_euwb_withdrawal_count",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 137
+                    },
+                    {
+                        "file": "includes/core/class-wbte-ewb-review-banner.php",
+                        "line": 149
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "wbte_ewb_manage_withdrawals",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wbte-ewb-activator.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "withdrawals",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-wbte-ewb-my-account.php",
+                        "line": 50
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wbte-ewb-install.php",
+            "line": 114
+        },
+        {
+            "function": "set_transient",
+            "expression": "$throttle_key",
+            "file": "includes/core/class-wbte-ewb-guest-withdrawal-service.php",
+            "line": 100
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/frontend/class-wbte-ewb-form-handler.php",
+            "line": 197
+        }
+    ]
+}

@@ -1,0 +1,228 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "duplicate-pp",
+        "name": "Duplicate PP",
+        "version": "4.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:51Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 42,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 8,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.882
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "dpp_activation_redirect",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Activator.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "dpp_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Settings/Welcome_Tab.php",
+                        "line": 609
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_cs_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 263
+                    }
+                ]
+            },
+            {
+                "key": "_dpp_original",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Duplicator.php",
+                        "line": 347
+                    }
+                ]
+            },
+            {
+                "key": "_dpp_republished",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Rewrite_Republish.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "_dpp_rewrite_copy",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Rewrite_Republish.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "_dpp_rewrite_original",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Rewrite_Republish.php",
+                        "line": 261
+                    }
+                ]
+            },
+            {
+                "key": "_dpp_rewrite_user",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Rewrite_Republish.php",
+                        "line": 287
+                    }
+                ]
+            },
+            {
+                "key": "_elementor_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "_fl_builder_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 306
+                    }
+                ]
+            },
+            {
+                "key": "_fl_builder_draft",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 307
+                    }
+                ]
+            },
+            {
+                "key": "_wpb_shortcodes_custom_css",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Meta/Meta_Handler.php",
+                        "line": 298
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "gbk_cartlet_card_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Cartlet_Card.php",
+                        "line": 183
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_page_template",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/Duplicator.php",
+                    "line": 552
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_comment_meta",
+            "expression": "$key",
+            "file": "includes/Duplicator.php",
+            "line": 601
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "includes/Rewrite_Republish.php",
+            "line": 477
+        }
+    ]
+}

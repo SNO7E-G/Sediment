@@ -1,0 +1,293 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-product-country-base-restrictions",
+        "name": "Country Based Restrictions for WooCommerce",
+        "version": "3.8.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 16,
+    "coverage": {
+        "files_scanned": 24,
+        "files_skipped": 0,
+        "write_calls_found": 30,
+        "verified": 16,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 12,
+        "resolution_rate": 0.567
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cbr_first_restriction_created",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-notice.php",
+                        "line": 269
+                    }
+                ]
+            },
+            {
+                "key": "cbr_first_restriction_notice_snoozed_until",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-notice.php",
+                        "line": 291
+                    }
+                ]
+            },
+            {
+                "key": "cbr_free_review_notice_ignore",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-notice.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "cbr_pro_update_ignore_382",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-notice.php",
+                        "line": 193
+                    }
+                ]
+            },
+            {
+                "key": "product_visibility",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "wpcbr_hide_product_price",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 143
+                    },
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "wpcbr_hide_restricted_product_variation",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "wpcbr_make_non_purchasable",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-settings.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "zorem_usage_data_*",
+                "recurrence": "weekly",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "zorem-tracking/zorem-tracking.php",
+                        "line": 165
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_fz_country_restriction_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/single-product.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "include/single-product.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "include/single-product.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "include/single-product.php",
+                        "line": 248
+                    }
+                ]
+            },
+            {
+                "key": "_restricted_countries",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/single-product.php",
+                        "line": 231
+                    },
+                    {
+                        "file": "include/single-product.php",
+                        "line": 256
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "cbr_bfcm_2026_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "include/admin-notice.php",
+                        "line": 517
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "include/admin-settings.php",
+            "line": 110
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "include/admin-settings.php",
+            "line": 118
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "include/admin-settings.php",
+            "line": 126
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_usage_data_selector'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 121
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_optin_email_notification'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 126
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_enable_usage_data'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 130
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_usage_data_selector'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 135
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_optin_confirmation_sent'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 145
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_usage_data_selector'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 152
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_optin_email_notification'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 153
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_enable_usage_data'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 154
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_slug_with_hyphens . '_usage_tracker_last_send'",
+            "file": "zorem-tracking/zorem-tracking.php",
+            "line": 184
+        }
+    ]
+}

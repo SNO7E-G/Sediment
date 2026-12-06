@@ -1,0 +1,161 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "heic-support",
+        "name": "HEIC Support",
+        "version": "2.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:30Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 58,
+    "coverage": {
+        "files_scanned": 3,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 2,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.923
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "heic_support_test_image_paths",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "heic-support.php",
+                        "line": 634
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "heic_support_cloud_convert",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 286
+                    },
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 367
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "heic_support_credits_status",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 845
+                    },
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 857
+                    }
+                ]
+            },
+            {
+                "key": "heic_support_local_works",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 166
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_heic_support_cloud_converted",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 376
+                    }
+                ]
+            },
+            {
+                "key": "_heic_support_copy_of",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "heic-support.php",
+                        "line": 392
+                    },
+                    {
+                        "file": "heic-support.php",
+                        "line": 393
+                    },
+                    {
+                        "file": "includes/class-heic-support-library.php",
+                        "line": 582
+                    },
+                    {
+                        "file": "includes/class-heic-support-library.php",
+                        "line": 583
+                    }
+                ]
+            },
+            {
+                "key": "_heic_support_original_file",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-heic-support-cloud.php",
+                        "line": 415
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$lock",
+            "file": "includes/class-heic-support-library.php",
+            "line": 439
+        }
+    ]
+}

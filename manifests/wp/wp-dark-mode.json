@@ -1,0 +1,255 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-dark-mode",
+        "name": "Dark Mode - Improve Accessibility with AI Powered Dark Theme",
+        "version": "5.3.21",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 27,
+    "coverage": {
+        "files_scanned": 82,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 11,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 10,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "hide_wp_dark_mode_recommended_plugins",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-recommended-plugins.php",
+                        "line": 575
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_activated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-install.php",
+                        "line": 244
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_color_preset_id",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-upgrade.php",
+                        "line": 695
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_color_presets",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-upgrade.php",
+                        "line": 688
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_preset_sync_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-upgrade.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_upgraded_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-upgrade.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "wpdm_social_share_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/modules/social-share/class-social-share.php",
+                        "line": 741
+                    }
+                ]
+            },
+            {
+                "key": "wpdm_social_share_init",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/modules/social-share/class-social-share.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "wpdm_visitors_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/models/class-visitor.php",
+                        "line": 74
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wp_dark_mode_activation_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-admin-install.php",
+                        "line": 195
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_promo_countdown_timer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "templates/admin/upgrade-popup.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wp_dark_mode_recommended_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-recommended-plugins.php",
+                        "line": 113
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "wp_sprintf('wp_dark_mode_%s_notice', $notice)",
+            "file": "includes/admin/class-admin-rest.php",
+            "line": 279
+        },
+        {
+            "function": "set_transient",
+            "expression": "wp_sprintf('wp_dark_mode_%s_notice', $notice)",
+            "file": "includes/admin/class-admin-rest.php",
+            "line": 284
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "includes/classes/class-ajax.php",
+            "line": 69
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/models/class-visitor.php",
+            "line": 72
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/modules/social-share/class-social-share.php",
+            "line": 131
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/modules/social-share/class-social-share.php",
+            "line": 158
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "includes/modules/social-share/class-social-share.php",
+            "line": 942
+        },
+        {
+            "function": "add_option",
+            "expression": "wp_sprintf('wp_dark_mode_%s', $option)",
+            "file": "includes/traits/trait-options.php",
+            "line": 206
+        },
+        {
+            "function": "update_option",
+            "expression": "wp_sprintf('wp_dark_mode_%s', $option)",
+            "file": "includes/traits/trait-options.php",
+            "line": 208
+        },
+        {
+            "function": "set_transient",
+            "expression": "wp_sprintf('wp_dark_mode_%s', $name)",
+            "file": "includes/traits/trait-options.php",
+            "line": 253
+        }
+    ]
+}

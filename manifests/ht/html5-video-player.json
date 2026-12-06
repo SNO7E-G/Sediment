@@ -1,0 +1,219 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "html5-video-player",
+        "name": "HTML5 Video Player – embed fast, responsive videos with ease",
+        "version": "2.15.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:31Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 23,
+    "coverage": {
+        "files_scanned": 44,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 3,
+        "resolved": 10,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.684
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "h5vp_option",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "h5vp_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Database/Init.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "h5vp_onboarding_completed",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Model/Onboarding.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "h5vp_option",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Model/Settings.php",
+                        "line": 50
+                    },
+                    {
+                        "file": "inc/Model/Settings.php",
+                        "line": 67
+                    },
+                    {
+                        "file": "inc/Model/Settings.php",
+                        "line": 92
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "IF",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Database/Table.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "isGutenberg",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/PostType/VideoPlayer.php",
+                        "line": 115
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "h5vp_dismissed_onboarding_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/OnboardingNotice.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "h5vp_dismissed_video_shortcode_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "h5vp_promo_banner_dismissed_permanent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-h5vp-promo-banner.php",
+                        "line": 474
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "videoplayer",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/PostType/VideoPlayer.php",
+                        "line": 58
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "h5vp_video_cat",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Services/VideoLibrary.php",
+                        "line": 52
+                    },
+                    {
+                        "file": "uninstall.php",
+                        "line": 78
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$full_table_name} ( {$columns} ) {$table_options}\"",
+            "file": "inc/Database/Table.php",
+            "line": 68
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$name}_database_version\"",
+            "file": "inc/Database/Table.php",
+            "line": 69
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$name}_database_version\"",
+            "file": "inc/Database/Table.php",
+            "line": 86
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "inc/Model/Video.php",
+            "line": 179
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "inc/Model/Video.php",
+            "line": 207
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "inc/functions.php",
+            "line": 782
+        }
+    ]
+}

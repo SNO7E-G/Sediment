@@ -1,0 +1,240 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "image-watermark",
+        "name": "Image Watermark",
+        "version": "2.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 48,
+    "coverage": {
+        "files_scanned": 30,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 14,
+        "resolved": 2,
+        "pattern": 1,
+        "dynamic": 7,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "image_watermark_activation_date",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "image-watermark.php",
+                        "line": 244
+                    },
+                    {
+                        "file": "image-watermark.php",
+                        "line": 1102
+                    }
+                ]
+            },
+            {
+                "key": "image_watermark_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "image-watermark.php",
+                        "line": 238
+                    },
+                    {
+                        "file": "image-watermark.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "image-watermark.php",
+                        "line": 1122
+                    },
+                    {
+                        "file": "image-watermark.php",
+                        "line": 1233
+                    }
+                ]
+            },
+            {
+                "key": "image_watermark_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "image-watermark.php",
+                        "line": 239
+                    },
+                    {
+                        "file": "image-watermark.php",
+                        "line": 354
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "iw_bulk_result_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-actions-controller.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_iw_backup_watermark_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload-handler/trait-paths-backups.php",
+                        "line": 507
+                    }
+                ]
+            },
+            {
+                "key": "_iw_client_side_upload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-upload-handler.php",
+                        "line": 1709
+                    }
+                ]
+            },
+            {
+                "key": "_iw_last_operation",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload-handler/trait-journal-lease.php",
+                        "line": 1400
+                    }
+                ]
+            },
+            {
+                "key": "_iw_operation_journal",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/upload-handler/trait-journal-lease.php",
+                        "line": 230
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_iw_auto_operation_notices",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-upload-handler.php",
+                        "line": 1207
+                    },
+                    {
+                        "file": "includes/upload-handler/trait-notices-eligibility.php",
+                        "line": 193
+                    },
+                    {
+                        "file": "includes/upload-handler/trait-upload-provenance.php",
+                        "line": 359
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attached_file",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/upload-handler/trait-name-stability.php",
+                    "line": 2498
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-runner-controller.php",
+            "line": 156
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "self::CLIENT_SIDE_PAYLOAD_META_KEY",
+            "file": "includes/upload-handler/trait-client-side-media.php",
+            "line": 482
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "self::DRIFT_META_KEY",
+            "file": "includes/upload-handler/trait-drift.php",
+            "line": 283
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->plugin->get_watermarked_meta_key()",
+            "file": "includes/upload-handler/trait-journal-lease.php",
+            "line": 1108
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "self::MANIFEST_META_KEY",
+            "file": "includes/upload-handler/trait-manifest-handoff.php",
+            "line": 639
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "includes/upload-handler/trait-paths-backups.php",
+            "line": 973
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "self::PROVENANCE_META_KEY",
+            "file": "includes/upload-handler/trait-upload-provenance.php",
+            "line": 172
+        }
+    ]
+}

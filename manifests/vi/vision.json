@@ -1,0 +1,142 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "vision",
+        "name": "Vision - Interactive Image Map with Hotspots Builder",
+        "version": "1.12.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 4,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "vision_activated",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "vision_db_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/activator.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "vision_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 1395
+                    },
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 1401
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "clean_old_chunks",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 87
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "vision_picpoints_promo_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin.php",
+                        "line": 711
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/activator.php",
+            "line": 28
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir_dst_root",
+            "file": "includes/list-table-items.php",
+            "line": 432
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\VISION_PLUGIN_UPLOAD_DIR",
+            "file": "includes/plugin.php",
+            "line": 621
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$chunk_dir",
+            "file": "includes/plugin.php",
+            "line": 1223
+        }
+    ]
+}

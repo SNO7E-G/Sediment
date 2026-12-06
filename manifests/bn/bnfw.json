@@ -1,0 +1,262 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "bnfw",
+        "name": "Better Notifications for WP",
+        "version": "1.10.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 1,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 8,
+        "resolved": 10,
+        "pattern": 1,
+        "dynamic": 5,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bnfw_revalidate_licenses",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/license/class-bnfw-licensing.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bnfw-async-notifications",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bnfw.php",
+                        "line": 1448
+                    },
+                    {
+                        "file": "bnfw.php",
+                        "line": 1696
+                    }
+                ]
+            },
+            {
+                "key": "bnfw-row-action-error-notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1629
+                    },
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1633
+                    }
+                ]
+            },
+            {
+                "key": "bnfw-row-action-success-notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1626
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "bnfw-tab-addon-status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 862
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 907
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_disabled",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1546
+                    },
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1617
+                    },
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 1622
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_message",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bnfw-import.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_notification",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bnfw-import.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_subject",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bnfw-import.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_user-roles",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-bnfw-import.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "bnfw_users",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 961
+                    },
+                    {
+                        "file": "includes/class-bnfw-import.php",
+                        "line": 109
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "bnfw",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "bnfw.php",
+                        "line": 317
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "bnfw_notification",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-bnfw-notification.php",
+                        "line": 75
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$info['slug'] . '_license'",
+            "file": "includes/license/class-bnfw-licensing.php",
+            "line": 107
+        },
+        {
+            "function": "update_option",
+            "expression": "$done_option",
+            "file": "includes/license/class-bnfw-licensing.php",
+            "line": 584
+        },
+        {
+            "function": "update_option",
+            "expression": "$done_option",
+            "file": "includes/license/class-bnfw-licensing.php",
+            "line": 592
+        },
+        {
+            "function": "update_option",
+            "expression": "$key_option",
+            "file": "includes/license/class-bnfw-licensing.php",
+            "line": 599
+        },
+        {
+            "function": "update_option",
+            "expression": "$status_option",
+            "file": "includes/license/class-bnfw-licensing.php",
+            "line": 614
+        }
+    ]
+}

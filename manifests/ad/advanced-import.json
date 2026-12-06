@@ -1,0 +1,273 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-import",
+        "name": "Advanced Import",
+        "version": "2.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 21,
+        "files_skipped": 0,
+        "write_calls_found": 26,
+        "verified": 11,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.654
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "advanced_import_settings_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-tracking.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "includes/functions-advanced-import.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "advanced_import_daily_scheduled_events",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-advanced-import-cron.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "advanced_import_weekly_scheduled_events",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-advanced-import-cron.php",
+                        "line": 73
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "adi_elementor_data_posts",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-elementor-import.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "content.json",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1210
+                    },
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1223
+                    }
+                ]
+            },
+            {
+                "key": "delayed_posts",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1502
+                    }
+                ]
+            },
+            {
+                "key": "imported_post_ids",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1654
+                    }
+                ]
+            },
+            {
+                "key": "imported_term_ids",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1623
+                    }
+                ]
+            },
+            {
+                "key": "options.json",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1210
+                    },
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1223
+                    }
+                ]
+            },
+            {
+                "key": "post_orphans",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1679
+                    }
+                ]
+            },
+            {
+                "key": "widgets.json",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1210
+                    },
+                    {
+                        "file": "admin/class-advanced-import-admin.php",
+                        "line": 1223
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_elementor_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-elementor-import.php",
+                        "line": 217
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "default_password_nag",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "admin/class-reset.php",
+                    "line": 169
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "\\ADVANCED_IMPORT_TEMP_ZIP",
+            "file": "admin/class-advanced-import-admin.php",
+            "line": 697
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "admin/class-advanced-import-admin.php",
+            "line": 1857
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "admin/class-advanced-import-admin.php",
+            "line": 1938
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "admin/class-advanced-import-admin.php",
+            "line": 2093
+        },
+        {
+            "function": "update_term_meta",
+            "expression": "$meta_key",
+            "file": "admin/class-advanced-import-admin.php",
+            "line": 2143
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->agents_opt_key",
+            "file": "admin/class-advanced-import-tracking.php",
+            "line": 116
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "includes/functions-advanced-import.php",
+            "line": 39
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$log_dir",
+            "file": "includes/functions-advanced-import.php",
+            "line": 62
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/functions-advanced-import.php",
+            "line": 560
+        }
+    ]
+}

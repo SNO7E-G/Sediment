@@ -1,0 +1,277 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "platnosci-online-blue-media",
+        "name": "Autopay",
+        "version": "5.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 173,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 10,
+        "resolved": 5,
+        "pattern": 6,
+        "dynamic": 2,
+        "resolution_rate": 0.652
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "autopay_order_remote_status_path",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Webhook/Order_Remote_Status_Manager.php",
+                        "line": 100
+                    }
+                ]
+            },
+            {
+                "key": "bluemedia_activated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 676
+                    },
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 1239
+                    }
+                ]
+            },
+            {
+                "key": "bm_gateway_list_cache_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Gateway_List_Service.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "src/Gateway/Gateway_List_Service.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "bm_gateway_list_cache_time_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Gateway_List_Service.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "src/Gateway/Gateway_List_Service.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "bm_payment_methods_order",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Blue_Media_Gateway.php",
+                        "line": 2624
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_bluemedia_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Domain/Service/Legacy/Importer.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "src/Helpers/Helper.php",
+                        "line": 39
+                    },
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 1377
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_gateway_order",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 1282
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bm_cancel_failed_pending_order_after_one_hour",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Payment_Redirect_Handler.php",
+                        "line": 242
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "autopay_audit_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utilities/Test_Connection/Auditor.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "autopay_debug_enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utilities/Test_Connection/Async_Request.php",
+                        "line": 25
+                    }
+                ]
+            },
+            {
+                "key": "autopay_request_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Domain/Service/Currency/Currency.php",
+                        "line": 352
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "autopay_test_product",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utilities/Test_Connection/Order_Creator.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "bm_recurring_attempt_sweep",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Recurring/Renewal_Attempt_Sweep.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "bm_recurring_deactivation_retry",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Recurring/Deactivation_Retry_Job.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "bm_recurring_fs_pause_sync_retry",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Recurring/Fs_Pause_Sync_Retry_Job.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "bm_recurring_renewal_status_check",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/Recurring/Renewal_Status_Check_Job.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$settings_key",
+            "file": "src/Gateway/Blue_Media_Gateway.php",
+            "line": 2619
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Gateway/Webhook/Order_Remote_Status_Manager.php",
+            "line": 118
+        }
+    ]
+}

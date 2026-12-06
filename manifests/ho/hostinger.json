@@ -1,0 +1,238 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "hostinger",
+        "name": "Hostinger Tools",
+        "version": "3.0.84",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 13,
+    "coverage": {
+        "files_scanned": 54,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 4,
+        "resolved": 11,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.833
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "hostinger_first_login_at",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Settings.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_llmstxt_generated_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/LlmsTxtGenerator/LlmsTxtGenerator.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_sfid",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Cdn/SoftwareIdResolver.php",
+                        "line": 43
+                    },
+                    {
+                        "file": "includes/Cdn/SoftwareIdResolver.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_tools",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/PluginSettings.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_user_segment",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Settings.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "hts_new_installation",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Activator.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "hts_plugin_split_notice_hidden",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Ajax.php",
+                        "line": 33
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "hostinger_cdn_purge_throttle",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Cdn/LiteSpeedHooks.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_is_eligible_www_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Rest/SettingsRoutes.php",
+                        "line": 286
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_mcp_site_status",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Mcp/Handlers/WebsiteUpdated.php",
+                        "line": 25
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_newest_wordpress_version",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Rest/SettingsRoutes.php",
+                        "line": 236
+                    }
+                ]
+            },
+            {
+                "key": "hostinger_sfid_lookup_failed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Cdn/SoftwareIdResolver.php",
+                        "line": 103
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "home",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/Rest/SettingsRoutes.php",
+                    "line": 180
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "siteurl",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/Rest/SettingsRoutes.php",
+                    "line": 179
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "includes/Admin/Jobs/ActionScheduler.php",
+            "line": 22
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "includes/Admin/Jobs/ActionScheduler.php",
+            "line": 30
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/DefaultOptions.php",
+            "line": 22
+        }
+    ]
+}

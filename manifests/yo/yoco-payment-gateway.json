@@ -1,0 +1,170 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "yoco-payment-gateway",
+        "name": "Yoco Payments",
+        "version": "3.10.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 86,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 9,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.714
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "yoco_orders_pending_payment",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 553
+                    },
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 572
+                    },
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 689
+                    },
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 697
+                    },
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 737
+                    }
+                ]
+            },
+            {
+                "key": "yoco_wc_payment_gateway_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "yoco_wc_payment_gateway.php",
+                        "line": 140
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "yoco_available_webhooks",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Telemetry/Models/TelemetryObject.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "yoco_order_processing_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 210
+                    }
+                ]
+            },
+            {
+                "key": "yoco_webhook_processing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Integrations/Yoco/Webhooks/Processors/PaymentWebhookProcessor.php",
+                        "line": 37
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "yoco/webhook/?$",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Integrations/Yoco/Webhooks/REST/Rewrites.php",
+                        "line": 16
+                    }
+                ]
+            }
+        ],
+        "actions": [
+            {
+                "key": "yoco_payment_gateway_process_order_payment",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateway/PaymentStatusScheduler.php",
+                        "line": 43
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$action",
+            "file": "src/Cron/CronScheduler.php",
+            "line": 23
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Installation/Installation.php",
+            "line": 170
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Installation/Installation.php",
+            "line": 191
+        }
+    ]
+}

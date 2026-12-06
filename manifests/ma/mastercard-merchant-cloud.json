@@ -1,0 +1,101 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "mastercard-merchant-cloud",
+        "name": "Mastercard Merchant Cloud",
+        "version": "1.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:18Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 35,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 4,
+        "dynamic": 2,
+        "resolution_rate": 0.143
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "packages/payment-core/includes/CorePlugin.php",
+                        "line": 752
+                    },
+                    {
+                        "file": "packages/payment-core/includes/CorePlugin.php",
+                        "line": 772
+                    },
+                    {
+                        "file": "packages/payment-core/includes/CorePlugin.php",
+                        "line": 792
+                    },
+                    {
+                        "file": "packages/payment-core/includes/CorePlugin.php",
+                        "line": 812
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_mastercard_merchant_cloud_installed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "packages/payment-core/includes/CorePlugin.php",
+                        "line": 414
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->debounce_key",
+            "file": "packages/payment-core/includes/Gateways/WC_Abstract_Payment_Gateway.php",
+            "line": 1478
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->debounce_key_transaction",
+            "file": "packages/payment-core/includes/Gateways/WC_Abstract_Payment_Gateway.php",
+            "line": 1502
+        }
+    ]
+}

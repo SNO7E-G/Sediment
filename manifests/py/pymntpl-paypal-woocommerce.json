@@ -1,0 +1,151 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "pymntpl-paypal-woocommerce",
+        "name": "Payment Plugins for PayPal WooCommerce",
+        "version": "2.0.30",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 288,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 3,
+        "dynamic": 6,
+        "resolution_rate": 0.25
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wc_ppcp_install_process",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Install.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "wc_ppcp_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Install.php",
+                        "line": 42
+                    },
+                    {
+                        "file": "src/Admin/Update.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wc_ppcp_client_token_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Fastlane/FastlaneController.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "wc_ppcp_connection_url_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Settings/APISettings.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "wc_ppcp_order_lock_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Utilities/OrderLock.php",
+                        "line": 22
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_option",
+            "expression": "$this->get_option_key()",
+            "file": "src/Customer.php",
+            "line": 65
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->get_option_key()",
+            "file": "src/ProductSettings.php",
+            "line": 56
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->api_settings->get_option_key()",
+            "file": "src/Rest/Routes/Admin/ConnectAccount.php",
+            "line": 123
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->api_settings->get_option_key()",
+            "file": "src/Rest/Routes/Admin/ConnectAccount.php",
+            "line": 145
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "src/Rest/Routes/Admin/DomainAssociationRoute.php",
+            "line": 52
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->api_settings->get_option_key()",
+            "file": "src/WPPayPalClient.php",
+            "line": 161
+        }
+    ]
+}

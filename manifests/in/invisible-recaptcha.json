@@ -1,0 +1,159 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "invisible-recaptcha",
+        "name": "Invisible reCaptcha v3 & v2 – for WordPress, WooCommerce & Contact Forms",
+        "version": "1.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:30Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 50,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 14,
+        "resolution_rate": 0.063
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%mch_rewrite_param_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WordPress/Routing/Router.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "%mch_rewrite_route%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WordPress/Routing/Router.php",
+                        "line": 48
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "includes/WordPress/Repository/WpUserRepository.php",
+            "line": 90
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$uri . '$'",
+            "file": "includes/WordPress/Routing/Router.php",
+            "line": 76
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 56
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 68
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 68
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 77
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 77
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 155
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchBaseAdminModule.php",
+            "line": 155
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchAdminNotice.php",
+            "line": 35
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchAdminNotice.php",
+            "line": 61
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchAdminNotice.php",
+            "line": 71
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$adminModuleInstance->getSettingKey()",
+            "file": "includes/plugin/MchBaseAdminPage.php",
+            "line": 239
+        },
+        {
+            "function": "update_option",
+            "expression": "$adminModuleInstance->getSettingKey()",
+            "file": "includes/plugin/MchBaseAdminPage.php",
+            "line": 245
+        }
+    ]
+}

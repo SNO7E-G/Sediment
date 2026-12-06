@@ -1,0 +1,232 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "italy-cookie-choices",
+        "name": "Cookie Choices (for EU Cookie Law & GDPR)",
+        "version": "3.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:52Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 254,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 0,
+        "resolved": 19,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.95
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "italy_cookie_choices",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Multilingual/Application/SiteTexts.php",
+                        "line": 51
+                    },
+                    {
+                        "file": "src/Settings/Migration.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "src/Settings/Migration.php",
+                        "line": 96
+                    },
+                    {
+                        "file": "src/Settings/Options.php",
+                        "line": 210
+                    },
+                    {
+                        "file": "src/Settings/SettingsCopy.php",
+                        "line": 98
+                    },
+                    {
+                        "file": "src/Settings/SettingsFile.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_connection_notice",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Multilingual/UI/ConnectionNotice.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_log_table_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/ConsentLog/Infrastructure/LogTable.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_migration_dismissed",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Migration/UI/DismissedSources.php",
+                        "line": 16
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_network",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Settings/NetworkSettings.php",
+                        "line": 26
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_scan_report",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Scan/Application/ScanReports.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_scan_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Scan/Application/ScheduledScan.php",
+                        "line": 125
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_scan_schedule",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Scan/Application/ScanSchedule.php",
+                        "line": 38
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Settings/Migration.php",
+                        "line": 54
+                    },
+                    {
+                        "file": "src/Settings/SettingsCopy.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "italy_cookie_choices_consent_log_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/ConsentLog/UI/RetentionCleanup.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_scan",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Scan/UI/ScanCron.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "italy_cookie_choices_scan_batch",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Scan/UI/ScanCron.php",
+                        "line": 63
+                    },
+                    {
+                        "file": "src/Scan/UI/ScanCron.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "\\sprintf(\"CREATE TABLE %s (\\nid bigint(20) unsigned NOT NULL AUTO_INCREMENT,\\nconsent_id char(36) NOT NULL,\\ncategories varchar(255) NOT NULL DEFAULT '',\\npolicy_version varchar(64) NOT NULL,\\nrecorded_at datetime NOT NULL,\\nrefused_vendors varchar(1000) NOT NULL DEFAULT '',\\nPRIMARY KEY  (id),\\nKEY consent_id (consent_id),\\nKEY recorded_at (recorded_at)\\n) %s;\", $this->name(), $this->database->get_charset_collate())",
+            "file": "src/ConsentLog/Infrastructure/LogTable.php",
+            "line": 57
+        }
+    ]
+}

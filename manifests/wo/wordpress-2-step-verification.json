@@ -1,0 +1,148 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wordpress-2-step-verification",
+        "name": "Wp 2-Step Verification",
+        "version": "2.6.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 48,
+    "coverage": {
+        "files_scanned": 37,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 7,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.889
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woocommerce_queue_flush_rewrite_rules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_Admin_Settings.php",
+                        "line": 23
+                    },
+                    {
+                        "file": "wordpress-2-step-verification.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "wp2sv_local_diff_utc",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_OTP.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "wp2sv_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helpers.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "wp2sv_setup_page_id",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_Setup.php",
+                        "line": 26
+                    }
+                ]
+            },
+            {
+                "key": "wp2sv_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_Upgrade.php",
+                        "line": 92
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wp2sv_sync_time",
+                "recurrence": "monthly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_Handler.php",
+                        "line": 25
+                    }
+                ]
+            },
+            {
+                "key": "wp2sv_upgrade",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Wp2sv_Upgrade.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$offset",
+            "file": "includes/Wp2sv_User.php",
+            "line": 81
+        }
+    ]
+}

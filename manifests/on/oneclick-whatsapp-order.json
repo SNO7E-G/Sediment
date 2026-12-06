@@ -1,0 +1,219 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "oneclick-whatsapp-order",
+        "name": "OneClick Chat to Order",
+        "version": "1.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 5,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 16,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.941
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wa_order_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "whatsapp-order.php",
+                        "line": 544
+                    }
+                ]
+            },
+            {
+                "key": "wa_order_force_use_wa_me",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "whatsapp-order.php",
+                        "line": 456
+                    },
+                    {
+                        "file": "whatsapp-order.php",
+                        "line": 565
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wa_order_migration_notice",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "whatsapp-order.php",
+                        "line": 548
+                    }
+                ]
+            },
+            {
+                "key": "wa_order_number_empty_notice",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/multiple-numbers.php",
+                        "line": 231
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_force_show_atc_button",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "_hide_atc_button",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 165
+                    }
+                ]
+            },
+            {
+                "key": "_hide_wa_button",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 162
+                    }
+                ]
+            },
+            {
+                "key": "_wa_order_button_text",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 152
+                    }
+                ]
+            },
+            {
+                "key": "_wa_order_custom_message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "_wa_order_phone_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "_wa_order_phone_number_check",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "includes/wa-metabox.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "wa_order_phone_number_input",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/multiple-numbers.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "includes/multiple-numbers.php",
+                        "line": 198
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wa-order-numbers",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/multiple-numbers.php",
+                        "line": 26
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "whatsapp-order.php",
+            "line": 383
+        }
+    ]
+}

@@ -1,0 +1,292 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "flow-flow-social-streams",
+        "name": "Flow-Flow Social Streams",
+        "version": "5.0.8",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 207,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 15,
+        "resolution_rate": 0.464
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "flow_flow_general_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ff_posts_generation",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/flowflow/core/src/cache/LATransientCache.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "ff_publish_history",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FFPublishingAdmin.php",
+                        "line": 594
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "flow_flow_check_facebook_token",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 252
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_check_linkedin_token",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 266
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_check_tiktok_token",
+                "recurrence": "six_hours",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 262
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_cleanup_linkedin_images",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 278
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_email_notification",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 248
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_load_cache",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 239
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_load_cache_4disabled",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 244
+                    }
+                ]
+            },
+            {
+                "key": "flow_flow_trim_debug_log",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FlowFlowActivator.php",
+                        "line": 274
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "ff_engagement_total_stats",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/FFEngagementTracker.php",
+                        "line": 223
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "ff_engagement_last_seen",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/FFEngagementTracker.php",
+                        "line": 484
+                    },
+                    {
+                        "file": "includes/FFEngagementTracker.php",
+                        "line": 532
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/FFEngagementTracker.php",
+            "line": 74
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "includes/db/FFDBManager.php",
+            "line": 1144
+        },
+        {
+            "function": "set_transient",
+            "expression": "$rate_limit_key",
+            "file": "includes/db/FFDBManager.php",
+            "line": 1146
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cooldownKey",
+            "file": "includes/db/FFDBManager.php",
+            "line": 1197
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "libs/flowflow/core/src/cache/LACacheManager.php",
+            "line": 74
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "libs/flowflow/core/src/cache/LAFacebookCacheManager.php",
+            "line": 195
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "libs/flowflow/core/src/cache/LATransientCache.php",
+            "line": 30
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "libs/flowflow/core/src/cache/LATransientCache.php",
+            "line": 49
+        },
+        {
+            "function": "update_option",
+            "expression": "self::streamGenerationOption($streamId)",
+            "file": "libs/flowflow/core/src/cache/LATransientCache.php",
+            "line": 66
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "libs/flowflow/core/src/db/LADBManager.php",
+            "line": 934
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "libs/flowflow/core/src/db/LADBManager.php",
+            "line": 945
+        },
+        {
+            "function": "update_option",
+            "expression": "$general_uninstall_option_name",
+            "file": "libs/flowflow/core/src/db/LADBManager.php",
+            "line": 1029
+        },
+        {
+            "function": "add_option",
+            "expression": "$general_uninstall_option_name",
+            "file": "libs/flowflow/core/src/db/LADBManager.php",
+            "line": 1031
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "libs/flowflow/social/src/flow/social/FFTwitter.php",
+            "line": 84
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "libs/flowflow/social/src/flow/social/FFTwitter.php",
+            "line": 132
+        }
+    ]
+}

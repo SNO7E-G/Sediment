@@ -1,0 +1,258 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "goodbye-captcha",
+        "name": "WPBruiser Security - No CAPTCHA Anti-Spam & Login Protection",
+        "version": "3.7.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:29Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 100,
+        "files_skipped": 0,
+        "write_calls_found": 29,
+        "verified": 0,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 20,
+        "resolution_rate": 0.31
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gdbc-plugin-health",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/GdbcPluginHealth.php",
+                        "line": 755
+                    },
+                    {
+                        "file": "engine/GdbcPluginHealth.php",
+                        "line": 755
+                    }
+                ]
+            },
+            {
+                "key": "gdbc-summary-report",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/GdbcSummaryReport.php",
+                        "line": 922
+                    },
+                    {
+                        "file": "engine/GdbcSummaryReport.php",
+                        "line": 922
+                    }
+                ]
+            },
+            {
+                "key": "wpbruiser_login_lockouts",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/GdbcLoginLockout.php",
+                        "line": 608
+                    },
+                    {
+                        "file": "engine/GdbcLoginLockout.php",
+                        "line": 609
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpbruiser_summary_report",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "engine/GdbcSummaryReport.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "gdbc_attempts_table_repair",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/db-access/GdbcDbAccessController.php",
+                        "line": 441
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "wpbruiser_known_login_ips",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "engine/GdbcLoginLockout.php",
+                        "line": 518
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "engine/GdbcLoginLockout.php",
+            "line": 186
+        },
+        {
+            "function": "set_transient",
+            "expression": "$accountTransientKey",
+            "file": "engine/GdbcLoginLockout.php",
+            "line": 188
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "engine/GdbcLoginLockout.php",
+            "line": 258
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "engine/GdbcRequestController.php",
+            "line": 385
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "engine/GdbcRequestController.php",
+            "line": 407
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$createTableStatement",
+            "file": "engine/db-access/GdbcDbAccessController.php",
+            "line": 469
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getSettingKey()",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 62
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 74
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 74
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 84
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 84
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 180
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->moduleSettingsKey",
+            "file": "includes/modules/MchGdbcBaseAdminModule.php",
+            "line": 180
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchGdbcAdminNotice.php",
+            "line": 46
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchGdbcAdminNotice.php",
+            "line": 72
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->getNoticesOptionKey()",
+            "file": "includes/notices/MchGdbcAdminNotice.php",
+            "line": 82
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$adminModuleInstance->getSettingKey()",
+            "file": "includes/plugin/MchGdbcBaseAdminPage.php",
+            "line": 185
+        },
+        {
+            "function": "add_option",
+            "expression": "$adminModuleInstance->getSettingKey()",
+            "file": "includes/plugin/MchGdbcBaseAdminPage.php",
+            "line": 190
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$mchTask->getTaskCronActionHookName()",
+            "file": "includes/task-scheduler/MchGdbcWpTaskScheduler.php",
+            "line": 69
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$mchTask->getTaskCronActionHookName()",
+            "file": "includes/task-scheduler/MchGdbcWpTaskScheduler.php",
+            "line": 70
+        }
+    ]
+}

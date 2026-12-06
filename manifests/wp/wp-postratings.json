@@ -1,0 +1,163 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-postratings",
+        "name": "WP-PostRatings",
+        "version": "2.0.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 37,
+    "coverage": {
+        "files_scanned": 25,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 7,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.846
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_postratings_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-options.php",
+                        "line": 462
+                    },
+                    {
+                        "file": "includes/class-wp-postratings-options.php",
+                        "line": 467
+                    }
+                ]
+            },
+            {
+                "key": "wp_postratings_upgrade_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-install.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "wp_postratings_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-options.php",
+                        "line": 713
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "settings_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-admin.php",
+                        "line": 252
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "ratings_average",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-rating.php",
+                        "line": 706
+                    },
+                    {
+                        "file": "includes/class-wp-postratings.php",
+                        "line": 546
+                    }
+                ]
+            },
+            {
+                "key": "ratings_score",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-rating.php",
+                        "line": 705
+                    },
+                    {
+                        "file": "includes/class-wp-postratings.php",
+                        "line": 545
+                    }
+                ]
+            },
+            {
+                "key": "ratings_users",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-postratings-rating.php",
+                        "line": 704
+                    },
+                    {
+                        "file": "includes/class-wp-postratings.php",
+                        "line": 544
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-wp-postratings-install.php",
+            "line": 307
+        },
+        {
+            "function": "add_cap",
+            "expression": "\\WP_PostRatings_Settings::capability()",
+            "file": "includes/class-wp-postratings-install.php",
+            "line": 344
+        }
+    ]
+}

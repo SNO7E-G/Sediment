@@ -1,0 +1,184 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "my-wp",
+        "name": "My WP Customize Admin/Frontend",
+        "version": "1.29.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 42,
+    "coverage": {
+        "files_scanned": 157,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 5,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.412
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "blog_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class.logger.php",
+                        "line": 197
+                    }
+                ]
+            },
+            {
+                "key": "item_location",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "setting/abstract.setting.toolbar.module.php",
+                        "line": 766
+                    }
+                ]
+            },
+            {
+                "key": "log",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class.logger.php",
+                        "line": 195
+                    }
+                ]
+            },
+            {
+                "key": "request_uri",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class.logger.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "user_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class.logger.php",
+                        "line": 199
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "mywp_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class.notice.php",
+                        "line": 157
+                    },
+                    {
+                        "file": "classes/class.notice.php",
+                        "line": 175
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$option_key",
+            "file": "classes/class.model.php",
+            "line": 216
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_key",
+            "file": "classes/class.model.php",
+            "line": 222
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_key",
+            "file": "classes/class.transient.php",
+            "line": 213
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "classes/class.transient.php",
+            "line": 217
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$meta_key",
+            "file": "core/class.api.php",
+            "line": 1804
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$post_type_name",
+            "file": "post-type/post-type.init.php",
+            "line": 63
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "setting/abstract.setting.toolbar.module.php",
+            "line": 597
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "setting/modules/mywp.setting.admin.sidebar.php",
+            "line": 538
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$bulk_fields['meta_key']",
+            "file": "setting/modules/mywp.setting.bulk.update-post-meta.php",
+            "line": 152
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$taxonomy_name",
+            "file": "taxonomy/taxonomy.init.php",
+            "line": 66
+        }
+    ]
+}

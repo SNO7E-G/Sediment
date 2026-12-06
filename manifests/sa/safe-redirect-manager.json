@@ -1,0 +1,200 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "safe-redirect-manager",
+        "name": "Safe Redirect Manager",
+        "version": "2.3.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:00Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 7,
+    "coverage": {
+        "files_scanned": 7,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 16,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.944
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_srm_redirects_graph",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-loop-detection.php",
+                        "line": 71
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_force_https",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 588
+                    },
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 624
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_from",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 570
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 423
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_from_regex",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 563
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 426
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 594
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_notes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 600
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 427
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_status_code",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 582
+                    },
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 618
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 425
+                    }
+                ]
+            },
+            {
+                "key": "_redirect_rule_to",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 576
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 424
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "srm_manage_redirects",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 648
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "redirect_rule",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/class-srm-post-type.php",
+                        "line": 714
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/functions.php",
+            "line": 75
+        }
+    ]
+}

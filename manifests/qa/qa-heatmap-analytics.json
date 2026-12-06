@@ -1,0 +1,628 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "qa-heatmap-analytics",
+        "name": "QA Assistants",
+        "version": "5.3.0.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:47Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 37,
+    "coverage": {
+        "files_scanned": 88,
+        "files_skipped": 0,
+        "write_calls_found": 85,
+        "verified": 8,
+        "resolved": 3,
+        "pattern": 2,
+        "dynamic": 72,
+        "resolution_rate": 0.129
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "qahm_ga4_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-admin-page-config.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "qahm_plugin_type",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "qahm.php",
+                        "line": 33
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "qa_live_view_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-view-heatmap.php",
+                        "line": 1555
+                    }
+                ]
+            },
+            {
+                "key": "qahm_google_oauth_pending_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-admin-page-config.php",
+                        "line": 151
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "qahm_advanced_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-admin-init.php",
+                        "line": 1058
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [
+            {
+                "key": "qazero-admin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "qazero-atelier",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "class-qahm-update.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "qazero-view",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 76
+                    }
+                ]
+            }
+        ],
+        "capabilities": [
+            {
+                "key": "qahm_analytics",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "qahm_atelier",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "qahm_settings",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-qahm-activate.php",
+                        "line": 95
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "admin_color",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "class-qahm-admin-init.php",
+                    "line": 516
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "class-qahm-activate.php",
+            "line": 178
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$config_dir",
+            "file": "class-qahm-activate.php",
+            "line": 270
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$all_dir",
+            "file": "class-qahm-analytics-migration.php",
+            "line": 260
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "class-qahm-assistant-runtime-handler.php",
+            "line": 975
+        },
+        {
+            "function": "update_option",
+            "expression": "\\QAHM_OPTION_PREFIX . $option",
+            "file": "class-qahm-base.php",
+            "line": 105
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "\\QAHM_OPTION_PREFIX . $meta_key",
+            "file": "class-qahm-base.php",
+            "line": 144
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "class-qahm-base.php",
+            "line": 337
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "class-qahm-base.php",
+            "line": 348
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$crawler_record_dir",
+            "file": "class-qahm-behavioral-data.php",
+            "line": 43
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-columndb-binary-io.php",
+            "line": 35
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-columndb-binary-io.php",
+            "line": 62
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$month_dir",
+            "file": "class-qahm-columndb-cron.php",
+            "line": 1650
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$event_dir",
+            "file": "class-qahm-columndb-cron.php",
+            "line": 1664
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$month_dir",
+            "file": "class-qahm-columndb-cron.php",
+            "line": 2838
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$event_dir",
+            "file": "class-qahm-columndb-cron.php",
+            "line": 2847
+        },
+        {
+            "function": "mkdir",
+            "expression": "$output_dir",
+            "file": "class-qahm-columndb-daily-buffer.php",
+            "line": 131
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-columndb-manifest.php",
+            "line": 455
+        },
+        {
+            "function": "mkdir",
+            "expression": "$month_dir",
+            "file": "class-qahm-columndb-session-counter.php",
+            "line": 114
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-columndb-width-migration.php",
+            "line": 536
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->base_dir",
+            "file": "class-qahm-columndb-writer.php",
+            "line": 118
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$data_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 444
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$readers_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 447
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$readerstemp_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 450
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$readersfinish_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 453
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$readersdbin_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 456
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$temp_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 459
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$tempdelete_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 462
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$heatmapwork_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 465
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$replaywork_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 468
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cache_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 471
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 475
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$myview_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 478
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$viewpv_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 482
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_p_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 485
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_c_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 488
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_e_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 491
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_g_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 494
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_reader_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 498
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_verhst_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 502
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_bshtml_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 505
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_verhst_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 2873
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_verhst_dir . 'index/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 2876
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3190
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$myview_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3193
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$viewpv_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3197
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_p_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3200
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_c_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3203
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_e_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3206
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$raw_g_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3209
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$viewpv_dir . 'index/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3214
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3945
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id . '/view_pv/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3948
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id . '/view_pv/raw_p/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3951
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id . '/view_pv/raw_c/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3954
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id . '/view_pv/raw_e/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3957
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $tracking_id . '/view_pv/raw_g/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 3960
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$now_viewpv_dir . 'index/'",
+            "file": "class-qahm-cron-proc.php",
+            "line": 4278
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_reader_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 4439
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$make_summay_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 5014
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$view_dir . $site['tracking_id']",
+            "file": "class-qahm-cron-proc.php",
+            "line": 5328
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$mylog_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 5962
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cache_dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 6391
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cache_dir . $dirname",
+            "file": "class-qahm-cron-proc.php",
+            "line": 6402
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-cron-proc.php",
+            "line": 7506
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$mylog_dir",
+            "file": "class-qahm-data-api.php",
+            "line": 510
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-license.php",
+            "line": 420
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$dir",
+            "file": "class-qahm-log.php",
+            "line": 33
+        },
+        {
+            "function": "add_cap",
+            "expression": "$atelier_cap",
+            "file": "class-qahm-update.php",
+            "line": 139
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "class-qahm-update.php",
+            "line": 203
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$vw_verhst_dir . 'index/'",
+            "file": "class-qahm-version-manager.php",
+            "line": 131
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "class-qahm-wp-base.php",
+            "line": 79
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$test_dir",
+            "file": "qahm-ajax.php",
+            "line": 617
+        }
+    ]
+}

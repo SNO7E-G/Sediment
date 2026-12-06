@@ -1,0 +1,238 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "add-to-all",
+        "name": "WebberZone Snippetz - Header, Body and Footer manager",
+        "version": "2.4.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 30,
+    "coverage": {
+        "files_scanned": 34,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 6,
+        "resolved": 8,
+        "pattern": 1,
+        "dynamic": 8,
+        "resolution_rate": 0.609
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ata_combined_css_url",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-minifier.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "ata_combined_js_url",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-minifier.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "ata_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-tools-page.php",
+                        "line": 344
+                    },
+                    {
+                        "file": "includes/class-options-api.php",
+                        "line": 241
+                    },
+                    {
+                        "file": "includes/class-options-api.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/class-options-api.php",
+                        "line": 294
+                    },
+                    {
+                        "file": "includes/class-options-api.php",
+                        "line": 393
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "ata_first_post_year",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/util/class-helpers.php",
+                        "line": 86
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-metabox-api.php",
+                        "line": 226
+                    }
+                ]
+            },
+            {
+                "key": "_ata_disable_snippet",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-admin-columns.php",
+                        "line": 265
+                    }
+                ]
+            },
+            {
+                "key": "_ata_snippet_file",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-functions.php",
+                        "line": 641
+                    },
+                    {
+                        "file": "includes/snippets/class-functions.php",
+                        "line": 784
+                    }
+                ]
+            },
+            {
+                "key": "_ata_snippet_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-admin-columns.php",
+                        "line": 119
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "ata_snippets",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-snippets.php",
+                        "line": 220
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "ata_snippets_category",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/snippets/class-snippets.php",
+                        "line": 293
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$settings_key",
+            "file": "includes/admin/settings/class-settings-api.php",
+            "line": 633
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->settings_key",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 446
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_completed\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 499
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_completed_date\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 500
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_current_step\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 554
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_show_wizard\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 914
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/snippets/class-functions.php",
+            "line": 771
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "includes/snippets/class-minifier.php",
+            "line": 308
+        }
+    ]
+}

@@ -1,0 +1,215 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "buddydrive",
+        "name": "BuddyDrive",
+        "version": "2.1.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 7,
+        "resolution_rate": 0.65
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_buddydrive_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/buddydrive-admin.php",
+                        "line": 865
+                    },
+                    {
+                        "file": "includes/buddydrive-functions.php",
+                        "line": 620
+                    }
+                ]
+            },
+            {
+                "key": "_buddydrive_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-functions.php",
+                        "line": 629
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_buddydrive_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-functions.php",
+                        "line": 561
+                    }
+                ]
+            },
+            {
+                "key": "_buddydrive_is_new_install",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-functions.php",
+                        "line": 557
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_buddydrive_original_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-item-ajax.php",
+                        "line": 120
+                    }
+                ]
+            },
+            {
+                "key": "_buddydrive_sharing_groups",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-item-classes.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "includes/buddydrive-item-classes.php",
+                        "line": 216
+                    }
+                ]
+            },
+            {
+                "key": "_buddydrive_sharing_members",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-item-classes.php",
+                        "line": 176
+                    },
+                    {
+                        "file": "includes/buddydrive-item-classes.php",
+                        "line": 222
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_buddydrive_total_space",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/buddydrive-item-functions.php",
+                        "line": 406
+                    }
+                ]
+            },
+            {
+                "key": "_buddydrive_user_quota",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/buddydrive-admin.php",
+                        "line": 689
+                    },
+                    {
+                        "file": "includes/admin/buddydrive-admin.php",
+                        "line": 729
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "\\buddydrive_get_file_post_type()",
+            "file": "includes/buddydrive-component.php",
+            "line": 299
+        },
+        {
+            "function": "register_post_type",
+            "expression": "\\buddydrive_get_folder_post_type()",
+            "file": "includes/buddydrive-component.php",
+            "line": 328
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_key($buddydrive_meta->cname)",
+            "file": "includes/buddydrive-item-classes.php",
+            "line": 186
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\sanitize_key($buddydrive_meta->cname)",
+            "file": "includes/buddydrive-item-classes.php",
+            "line": 229
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->upload_data['thumbdir']",
+            "file": "includes/buddydrive-item-classes.php",
+            "line": 1056
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->upload_path",
+            "file": "includes/buddydrive-item-classes.php",
+            "line": 1062
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/buddydrive-item-functions.php",
+            "line": 635
+        }
+    ]
+}

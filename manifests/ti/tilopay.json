@@ -1,0 +1,229 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tilopay",
+        "name": "Tilopay",
+        "version": "3.1.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 21,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.955
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "tpay_my_cron_tilopay",
+                "recurrence": "every_three_minutes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 589
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "authorization_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 936
+                    }
+                ]
+            },
+            {
+                "key": "card",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 271
+                    },
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 295
+                    }
+                ]
+            },
+            {
+                "key": "order",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 296
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_auth_code",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 251
+                    },
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 375
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 2081
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_html_form",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1782
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_is_captured",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 252
+                    },
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 765
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 935
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1554
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1783
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_processed_tpt",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 517
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_return_nonce",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 332
+                    }
+                ]
+            },
+            {
+                "key": "tilopay_sent_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 405
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1555
+                    },
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1784
+                    }
+                ]
+            },
+            {
+                "key": "tpay_cancel",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/TilopayHelper.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "tpay_was_redirect_native",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WCTilopay.php",
+                        "line": 1787
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/WCTilopay.php",
+            "line": 2563
+        }
+    ]
+}

@@ -1,0 +1,253 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "autocep",
+        "name": "AutoCEP",
+        "version": "2.50",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 3,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 13,
+        "resolution_rate": 0.417
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "autocep_keep_data_on_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "autocep_checkout_events_db",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-checkout-analytics.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "autocep_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "autocep.php",
+                        "line": 170
+                    }
+                ]
+            },
+            {
+                "key": "autocep_dismissed_compat_notices",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-compatibility.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "autocep_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "autocep.php",
+                        "line": 372
+                    }
+                ]
+            },
+            {
+                "key": "autocep_stores",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-store-pickup.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "includes/class-autocep-store-pickup.php",
+                        "line": 113
+                    }
+                ]
+            },
+            {
+                "key": "autocep_ticket_counter",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-tickets.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "melhorenvio_hide_calculator_product",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-shipping.php",
+                        "line": 411
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "autocep_api_pausa_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-api.php",
+                        "line": 743
+                    }
+                ]
+            },
+            {
+                "key": "autocep_compat_issues",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-compatibility.php",
+                        "line": 429
+                    }
+                ]
+            },
+            {
+                "key": "autocep_maps_pausa",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-autocep-maps-service.php",
+                        "line": 255
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$chave",
+            "file": "includes/class-autocep-api.php",
+            "line": 73
+        },
+        {
+            "function": "set_transient",
+            "expression": "$chave",
+            "file": "includes/class-autocep-api.php",
+            "line": 389
+        },
+        {
+            "function": "set_transient",
+            "expression": "$chave",
+            "file": "includes/class-autocep-api.php",
+            "line": 507
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/class-autocep-api.php",
+            "line": 764
+        },
+        {
+            "function": "set_transient",
+            "expression": "$chave_nao_encontrado",
+            "file": "includes/class-autocep-api.php",
+            "line": 772
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-autocep-checkout-analytics.php",
+            "line": 82
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-autocep-feedback.php",
+            "line": 35
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-autocep-logger.php",
+            "line": 44
+        },
+        {
+            "function": "set_transient",
+            "expression": "$chave_cache",
+            "file": "includes/class-autocep-maps-service.php",
+            "line": 127
+        },
+        {
+            "function": "set_transient",
+            "expression": "$chave_coords",
+            "file": "includes/class-autocep-maps-service.php",
+            "line": 232
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/class-autocep-shipping.php",
+            "line": 1005
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-autocep-stats.php",
+            "line": 56
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-autocep-tickets.php",
+            "line": 40
+        }
+    ]
+}

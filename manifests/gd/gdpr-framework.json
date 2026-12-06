@@ -1,0 +1,235 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gdpr-framework",
+        "name": "The GDPR Framework",
+        "version": "2.5.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 207,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 13,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.722
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gdpr_enable",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gdpr-framework.php",
+                        "line": 239
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_enable_stylesheet",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gdpr-framework.php",
+                        "line": 238
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_plugin_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Updater/Updater.php",
+                        "line": 10
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_privacy_safe_imagecode",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Installer/Steps/PrivacySafe.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_privacy_safe_params",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Installer/Steps/PrivacySafe.php",
+                        "line": 25
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "donotsell_consent",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Components/PrivacyToolsPage/PrivacyToolsPageController.php",
+                        "line": 496
+                    }
+                ]
+            },
+            {
+                "key": "donotsell_first_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Components/PrivacyToolsPage/PrivacyToolsPageController.php",
+                        "line": 494
+                    }
+                ]
+            },
+            {
+                "key": "donotsell_last_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Components/PrivacyToolsPage/PrivacyToolsPageController.php",
+                        "line": 495
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_cf7_email_field",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/ContactForm7/Flamingo.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "gdpr_cf7_enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/ContactForm7/Flamingo.php",
+                        "line": 51
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "gdpr_anonymized_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Components/WordpressUser/DataManager.php",
+                        "line": 139
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [
+            {
+                "key": "anonymous",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gdpr-framework.php",
+                        "line": 231
+                    }
+                ]
+            }
+        ],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "donotsellrequests",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gdpr-framework.php",
+                        "line": 89
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Components/Consent/UserConsentModel.php",
+            "line": 413
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->tableName . '_db_version'",
+            "file": "src/Components/Consent/UserConsentModel.php",
+            "line": 414
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Components/Consent/UserConsentModel.php",
+            "line": 430
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->logtableName . '_db_version'",
+            "file": "src/Components/Consent/UserConsentModel.php",
+            "line": 431
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->prefix($name)",
+            "file": "src/Options/Options.php",
+            "line": 50
+        }
+    ]
+}

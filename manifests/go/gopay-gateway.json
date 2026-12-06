@@ -1,0 +1,158 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gopay-gateway",
+        "name": "GoPay gateway",
+        "version": "1.0.38",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:41Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 54,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 8,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.818
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gopay_review_dismiss",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gopay-gateway.php",
+                        "line": 155
+                    },
+                    {
+                        "file": "gopay-gateway.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "gopay-gateway.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "gopay_rewrite_flushed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gopay-gateway.php",
+                        "line": 131
+                    }
+                ]
+            },
+            {
+                "key": "gopay_woocommerce_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gopay-gateway-log.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_price_num_decimals",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gopay-gateway-activator.php",
+                        "line": 29
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}gopay_gateway_log",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-gopay-gateway-activator.php",
+                        "line": 55
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "update_payment_methods_and_banks",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-gopay-gateway.php",
+                        "line": 222
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "payment-cards",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "gopay-gateway.php",
+                        "line": 124
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-gopay-gateway-log.php",
+            "line": 92
+        },
+        {
+            "function": "update_option",
+            "expression": "\\WC_Subscriptions_Admin::$option_prefix . '_multiple_purchase'",
+            "file": "includes/class-gopay-gateway-subscriptions.php",
+            "line": 303
+        }
+    ]
+}

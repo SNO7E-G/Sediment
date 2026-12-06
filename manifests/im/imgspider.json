@@ -1,0 +1,256 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "imgspider",
+        "name": "IMGspider",
+        "version": "2.5.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:12Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 50,
+    "coverage": {
+        "files_scanned": 13,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 17,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 3,
+        "resolution_rate": 0.818
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "wb_imgspider_ver",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wb_imgspider_cnf_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 494
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspider_option",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/conf.class.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspider_ver",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 493
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_history",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 93
+                    },
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 129
+                    },
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_history_post_id",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 235
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_scan",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/ajax.class.php",
+                        "line": 236
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wb_imgspy_auto_save_image",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_watermark_image",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/image.class.php",
+                        "line": 466
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_wb_imgspy_source",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/post.class.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "_wb_watermark",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/image.class.php",
+                        "line": 320
+                    },
+                    {
+                        "file": "classes/image.class.php",
+                        "line": 397
+                    }
+                ]
+            },
+            {
+                "key": "imgspy_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 297
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_auto_save_image",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 166
+                    },
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 219
+                    },
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 293
+                    }
+                ]
+            },
+            {
+                "key": "wb_imgspy_fail_until",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/imgspy.admin.php",
+                        "line": 294
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_thumbnail_id",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "classes/post.class.php",
+                    "line": 183
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$w_key . 'ver'",
+            "file": "classes/ajax.class.php",
+            "line": 516
+        },
+        {
+            "function": "update_option",
+            "expression": "$w_key . 'cnf_' . $u_uid",
+            "file": "classes/ajax.class.php",
+            "line": 517
+        },
+        {
+            "function": "mkdir",
+            "expression": "$backup_dir",
+            "file": "classes/image.class.php",
+            "line": 330
+        }
+    ]
+}

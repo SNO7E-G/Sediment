@@ -1,0 +1,191 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-custom-stock-status",
+        "name": "Advanced Custom Stock Status",
+        "version": "1.6.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:46Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 20,
+    "coverage": {
+        "files_scanned": 9,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 2,
+        "resolved": 7,
+        "pattern": 2,
+        "dynamic": 4,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-stock-product.php",
+                        "line": 734
+                    }
+                ]
+            },
+            {
+                "key": "available_on_backorder",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "can_be_backordered",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "grouped_product_stock_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-stock-product.php",
+                        "line": 708
+                    },
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "hide_stock_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-stock-product.php",
+                        "line": 353
+                    }
+                ]
+            },
+            {
+                "key": "in_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "only_s_left_in_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "out_of_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "s_in_stock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "integration/class-wp-all-import.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "woo_custom_stock_status_backorder_status_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wc-stock-product.php",
+                        "line": 917
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/class-wc-stock-product.php",
+            "line": 701
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$status_meta_key",
+            "file": "integration/class-wp-all-import.php",
+            "line": 97
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$status_meta_key",
+            "file": "integration/class-wp-all-import.php",
+            "line": 101
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$status_meta_key",
+            "file": "integration/class-wp-all-import.php",
+            "line": 113
+        }
+    ]
+}

@@ -1,0 +1,204 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "advanced-cf7-db",
+        "name": "Vsourz Form Entries for Contact Form 7",
+        "version": "2.1.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:58Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 21,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 11,
+        "dynamic": 8,
+        "resolution_rate": 0.136
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "vsz_cf7_capability",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1244
+                    }
+                ]
+            },
+            {
+                "key": "vsz_cf7_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1180
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1232
+                    }
+                ]
+            },
+            {
+                "key": "vsz_cf7_settings_field_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 817
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 818
+                    }
+                ]
+            },
+            {
+                "key": "vsz_cf7_settings_show_record_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 819
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "cf7_db_form_edit_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1189
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1228
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1286
+                    },
+                    {
+                        "file": "includes/class-advanced-cf7-db-activator.php",
+                        "line": 235
+                    }
+                ]
+            },
+            {
+                "key": "cf7_db_form_view*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1188
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1227
+                    },
+                    {
+                        "file": "admin/class-advanced-cf7-db-admin.php",
+                        "line": 1285
+                    },
+                    {
+                        "file": "includes/class-advanced-cf7-db-activator.php",
+                        "line": 234
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir_upload",
+            "file": "admin/class-advanced-cf7-db-admin.php",
+            "line": 1382
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$vsz_cf7_csv_base_dir",
+            "file": "admin/partials/import_cf7_entry.class.php",
+            "line": 93
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$vsz_cf7_csv_base_dir",
+            "file": "admin/partials/import_cf7_entry.class.php",
+            "line": 315
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-advanced-cf7-db-activator.php",
+            "line": 154
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-advanced-cf7-db-activator.php",
+            "line": 179
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-advanced-cf7-db-activator.php",
+            "line": 203
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-advanced-cf7-db-activator.php",
+            "line": 224
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir_upload",
+            "file": "includes/vsz-cf7-db-function.php",
+            "line": 339
+        }
+    ]
+}

@@ -1,0 +1,279 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "siteground-email-marketing",
+        "name": "SiteGround Email Marketing",
+        "version": "1.7.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:02Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 52,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 12,
+        "resolved": 7,
+        "pattern": 1,
+        "dynamic": 1,
+        "resolution_rate": 0.905
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sg_email_marketing_initial_activation",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Activator/Activator.php",
+                        "line": 24
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_seen",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Rest/Controllers/v1/Pages/Dashboard.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_token",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Rest/Controllers/v1/Pages/Settings.php",
+                        "line": 159
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_token_status",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Services/Mailer_Api/Mailer_Api.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_update_timestamp",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Install_Service/Install_Service.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Install_Service/Install_Service.php",
+                        "line": 71
+                    }
+                ]
+            },
+            {
+                "key": "sg_mail_integration_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/Integrations.php",
+                        "line": 103
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "sg_email_marketing_send_data",
+                "recurrence": "twicedaily",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Services/Cron/Cron.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_sg_email_marketing_installing",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Install_Service/Install_Service.php",
+                        "line": 43
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "sg_email_marketing_groups",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/ThirdParty/WPForms/WPForms.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "sg_email_marketing_user_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/Woo_Form.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "core/Integrations/Woo_Form.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "sgwpmail_cf7_checkbox_enable",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/ThirdParty/CF7.php",
+                        "line": 151
+                    }
+                ]
+            },
+            {
+                "key": "sgwpmail_cf7_checkbox_label",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/ThirdParty/CF7.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "sgwpmail_cf7_enable",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/ThirdParty/CF7.php",
+                        "line": 150
+                    }
+                ]
+            },
+            {
+                "key": "sgwpmail_cf7_selected_labels",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/ThirdParty/CF7.php",
+                        "line": 154
+                    },
+                    {
+                        "file": "core/Rest/Controllers/v1/Integrations/CF7.php",
+                        "line": 134
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "sg_email_marketing_user_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/Registration_Form.php",
+                        "line": 93
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [
+            {
+                "key": "sg_email_marketing_user_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Integrations/Comment_Form.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "sg_form",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/Post_Types/Forms.php",
+                        "line": 22
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "core/Rest/Controllers/v1/Integrations/CF7.php",
+            "line": 139
+        }
+    ]
+}

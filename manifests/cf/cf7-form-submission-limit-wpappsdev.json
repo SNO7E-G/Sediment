@@ -1,0 +1,270 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cf7-form-submission-limit-wpappsdev",
+        "name": "WPAppsDev - CF7 Form Submission Limit",
+        "version": "2.4.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:07Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 20,
+        "resolved": 0,
+        "pattern": 3,
+        "dynamic": 0,
+        "resolution_rate": 0.87
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpadcf7sl_installed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpappsdev-submission-limit-cf7.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpappsdev-submission-limit-cf7.php",
+                        "line": 136
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wpadcf7sl_submission_count_reset",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "wpappsdev-submission-limit-cf7.php",
+                        "line": 139
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wpadcf7sl-userformsubmit-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Frontend.php",
+                        "line": 82
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "submission-total-count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Frontend.php",
+                        "line": 215
+                    },
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 218
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-after-submission",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-disable-display-message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 169
+                    },
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-limit-enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 154
+                    },
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-limit-type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 175
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-page-reload-delay",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 177
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-period",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 165
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-period-interval",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 164
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-redirect-page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 178
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-reset-date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 163
+                    },
+                    {
+                        "file": "includes/Cron.php",
+                        "line": 49
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-reset-limit-disable",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 162
+                    }
+                ]
+            },
+            {
+                "key": "wpadcf7sl-total-submission",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin.php",
+                        "line": 174
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "wpadcf7sl-total-submission-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Frontend.php",
+                        "line": 209
+                    },
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 225
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": []
+}

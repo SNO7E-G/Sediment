@@ -1,0 +1,229 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-to-buffer",
+        "name": "WP to Buffer",
+        "version": "6.3.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 51,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 6,
+        "dynamic": 20,
+        "resolution_rate": 0.071
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_to_buffer_pro_code_verifier",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-buffer-api.php",
+                        "line": 150
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/social/includes/class-media-library.php",
+                        "line": 100
+                    },
+                    {
+                        "file": "lib/social/includes/class-publish.php",
+                        "line": 2154
+                    },
+                    {
+                        "file": "lib/social/includes/class-publish.php",
+                        "line": 2168
+                    },
+                    {
+                        "file": "lib/social/includes/class-publish.php",
+                        "line": 2177
+                    },
+                    {
+                        "file": "lib/social/includes/class-publish.php",
+                        "line": 2178
+                    },
+                    {
+                        "file": "lib/social/includes/class-publish.php",
+                        "line": 2179
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "lib/social/includes/class-media-library.php",
+                    "line": 117
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/class-buffer-api.php",
+            "line": 672
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/class-buffer-api.php",
+            "line": 795
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->base->plugin->settingsName . '-rate-limited'",
+            "file": "includes/class-buffer-api.php",
+            "line": 1447
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin->review_name . '-review-request'",
+            "file": "lib/shared/class-admin-ui.php",
+            "line": 633
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin->review_name . '-review-dismissed'",
+            "file": "lib/shared/class-admin-ui.php",
+            "line": 666
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->base->plugin->filter_name . '_log_cleanup_cron'",
+            "file": "lib/social/includes/class-cron.php",
+            "line": 65
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->base->plugin->filter_name . '_media_cleanup_cron'",
+            "file": "lib/social/includes/class-cron.php",
+            "line": 161
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->name . '-version'",
+            "file": "lib/social/includes/class-install.php",
+            "line": 128
+        },
+        {
+            "function": "update_option",
+            "expression": "$migrated_status_settings_flag",
+            "file": "lib/social/includes/class-install.php",
+            "line": 232
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key_prefix",
+            "file": "lib/social/includes/class-notices.php",
+            "line": 371
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->base->plugin->filter_name . '_needs_publishing'",
+            "file": "lib/social/includes/class-publish.php",
+            "line": 187
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->base->plugin->filter_name . '_needs_updating'",
+            "file": "lib/social/includes/class-publish.php",
+            "line": 224
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 669
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 699
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 732
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 770
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 796
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-accounts'",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 820
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->base->plugin->settingsName . '-' . $key",
+            "file": "lib/social/includes/class-settings.php",
+            "line": 990
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->base->plugin->name . '_twitter_api_usernames'",
+            "file": "lib/social/includes/class-twitter-api.php",
+            "line": 176
+        }
+    ]
+}

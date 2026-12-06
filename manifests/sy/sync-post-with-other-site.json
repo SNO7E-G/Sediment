@@ -1,0 +1,129 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "sync-post-with-other-site",
+        "name": "Sync Post With Other Site",
+        "version": "1.9.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 46,
+    "coverage": {
+        "files_scanned": 5,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 6,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "sps_plugin",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "SyncPostWithOtherSite.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "sps_setting",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/sps_settings.class.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "sps_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "SyncPostWithOtherSite.php",
+                        "line": 98
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "old_site_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/sps_sync.class.php",
+                        "line": 500
+                    }
+                ]
+            },
+            {
+                "key": "sps_featured_image_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/sps_sync.class.php",
+                        "line": 387
+                    }
+                ]
+            },
+            {
+                "key": "sps_website",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/sps_post_meta.class.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "includes/sps_sync.class.php",
+            "line": 374
+        }
+    ]
+}

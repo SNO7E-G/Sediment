@@ -1,0 +1,107 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-shopify",
+        "name": "External Store for Shopify",
+        "version": "1.7.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:35Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 6,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wpsy_cache_gen",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/functions.php",
+                        "line": 181
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 191
+                    },
+                    {
+                        "file": "inc/graphql.php",
+                        "line": 26
+                    }
+                ]
+            },
+            {
+                "key": "wpsy_version",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/functions.php",
+                        "line": 179
+                    },
+                    {
+                        "file": "inc/functions.php",
+                        "line": 190
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wpsy_last_error",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/graphql.php",
+                        "line": 15
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "inc/graphql.php",
+            "line": 239
+        }
+    ]
+}

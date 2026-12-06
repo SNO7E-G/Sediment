@@ -1,0 +1,245 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wpjam-basic",
+        "name": "WPJAM BASIC",
+        "version": "7.1.5",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 57,
+        "files_skipped": 0,
+        "write_calls_found": 27,
+        "verified": 11,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 16,
+        "resolution_rate": 0.407
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "images",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wpjam-core.php",
+                        "line": 238
+                    }
+                ]
+            },
+            {
+                "key": "source_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wpjam-api.php",
+                        "line": 1176
+                    }
+                ]
+            },
+            {
+                "key": "views",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "extends/wpjam-postviews.php",
+                        "line": 63
+                    },
+                    {
+                        "file": "extends/wpjam-postviews.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "extends/wpjam-postviews.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "public/wpjam-functions.php",
+                        "line": 352
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "wpjam_weixin_user",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "components/wpjam-admin.php",
+                        "line": 230
+                    },
+                    {
+                        "file": "components/wpjam-admin.php",
+                        "line": 249
+                    }
+                ]
+            },
+            {
+                "key": "wpjam_weixin_user_failed_times",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "components/wpjam-admin.php",
+                        "line": 216
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "%term_id%",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wpjam-core.php",
+                        "line": 490
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "default_role",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "extends/wpjam-roles.php",
+                    "line": 36
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_rewrite_rule",
+            "expression": "\\CDN_NAME . '/([0-9]+)/image/([^/]+)?$'",
+            "file": "cdn/remote.php",
+            "line": 56
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "\\wp_slash($key)",
+            "file": "extends/duplicate-post.php",
+            "line": 30
+        },
+        {
+            "function": "update_option",
+            "expression": "$k",
+            "file": "extends/wpjam-posts-per-page.php",
+            "line": 14
+        },
+        {
+            "function": "add_role",
+            "expression": "$role",
+            "file": "extends/wpjam-roles.php",
+            "line": 33
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "extends/wpjam-roles.php",
+            "line": 119
+        },
+        {
+            "function": "mkdir",
+            "expression": "\\dirname($file)",
+            "file": "includes/class-wpjam-api.php",
+            "line": 1079
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/class-wpjam-args.php",
+            "line": 1080
+        },
+        {
+            "function": "register_post_type",
+            "expression": "$this->name",
+            "file": "includes/class-wpjam-core.php",
+            "line": 268
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->query_key",
+            "file": "includes/class-wpjam-core.php",
+            "line": 414
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->name",
+            "file": "includes/class-wpjam-core.php",
+            "line": 450
+        },
+        {
+            "function": "update_option",
+            "expression": "$to",
+            "file": "public/wpjam-compat.php",
+            "line": 345
+        },
+        {
+            "function": "add_option",
+            "expression": "$option_name",
+            "file": "public/wpjam-compat.php",
+            "line": 1528
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "public/wpjam-compat.php",
+            "line": 1574
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "public/wpjam-functions.php",
+            "line": 431
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "public/wpjam-functions.php",
+            "line": 1177
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$GLOBALS['wp_rewrite']->root . \\array_shift($args)",
+            "file": "public/wpjam-route.php",
+            "line": 609
+        }
+    ]
+}

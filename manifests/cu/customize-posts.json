@@ -1,0 +1,88 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "customize-posts",
+        "name": "Customize Posts",
+        "version": "0.9.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 29,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.2
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_preview_changeset_uuid",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "php/class-edit-post-preview.php",
+                        "line": 277
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_meta",
+            "expression": "$this->meta_key",
+            "file": "php/class-wp-customize-postmeta-controller.php",
+            "line": 128
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->meta_key",
+            "file": "php/class-wp-customize-postmeta-setting.php",
+            "line": 246
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->meta_key",
+            "file": "php/class-wp-customize-postmeta-setting.php",
+            "line": 271
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$this->meta_key",
+            "file": "php/class-wp-customize-postmeta-setting.php",
+            "line": 282
+        }
+    ]
+}

@@ -1,0 +1,89 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-rest-api-controller",
+        "name": "WP REST API Controller",
+        "version": "2.1.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:45Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 5,
+        "files_skipped": 0,
+        "write_calls_found": 4,
+        "verified": 2,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp_rest_api_controller_post_types",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/partials/settings-functions.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "wp_rest_api_controller_taxonomies",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/partials/settings-functions.php",
+                        "line": 162
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$post_type . '_meta_keys'",
+            "file": "admin/partials/settings-functions.php",
+            "line": 485
+        },
+        {
+            "function": "set_transient",
+            "expression": "$tax_slug . '_meta_keys'",
+            "file": "admin/partials/settings-functions.php",
+            "line": 525
+        }
+    ]
+}

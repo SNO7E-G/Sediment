@@ -1,0 +1,228 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "full-site-editing",
+        "name": "WordPress.com Editing Toolkit",
+        "version": "4.30505",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:13Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 13,
+    "coverage": {
+        "files_scanned": 59,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 12,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 4,
+        "resolution_rate": 0.765
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "fse-page-data-v1",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "dotcom-fse/templates/class-wp-template-inserter.php",
+                        "line": 407
+                    }
+                ]
+            },
+            {
+                "key": "has_seen_seller_celebration_modal",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpcom-block-editor-nux/class-wp-rest-wpcom-block-editor-seller-celebration-modal-controller.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "has_seen_video_celebration_modal",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpcom-block-editor-nux/class-wp-rest-wpcom-block-editor-video-celebration-modal-controller.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "wpcom_sharing_modal_dismissed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpcom-block-editor-nux/class-wp-rest-wpcom-block-editor-sharing-modal-controller.php",
+                        "line": 86
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_sideloaded_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "starter-page-templates/class-wp-rest-sideload-image-controller.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "_starter_page_template",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "starter-page-templates/class-starter-page-templates.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "_wpcom_template_layout_category",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "starter-page-templates/class-starter-page-templates.php",
+                        "line": 134
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "has_seen_whats_new_modal",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "whats-new/class-wp-rest-wpcom-block-editor-whats-new-dot-controller.php",
+                        "line": 95
+                    }
+                ]
+            },
+            {
+                "key": "wpcom_block_editor_nux_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpcom-block-editor-nux/class-wp-rest-wpcom-block-editor-nux-status-controller.php",
+                        "line": 123
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [
+            {
+                "key": "wp_template_part_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "dotcom-fse/templates/class-wp-template-inserter.php",
+                        "line": 485
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "phpunit/bootstrap.php",
+                    "line": 24
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "starter-page-templates/class-wp-rest-sideload-image-controller.php",
+                    "line": 118
+                }
+            ]
+        },
+        {
+            "type": "post_type",
+            "key": "wp_template_part",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "dotcom-fse/templates/class-wp-template-inserter.php",
+                    "line": 431
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$this->fse_template_data_option",
+            "file": "dotcom-fse/templates/class-wp-template-inserter.php",
+            "line": 291
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "global-styles/includes/class-data-set.php",
+            "line": 160
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_templates_cache_key($locale)",
+            "file": "starter-page-templates/class-starter-page-templates.php",
+            "line": 313
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "starter-page-templates/class-wp-rest-sideload-image-controller.php",
+            "line": 256
+        }
+    ]
+}

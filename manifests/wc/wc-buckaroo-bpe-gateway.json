@@ -1,0 +1,615 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-buckaroo-bpe-gateway",
+        "name": "Buckaroo Payments for WooCommerce",
+        "version": "4.11.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:39Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 892,
+        "files_skipped": 0,
+        "write_calls_found": 63,
+        "verified": 4,
+        "resolved": 36,
+        "pattern": 1,
+        "dynamic": 22,
+        "resolution_rate": 0.635
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "BUCKAROO_BPE_VERSION",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Install.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_klarna_capture_notifications",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+                        "line": 461
+                    },
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+                        "line": 502
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_order_meta_hpos_complete",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 80
+                    },
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_order_meta_hpos_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/AbstractPaymentGateway.php",
+                        "line": 1161
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_buckaroo_creditcard_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CreditCard/Cards/SingleCreditCardGateway.php",
+                        "line": 110
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_buckaroo_ideal_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateIdealToIdealWero.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_buckaroo_klarnapay_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateKlarnaPayLaterLabels.php",
+                        "line": 38
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}buckaroo_log",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/SetupTransactionsAndLogs.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}woocommerce_buckaroo_transactions",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/SetupTransactionsAndLogs.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "buckaroo_clean_logger_storage",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Hooks/CronEvents.php",
+                        "line": 29
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "buckaroo_creditcard_updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/CreditCard/CreditCardGateway.php",
+                        "line": 433
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_order_meta_hpos_cursor_check",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_plugin_updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/MigrationHandler.php",
+                        "line": 272
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_buckaroo_klarnakp_reservation_number",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "_buckaroo_order_in_test_mode",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "_payload_birthday",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "_payload_encrypted_card_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "_payment_method_transaction",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "_pushallowed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    },
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "_wc_order_authorized",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "_wc_order_payment_issuer",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "_wc_order_selected_payment_method",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_captures_refunded",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_settlement",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Order/OrderMeta.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "buckaroo_idin",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Idin/IdinProcessor.php",
+                        "line": 208
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_idin_bin",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Idin/IdinProcessor.php",
+                        "line": 208
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_idin_pending",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Idin/IdinProcessor.php",
+                        "line": 208
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_idin_verified_at",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Idin/IdinProcessor.php",
+                        "line": 208
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "buckaroo_klarnapay_automatic_capture",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 420
+                    },
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 556
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_klarnapay_check_capture",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 390
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_klarnapay_queue_capture",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 513
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_klarnapay_recover_capture",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 442
+                    },
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 482
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_klarnapay_release_reservation",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Gateways/Klarna/KlarnaFulfillmentActions.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "buckaroo_migrate_order_meta_to_hpos_batch",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Install/Migration/Versions/MigrateOrderMetaToHpos.php",
+                        "line": 337
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/AbstractPaymentGateway.php",
+            "line": 1059
+        },
+        {
+            "function": "mkdir",
+            "expression": "$destinationDir",
+            "file": "src/Gateways/Applepay/ApplepayGateway.php",
+            "line": 517
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/Klarna/CancelReservationAction.php",
+            "line": 17
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/Klarna/CancelReservationAction.php",
+            "line": 28
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/Klarna/ExtendReservationAction.php",
+            "line": 16
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/Klarna/ExtendReservationAction.php",
+            "line": 27
+        },
+        {
+            "function": "add_option",
+            "expression": "$claimKey",
+            "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+            "line": 90
+        },
+        {
+            "function": "add_option",
+            "expression": "$claimKey",
+            "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+            "line": 95
+        },
+        {
+            "function": "update_option",
+            "expression": "$claimKey",
+            "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+            "line": 101
+        },
+        {
+            "function": "add_option",
+            "expression": "self::workerClaimKey($order, $attemptNumber)",
+            "file": "src/Gateways/Klarna/KlarnaCaptureAttempt.php",
+            "line": 132
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/PayPerEmail/PayPerEmailProcessor.php",
+            "line": 84
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Gateways/PayPerEmail/PayPerEmailProcessor.php",
+            "line": 97
+        },
+        {
+            "function": "add_option",
+            "expression": "$value_option",
+            "file": "src/Gateways/PaypalExpress/PaypalExpressController.php",
+            "line": 499
+        },
+        {
+            "function": "add_option",
+            "expression": "$timeout_option",
+            "file": "src/Gateways/PaypalExpress/PaypalExpressController.php",
+            "line": 503
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Hooks/PaymentSetupScripts.php",
+            "line": 57
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Install/Migration/MigrationHandler.php",
+            "line": 78
+        },
+        {
+            "function": "set_transient",
+            "expression": "get_current_user_id() . 'buckarooAdminNotice'",
+            "file": "src/Install/Migration/MigrationHandler.php",
+            "line": 110
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dest",
+            "file": "src/Install/Migration/MigrationHandler.php",
+            "line": 148
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "src/Order/OrderMeta.php",
+            "line": 84
+        },
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "src/Order/OrderMeta.php",
+            "line": 104
+        },
+        {
+            "function": "update_option",
+            "expression": "$optionName",
+            "file": "src/Services/AutoConfiguration.php",
+            "line": 193
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dir",
+            "file": "vendor_buckaroo/Monolog/Handler/StreamHandler.php",
+            "line": 222
+        }
+    ]
+}

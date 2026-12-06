@@ -1,0 +1,249 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-post-type-permalinks",
+        "name": "Custom Post Type Permalinks",
+        "version": "3.6.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 40,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 29,
+        "verified": 9,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 20,
+        "resolution_rate": 0.31
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "add_post_type_for_tax",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "CPTP/Module/Option.php",
+                        "line": 30
+                    },
+                    {
+                        "file": "CPTP/Module/Option.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "cptp_permalink_checked",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "CPTP/Module/Option.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "cptp_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "CPTP/Module/Setting.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "no_taxonomy_structure",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "CPTP/Module/Option.php",
+                        "line": 29
+                    },
+                    {
+                        "file": "CPTP/Module/Option.php",
+                        "line": 75
+                    },
+                    {
+                        "file": "CPTP/Module/Setting.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "queue_flush_rules",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "CPTP/Module/FlushRules.php",
+                        "line": 47
+                    },
+                    {
+                        "file": "CPTP/Module/FlushRules.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$post_type . '_structure'",
+            "file": "CPTP/Module/Option.php",
+            "line": 70
+        },
+        {
+            "function": "add_rewrite_tag",
+            "expression": "$slug_placeholder",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 95
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 121
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 122
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/page/?([0-9]{1,})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 123
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/([0-9]{1,2})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 124
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/feed/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 125
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 126
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/page/?([0-9]{1,})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 127
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/([0-9]{1,2})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 128
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/feed/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 129
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/(feed|rdf|rss|rss2|atom)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 130
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/page/?([0-9]{1,})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 131
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . $date_front . '/([0-9]{4})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 132
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . '/author/([^/]+)/page/?([0-9]{1,})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 136
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . '/author/([^/]+)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 137
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . '/' . $category_base . '/([^/]+)/page/?([0-9]{1,})/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 146
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$slug . '/' . $category_base . '/([^/]+)/?$'",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 147
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$regex",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 270
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "$regex",
+            "file": "CPTP/Module/Rewrite.php",
+            "line": 277
+        }
+    ]
+}

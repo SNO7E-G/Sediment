@@ -1,0 +1,170 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "poptics",
+        "name": "Poptics",
+        "version": "1.0.22",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 58,
+    "coverage": {
+        "files_scanned": 45,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 4,
+        "resolved": 1,
+        "pattern": 2,
+        "dynamic": 7,
+        "resolution_rate": 0.357
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "poptics_onboard_details",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/onboard/api-onboard.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "poptics_onboard_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/admin/hook.php",
+                        "line": 47
+                    }
+                ]
+            },
+            {
+                "key": "poptics_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/settings/settings.php",
+                        "line": 36
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "poptics_categories_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/template/api-template.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "poptics_templates_data_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/template/api-template.php",
+                        "line": 180
+                    },
+                    {
+                        "file": "core/template/api-template.php",
+                        "line": 185
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "poptics-campaign",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/campaign/hook.php",
+                        "line": 69
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "base/post.php",
+            "line": 114
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$query",
+            "file": "core/admin/hook.php",
+            "line": 142
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "core/analytics/analytics.php",
+            "line": 351
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "core/campaign/campaign.php",
+            "line": 407
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "core/campaign/campaign.php",
+            "line": 412
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta_key",
+            "file": "core/campaign/campaign.php",
+            "line": 419
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$query",
+            "file": "poptics.php",
+            "line": 505
+        }
+    ]
+}

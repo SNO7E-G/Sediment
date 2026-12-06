@@ -1,0 +1,225 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-graphql",
+        "name": "WPGraphQL",
+        "version": "2.30.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 255,
+        "files_skipped": 0,
+        "write_calls_found": 19,
+        "verified": 10,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.684
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "graphql_email_updates_requests",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/EmailUpdates.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "graphql_general_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/DataSharing.php",
+                        "line": 199
+                    },
+                    {
+                        "file": "src/WPGraphQL.php",
+                        "line": 509
+                    }
+                ]
+            },
+            {
+                "key": "graphql_settings_review",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/SettingsReview/ReviewState.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "wp_graphql_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/WPGraphQL.php",
+                        "line": 474
+                    },
+                    {
+                        "file": "src/WPGraphQL.php",
+                        "line": 481
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wpgraphql_incompatible_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Updates/Updates.php",
+                        "line": 175
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "graphql_email_updates_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/DataSharingNotice.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "wpgraphql_dismissed_admin_notices",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/AdminNotices.php",
+                        "line": 441
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_edit_last",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Data/PostObjectMutation.php",
+                    "line": 167
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_edit_lock",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Data/PostObjectMutation.php",
+                    "line": 477
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Data/MediaItemMutation.php",
+                    "line": 136
+                }
+            ]
+        },
+        {
+            "type": "post_meta",
+            "key": "_wp_desired_post_slug",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/Data/PostObjectMutation.php",
+                    "line": 173
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->get_messages_key()",
+            "file": "src/Admin/DataSharingNotice.php",
+            "line": 307
+        },
+        {
+            "function": "add_option",
+            "expression": "$id",
+            "file": "src/Admin/Settings/SettingsRegistry.php",
+            "line": 282
+        },
+        {
+            "function": "update_option",
+            "expression": "$section",
+            "file": "src/Admin/SettingsReview/RestController.php",
+            "line": 103
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->section",
+            "file": "src/Admin/UsageTracking.php",
+            "line": 289
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "src/Mutation/UpdateSettings.php",
+            "line": 260
+        },
+        {
+            "function": "add_rewrite_rule",
+            "expression": "self::$route . '/?$'",
+            "file": "src/Router.php",
+            "line": 101
+        }
+    ]
+}

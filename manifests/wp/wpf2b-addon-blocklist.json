@@ -1,0 +1,135 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wpf2b-addon-blocklist",
+        "name": "WP fail2ban Blocklist",
+        "version": "3.1.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 57,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 0,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wp-fail2ban-addon-blocklist-3-inbound-notice",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/Widgets.php",
+                        "line": 367
+                    }
+                ]
+            },
+            {
+                "key": "wp-fail2ban-blocklist-events-ip4",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "wp-fail2ban-blocklist-events-ip6",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "wp-fail2ban-blocklist-stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "functions.php",
+                        "line": 30
+                    },
+                    {
+                        "file": "lib/RestRoute.php",
+                        "line": 201
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wp_fail2ban_addon_blocklist_health",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/HealthProbe.php",
+                        "line": 65
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_site_option",
+            "expression": "$key",
+            "file": "lib/RestGetFree.php",
+            "line": 130
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "lib/RestPermission.php",
+            "line": 253
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->auth_digest_timeout_option_name($digest)",
+            "file": "lib/RestPermission.php",
+            "line": 254
+        }
+    ]
+}

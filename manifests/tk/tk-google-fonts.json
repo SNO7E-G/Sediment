@@ -1,0 +1,133 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tk-google-fonts",
+        "name": "TK Google Fonts",
+        "version": "2.3.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:55Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 6,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 7,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.778
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tk_google_fonts_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/admin.php",
+                        "line": 288
+                    },
+                    {
+                        "file": "includes/admin/admin.php",
+                        "line": 329
+                    }
+                ]
+            },
+            {
+                "key": "tkgf_fonts_format",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 396
+                    },
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 417
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "tkgf_refresh_fonts",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 111
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "tkgf_fonts_unavailable",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 419
+                    }
+                ]
+            },
+            {
+                "key": "tkgf_refresh_fonts_retry",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/helper-functions.php",
+                        "line": 412
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "\\tkgf_fonts_dir()",
+            "file": "includes/helper-functions.php",
+            "line": 191
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$folder",
+            "file": "includes/helper-functions.php",
+            "line": 247
+        }
+    ]
+}

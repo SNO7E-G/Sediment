@@ -1,0 +1,316 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "user-verification",
+        "name": "User Verification by PickPlugins",
+        "version": "2.0.50",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:14Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 48,
+        "files_skipped": 0,
+        "write_calls_found": 43,
+        "verified": 38,
+        "resolved": 0,
+        "pattern": 2,
+        "dynamic": 3,
+        "resolution_rate": 0.884
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "user_verification_notices",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 43
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "user_verification_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-cron-hook.php",
+                        "line": 353
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "user_verification_clean_user_meta",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "user-verification.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "user_verification_validated_users_email",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "user-verification.php",
+                        "line": 94
+                    }
+                ]
+            },
+            {
+                "key": "user_verification_verify_reminder",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "user-verification.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "uv_otp_count_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "templates/email-otp-login-form/hook.php",
+                        "line": 112
+                    },
+                    {
+                        "file": "templates/email-otp-login-form/hook.php",
+                        "line": 159
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "magic_login_key",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "templates/magic-login-form/hook.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "phone_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/functions-user-profile.php",
+                        "line": 24
+                    }
+                ]
+            },
+            {
+                "key": "user_activation_key",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/3rd-party/paid-memberships-pro/functions-paid-memberships-pro.php",
+                        "line": 212
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 264
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "includes/functions-ajax.php",
+                        "line": 81
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 791
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 954
+                    }
+                ]
+            },
+            {
+                "key": "user_activation_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/3rd-party/nextend-facebook-connect/functions.php",
+                        "line": 12
+                    },
+                    {
+                        "file": "includes/3rd-party/paid-memberships-pro/functions-paid-memberships-pro.php",
+                        "line": 213
+                    },
+                    {
+                        "file": "includes/3rd-party/paid-memberships-pro/functions-paid-memberships-pro.php",
+                        "line": 228
+                    },
+                    {
+                        "file": "includes/3rd-party/paid-memberships-pro/functions-paid-memberships-pro.php",
+                        "line": 322
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 118
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 167
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/classes/class-admin-notices.php",
+                        "line": 282
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 89
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 106
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 394
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 434
+                    },
+                    {
+                        "file": "includes/classes/class-manage-verification.php",
+                        "line": 450
+                    },
+                    {
+                        "file": "includes/functions-ajax.php",
+                        "line": 82
+                    },
+                    {
+                        "file": "includes/functions-ajax.php",
+                        "line": 97
+                    },
+                    {
+                        "file": "includes/functions-cron-hook.php",
+                        "line": 168
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 48
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 56
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 664
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 792
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 806
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 955
+                    },
+                    {
+                        "file": "includes/functions.php",
+                        "line": 970
+                    }
+                ]
+            },
+            {
+                "key": "uv_otp",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "templates/email-otp-login-form/hook.php",
+                        "line": 242
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/functions-login-attempt.php",
+            "line": 108
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "includes/functions-rest.php",
+            "line": 329
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "user-verification.php",
+            "line": 112
+        }
+    ]
+}

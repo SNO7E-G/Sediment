@@ -1,0 +1,176 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "host-webfonts-local",
+        "name": "OMGF",
+        "version": "6.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 65,
+        "files_skipped": 0,
+        "write_calls_found": 15,
+        "verified": 3,
+        "resolved": 6,
+        "pattern": 1,
+        "dynamic": 5,
+        "resolution_rate": 0.6
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "omgf_download_failures",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Download.php",
+                        "line": 435
+                    }
+                ]
+            },
+            {
+                "key": "omgf_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Helper.php",
+                        "line": 411
+                    },
+                    {
+                        "file": "src/Helper.php",
+                        "line": 1157
+                    }
+                ]
+            },
+            {
+                "key": "omgf_superseded_stylesheets",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Helper.php",
+                        "line": 874
+                    },
+                    {
+                        "file": "src/Helper.php",
+                        "line": 936
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "omgf_admin_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Notice.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "src/Admin/Notice.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "omgf_dismiss_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/API/Dashboard.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "omgf_news_reel",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Settings.php",
+                        "line": 485
+                    }
+                ]
+            },
+            {
+                "key": "settings_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/Actions.php",
+                        "line": 257
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->transient_label . self::TRANSIENT_LABEL_APPENDIX",
+            "file": "src/Admin/Updates.php",
+            "line": 193
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->path",
+            "file": "src/Download.php",
+            "line": 100
+        },
+        {
+            "function": "set_transient",
+            "expression": "$attempt",
+            "file": "src/Frontend/Process.php",
+            "line": 812
+        },
+        {
+            "function": "update_option",
+            "expression": "$setting",
+            "file": "src/Helper.php",
+            "line": 1142
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->path",
+            "file": "src/Optimize.php",
+            "line": 253
+        }
+    ]
+}

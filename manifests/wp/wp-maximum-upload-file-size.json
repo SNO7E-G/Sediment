@@ -1,0 +1,148 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-maximum-upload-file-size",
+        "name": "EasyMedia - Increase Media Upload Size",
+        "version": "3.0.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:10Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 17,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 8,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 1,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wmufs_notice_disable_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/hooks.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "wmufs_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-wmufs-admin.php",
+                        "line": 81
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "codepopular_promo_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/codepopular-promotion.php",
+                        "line": 180
+                    },
+                    {
+                        "file": "inc/codepopular-promotion.php",
+                        "line": 182
+                    },
+                    {
+                        "file": "inc/codepopular-promotion.php",
+                        "line": 186
+                    }
+                ]
+            },
+            {
+                "key": "wf-plugin-info-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/codepopular-plugin-suggest.php",
+                        "line": 83
+                    }
+                ]
+            },
+            {
+                "key": "wmufs_settings_updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/class-wmufs-admin.php",
+                        "line": 83
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wp_attachment_is_custom_background",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wmufs-chunk-files.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "_wp_attachment_is_custom_header",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/class-wmufs-chunk-files.php",
+                        "line": 426
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "inc/class-wmufs-chunk-files.php",
+            "line": 177
+        }
+    ]
+}

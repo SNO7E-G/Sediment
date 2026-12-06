@@ -1,0 +1,329 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-last-modified-info",
+        "name": "WP Last Modified Info",
+        "version": "1.9.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 53,
+        "files_skipped": 0,
+        "write_calls_found": 28,
+        "verified": 15,
+        "resolved": 9,
+        "pattern": 3,
+        "dynamic": 1,
+        "resolution_rate": 0.857
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "lmt_plugin_global_settings",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "lmt_dashboard_widget_options",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/DashboardWidget.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "lmt_plugin_global_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Base/PluginTools.php",
+                        "line": 108
+                    },
+                    {
+                        "file": "inc/Base/PluginTools.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_api_data",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/PluginsData.php",
+                        "line": 153
+                    },
+                    {
+                        "file": "inc/Core/Backend/PluginsData.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_dismiss_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 140
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_dismissed_time",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_dismissed_time_donate",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 142
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_installed_time",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 162
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_plugin_no_thanks_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/AdminNotice.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_site_global_update_info",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/MiscActions.php",
+                        "line": 123
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "wplmi/fetch_plugin_data",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/PluginsData.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wplmi-show-notice-on-activation",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/Activate.php",
+                        "line": 26
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_import_db_done",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Base/PluginTools.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "inc/Base/PluginTools.php",
+                        "line": 186
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_date_updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/EditScreen.php",
+                        "line": 426
+                    }
+                ]
+            },
+            {
+                "key": "_lmt_disable",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/BlockEditor.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "_lmt_disableupdate",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/BlockEditor.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "_wplmi_last_modified",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "wp_last_modified_info",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_bulk_update_datetime",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            },
+            {
+                "key": "wplmi_temp_date",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Helpers/SettingsData.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "profile_last_modified",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Backend/UserColumn.php",
+                        "line": 47
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_edit_last",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "inc/Helpers/SettingsData.php",
+                    "line": 56
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "add_post_meta",
+            "expression": "$key",
+            "file": "inc/Helpers/SettingsData.php",
+            "line": 43
+        }
+    ]
+}

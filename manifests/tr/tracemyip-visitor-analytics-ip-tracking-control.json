@@ -1,0 +1,377 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tracemyip-visitor-analytics-ip-tracking-control",
+        "name": "An Official TraceMyIP Tracker with email alerts",
+        "version": "2.75",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:29Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 38,
+    "coverage": {
+        "files_scanned": 13,
+        "files_skipped": 0,
+        "write_calls_found": 46,
+        "verified": 18,
+        "resolved": 5,
+        "pattern": 4,
+        "dynamic": 19,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tmip_lc_*",
+                "autoload": "yes",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-settings.php",
+                        "line": 1562
+                    },
+                    {
+                        "file": "includes/local_stats/admin/ls-settings.php",
+                        "line": 1570
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 525
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 533
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_chart_series_display",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-settings.php",
+                        "line": 673
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 630
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 914
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_enable_unfiltered_stats",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_first_activation",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 35
+                    },
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 87
+                    },
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 328
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_total_logged_views",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ajax/ls-tracking.php",
+                        "line": 453
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "tmip_lc_daily_cleanup",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 183
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 692
+                    }
+                ]
+            },
+            {
+                "key": "tmip_lc_hourly_aggregate",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 186
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "tmip_admin_notice",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 235
+                    },
+                    {
+                        "file": "includes/local_stats/admin/ls-settings.php",
+                        "line": 1590
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 832
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 844
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 981
+                    },
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 1004
+                    }
+                ]
+            },
+            {
+                "key": "tmip_show_activation_cache_notice",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "tmip_show_upgrade_cache_notice",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/ls-class.php",
+                        "line": 327
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "closedpostboxes_dashboard",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 312
+                    }
+                ]
+            },
+            {
+                "key": "meta-box-order_dashboard",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/local_stats/admin/ls-dashboard-widget.php",
+                        "line": 287
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "\\tmip_user_notice_install_date",
+            "file": "TraceMyIP-Wordpress-Plugin.php",
+            "line": 89
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_user_notice_views",
+            "file": "includes/classes/class-tmip-system-notices.php",
+            "line": 94
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_user_notice_dismissed",
+            "file": "includes/classes/class-tmip-system-notices.php",
+            "line": 399
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\tmip_user_notice_snoozed",
+            "file": "includes/classes/class-tmip-system-notices.php",
+            "line": 407
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_vis_page_requests_opt",
+            "file": "includes/functions.php",
+            "line": 591
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column1",
+            "file": "includes/functions.php",
+            "line": 614
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column2",
+            "file": "includes/functions.php",
+            "line": 616
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column3",
+            "file": "includes/functions.php",
+            "line": 617
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column4",
+            "file": "includes/functions.php",
+            "line": 618
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column1",
+            "file": "includes/functions.php",
+            "line": 620
+        },
+        {
+            "function": "update_option",
+            "expression": "$database_column2",
+            "file": "includes/functions.php",
+            "line": 621
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_visit_tracker_opt",
+            "file": "includes/functions.php",
+            "line": 1219
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_page_tracker_opt",
+            "file": "includes/functions.php",
+            "line": 1230
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_visit_tracker_opt",
+            "file": "includes/functions.php",
+            "line": 1248
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_position_val",
+            "file": "includes/functions.php",
+            "line": 1260
+        },
+        {
+            "function": "update_option",
+            "expression": "\\tmip_page_tracker_opt",
+            "file": "includes/functions.php",
+            "line": 1269
+        },
+        {
+            "function": "update_option",
+            "expression": "$vars['db_var']",
+            "file": "includes/functions.php",
+            "line": 1627
+        },
+        {
+            "function": "add_option",
+            "expression": "$vars['db_var']",
+            "file": "includes/functions.php",
+            "line": 1652
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/local_stats/ls-class.php",
+            "line": 623
+        }
+    ]
+}

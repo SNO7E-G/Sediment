@@ -1,0 +1,230 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "tuxedo-big-file-uploads",
+        "name": "Big File Uploads",
+        "version": "2.2.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:11Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 30,
+    "coverage": {
+        "files_scanned": 15,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 12,
+        "resolved": 2,
+        "pattern": 3,
+        "dynamic": 4,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "tuxbfu_digest_history",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-email-digest.php",
+                        "line": 667
+                    }
+                ]
+            },
+            {
+                "key": "tuxbfu_file_scan",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-file-scan.php",
+                        "line": 46
+                    },
+                    {
+                        "file": "classes/class-file-scan.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "classes/class-file-scan.php",
+                        "line": 260
+                    }
+                ]
+            },
+            {
+                "key": "tuxbfu_settings",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 1843
+                    }
+                ]
+            },
+            {
+                "key": "tuxedo_big_file_uploads_install_time",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-review-notice.php",
+                        "line": 293
+                    },
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 181
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bfu_send_email_digest",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "classes/class-email-digest.php",
+                        "line": 171
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_wp_attachment_is_custom_background",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 1036
+                    }
+                ]
+            },
+            {
+                "key": "_wp_attachment_is_custom_header",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 1040
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "bffu_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-promo-notice.php",
+                        "line": 181
+                    },
+                    {
+                        "file": "classes/class-promo-notice.php",
+                        "line": 185
+                    },
+                    {
+                        "file": "classes/class-promo-notice.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}bfu_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 475
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}bfu_subscribe_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 505
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}bfu_upgrade_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 490
+                    },
+                    {
+                        "file": "tuxedo_big_file_uploads.php",
+                        "line": 1735
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_site_option",
+            "expression": "$this->key('time')",
+            "file": "classes/class-review-notice.php",
+            "line": 309
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->key('time')",
+            "file": "classes/class-review-notice.php",
+            "line": 466
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->key('dismissed')",
+            "file": "classes/class-review-notice.php",
+            "line": 470
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "tuxedo_big_file_uploads.php",
+            "line": 779
+        }
+    ]
+}

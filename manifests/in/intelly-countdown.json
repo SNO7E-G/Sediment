@@ -1,0 +1,110 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "intelly-countdown",
+        "name": "Evergreen Countdown Timer",
+        "version": "2.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 39,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 1,
+        "resolved": 0,
+        "pattern": 4,
+        "dynamic": 2,
+        "resolution_rate": 0.143
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_wp_session_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/session/class-session.php",
+                        "line": 175
+                    },
+                    {
+                        "file": "includes/classes/session/class-session.php",
+                        "line": 179
+                    }
+                ]
+            },
+            {
+                "key": "_wp_session_expires_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/session/class-session.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "includes/classes/session/class-session.php",
+                        "line": 176
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "icp_session_garbage_collection",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/classes/session/session.php",
+                        "line": 159
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "includes/classes/utils/Cron.php",
+            "line": 69
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/classes/utils/Options.php",
+            "line": 43
+        }
+    ]
+}

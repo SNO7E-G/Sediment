@@ -1,0 +1,189 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wc-shippo-shipping",
+        "name": "Multi-Carrier Shippo Shipping Rates & Address Validation for WooCommerce",
+        "version": "1.5.21",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:06Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 395,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 19,
+        "resolution_rate": 0.095
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "oneteamsoftware_free_plugins",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WP/Admin/OneTeamSoftware.php",
+                        "line": 1113
+                    }
+                ]
+            },
+            {
+                "key": "oneteamsoftware_free_plugins_unavailable",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/WP/Admin/OneTeamSoftware.php",
+                        "line": 1093
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->logDirectory",
+            "file": "includes/WC/Logger/Logger.php",
+            "line": 219
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_option_key()",
+            "file": "includes/WC/Shipping/AbstractShippingMethod.php",
+            "line": 104
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->get_instance_option_key()",
+            "file": "includes/WC/Shipping/AbstractShippingMethod.php",
+            "line": 116
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\OneTeamSoftware\\WC\\Shipping\\Hooks\\HookNames::forMethod($this->id, \\OneTeamSoftware\\WC\\Shipping\\Hooks\\HookNames::SETTINGS_SAVED)",
+            "file": "includes/WC/Shipping/AbstractShippingMethod.php",
+            "line": 129
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/WC/Shipping/CLI/ProductsCommand.php",
+            "line": 269
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/WC/Shipping/CLI/ProductsCommand.php",
+            "line": 375
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/WC/Shipping/CLI/ProductsCommand.php",
+            "line": 736
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->optionKey",
+            "file": "includes/WC/Shipping/Plugin.php",
+            "line": 926
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\OneTeamSoftware\\WC\\Shipping\\Hooks\\HookNames::forMethod($this->id, \\OneTeamSoftware\\WC\\Shipping\\Hooks\\HookNames::SETTINGS_SAVED)",
+            "file": "includes/WC/Shipping/Plugin.php",
+            "line": 950
+        },
+        {
+            "function": "add_option",
+            "expression": "$optionKey",
+            "file": "includes/WC/Shipping/Service/SettingsService.php",
+            "line": 224
+        },
+        {
+            "function": "update_option",
+            "expression": "$optionKey",
+            "file": "includes/WC/Shipping/SetupValidation/SetupValidationAjax.php",
+            "line": 837
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getCacheKey($type)",
+            "file": "includes/WC/Shipping/Validator/Boxes/ProductsValidator.php",
+            "line": 279
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getRateValidationCacheKey($settings)",
+            "file": "includes/WC/Shipping/Validator/CartRates/Support/ValidationRateResultsProvider.php",
+            "line": 257
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->getCredentialValidationCacheKey($credValues, (bool) ($this->isSandboxEnabled)($settings))",
+            "file": "includes/WC/Shipping/Validator/CartRates/Support/ValidationRateResultsProvider.php",
+            "line": 810
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/WC/Shipping/Validator/Integration/ApiCredentialsValidator.php",
+            "line": 143
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/WP/Admin/Notices/Notices.php",
+            "line": 331
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$cacheKey . '_dismissed'",
+            "file": "includes/WP/Admin/Notices/Notices.php",
+            "line": 334
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/WP/Cache/Storage/Transient.php",
+            "line": 76
+        },
+        {
+            "function": "add_option",
+            "expression": "$optionKey",
+            "file": "includes/WP/FormSectionValidator/FormSectionValidatorAjax.php",
+            "line": 842
+        }
+    ]
+}

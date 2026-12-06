@@ -1,0 +1,254 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "loggedin",
+        "name": "Loggedin - Session Manager: Limit Concurrent Logins & Auto Logout",
+        "version": "3.4.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:14Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 37,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 1,
+        "resolved": 21,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.917
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "loggedin_auto_logout_changed",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/AutoLogout/Settings.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_auto_logout_role_timeouts",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 379
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_auto_logout_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_logout_all_before",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Sessions/LogoutEpoch.php",
+                        "line": 186
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 376
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_review_time",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_settings",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings/Settings.php",
+                        "line": 365
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 283
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 319
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 351
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 375
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_suggest_exempt_admins",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Admin/ExemptAdminsNotice.php",
+                        "line": 107
+                    },
+                    {
+                        "file": "src/Admin/ExemptAdminsNotice.php",
+                        "line": 133
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 322
+                    },
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Settings/Upgrader.php",
+                        "line": 105
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "loggedin_auto_logout_activity",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/AutoLogout/IdleGuard.php",
+                        "line": 444
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_displaced",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Lockout/Displaced.php",
+                        "line": 167
+                    },
+                    {
+                        "file": "src/Modules/Lockout/Displaced.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_last_login",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Sessions/LastLogin.php",
+                        "line": 60
+                    }
+                ]
+            },
+            {
+                "key": "loggedin_unlock_sent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Modules/Lockout/Unlock.php",
+                        "line": 194
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "session_tokens",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "src/Sessions/SessionStore.php",
+                    "line": 156
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$meta",
+            "file": "src/Modules/Lockout/Unlock.php",
+            "line": 281
+        },
+        {
+            "function": "update_option",
+            "expression": "\\FoxeLabs\\Freemius\\Storage\\ActivationRepository::OPTION_KEY",
+            "file": "src/Settings/Upgrader.php",
+            "line": 225
+        }
+    ]
+}

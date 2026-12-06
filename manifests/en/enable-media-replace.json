@@ -1,0 +1,177 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "enable-media-replace",
+        "name": "Enable Media Replace",
+        "version": "5.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:47Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 50,
+    "coverage": {
+        "files_scanned": 60,
+        "files_skipped": 0,
+        "write_calls_found": 13,
+        "verified": 3,
+        "resolved": 9,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.923
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "emr_bulk_logs",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/Bulk/BulkController.php",
+                        "line": 416
+                    }
+                ]
+            },
+            {
+                "key": "emr_shortpixel_api_key",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/ApiKeyManager.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "enable_media_replace",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/Bulk/BulkController.php",
+                        "line": 116
+                    },
+                    {
+                        "file": "classes/ViewController/UploadViewController.php",
+                        "line": 277
+                    },
+                    {
+                        "file": "classes/api.php",
+                        "line": 244
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "emr_bulk_cron",
+                "recurrence": "emr_bulk_interval",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/Bulk/CronController.php",
+                        "line": 129
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "emr_ai_credits",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/ApiKeyManager.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "emr_bulk_plan_ok",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/Bulk/QueueController.php",
+                        "line": 259
+                    }
+                ]
+            },
+            {
+                "key": "emr_bulk_secret",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/Bulk/BulkAjaxController.php",
+                        "line": 498
+                    }
+                ]
+            },
+            {
+                "key": "emr_remote_notice",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/RemoteNoticeController.php",
+                        "line": 186
+                    },
+                    {
+                        "file": "classes/Controller/RemoteNoticeController.php",
+                        "line": 190
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_emr_replace_author",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/Controller/ReplaceController.php",
+                        "line": 559
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_post_meta",
+            "expression": "self::getMarkerKey($operation)",
+            "file": "classes/Model/Bulk/BulkImage.php",
+            "line": 331
+        }
+    ]
+}

@@ -1,0 +1,94 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "gtm-ecommerce-woo",
+        "name": "Tag Pilot FREE - Google Tag Manager Integration for WooCommerce",
+        "version": "1.13.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 22,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 7,
+        "resolution_rate": 0.0
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "sprintf(self::TRANSIENT_KEY_PATTERN_ORDER_MONITOR, $customerHash)",
+            "file": "src/Service/OrderMonitorService.php",
+            "line": 336
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->spineCaseNamespace . '\\activation-transient'",
+            "file": "src/Service/PluginService.php",
+            "line": 83
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$cronName",
+            "file": "src/Service/ProductFeedService.php",
+            "line": 55
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->snakeCaseNamespace . '_product_feed_' . $type . '_started'",
+            "file": "src/Service/ProductFeedService.php",
+            "line": 137
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->snakeCaseNamespace . '_product_feed_' . $type . '_generated'",
+            "file": "src/Service/ProductFeedService.php",
+            "line": 149
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->snakeCaseNamespace . '_product_feed_' . $type . '_current_page'",
+            "file": "src/Service/ProductFeedService.php",
+            "line": 154
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->snakeCaseNamespace . '_' . $optionName",
+            "file": "src/Util/WpSettingsUtil.php",
+            "line": 32
+        }
+    ]
+}

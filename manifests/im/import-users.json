@@ -1,0 +1,186 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "import-users",
+        "name": "Import Users",
+        "version": "2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:37Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 32,
+    "coverage": {
+        "files_scanned": 11,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 7,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 7,
+        "resolution_rate": 0.563
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "failed_attachment_ids",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 596
+                    },
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 606
+                    }
+                ]
+            },
+            {
+                "key": "sm_uci_pro_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "controllers/SendPassword.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "smack_image_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 33
+                    }
+                ]
+            },
+            {
+                "key": "total_attachment_ids",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 577
+                    },
+                    {
+                        "file": "importExtensions/MediaHandling.php",
+                        "line": 587
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "mp_shipping_info",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/BSIImport.php",
+                        "line": 47
+                    }
+                ]
+            },
+            {
+                "key": "sendPassword",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "importExtensions/UsersImport.php",
+                        "line": 266
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "{prefix}capabilities",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "importExtensions/MultiroleImport.php",
+                    "line": 43
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$daKey",
+            "file": "importExtensions/BSIImport.php",
+            "line": 41
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$custom_key",
+            "file": "importExtensions/BSIImport.php",
+            "line": 52
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "importExtensions/BuddyImport.php",
+            "line": 75
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "importExtensions/BuddyImport.php",
+            "line": 92
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_key",
+            "file": "importExtensions/UsersImport.php",
+            "line": 187
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$custom_key",
+            "file": "importExtensions/WPMembersImport.php",
+            "line": 47
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$custom_key",
+            "file": "importExtensions/WPMembersImport.php",
+            "line": 51
+        }
+    ]
+}

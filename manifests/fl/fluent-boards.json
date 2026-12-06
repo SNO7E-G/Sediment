@@ -1,0 +1,660 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fluent-boards",
+        "name": "Fluent Boards - Project Management Tool",
+        "version": "2.4.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:20Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 264,
+        "files_skipped": 0,
+        "write_calls_found": 74,
+        "verified": 10,
+        "resolved": 31,
+        "pattern": 2,
+        "dynamic": 31,
+        "resolution_rate": 0.554
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "_fbs_manual_upload_diagnostics",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/UpdateHandler.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "_fbs_slack_settings_row_id",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/SlackService.php",
+                        "line": 80
+                    },
+                    {
+                        "file": "app/Services/SlackService.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_ai_creds",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/AiService.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_automation_active_triggers",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/AutomationHandler.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_automation_schema_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/AutomationHandler.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/UpdateHandler.php",
+                        "line": 31
+                    },
+                    {
+                        "file": "app/Hooks/Handlers/UpdateHandler.php",
+                        "line": 41
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_discord_creds",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/DiscordService.php",
+                        "line": 187
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_index_schema_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/IndexUpgradeService.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_boards_slack_creds",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/SlackService.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_telegram_creds",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 94
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_telegram_poll_lock",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 277
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards_modules",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Http/Controllers/OptionsController.php",
+                        "line": 803
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "fluent_boards/automation_resume",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/Automations/AutomationProcessor.php",
+                        "line": 434
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/discord_reconcile_digests",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/DiscordHandler.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/recover_overdue_email_digests",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TaskEmailDigest.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/slack_reconcile_digests",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/SlackHandler.php",
+                        "line": 65
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/telegram_deliver_notification",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 965
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "fbs_telegram_wait_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 641
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards_automation_runs_pruned",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Hooks/Handlers/AutomationHandler.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "fluent_telegram_link_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 249
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_fbs_profile_photo_upload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/UserService.php",
+                        "line": 183
+                    },
+                    {
+                        "file": "app/Services/UserService.php",
+                        "line": 189
+                    }
+                ]
+            },
+            {
+                "key": "_fbs_telegram_board_preferences",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 441
+                    }
+                ]
+            },
+            {
+                "key": "_fbs_telegram_connection",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 227
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 329
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 353
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 371
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 632
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 970
+                    }
+                ]
+            },
+            {
+                "key": "_fbs_telegram_preferences",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 466
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_telegram_connection",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 222
+                    },
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 323
+                    }
+                ]
+            },
+            {
+                "key": "_fluent_telegram_pending",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 253
+                    }
+                ]
+            },
+            {
+                "key": "fbs_profile_photo",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/UserService.php",
+                        "line": 187
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}fbs_mcp_credentials",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/MCPAccessService.php",
+                        "line": 581
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "fluent_boards/automation_resume",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/Automations/AutomationProcessor.php",
+                        "line": 427
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/automation_send_email",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/Automations/Actions/SendEmailAction.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/delete_remote_attachment_files",
+                "recurrence": "async",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/BoardService.php",
+                        "line": 158
+                    },
+                    {
+                        "file": "app/Services/TaskService.php",
+                        "line": 1160
+                    }
+                ]
+            },
+            {
+                "key": "fluent_boards/telegram_deliver_notification",
+                "recurrence": "async",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/Services/TelegramService.php",
+                        "line": 497
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$targetDir",
+            "file": "app/Services/AttachmentFileService.php",
+            "line": 333
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->metaKey($key)",
+            "file": "app/Services/DiscordService.php",
+            "line": 233
+        },
+        {
+            "function": "set_transient",
+            "expression": "$tokenKey",
+            "file": "app/Services/DiscordService.php",
+            "line": 313
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$candidateDir",
+            "file": "app/Services/JsonImportService.php",
+            "line": 256
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dirPath",
+            "file": "app/Services/JsonImportService.php",
+            "line": 285
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$importDir",
+            "file": "app/Services/JsonImportService.php",
+            "line": 473
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "app/Services/Libs/FileSystem.php",
+            "line": 63
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$param['path']",
+            "file": "app/Services/Libs/FileSystem.php",
+            "line": 304
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$bucket",
+            "file": "app/Services/NotificationDigestService.php",
+            "line": 70
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "app/Services/NotificationDigestService.php",
+            "line": 201
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$hook",
+            "file": "app/Services/NotificationDigestService.php",
+            "line": 202
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "app/Services/NotificationDigestService.php",
+            "line": 211
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->metaKey($key)",
+            "file": "app/Services/SlackService.php",
+            "line": 248
+        },
+        {
+            "function": "set_transient",
+            "expression": "$tokenKey",
+            "file": "app/Services/SlackService.php",
+            "line": 315
+        },
+        {
+            "function": "as_enqueue_async_action",
+            "expression": "$hook",
+            "file": "app/Services/TaskEmailDigest.php",
+            "line": 40
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "app/Services/TaskEmailDigest.php",
+            "line": 46
+        },
+        {
+            "function": "update_option",
+            "expression": "$offsetKey",
+            "file": "app/Services/TelegramService.php",
+            "line": 292
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/ActivityMigrator.php",
+            "line": 40
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/AttachmentMigrator.php",
+            "line": 46
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/AutomationAnalyticsMigrator.php",
+            "line": 50
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/AutomationMigrator.php",
+            "line": 46
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BoardMigrator.php",
+            "line": 40
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/BoardTermMigrator.php",
+            "line": 43
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/CommentsMigrator.php",
+            "line": 46
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/MetaMigrator.php",
+            "line": 34
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/NotificationMigrator.php",
+            "line": 39
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/NotificationUserMigrator.php",
+            "line": 34
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/RelationMigrator.php",
+            "line": 38
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/TaskMetaMigrator.php",
+            "line": 33
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/TaskMigrator.php",
+            "line": 63
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "database/Migrations/TeamMigrator.php",
+            "line": 43
+        }
+    ]
+}

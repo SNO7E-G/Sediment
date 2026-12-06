@@ -1,0 +1,128 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "newsletter-optin-box",
+        "name": "Noptin",
+        "version": "4.5.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:39Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 84,
+    "coverage": {
+        "files_scanned": 74,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 2,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.75
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "keep_data_on_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "noptin_connections",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/libraries/noptin-com/class-noptin-com-updater.php",
+                        "line": 422
+                    }
+                ]
+            },
+            {
+                "key": "noptin_helper_data",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/libraries/noptin-com/class-noptin-com.php",
+                        "line": 68
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_noptin_helper_updates_count",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/libraries/noptin-com/class-noptin-com-updater.php",
+                        "line": 194
+                    },
+                    {
+                        "file": "includes/libraries/noptin-com/class-noptin-com-updater.php",
+                        "line": 209
+                    }
+                ]
+            },
+            {
+                "key": "_noptin_update_check",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/libraries/noptin-com/class-noptin-com-updater.php",
+                        "line": 170
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "noptin_sent_notification_campaign",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/emails/automated-email-types/class-post_notifications.php",
+                        "line": 248
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/libraries/noptin-com/class-noptin-com-updater.php",
+            "line": 323
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/libraries/noptin-com/class-noptin-com.php",
+            "line": 191
+        }
+    ]
+}

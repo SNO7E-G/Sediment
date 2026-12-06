@@ -1,0 +1,544 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ivyforms",
+        "name": "IvyForms - The innovative Contact Form Builder",
+        "version": "1.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:36Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 34,
+    "coverage": {
+        "files_scanned": 890,
+        "files_skipped": 0,
+        "write_calls_found": 54,
+        "verified": 1,
+        "resolved": 30,
+        "pattern": 3,
+        "dynamic": 20,
+        "resolution_rate": 0.574
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": true,
+        "condition_option": "delete_on_uninstall",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ivyforms_access_rules",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Repository/Permissions/AccessRulesRepository.php",
+                        "line": 50
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_access_rules_caps_synced_v2",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Permissions/AccessRulesCapabilityBootstrap.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_form_deleting_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Form/FormDeletionMarks.php",
+                        "line": 24
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_multilingual_strings_sync_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Multilingual/MultilingualUpgradeBootstrap.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_multilingual_strings_synced_v1",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Multilingual/MultilingualUpgradeBootstrap.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_partial_entry_schema",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/AddPartialEntryColumnsToEntries.php",
+                        "line": 119
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_private_uploads_key",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Submission/UploadedFileStorageKey.php",
+                        "line": 133
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Settings/SettingsService.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_slack_feeds_schema",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/EnsureSlackFeedsTable.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_token_encryption_key",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Integrations/TokenEncryptionService.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_trash_schema_ready",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/TrashSchemaMigrations.php",
+                        "line": 35
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "ivyforms/slack/dispatch_notification",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Slack/SlackNotificationDispatcher.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_private_uploads_move",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Submission/UploadedFileMoveRun.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_purge_expired_drafts",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Entry/Hooks/DraftEntryCleanupHook.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "ivyforms_ai_text_generation_available",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Ai/AiAvailability.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_google_sheets_picker_config",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/GoogleSheets/GoogleSheetsService.php",
+                        "line": 640
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_gs_oauth_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/GoogleSheets/Helpers/GoogleSheetsOAuthStateHelper.php",
+                        "line": 20
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_partial_entry_schema_retry",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/AddPartialEntryColumnsToEntries.php",
+                        "line": 113
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_private_uploads_owner_warning",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Submission/UploadedFileStorageKey.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_slack_channels",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Slack/SlackApiClient.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_slack_feeds_schema_retry",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/EnsureSlackFeedsTable.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_slack_oauth_state",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Slack/SlackOAuthService.php",
+                        "line": 47
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_square_application_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Payment/SquareOAuthService.php",
+                        "line": 59
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_square_location_lookup_failed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Shortcode/Helpers/SquareFrontendConfigHelper.php",
+                        "line": 87
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_square_oauth_pending_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Payment/SquareOAuthStateService.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_square_oauth_state",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Payment/SquareOAuthStateService.php",
+                        "line": 43
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_square_sandbox",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Payment/SquareOAuthService.php",
+                        "line": 107
+                    },
+                    {
+                        "file": "backend/src/Services/Payment/SquareOAuthService.php",
+                        "line": 183
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_trash_schema_retry",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/Migrations/TrashSchemaMigrations.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_ivyforms_entry_upload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/Submission/SubmissionUploadMediaRegistrar.php",
+                        "line": 32
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "ivyforms_access_plugin",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/ActivationCapabilitiesHook.php",
+                        "line": 32
+                    },
+                    {
+                        "file": "backend/src/Services/Permissions/AccessRulesRoleCapabilitySynchronizer.php",
+                        "line": 224
+                    },
+                    {
+                        "file": "backend/src/Services/Permissions/AccessRulesRoleCapabilitySynchronizer.php",
+                        "line": 283
+                    }
+                ]
+            },
+            {
+                "key": "ivyforms_manage_all",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "backend/src/Services/InstallActions/ActivationCapabilitiesHook.php",
+                        "line": 31
+                    }
+                ]
+            }
+        ],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->optionName",
+            "file": "backend/scope-vendor/melograno/usage-tracker/src/Core/ConsentManager.php",
+            "line": 32
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionName",
+            "file": "backend/scope-vendor/melograno/usage-tracker/src/Core/ConsentManager.php",
+            "line": 37
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionName",
+            "file": "backend/scope-vendor/melograno/usage-tracker/src/Core/NoticeManager.php",
+            "line": 23
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionName",
+            "file": "backend/scope-vendor/melograno/usage-tracker/src/Core/NoticeManager.php",
+            "line": 28
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$hook",
+            "file": "backend/scope-vendor/melograno/usage-tracker/src/Core/UsageTracker.php",
+            "line": 159
+        },
+        {
+            "function": "mkdir",
+            "expression": "$directory",
+            "file": "backend/scope-vendor/php-di/php-di/src/Compiler/Compiler.php",
+            "line": 361
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionName($formId)",
+            "file": "backend/src/Repository/Multilingual/StringRegistrySnapshotRepository.php",
+            "line": 28
+        },
+        {
+            "function": "add_cap",
+            "expression": "\\IvyForms\\Services\\Permissions\\PermissionCatalog::wpCapability($key)",
+            "file": "backend/src/Services/InstallActions/ActivationCapabilitiesHook.php",
+            "line": 28
+        },
+        {
+            "function": "dbDelta",
+            "expression": "static::buildTable()",
+            "file": "backend/src/Services/InstallActions/DB/AbstractDatabaseTable.php",
+            "line": 48
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$uploadDir",
+            "file": "backend/src/Services/Media/ImageService.php",
+            "line": 101
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "backend/src/Services/Payment/SquareOrderService.php",
+            "line": 191
+        },
+        {
+            "function": "set_transient",
+            "expression": "$name",
+            "file": "backend/src/Services/Payment/WebhookEventDedupeStore.php",
+            "line": 28
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "backend/src/Services/Permissions/AccessRulesRoleCapabilitySynchronizer.php",
+            "line": 218
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "backend/src/Services/Permissions/AccessRulesRoleCapabilitySynchronizer.php",
+            "line": 280
+        },
+        {
+            "function": "add_option",
+            "expression": "$jobKey",
+            "file": "backend/src/Services/Slack/SlackNotificationDispatcher.php",
+            "line": 143
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dirs['path']",
+            "file": "backend/src/Services/Submission/SubmissionUploadDirectoryFilter.php",
+            "line": 142
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "backend/src/Services/Submission/UploadedFileDirectoryGuard.php",
+            "line": 200
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "backend/src/Services/Submission/UploadedFileDirectoryGuard.php",
+            "line": 225
+        },
+        {
+            "function": "set_transient",
+            "expression": "$retryTransient",
+            "file": "backend/src/Services/Submission/UploadedFileMoveRun.php",
+            "line": 73
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$directory",
+            "file": "backend/src/Services/Submission/UploadedFilePublicRestore.php",
+            "line": 140
+        }
+    ]
+}

@@ -1,0 +1,105 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "reseller-store",
+        "name": "Reseller Store",
+        "version": "3.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:42:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 73,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 0,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "reseller_product",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-post-type.php",
+                        "line": 269
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "reseller_product_category",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-taxonomy-category.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "reseller_product_tag",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-taxonomy-tag.php",
+                        "line": 118
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "\\rstore_prefix($key)",
+            "file": "includes/functions/helper-functions.php",
+            "line": 82
+        },
+        {
+            "function": "set_transient",
+            "expression": "\\rstore_prefix($name)",
+            "file": "includes/functions/helper-functions.php",
+            "line": 156
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\rstore_prefix($key)",
+            "file": "includes/functions/helper-functions.php",
+            "line": 186
+        }
+    ]
+}

@@ -1,0 +1,662 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "update-urls",
+        "name": "Update URLS",
+        "version": "1.5.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 283,
+        "files_skipped": 0,
+        "write_calls_found": 75,
+        "verified": 27,
+        "resolved": 17,
+        "pattern": 4,
+        "dynamic": 27,
+        "resolution_rate": 0.587
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "UpdateURLS_do_activation_redirect",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/Activator.php",
+                        "line": 53
+                    },
+                    {
+                        "file": "lite/includes/Activator.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_hybrid_store_demarkation",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_HybridStore.php",
+                        "line": 157
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_migration_status",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_DataController.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "as_has_wp_comment_logs",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 85
+                    },
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 102
+                    }
+                ]
+            },
+            {
+                "key": "fs_active_plugins",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/fs-essential-functions.php",
+                        "line": 282
+                    },
+                    {
+                        "file": "libs/fs/includes/fs-essential-functions.php",
+                        "line": 416
+                    },
+                    {
+                        "file": "libs/fs/start.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "libs/fs/start.php",
+                        "line": 318
+                    },
+                    {
+                        "file": "libs/fs/start.php",
+                        "line": 363
+                    },
+                    {
+                        "file": "libs/fs/start.php",
+                        "line": 528
+                    },
+                    {
+                        "file": "libs/fs/start.php",
+                        "line": 572
+                    }
+                ]
+            },
+            {
+                "key": "fs_debug_mode",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/config.php",
+                        "line": 311
+                    },
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 508
+                    }
+                ]
+            },
+            {
+                "key": "fs_storage_logger",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/class-fs-logger.php",
+                        "line": 361
+                    }
+                ]
+            },
+            {
+                "key": "kc_uu_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/Promo.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "kc_uu_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/Install.php",
+                        "line": 457
+                    }
+                ]
+            }
+        ],
+        "tables": [
+            {
+                "key": "{prefix}fs_logger",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/class-fs-logger.php",
+                        "line": 339
+                    }
+                ]
+            }
+        ],
+        "cron": [
+            {
+                "key": "action_scheduler_run_queue",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_QueueRunner.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "fs_debug_turn_off_logging_hook",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 296
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "_fs_api_connection_retry_counter",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 21124
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_admin_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_ListTable.php",
+                        "line": 586
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_last_pastdue_actions_check",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_AdminView.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "as-post-store-dependencies-met",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
+                        "line": 1065
+                    }
+                ]
+            },
+            {
+                "key": "as_comment_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_wpCommentLogger.php",
+                        "line": 234
+                    }
+                ]
+            },
+            {
+                "key": "fs_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 7589
+                    },
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 20774
+                    },
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 20780
+                    }
+                ]
+            },
+            {
+                "key": "fs_snooze_period",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 2748
+                    },
+                    {
+                        "file": "libs/fs/includes/class-freemius.php",
+                        "line": 2750
+                    }
+                ]
+            },
+            {
+                "key": "kc_plugins_info",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/Helper.php",
+                        "line": 949
+                    }
+                ]
+            },
+            {
+                "key": "update_plugins",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 89
+                    },
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "update_themes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_action_manager_schedule",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
+                        "line": 167
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "kc_uu_review_prompt_last_shown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/Admin/ReviewPrompt.php",
+                        "line": 271
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "scheduled-action",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostTypeRegistrar.php",
+                        "line": 13
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "action-group",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_TaxonomyRegistrar.php",
+                        "line": 14
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "action_scheduler/cleanup_wp_comment_logs",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 81
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler/migration_hook",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/migration/Scheduler.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_run_recurring_actions_schedule_hook",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/action-scheduler/classes/ActionScheduler_RecurringActionScheduler.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "kc_uu_email_digest",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lite/includes/EmailReports/Init.php",
+                        "line": 28
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "libs/fs/includes/class-fs-plugin-updater.php",
+                    "line": 1286
+                },
+                {
+                    "file": "libs/fs/includes/fs-essential-functions.php",
+                    "line": 335
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "active_sitewide_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "libs/fs/includes/fs-essential-functions.php",
+                    "line": 358
+                }
+            ]
+        },
+        {
+            "type": "option",
+            "key": "uninstall_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "libs/fs/includes/class-freemius.php",
+                    "line": 1896
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "libs/action-scheduler/classes/WP_CLI/Action/Generate_Command.php",
+            "line": 77
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "libs/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
+            "line": 129
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$definition",
+            "file": "libs/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
+            "line": 143
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "libs/action-scheduler/deprecated/functions.php",
+            "line": 24
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "libs/action-scheduler/deprecated/functions.php",
+            "line": 42
+        },
+        {
+            "function": "as_schedule_cron_action",
+            "expression": "$hook",
+            "file": "libs/action-scheduler/deprecated/functions.php",
+            "line": 70
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->get_action_tag($action_tag)",
+            "file": "libs/fs/includes/class-freemius.php",
+            "line": 6333
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->get_action_tag($action_tag)",
+            "file": "libs/fs/includes/class-freemius.php",
+            "line": 6340
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "libs/fs/includes/class-freemius.php",
+            "line": 24860
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->_lock_id",
+            "file": "libs/fs/includes/class-fs-lock.php",
+            "line": 57
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->_lock_id",
+            "file": "libs/fs/includes/class-fs-lock.php",
+            "line": 77
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_key",
+            "file": "libs/fs/includes/class-fs-plugin-updater.php",
+            "line": 819
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$transient_key",
+            "file": "libs/fs/includes/class-fs-plugin-updater.php",
+            "line": 851
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "libs/fs/includes/managers/class-fs-debug-manager.php",
+            "line": 265
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$option_name",
+            "file": "libs/fs/includes/managers/class-fs-option-manager.php",
+            "line": 410
+        },
+        {
+            "function": "update_blog_option",
+            "expression": "$option_name",
+            "file": "libs/fs/includes/managers/class-fs-option-manager.php",
+            "line": 412
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "libs/fs/includes/managers/class-fs-option-manager.php",
+            "line": 414
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "self::get_dismissed_meta_key($campaign)",
+            "file": "lite/includes/Admin/Promotions/PromoBanner.php",
+            "line": 796
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "lite/includes/Admin/ReviewPrompt.php",
+            "line": 546
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key . '_time'",
+            "file": "lite/includes/Admin/ReviewPrompt.php",
+            "line": 547
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::get_prefix() . 'cache_' . $key",
+            "file": "lite/includes/Cache.php",
+            "line": 56
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$action",
+            "file": "lite/includes/Feedback.php",
+            "line": 131
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$action . \"_time\"",
+            "file": "lite/includes/Feedback.php",
+            "line": 132
+        },
+        {
+            "function": "dbDelta",
+            "expression": "self::$schema_fn($collate)",
+            "file": "lite/includes/Install.php",
+            "line": 486
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$file['base']",
+            "file": "lite/includes/Install.php",
+            "line": 596
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "lite/includes/Option.php",
+            "line": 53
+        },
+        {
+            "function": "add_option",
+            "expression": "$option",
+            "file": "lite/includes/Option.php",
+            "line": 75
+        }
+    ]
+}

@@ -1,0 +1,154 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-login",
+        "name": "Custom Login",
+        "version": "6.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 33,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 0,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 10,
+        "resolution_rate": 0.286
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "custom_login_version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/WpAdmin/SettingsUpgrades.php",
+                        "line": 126
+                    },
+                    {
+                        "file": "src/WpAdmin/SettingsUpgrades.php",
+                        "line": 134
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "custom_login_daily_scheduled_events",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Api/Cron.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "custom_login_weekly_scheduled_events",
+                "recurrence": "weekly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Api/Cron.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "functions.php",
+            "line": 51
+        },
+        {
+            "function": "update_option",
+            "expression": "$section_id",
+            "file": "src/CustomLogin.php",
+            "line": 92
+        },
+        {
+            "function": "update_option",
+            "expression": "$setting_key",
+            "file": "src/Extensions/StylePack.php",
+            "line": 88
+        },
+        {
+            "function": "update_option",
+            "expression": "$setting_key",
+            "file": "src/Settings/ImportExport.php",
+            "line": 111
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_TRACKING_LAST_SEND",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 121
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "self::HOOK_SEND_CHECKIN",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 133
+        },
+        {
+            "function": "update_option",
+            "expression": "$section_id",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 169
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_HIDE_TRACKING_NOTICE",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 170
+        },
+        {
+            "function": "update_option",
+            "expression": "$section_id",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 192
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_HIDE_TRACKING_NOTICE",
+            "file": "src/WpAdmin/Tracking.php",
+            "line": 193
+        }
+    ]
+}

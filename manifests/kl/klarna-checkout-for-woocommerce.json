@@ -1,0 +1,243 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "klarna-checkout-for-woocommerce",
+        "name": "Kustom Checkout for WooCommerce",
+        "version": "2.25.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 248,
+        "files_skipped": 0,
+        "write_calls_found": 22,
+        "verified": 6,
+        "resolved": 3,
+        "pattern": 8,
+        "dynamic": 5,
+        "resolution_rate": 0.409
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "kco_credentials_error",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kco-settings-saved.php",
+                        "line": 153
+                    }
+                ]
+            },
+            {
+                "key": "kco_credentials_migration_notice",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Migrations/CredentialsMigration.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "kco_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Migrations/CredentialsMigration.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "krokedil_debuglog_kco",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kco-logger.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "krokedil_support_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "dependencies/krokedil/support/src/SystemReport.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "dependencies/krokedil/support/src/SystemReport.php",
+                        "line": 225
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_kco_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kco-fields.php",
+                        "line": 359
+                    },
+                    {
+                        "file": "src/Migrations/CredentialsMigration.php",
+                        "line": 104
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "klarna_hide_banner",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/admin/class-wc-klarna-banners.php",
+                        "line": 192
+                    }
+                ]
+            },
+            {
+                "key": "kss_data_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/kco-functions.php",
+                        "line": 1037
+                    },
+                    {
+                        "file": "src/Express/ExpressSession.php",
+                        "line": 139
+                    }
+                ]
+            },
+            {
+                "key": "kss_override_data_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/ShippingAssistant/API/Controllers/ShippingOptionUpdateController.php",
+                        "line": 323
+                    }
+                ]
+            },
+            {
+                "key": "kustom_checkout_settings_page_config",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/class-kco-gateway.php",
+                        "line": 758
+                    }
+                ]
+            },
+            {
+                "key": "kustom_customer_id_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/kco-functions.php",
+                        "line": 43
+                    },
+                    {
+                        "file": "includes/kco-functions.php",
+                        "line": 49
+                    },
+                    {
+                        "file": "includes/kco-functions.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "dismissed_kco_version_number",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/admin/class-kco-admin-notices.php",
+                        "line": 150
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/Elements/KeyValidator.php",
+            "line": 43
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/Express/RateLimiter.php",
+            "line": 47
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "src/InPersonPayments/API/Controllers/WebhookController.php",
+            "line": 133
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient()",
+            "file": "src/InPersonPayments/Devices.php",
+            "line": 63
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient()",
+            "file": "src/InPersonPayments/Locations.php",
+            "line": 49
+        }
+    ]
+}

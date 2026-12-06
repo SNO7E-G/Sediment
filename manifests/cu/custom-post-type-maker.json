@@ -1,0 +1,171 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "custom-post-type-maker",
+        "name": "Custom Post Type Maker",
+        "version": "2.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:19Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 5,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 8,
+        "resolved": 0,
+        "pattern": 2,
+        "dynamic": 4,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "cptm_delete_data_on_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cptm_delete_data_on_uninstall",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-cptm-tools.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "cptm_granted_caps",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-cptm-definition.php",
+                        "line": 752
+                    }
+                ]
+            },
+            {
+                "key": "cptm_plugin_settings_changed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "class-cptm.php",
+                        "line": 799
+                    },
+                    {
+                        "file": "class-cptm.php",
+                        "line": 811
+                    },
+                    {
+                        "file": "class-cptm.php",
+                        "line": 829
+                    },
+                    {
+                        "file": "includes/class-cptm-definition.php",
+                        "line": 726
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "cptm_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-cptm.php",
+                        "line": 758
+                    }
+                ]
+            },
+            {
+                "key": "cptm_tools_result_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-cptm-tools.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "cptm",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-cptm.php",
+                        "line": 144
+                    }
+                ]
+            },
+            {
+                "key": "cptm_tax",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "class-cptm.php",
+                        "line": 176
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "register_post_type",
+            "expression": "$reg['name']",
+            "file": "class-cptm.php",
+            "line": 283
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$reg['name']",
+            "file": "class-cptm.php",
+            "line": 290
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-cptm-definition.php",
+            "line": 720
+        },
+        {
+            "function": "add_cap",
+            "expression": "$cap",
+            "file": "includes/class-cptm-definition.php",
+            "line": 749
+        }
+    ]
+}

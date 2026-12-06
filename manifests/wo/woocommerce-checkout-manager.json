@@ -1,0 +1,151 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woocommerce-checkout-manager",
+        "name": "WooCommerce Checkout Manager",
+        "version": "7.9.10",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:37Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 56,
+    "coverage": {
+        "files_scanned": 104,
+        "files_skipped": 0,
+        "write_calls_found": 12,
+        "verified": 3,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "jetpack_offline_mode",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "jetpack_vendor/automattic/jetpack-status/src/class-status.php",
+                        "line": 65
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "jetpack_is_single_user",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "jetpack_vendor/automattic/jetpack-status/src/class-status.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "quadlayers_news_feed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "jetpack_vendor/quadlayers/wp-dashboard-widget-news/src/Load.php",
+                        "line": 168
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wooccm_upload",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/class-upload.php",
+                        "line": 217
+                    }
+                ]
+            },
+            {
+                "key": "_wooccm_upload_owner",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/class-upload.php",
+                        "line": 218
+                    },
+                    {
+                        "file": "lib/class-upload.php",
+                        "line": 536
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "jetpack_vendor/automattic/jetpack-status/src/class-modules.php",
+            "line": 182
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_transient_key()",
+            "file": "jetpack_vendor/quadlayers/wp-notice-plugin-promote/src/Load.php",
+            "line": 117
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_user_notice_meta_hidden_key($notice_index)",
+            "file": "jetpack_vendor/quadlayers/wp-notice-plugin-promote/src/Load.php",
+            "line": 292
+        },
+        {
+            "function": "set_transient",
+            "expression": "$tk",
+            "file": "jetpack_vendor/quadlayers/wp-plugin-suggestions/src/Table.php",
+            "line": 116
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$field_key",
+            "file": "lib/controller/class-my-account.php",
+            "line": 85
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->table",
+            "file": "lib/model/class-model.php",
+            "line": 124
+        }
+    ]
+}

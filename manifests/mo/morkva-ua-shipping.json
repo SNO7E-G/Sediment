@@ -1,0 +1,467 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "morkva-ua-shipping",
+        "name": "morkva UA Shipping – Nova Poshta, Ukrposhta, Rozetka, Nova Global",
+        "version": "1.16.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:39:57Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 91,
+        "files_skipped": 0,
+        "write_calls_found": 50,
+        "verified": 22,
+        "resolved": 7,
+        "pattern": 3,
+        "dynamic": 18,
+        "resolution_rate": 0.58
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "m_ua_active_plugins",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/settings/global/mrkv-ua-shipping-options.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_api_fixed_np",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/settings/admin/mrkv-ua-shipping-notification.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "classes/settings/admin/mrkv-ua-shipping-notification.php",
+                        "line": 125
+                    },
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+                        "line": 228
+                    },
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+                        "line": 240
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_api_last_check_np",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/settings/admin/mrkv-ua-shipping-notification.php",
+                        "line": 118
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_ua_ship_zone_ok",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/settings/admin/mrkv-ua-shipping-notification.php",
+                        "line": 78
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "mrknp_ua_shipping_nova_poshta_statuses",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+                        "line": 387
+                    },
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+                        "line": 391
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_ua_shipping_np_refresh_city_branches",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/ajax/mrkv-ua-shipping-ajax-nova.php",
+                        "line": 539
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "morkva_plugin_management_data",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "templates/elements/template-mrkv-ua-shipping-support.php",
+                        "line": 93
+                    },
+                    {
+                        "file": "templates/elements/template-mrkv-ua-shipping-support.php",
+                        "line": 100
+                    },
+                    {
+                        "file": "templates/elements/template-mrkv-ua-shipping-support.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_np_api_down",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_np_api_down_streak",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_np_br_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/nova-poshta/ajax/mrkv-ua-shipping-ajax-nova.php",
+                        "line": 603
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_mrkv_document_weight",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/woocommerce/mrkv-ua-shipping-woo-product.php",
+                        "line": 116
+                    }
+                ]
+            },
+            {
+                "key": "_mrkv_tire_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/woocommerce/mrkv-ua-shipping-woo-product.php",
+                        "line": 108
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "billing_address_1",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "billing_address_2",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 171
+                    }
+                ]
+            },
+            {
+                "key": "billing_city",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "billing_postcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 165
+                    }
+                ]
+            },
+            {
+                "key": "billing_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 154
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_last_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/blocks/mrkv-ua-shipping-blocks-order.php",
+                        "line": 88
+                    },
+                    {
+                        "file": "classes/blocks/mrkv-ua-shipping-blocks-order.php",
+                        "line": 99
+                    }
+                ]
+            },
+            {
+                "key": "mrkv_ua_ship_zone_notice_dismissed",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/settings/admin/mrkv-ua-shipping-notification.php",
+                        "line": 105
+                    }
+                ]
+            },
+            {
+                "key": "shipping_address_1",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 161
+                    }
+                ]
+            },
+            {
+                "key": "shipping_address_2",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 172
+                    }
+                ]
+            },
+            {
+                "key": "shipping_city",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "shipping_postcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 166
+                    }
+                ]
+            },
+            {
+                "key": "shipping_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+                        "line": 155
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 82
+        },
+        {
+            "function": "update_option",
+            "expression": "$state_key_offset",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 180
+        },
+        {
+            "function": "update_option",
+            "expression": "$state_key_date",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 181
+        },
+        {
+            "function": "update_option",
+            "expression": "$state_key_offset",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 265
+        },
+        {
+            "function": "update_option",
+            "expression": "$state_key_offset",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 272
+        },
+        {
+            "function": "update_option",
+            "expression": "$state_key_date",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-cron.php",
+            "line": 273
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$current_shipping . $field_id",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+            "line": 150
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$current_shipping . $field_id",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+            "line": 156
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$current_shipping . $field_id",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+            "line": 162
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$current_shipping . $field_id",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+            "line": 167
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$current_shipping . $field_id",
+            "file": "classes/shipping_methods/mrkv-ua-shipping-methods-order.php",
+            "line": 173
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "classes/shipping_methods/nova-poshta/ajax/mrkv-ua-shipping-ajax-nova.php",
+            "line": 247
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "classes/shipping_methods/nova-poshta/ajax/mrkv-ua-shipping-ajax-nova.php",
+            "line": 421
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "classes/shipping_methods/nova-poshta/ajax/mrkv-ua-shipping-ajax-nova.php",
+            "line": 521
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+            "line": 221
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_error_key",
+            "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-api-nova-poshta.php",
+            "line": 234
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-sender-nova-poshta.php",
+            "line": 204
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "classes/shipping_methods/nova-poshta/api/mrkv-ua-shipping-sender-nova-poshta.php",
+            "line": 247
+        }
+    ]
+}

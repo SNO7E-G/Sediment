@@ -1,0 +1,93 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "click-to-top",
+        "name": "Click to top",
+        "version": "1.3.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:38Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 8,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 0,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.4
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "aime_notice_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "libs/aime-notice/aime-notice.php",
+                        "line": 299
+                    }
+                ]
+            },
+            {
+                "key": "mg_admin_notice_rotation_turn",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/ctt-admin-info.php",
+                        "line": 182
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_keys[$notice_key]",
+            "file": "admin/ctt-admin-info.php",
+            "line": 472
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$meta_keys[$notice_key]",
+            "file": "admin/ctt-admin-info.php",
+            "line": 496
+        },
+        {
+            "function": "add_option",
+            "expression": "$section['id']",
+            "file": "admin/src/class.settings-api.php",
+            "line": 113
+        }
+    ]
+}

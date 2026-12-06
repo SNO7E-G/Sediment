@@ -1,0 +1,250 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "cookieray",
+        "name": "CookieRay",
+        "version": "1.0.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:46Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 26,
+        "files_skipped": 0,
+        "write_calls_found": 23,
+        "verified": 6,
+        "resolved": 10,
+        "pattern": 2,
+        "dynamic": 5,
+        "resolution_rate": 0.696
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "cookieray_banner_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "includes/rest/class-rest-banner.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_classifications",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/db/class-classifications.php",
+                        "line": 111
+                    },
+                    {
+                        "file": "includes/db/class-classifications.php",
+                        "line": 129
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 21
+                    },
+                    {
+                        "file": "includes/db/class-db-manager.php",
+                        "line": 30
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_seen_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rest/class-rest-notifications.php",
+                        "line": 69
+                    },
+                    {
+                        "file": "includes/rest/class-rest-notifications.php",
+                        "line": 128
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_settings",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 34
+                    },
+                    {
+                        "file": "includes/rest/class-rest-settings.php",
+                        "line": 65
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "cookieray_purge_old_consent_logs",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-cookieray.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_run_deep_scan",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rest/class-rest-deep-scanner.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_run_deep_scan_embedded",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-scanner.php",
+                        "line": 174
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_run_scan",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rest/class-rest-scanner.php",
+                        "line": 80
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "cookieray_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-activator.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_banner_public_config",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/rest/class-rest-banner.php",
+                        "line": 106
+                    }
+                ]
+            },
+            {
+                "key": "cookieray_cache_purge_notice_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rest/class-rest-cookies.php",
+                        "line": 377
+                    },
+                    {
+                        "file": "includes/rest/class-rest-settings.php",
+                        "line": 73
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$cookies",
+            "file": "includes/db/class-db-manager.php",
+            "line": 117
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$consent_logs",
+            "file": "includes/db/class-db-manager.php",
+            "line": 118
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$scans",
+            "file": "includes/db/class-db-manager.php",
+            "line": 119
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$third_party_scripts",
+            "file": "includes/db/class-db-manager.php",
+            "line": 120
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/rest/class-rest-consent.php",
+            "line": 185
+        }
+    ]
+}

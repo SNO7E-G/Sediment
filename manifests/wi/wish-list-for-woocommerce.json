@@ -1,0 +1,224 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wish-list-for-woocommerce",
+        "name": "Wishlist for WooCommerce: Multiple Wishlists per Customer",
+        "version": "3.6.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:23Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 20,
+    "coverage": {
+        "files_scanned": 70,
+        "files_skipped": 0,
+        "write_calls_found": 21,
+        "verified": 1,
+        "resolved": 14,
+        "pattern": 0,
+        "dynamic": 6,
+        "resolution_rate": 0.714
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "alg_wc_wl_page_id",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-page.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "alg_wc_wl_stock_alert",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-stock-manager.php",
+                        "line": 127
+                    }
+                ]
+            },
+            {
+                "key": "alg_wish_list_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-alg-wc-wish-list-core.php",
+                        "line": 1202
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "alg_wc_wl_uunlogged",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-auto-remove.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "alg_wl_wc_user_id",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-auto-remove.php",
+                        "line": 102
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "_alg_wc_wl_item",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-item.php",
+                        "line": 63
+                    }
+                ]
+            },
+            {
+                "key": "_alg_wc_wl_item_metas",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-item.php",
+                        "line": 193
+                    },
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "_alg_wc_wl_item_metas_multiple",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-item.php",
+                        "line": 184
+                    }
+                ]
+            },
+            {
+                "key": "_alg_wc_wl_item_multiple",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-ajax.php",
+                        "line": 405
+                    },
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-ajax.php",
+                        "line": 496
+                    },
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-ajax.php",
+                        "line": 620
+                    },
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-item.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "_alg_wc_wl_item_multiple_name",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-ajax.php",
+                        "line": 367
+                    },
+                    {
+                        "file": "includes/free/class-alg-wc-wish-list-ajax.php",
+                        "line": 493
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$value['id']",
+            "file": "includes/admin/class-alg-wc-wish-list-settings-section.php",
+            "line": 110
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "includes/free/class-alg-wc-wish-list-email-sharing.php",
+            "line": 146
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$meta",
+            "file": "includes/free/class-alg-wc-wish-list-item.php",
+            "line": 44
+        },
+        {
+            "function": "add_rewrite_endpoint",
+            "expression": "self::$endpoint",
+            "file": "includes/free/class-alg-wc-wish-list-tab.php",
+            "line": 100
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/free/class-alg-wc-wish-list-unlogged-user.php",
+            "line": 151
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key_id",
+            "file": "includes/free/class-alg-wc-wish-list-unlogged-user.php",
+            "line": 168
+        }
+    ]
+}

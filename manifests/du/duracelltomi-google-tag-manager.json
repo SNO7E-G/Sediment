@@ -1,0 +1,187 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "duracelltomi-google-tag-manager",
+        "name": "GTM4WP - A Google Tag Manager (GTM) plugin for WordPress",
+        "version": "2.1.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:04Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 132,
+        "files_skipped": 0,
+        "write_calls_found": 18,
+        "verified": 0,
+        "resolved": 15,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.833
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gtm4wp-options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/SettingsStore.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "src/Admin/SettingsStore.php",
+                        "line": 161
+                    },
+                    {
+                        "file": "src/Migration.php",
+                        "line": 116
+                    },
+                    {
+                        "file": "src/Migration.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "src/Migration.php",
+                        "line": 172
+                    }
+                ]
+            },
+            {
+                "key": "gtm4wp-plugin-version",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Migration.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "gtm4wp_gdm_capture_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Modules/GoogleDataManager/CaptureStats.php",
+                        "line": 151
+                    },
+                    {
+                        "file": "src/Modules/GoogleDataManager/CaptureStats.php",
+                        "line": 156
+                    }
+                ]
+            },
+            {
+                "key": "gtm4wp_gdm_destination_health",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Modules/GoogleDataManager/DestinationHealth.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "src/Modules/GoogleDataManager/DestinationHealth.php",
+                        "line": 236
+                    }
+                ]
+            },
+            {
+                "key": "gtm4wp_gdm_send_log",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Modules/GoogleDataManager/SendLog.php",
+                        "line": 764
+                    },
+                    {
+                        "file": "src/Modules/GoogleDataManager/SendLog.php",
+                        "line": 768
+                    }
+                ]
+            },
+            {
+                "key": "gtm4wp_google_service_accounts",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Google/KeyVault.php",
+                        "line": 884
+                    },
+                    {
+                        "file": "src/Google/KeyVault.php",
+                        "line": 887
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "gtm4wp_user_notices_dismisses_json",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Admin/Notices.php",
+                        "line": 182
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient",
+            "file": "src/Google/TokenService.php",
+            "line": 170
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "src/Modules/GoogleDataManager/SendQueue.php",
+            "line": 100
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "src/Modules/GoogleDataManager/SendQueue.php",
+            "line": 114
+        }
+    ]
+}

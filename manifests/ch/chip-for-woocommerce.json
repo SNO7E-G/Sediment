@@ -1,0 +1,111 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "chip-for-woocommerce",
+        "name": "CHIP for WooCommerce",
+        "version": "2.2.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 36,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 2,
+        "dynamic": 5,
+        "resolution_rate": 0.125
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "chip_woocommerce_payment_blocks",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "chip_woocommerce_payment_blocks",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-chip-woocommerce-payment-blocks.php",
+                        "line": 153
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-chip-woocommerce-gateway.php",
+                        "line": 2769
+                    },
+                    {
+                        "file": "includes/class-chip-woocommerce-gateway.php",
+                        "line": 2962
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/class-chip-woocommerce-gateway.php",
+            "line": 3163
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/class-chip-woocommerce-gateway.php",
+            "line": 4479
+        },
+        {
+            "function": "update_option",
+            "expression": "\\Chip_Woocommerce_Payment_Blocks::settings_key($block_id)",
+            "file": "includes/class-chip-woocommerce-payment-blocks-admin.php",
+            "line": 276
+        },
+        {
+            "function": "update_option",
+            "expression": "self::settings_key($id)",
+            "file": "includes/class-chip-woocommerce-payment-blocks.php",
+            "line": 392
+        },
+        {
+            "function": "update_option",
+            "expression": "self::settings_key($id)",
+            "file": "includes/class-chip-woocommerce-payment-blocks.php",
+            "line": 437
+        }
+    ]
+}

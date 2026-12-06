@@ -1,0 +1,119 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "woo-additional-terms",
+        "name": "Additional Terms Lite for WooCommerce",
+        "version": "1.7.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:16Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "B",
+    "score": 90,
+    "coverage": {
+        "files_scanned": 43,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 0,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.833
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "WC_REMOVE_ALL_DATA",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woo_additional_terms_activation_timestamp",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Settings/Options.php",
+                        "line": 104
+                    }
+                ]
+            },
+            {
+                "key": "woo_additional_terms_onboarding",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Ajax/OnBoarding.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "woo_additional_terms_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Settings/Options.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "woo_additional_terms_rated",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Ajax/Rated.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "woo_additional_terms_rate",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Ajax/Rate.php",
+                        "line": 61
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->option_name",
+            "file": "src/Migration/Migration.php",
+            "line": 111
+        }
+    ]
+}

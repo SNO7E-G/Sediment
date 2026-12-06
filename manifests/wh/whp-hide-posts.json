@@ -1,0 +1,144 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "whp-hide-posts",
+        "name": "Hide Posts",
+        "version": "2.1.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:47Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 5,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "whp_data_migrated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-dashboard.php",
+                        "line": 196
+                    },
+                    {
+                        "file": "inc/admin/class-dashboard.php",
+                        "line": 281
+                    }
+                ]
+            },
+            {
+                "key": "whp_data_migrated_notice_closed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-dashboard.php",
+                        "line": 324
+                    }
+                ]
+            },
+            {
+                "key": "whp_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/core/class-database.php",
+                        "line": 111
+                    }
+                ]
+            },
+            {
+                "key": "whp_table_error",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/core/class-database.php",
+                        "line": 122
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "whp_migration_lock",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/admin/class-dashboard.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "whp_table_checked",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/core/class-database.php",
+                        "line": 76
+                    },
+                    {
+                        "file": "inc/core/class-database.php",
+                        "line": 112
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "inc/core/class-database.php",
+            "line": 107
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "inc/core/class-plugin.php",
+            "line": 131
+        }
+    ]
+}

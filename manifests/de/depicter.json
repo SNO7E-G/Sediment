@@ -1,0 +1,207 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "depicter",
+        "name": "Depicter — Popup & Slider Builder",
+        "version": "4.8.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:15Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 25,
+    "coverage": {
+        "files_scanned": 523,
+        "files_skipped": 0,
+        "write_calls_found": 16,
+        "verified": 9,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.688
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "depicter/document/schedule/clear/cache",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/SchedulingService.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "depicter/document/schedule/draft",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/SchedulingService.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "depicter/document/schedule/publish",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/SchedulingService.php",
+                        "line": 27
+                    }
+                ]
+            },
+            {
+                "key": "depicter/queue/cron",
+                "recurrence": "every_minute",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/Services/QueueService.php",
+                        "line": 34
+                    }
+                ]
+            },
+            {
+                "key": "depicter_check_authorize",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/WPCronServiceProvider.php",
+                        "line": 53
+                    }
+                ]
+            },
+            {
+                "key": "depicter_collect_usage_data",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/WPCronServiceProvider.php",
+                        "line": 61
+                    }
+                ]
+            },
+            {
+                "key": "depicter_validate_activation",
+                "recurrence": "twicedaily",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/WPCronServiceProvider.php",
+                        "line": 57
+                    },
+                    {
+                        "file": "app/src/WordPress/WPCronServiceProvider.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "depicter_do_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/PluginServiceProvider.php",
+                        "line": 64
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "depicter",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/ContentTypesServiceProvider.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "depicter-category",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "app/src/WordPress/ContentTypesServiceProvider.php",
+                        "line": 85
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$googleFontsDir",
+            "file": "app/src/Services/GoogleFontsService.php",
+            "line": 28
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$googleFontsDir . '/' . $fontFamilySlug",
+            "file": "app/src/Services/GoogleFontsService.php",
+            "line": 40
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$depicterUploadPath",
+            "file": "app/src/Services/ImportService.php",
+            "line": 39
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$extractPath",
+            "file": "app/src/Services/ImportService.php",
+            "line": 53
+        },
+        {
+            "function": "add_cap",
+            "expression": "$capability",
+            "file": "app/src/WordPress/PermissionsServiceProvider.php",
+            "line": 99
+        }
+    ]
+}

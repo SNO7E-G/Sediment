@@ -1,0 +1,119 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "video-player-block",
+        "name": "Video Player Block",
+        "version": "2.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:40Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 18,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.375
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "vpbp_delete_data_on_uninstall",
+        "condition_default": false
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "vpbp_activation_redirect",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "plugin.php",
+                        "line": 70
+                    }
+                ]
+            },
+            {
+                "key": "vpbp_delete_data_on_uninstall",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-vpbp-rest-handler.php",
+                        "line": 30
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "video-player-block",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/rootPlugin/inc/Init.php",
+                        "line": 15
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "self::USER_META[$type]",
+            "file": "includes/Onboarding.php",
+            "line": 124
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_dismiss_meta_key()",
+            "file": "includes/bfcm-notice.php",
+            "line": 248
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$this->get_dismiss_meta_key()",
+            "file": "includes/bfcm-notice.php",
+            "line": 268
+        },
+        {
+            "function": "update_option",
+            "expression": "$cfg['option']",
+            "file": "includes/review-notice.php",
+            "line": 71
+        },
+        {
+            "function": "update_option",
+            "expression": "$cfg['cooldown_option']",
+            "file": "includes/review-notice.php",
+            "line": 114
+        }
+    ]
+}

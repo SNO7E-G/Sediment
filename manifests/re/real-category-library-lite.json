@@ -1,0 +1,111 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "real-category-library-lite",
+        "name": "Real Category Management (Free)",
+        "version": "4.3.15",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:28Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 46,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 3,
+        "resolved": 0,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "{prefix}rcl_tax_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/rest/Service.php",
+                        "line": 134
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "movie",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/base/others/development-env.php",
+                        "line": 44
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "genre",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/base/others/development-env.php",
+                        "line": 79
+                    }
+                ]
+            },
+            {
+                "key": "scenario",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/base/others/development-env.php",
+                        "line": 110
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$this->getOptionName($post_type, 'active')",
+            "file": "inc/Options.php",
+            "line": 31
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->getOptionName($post_type, 'fast-mode')",
+            "file": "inc/Options.php",
+            "line": 45
+        }
+    ]
+}

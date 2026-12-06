@@ -1,0 +1,125 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "foogallery-migrate",
+        "name": "FooGallery Migrate",
+        "version": "1.16.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:22Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 87,
+        "files_skipped": 0,
+        "write_calls_found": 7,
+        "verified": 0,
+        "resolved": 4,
+        "pattern": 1,
+        "dynamic": 2,
+        "resolution_rate": 0.571
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "foogallery-migrate-data",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-legacy-option-backend.php",
+                        "line": 91
+                    }
+                ]
+            },
+            {
+                "key": "foogallery-migrate-settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-migrator-settings.php",
+                        "line": 240
+                    }
+                ]
+            },
+            {
+                "key": "foogallery_migrate_discovery_summary",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-storage-discovery-summary.php",
+                        "line": 29
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "foogallery_migrate_content_result_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-init.php",
+                        "line": 233
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "post_meta",
+            "key": "_wp_attachment_image_alt",
+            "confidence": "resolved",
+            "sources": [
+                {
+                    "file": "includes/objects/class-migratable.php",
+                    "line": 56
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$statements[$index]",
+            "file": "includes/class-storage-provisioning.php",
+            "line": 104
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/objects/class-migratable.php",
+            "line": 56
+        }
+    ]
+}

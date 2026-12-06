@@ -1,0 +1,91 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-ultimate-exporter",
+        "name": "WP Ultimate Exporter",
+        "version": "3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:43Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 19,
+        "files_skipped": 0,
+        "write_calls_found": 5,
+        "verified": 3,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.8
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "csv_update_option",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-ultimate-exporter.php",
+                        "line": 132
+                    },
+                    {
+                        "file": "wp-ultimate-exporter.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "wp-ultimate-exporter.php",
+                        "line": 160
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_order_count",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "exportExtensions/ExportExtension.php",
+                        "line": 442
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$upload_dir",
+            "file": "exportExtensions/ExportExtension.php",
+            "line": 2013
+        }
+    ]
+}

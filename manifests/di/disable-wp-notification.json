@@ -1,0 +1,97 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "disable-wp-notification",
+        "name": "Disable WP Notification",
+        "version": "4.4",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:59Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 12,
+        "files_skipped": 0,
+        "write_calls_found": 6,
+        "verified": 4,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "disable_notifications",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-disable-wp-notification-admin.php",
+                        "line": 117
+                    },
+                    {
+                        "file": "admin/class-disable-wp-notification-admin.php",
+                        "line": 723
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "dwpn_dismissed_notices",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "admin/class-disable-wp-notification-admin.php",
+                        "line": 512
+                    },
+                    {
+                        "file": "admin/class-disable-wp-notification-admin.php",
+                        "line": 551
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "admin/class-disable-wp-notification-admin.php",
+            "line": 484
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "admin/class-disable-wp-notification-admin.php",
+            "line": 519
+        }
+    ]
+}

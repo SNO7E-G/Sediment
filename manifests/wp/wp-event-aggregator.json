@@ -1,0 +1,2931 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-event-aggregator",
+        "name": "WP Event Aggregator",
+        "version": "1.9.6",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:17Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 244,
+        "files_skipped": 0,
+        "write_calls_found": 346,
+        "verified": 304,
+        "resolved": 21,
+        "pattern": 6,
+        "dynamic": 15,
+        "resolution_rate": 0.939
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "action_scheduler_hybrid_store_demarkation",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_HybridStore.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_migration_status",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_DataController.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "as_has_wp_comment_logs",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 86
+                    },
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "taxonomy_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 296
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 346
+                    }
+                ]
+            },
+            {
+                "key": "wpea_ap_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-manage-import.php",
+                        "line": 147
+                    }
+                ]
+            },
+            {
+                "key": "wpea_fb_authorize_user",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-fb-authorize.php",
+                        "line": 119
+                    }
+                ]
+            },
+            {
+                "key": "wpea_fb_user_pages",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-fb-authorize.php",
+                        "line": 136
+                    }
+                ]
+            },
+            {
+                "key": "wpea_google_maps_api_key",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-manage-import.php",
+                        "line": 456
+                    }
+                ]
+            },
+            {
+                "key": "wpea_mauthorized_user",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-meetup-authorize.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "wpea_muser_token_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-meetup-authorize.php",
+                        "line": 123
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-meetup.php",
+                        "line": 387
+                    }
+                ]
+            },
+            {
+                "key": "wpea_options",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-manage-import.php",
+                        "line": 149
+                    },
+                    {
+                        "file": "wp-event-aggregator.php",
+                        "line": 406
+                    }
+                ]
+            },
+            {
+                "key": "wpea_plugin_activated",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wp-event-aggregator.php",
+                        "line": 388
+                    }
+                ]
+            },
+            {
+                "key": "wpea_user_token_options",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-facebook.php",
+                        "line": 238
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-fb-authorize.php",
+                        "line": 106
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "action_scheduler_run_queue",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_QueueRunner.php",
+                        "line": 93
+                    }
+                ]
+            },
+            {
+                "key": "wpea_delete_past_events_cron",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-admin.php",
+                        "line": 851
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "action_scheduler_admin_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_ListTable.php",
+                        "line": 587
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_last_pastdue_actions_check",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_AdminView.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "as-post-store-dependencies-met",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
+                        "line": 1066
+                    }
+                ]
+            },
+            {
+                "key": "as_comment_count",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_wpCommentLogger.php",
+                        "line": 235
+                    }
+                ]
+            },
+            {
+                "key": "as_is_ensure_recurring_actions_scheduled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_RecurringActionScheduler.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "wpea_meetup_auth_token",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-meetup.php",
+                        "line": 412
+                    }
+                ]
+            },
+            {
+                "key": "wpea_meetup_oauth_state_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-meetup-authorize.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "wpea_oauth_state_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-fb-authorize.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "wpea_series_description_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventbrite.php",
+                        "line": 543
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventbrite_api.php",
+                        "line": 458
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_EventTimezone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 188
+                    }
+                ]
+            },
+            {
+                "key": "_action_manager_schedule",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "_blog_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 372
+                    }
+                ]
+            },
+            {
+                "key": "_end_ampm",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "_end_hour",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "_end_minute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 244
+                    }
+                ]
+            },
+            {
+                "key": "_end_ts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 233
+                    }
+                ]
+            },
+            {
+                "key": "_event_all_day",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 221
+                    }
+                ]
+            },
+            {
+                "key": "_event_end",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 226
+                    }
+                ]
+            },
+            {
+                "key": "_event_end_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 223
+                    }
+                ]
+            },
+            {
+                "key": "_event_end_local",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 228
+                    }
+                ]
+            },
+            {
+                "key": "_event_end_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "_event_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 286
+                    }
+                ]
+            },
+            {
+                "key": "_event_private",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 231
+                    }
+                ]
+            },
+            {
+                "key": "_event_start",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 225
+                    }
+                ]
+            },
+            {
+                "key": "_event_start_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 222
+                    }
+                ]
+            },
+            {
+                "key": "_event_start_local",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 227
+                    }
+                ]
+            },
+            {
+                "key": "_event_start_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 219
+                    }
+                ]
+            },
+            {
+                "key": "_event_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 230
+                    }
+                ]
+            },
+            {
+                "key": "_event_timezone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 224
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_event_schedule",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_schedule_last_finish",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_schedule_last_start",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_schedule_start_finish",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_schedule_start_start",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "_eventorganiser_schedule_until",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 200
+                    }
+                ]
+            },
+            {
+                "key": "_evo_tz",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 236
+                    }
+                ]
+            },
+            {
+                "key": "_location_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 383
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 386
+                    }
+                ]
+            },
+            {
+                "key": "_location_country",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 377
+                    }
+                ]
+            },
+            {
+                "key": "_location_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 229
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 430
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 439
+                    }
+                ]
+            },
+            {
+                "key": "_location_latitude",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 378
+                    }
+                ]
+            },
+            {
+                "key": "_location_longitude",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 379
+                    }
+                ]
+            },
+            {
+                "key": "_location_postcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 375
+                    }
+                ]
+            },
+            {
+                "key": "_location_region",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 376
+                    }
+                ]
+            },
+            {
+                "key": "_location_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 374
+                    }
+                ]
+            },
+            {
+                "key": "_location_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 380
+                    }
+                ]
+            },
+            {
+                "key": "_location_town",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 373
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_access",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 445
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_desc",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 446
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 443
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_image",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 447
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_location",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 449
+                    }
+                ]
+            },
+            {
+                "key": "_mc_event_shortcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "_start_ampm",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 239
+                    }
+                ]
+            },
+            {
+                "key": "_start_hour",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 240
+                    }
+                ]
+            },
+            {
+                "key": "_start_minute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "_start_ts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 232
+                    }
+                ]
+            },
+            {
+                "key": "_virtual",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 267
+                    }
+                ]
+            },
+            {
+                "key": "_wpea_attachment_source",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 432
+                    }
+                ]
+            },
+            {
+                "key": "_wpea_attachment_source_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 433
+                    }
+                ]
+            },
+            {
+                "key": "_wpea_endtime_str",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 206
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 248
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 237
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 231
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 183
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 173
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 327
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 340
+                    }
+                ]
+            },
+            {
+                "key": "_wpea_external_image_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 1638
+                    }
+                ]
+            },
+            {
+                "key": "_wpea_starttime_str",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 205
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 247
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 236
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 207
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 230
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 182
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 172
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 326
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 339
+                    }
+                ]
+            },
+            {
+                "key": "created",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 748
+                    }
+                ]
+            },
+            {
+                "key": "discount_code",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 225
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 269
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 256
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 234
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 263
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 227
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 202
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 184
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 338
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 351
+                    }
+                ]
+            },
+            {
+                "key": "em_all_day",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 246
+                    }
+                ]
+            },
+            {
+                "key": "em_allow_cancellations",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 206
+                    }
+                ]
+            },
+            {
+                "key": "em_enable_booking",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 204
+                    }
+                ]
+            },
+            {
+                "key": "em_enable_recurrence",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 207
+                    }
+                ]
+            },
+            {
+                "key": "em_end_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 240
+                    }
+                ]
+            },
+            {
+                "key": "em_end_date_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 243
+                    }
+                ]
+            },
+            {
+                "key": "em_end_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "em_event_more_dates",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 203
+                    }
+                ]
+            },
+            {
+                "key": "em_event_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 196
+                    }
+                ]
+            },
+            {
+                "key": "em_hide_booking_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 205
+                    }
+                ]
+            },
+            {
+                "key": "em_hide_end_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "em_hide_event_end_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 201
+                    }
+                ]
+            },
+            {
+                "key": "em_hide_event_start_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 200
+                    }
+                ]
+            },
+            {
+                "key": "em_hide_event_start_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 199
+                    }
+                ]
+            },
+            {
+                "key": "em_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 197
+                    }
+                ]
+            },
+            {
+                "key": "em_organizer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 317
+                    }
+                ]
+            },
+            {
+                "key": "em_performer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 198
+                    }
+                ]
+            },
+            {
+                "key": "em_recurrence_step",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 208
+                    }
+                ]
+            },
+            {
+                "key": "em_start_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 238
+                    }
+                ]
+            },
+            {
+                "key": "em_start_date_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "em_start_time",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 239
+                    }
+                ]
+            },
+            {
+                "key": "em_venue",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 279
+                    }
+                ]
+            },
+            {
+                "key": "end_ts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 480
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 250
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 315
+                    }
+                ]
+            },
+            {
+                "key": "error_reason",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 755
+                    }
+                ]
+            },
+            {
+                "key": "evcal_allday",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 235
+                    }
+                ]
+            },
+            {
+                "key": "evcal_erow",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 233
+                    }
+                ]
+            },
+            {
+                "key": "evcal_gmap_gen",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 314
+                    }
+                ]
+            },
+            {
+                "key": "evcal_lat",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 311
+                    }
+                ]
+            },
+            {
+                "key": "evcal_lmlink",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 234
+                    }
+                ]
+            },
+            {
+                "key": "evcal_location",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 310
+                    }
+                ]
+            },
+            {
+                "key": "evcal_location_link",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 309
+                    }
+                ]
+            },
+            {
+                "key": "evcal_location_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 308
+                    }
+                ]
+            },
+            {
+                "key": "evcal_lon",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 312
+                    }
+                ]
+            },
+            {
+                "key": "evcal_org_contact",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 355
+                    }
+                ]
+            },
+            {
+                "key": "evcal_org_exlink",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 356
+                    }
+                ]
+            },
+            {
+                "key": "evcal_organizer",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 354
+                    }
+                ]
+            },
+            {
+                "key": "evcal_srow",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 232
+                    }
+                ]
+            },
+            {
+                "key": "event_end_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 475
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 310
+                    }
+                ]
+            },
+            {
+                "key": "event_end_hour",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 476
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 311
+                    }
+                ]
+            },
+            {
+                "key": "event_end_meridian",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 478
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 313
+                    }
+                ]
+            },
+            {
+                "key": "event_end_minute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 477
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 312
+                    }
+                ]
+            },
+            {
+                "key": "event_recurrence_end_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 209
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 323
+                    }
+                ]
+            },
+            {
+                "key": "event_recurrence_interval",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 208
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 322
+                    }
+                ]
+            },
+            {
+                "key": "event_recurrence_type",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 207
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "event_start_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 471
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 306
+                    }
+                ]
+            },
+            {
+                "key": "event_start_hour",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 472
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 307
+                    }
+                ]
+            },
+            {
+                "key": "event_start_meridian",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 474
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 309
+                    }
+                ]
+            },
+            {
+                "key": "event_start_minute",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 473
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 308
+                    }
+                ]
+            },
+            {
+                "key": "evo_evcrd_field_org",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 357
+                    }
+                ]
+            },
+            {
+                "key": "evo_location_tax_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 307
+                    }
+                ]
+            },
+            {
+                "key": "evo_organizer_tax_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 353
+                    }
+                ]
+            },
+            {
+                "key": "import_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 754
+                    }
+                ]
+            },
+            {
+                "key": "import_origin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 747
+                    }
+                ]
+            },
+            {
+                "key": "imported_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 753
+                    }
+                ]
+            },
+            {
+                "key": "nothing_to_import",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 752
+                    }
+                ]
+            },
+            {
+                "key": "online_event",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 316
+                    }
+                ]
+            },
+            {
+                "key": "organizer_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 495
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 333
+                    }
+                ]
+            },
+            {
+                "key": "organizer_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 494
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 332
+                    }
+                ]
+            },
+            {
+                "key": "organizer_phone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 496
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 334
+                    }
+                ]
+            },
+            {
+                "key": "organizer_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 497
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 335
+                    }
+                ]
+            },
+            {
+                "key": "schedule_import_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 757
+                    }
+                ]
+            },
+            {
+                "key": "series_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 219
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 263
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 250
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 228
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 257
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 196
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 332
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 170
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 279
+                    }
+                ]
+            },
+            {
+                "key": "skip_trash",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 751
+                    }
+                ]
+            },
+            {
+                "key": "skipped",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 750
+                    }
+                ]
+            },
+            {
+                "key": "start_ts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 479
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 249
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 314
+                    }
+                ]
+            },
+            {
+                "key": "timezone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 317
+                    }
+                ]
+            },
+            {
+                "key": "timezone_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 318
+                    }
+                ]
+            },
+            {
+                "key": "updated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 749
+                    }
+                ]
+            },
+            {
+                "key": "venue_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 484
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 322
+                    }
+                ]
+            },
+            {
+                "key": "venue_city",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 485
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 323
+                    }
+                ]
+            },
+            {
+                "key": "venue_country",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 487
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 325
+                    }
+                ]
+            },
+            {
+                "key": "venue_lat",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 489
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 327
+                    }
+                ]
+            },
+            {
+                "key": "venue_lon",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 490
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 328
+                    }
+                ]
+            },
+            {
+                "key": "venue_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 483
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "venue_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 486
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 324
+                    }
+                ]
+            },
+            {
+                "key": "venue_url",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 491
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 329
+                    }
+                ]
+            },
+            {
+                "key": "venue_zipcode",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 488
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 326
+                    }
+                ]
+            },
+            {
+                "key": "wpea_ee4_venue_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 347
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 349
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_faqs",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 389
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 128
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 140
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 137
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 138
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 134
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 118
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 169
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 323
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 135
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 165
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 274
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_images",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 406
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_lineup",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 420
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_link",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 203
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 500
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 234
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 205
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 229
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 181
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 171
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 325
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 337
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_organizer_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 527
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_organizer_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 528
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_origin",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 204
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 246
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 235
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 206
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 228
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 194
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 180
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 170
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 324
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 338
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 164
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 273
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_speakers",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 426
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_venue_id",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 382
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 385
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 581
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_venue_name",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-tec.php",
+                        "line": 580
+                    }
+                ]
+            },
+            {
+                "key": "wpea_event_videos",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 413
+                    }
+                ]
+            },
+            {
+                "key": "wpea_featured_video",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 380
+                    }
+                ]
+            },
+            {
+                "key": "wpea_has_tickets",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 2246
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 359
+                    }
+                ]
+            },
+            {
+                "key": "wpea_is_sold_out",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 2241
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-common.php",
+                        "line": 2243
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 356
+                    }
+                ]
+            },
+            {
+                "key": "wpea_parking_info",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "wpea_slider_images",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 398
+                    }
+                ]
+            },
+            {
+                "key": "wpea_structured_content",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 436
+                    }
+                ]
+            },
+            {
+                "key": "wpea_ticket_currency",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 214
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 258
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 245
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 252
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 216
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 191
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 302
+                    }
+                ]
+            },
+            {
+                "key": "wpea_ticket_price",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-aioec.php",
+                        "line": 213
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-ee4.php",
+                        "line": 257
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-em.php",
+                        "line": 244
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-event_organizer.php",
+                        "line": 222
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventon.php",
+                        "line": 251
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 215
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-my-calendar.php",
+                        "line": 190
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-wpea.php",
+                        "line": 301
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [
+            {
+                "key": "em_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 276
+                    }
+                ]
+            },
+            {
+                "key": "em_organizer_emails",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 320
+                    }
+                ]
+            },
+            {
+                "key": "em_organizer_phones",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 319
+                    }
+                ]
+            },
+            {
+                "key": "em_status",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 275
+                    },
+                    {
+                        "file": "includes/class-wp-event-aggregator-eventprime.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "organizer_email",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 403
+                    }
+                ]
+            },
+            {
+                "key": "organizer_phone",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 404
+                    }
+                ]
+            },
+            {
+                "key": "venue_address1",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 443
+                    }
+                ]
+            },
+            {
+                "key": "venue_city",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 444
+                    }
+                ]
+            },
+            {
+                "key": "venue_country",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 446
+                    }
+                ]
+            },
+            {
+                "key": "venue_full_address",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 442
+                    }
+                ]
+            },
+            {
+                "key": "venue_latitude",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 448
+                    }
+                ]
+            },
+            {
+                "key": "venue_longitude",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 449
+                    }
+                ]
+            },
+            {
+                "key": "venue_state",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 445
+                    }
+                ]
+            },
+            {
+                "key": "venue_zip",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-xec.php",
+                        "line": 447
+                    }
+                ]
+            }
+        ],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "scheduled-action",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_PostTypeRegistrar.php",
+                        "line": 14
+                    }
+                ]
+            },
+            {
+                "key": "wp_events",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 153
+                    }
+                ]
+            },
+            {
+                "key": "wpea_import_history",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-admin.php",
+                        "line": 460
+                    }
+                ]
+            },
+            {
+                "key": "xt_scheduled_imports",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-admin.php",
+                        "line": 416
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "action-group",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_wpPostStore_TaxonomyRegistrar.php",
+                        "line": 15
+                    }
+                ]
+            },
+            {
+                "key": "event_category",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 165
+                    }
+                ]
+            },
+            {
+                "key": "event_tag",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wp-event-aggregator-cpt.php",
+                        "line": 190
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [
+            {
+                "key": "action_scheduler/cleanup_wp_comment_logs",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_WPCommentCleaner.php",
+                        "line": 82
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler/migration_hook",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/migration/Scheduler.php",
+                        "line": 90
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_clear_deleted_action_logs_hook",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/data-stores/ActionScheduler_DBLogger.php",
+                        "line": 149
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_continue_actions_cleanup_hook",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_QueueCleaner.php",
+                        "line": 255
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_run_actions_cleanup_hook",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_QueueCleaner.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "action_scheduler_run_recurring_actions_schedule_hook",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/action-scheduler/classes/ActionScheduler_RecurringActionScheduler.php",
+                        "line": 44
+                    }
+                ]
+            },
+            {
+                "key": "wpea_process_image_download",
+                "recurrence": "single",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wpea-action-scheduler/class-wpea-event-image-scheduler.php",
+                        "line": 9
+                    }
+                ]
+            }
+        ],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$transient_name",
+            "file": "includes/class-wp-event-aggregator-admin.php",
+            "line": 557
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/class-wp-event-aggregator-common.php",
+            "line": 1783
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/class-wp-event-aggregator-common.php",
+            "line": 2220
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/class-wp-event-aggregator-common.php",
+            "line": 2251
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-wp-event-aggregator-tec.php",
+            "line": 164
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-wp-event-aggregator-tec.php",
+            "line": 318
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/class-wp-event-aggregator-wpea.php",
+            "line": 370
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-wp-event-aggregator-xec.php",
+            "line": 160
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "includes/class-wp-event-aggregator-xec.php",
+            "line": 268
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "includes/wpea-action-scheduler/action-scheduler/classes/WP_CLI/Action/Generate_Command.php",
+            "line": 78
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "includes/wpea-action-scheduler/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
+            "line": 130
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$definition",
+            "file": "includes/wpea-action-scheduler/action-scheduler/classes/abstracts/ActionScheduler_Abstract_Schema.php",
+            "line": 144
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "includes/wpea-action-scheduler/action-scheduler/deprecated/functions.php",
+            "line": 26
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "includes/wpea-action-scheduler/action-scheduler/deprecated/functions.php",
+            "line": 44
+        },
+        {
+            "function": "as_schedule_cron_action",
+            "expression": "$hook",
+            "file": "includes/wpea-action-scheduler/action-scheduler/deprecated/functions.php",
+            "line": 72
+        }
+    ]
+}

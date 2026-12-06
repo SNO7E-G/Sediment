@@ -1,0 +1,100 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "zettle-pos-integration",
+        "name": "PayPal Point of Sale",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:46:48Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 640,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 0,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 8,
+        "resolution_rate": 0.0
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "modules/inpsyde-queue/src/Queue/Runner/WpCronRunner.php",
+            "line": 48
+        },
+        {
+            "function": "update_option",
+            "expression": "$authFailedKey",
+            "file": "modules/paypal-pos-auth/src/AuthModule.php",
+            "line": 53
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key",
+            "file": "modules/paypal-pos-php-sdk/src/DAL/Provider/Organization/TransientCachingOrganizationProvider.php",
+            "line": 67
+        },
+        {
+            "function": "register_taxonomy",
+            "expression": "$this->key()",
+            "file": "modules/paypal-pos-product-settings/src/Taxonomy/ZettleSyncVisibilityTaxonomy.php",
+            "line": 33
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey",
+            "file": "src/Container/WpOptionContainer.php",
+            "line": 20
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey",
+            "file": "src/Container/WpOptionContainer.php",
+            "line": 40
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey",
+            "file": "src/Container/WpOptionContainer.php",
+            "line": 45
+        },
+        {
+            "function": "update_option",
+            "expression": "$versionOptionName",
+            "file": "zettle-pos-integration.php",
+            "line": 97
+        }
+    ]
+}

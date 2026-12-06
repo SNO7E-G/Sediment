@@ -1,0 +1,119 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "sierotki",
+        "name": "Orphans",
+        "version": "3.6.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:43:33Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 41,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 1,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.375
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "iworks_orphans_options_import_messages",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/orphans/class-iworks-orphans-import.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "iworks_rates",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/rate/rate.php",
+                        "line": 212
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "orphan_terms3.6.0",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/iworks/class-iworks-orphan.php",
+                        "line": 1160
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . $option['name']",
+            "file": "includes/iworks/options/options.php",
+            "line": 1375
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . 'cache_stamp'",
+            "file": "includes/iworks/options/options.php",
+            "line": 1378
+        },
+        {
+            "function": "add_option",
+            "expression": "$this->option_prefix . $option_name",
+            "file": "includes/iworks/options/options.php",
+            "line": 1464
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_prefix . $option_name",
+            "file": "includes/iworks/options/options.php",
+            "line": 1557
+        },
+        {
+            "function": "update_option",
+            "expression": "$one['option_name']",
+            "file": "includes/iworks/orphans/class-iworks-orphans-import.php",
+            "line": 168
+        }
+    ]
+}

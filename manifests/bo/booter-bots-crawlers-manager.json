@@ -1,0 +1,175 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "booter-bots-crawlers-manager",
+        "name": "Booter - Bots & Crawlers Manager",
+        "version": "1.6.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:36:01Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 6,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 5,
+        "resolution_rate": 0.643
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "booter_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Settings.php",
+                        "line": 345
+                    },
+                    {
+                        "file": "includes/Updater.php",
+                        "line": 133
+                    },
+                    {
+                        "file": "includes/Updater.php",
+                        "line": 176
+                    }
+                ]
+            },
+            {
+                "key": "booter_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Updater.php",
+                        "line": 68
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "booter_404_log_cleanup",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Log404.php",
+                        "line": 55
+                    }
+                ]
+            },
+            {
+                "key": "booter_404_log_report",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Log404.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "booter_write_robots_file",
+                "recurrence": "weekly",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/RobotsWriter.php",
+                        "line": 84
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "booter_disavow_list_downloaded_at",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/AjaxHandlers.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "booter_mu_install_failed",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Plugin.php",
+                        "line": 86
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$log_dir",
+            "file": "includes/Logger.php",
+            "line": 24
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$mu_dir",
+            "file": "includes/Plugin.php",
+            "line": 179
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/RateLimiter.php",
+            "line": 126
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "includes/RateLimiter.php",
+            "line": 134
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$query",
+            "file": "includes/Updater.php",
+            "line": 107
+        }
+    ]
+}

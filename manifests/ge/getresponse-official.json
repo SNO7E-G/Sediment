@@ -1,0 +1,148 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "getresponse-official",
+        "name": "GetResponse Official",
+        "version": "1.10.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:24Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 58,
+        "files_skipped": 0,
+        "write_calls_found": 11,
+        "verified": 1,
+        "resolved": 8,
+        "pattern": 0,
+        "dynamic": 2,
+        "resolution_rate": 0.818
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gr4wp-logger-enabled",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/logger/class-gr-logger-configuration.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "gr4wp-logger-retention",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/logger/class-gr-logger-configuration.php",
+                        "line": 21
+                    }
+                ]
+            },
+            {
+                "key": "gr4wp-logger-salt",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/logger/class-gr-logger-configuration.php",
+                        "line": 37
+                    }
+                ]
+            },
+            {
+                "key": "gr_updated_at_migration_executed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/class-getresponse-for-wp.php",
+                        "line": 68
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "gr_marketing_consent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "core/class-getresponse-for-wp.php",
+                        "line": 197
+                    },
+                    {
+                        "file": "integrations/wp-registration-form/class-wp-registration-form-integration.php",
+                        "line": 65
+                    },
+                    {
+                        "file": "integrations/wp-user-profile/class-wp-user-profile-integration.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "gr_updated_at",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "core/class-getresponse-for-wp.php",
+                        "line": 213
+                    },
+                    {
+                        "file": "integrations/wp-user-profile/class-wp-user-profile-integration.php",
+                        "line": 51
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$log_dir",
+            "file": "core/class-getresponse-for-wp.php",
+            "line": 259
+        },
+        {
+            "function": "update_option",
+            "expression": "$name",
+            "file": "core/class-gr-rest-api-service.php",
+            "line": 108
+        }
+    ]
+}

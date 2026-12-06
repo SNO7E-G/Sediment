@@ -1,0 +1,119 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "ymm-search",
+        "name": "YMM Search",
+        "version": "1.0.12",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:08Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "C",
+    "score": 85,
+    "coverage": {
+        "files_scanned": 20,
+        "files_skipped": 0,
+        "write_calls_found": 8,
+        "verified": 7,
+        "resolved": 0,
+        "pattern": 0,
+        "dynamic": 1,
+        "resolution_rate": 0.875
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "ymm_display_vehicle_fitment",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Controller/Adminhtml/Ymm/Selector.php",
+                        "line": 71
+                    },
+                    {
+                        "file": "Setup/Install.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "ymm_enable_category_dropdowns",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Controller/Adminhtml/Ymm/Selector.php",
+                        "line": 77
+                    },
+                    {
+                        "file": "Setup/Install.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "ymm_enable_search_field",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "Controller/Adminhtml/Ymm/Selector.php",
+                        "line": 83
+                    },
+                    {
+                        "file": "Setup/Install.php",
+                        "line": 30
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [
+            {
+                "key": "product_cat",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "ymm_ajax.php",
+                        "line": 104
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "self::get_schema()",
+            "file": "Setup/Install.php",
+            "line": 41
+        }
+    ]
+}

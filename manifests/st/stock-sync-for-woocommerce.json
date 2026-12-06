@@ -1,0 +1,232 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "stock-sync-for-woocommerce",
+        "name": "Stock Sync for WooCommerce",
+        "version": "3.0.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:29Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 25,
+    "coverage": {
+        "files_scanned": 27,
+        "files_skipped": 0,
+        "write_calls_found": 24,
+        "verified": 18,
+        "resolved": 2,
+        "pattern": 2,
+        "dynamic": 2,
+        "resolution_rate": 0.833
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "woo_stock_sync_last_updated",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-woo-stock-sync-admin.php",
+                        "line": 242
+                    }
+                ]
+            },
+            {
+                "key": "wp_flash_messages",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/wp-flash-messages.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "wss_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-db-table.php",
+                        "line": 57
+                    }
+                ]
+            },
+            {
+                "key": "wss_last_response",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 131
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 167
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 199
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 249
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 291
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-check.php",
+                        "line": 302
+                    }
+                ]
+            },
+            {
+                "key": "wss_last_sync",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-api-request.php",
+                        "line": 31
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-api-request.php",
+                        "line": 445
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-rest-controller.php",
+                        "line": 355
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "woo_stock_sync_log_clean",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/frontend/class-woo-stock-sync-frontend.php",
+                        "line": 20
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "wss_ip_address",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-woo-stock-sync-admin.php",
+                        "line": 112
+                    },
+                    {
+                        "file": "includes/admin/class-woo-stock-sync-admin.php",
+                        "line": 119
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_woo_stock_sync_data",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 354
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 394
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 444
+                    }
+                ]
+            },
+            {
+                "key": "_wss_mismatch",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 409
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 443
+                    }
+                ]
+            },
+            {
+                "key": "_wss_status_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 359
+                    },
+                    {
+                        "file": "includes/woo-stock-sync-utils.php",
+                        "line": 399
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql_log_table",
+            "file": "includes/woo-stock-sync-db-table.php",
+            "line": 40
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_request_table",
+            "file": "includes/woo-stock-sync-db-table.php",
+            "line": 55
+        }
+    ]
+}

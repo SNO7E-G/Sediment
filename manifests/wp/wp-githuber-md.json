@@ -1,0 +1,126 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-githuber-md",
+        "name": "WP Githuber MD",
+        "version": "2.0.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:03Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "A",
+    "score": 100,
+    "coverage": {
+        "files_scanned": 95,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 4,
+        "resolved": 2,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.667
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "githuber_markdown",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/class-lifecycle.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [
+            {
+                "key": "_is_githuber_markdown",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/post/class-post-meta.php",
+                        "line": 126
+                    }
+                ]
+            },
+            {
+                "key": "_is_githuber_markdown_enabled",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/rest/class-post-markdown-controller.php",
+                        "line": 90
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "user_meta",
+            "key": "rich_editing",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "src/admin/class-admin.php",
+                    "line": 94
+                },
+                {
+                    "file": "src/admin/class-admin.php",
+                    "line": 104
+                },
+                {
+                    "file": "src/class-lifecycle.php",
+                    "line": 52
+                }
+            ]
+        }
+    ],
+    "unresolved": [
+        {
+            "function": "update_metadata",
+            "expression": "$key",
+            "file": "src/post/class-post-meta.php",
+            "line": 142
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$uploads['path']",
+            "file": "src/post/class-remote-images.php",
+            "line": 179
+        },
+        {
+            "function": "update_option",
+            "expression": "$group",
+            "file": "src/rest/class-settings-controller.php",
+            "line": 146
+        }
+    ]
+}

@@ -1,0 +1,444 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "post-to-google-my-business",
+        "name": "Post to Google My Business (Google Business Profile)",
+        "version": "3.6.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:42Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 235,
+        "files_skipped": 0,
+        "write_calls_found": 47,
+        "verified": 26,
+        "resolved": 2,
+        "pattern": 3,
+        "dynamic": 16,
+        "resolution_rate": 0.596
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "mbp_google_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/AuthenticationAdminPostSubscriber.php",
+                        "line": 84
+                    },
+                    {
+                        "file": "src/Upgrader/Upgrade_3_0_0.php",
+                        "line": 207
+                    }
+                ]
+            },
+            {
+                "key": "mbp_quick_post_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upgrader/Upgrade_2_2_11.php",
+                        "line": 116
+                    },
+                    {
+                        "file": "src/Upgrader/Upgrade_3_0_0.php",
+                        "line": 330
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_account_refresh_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/BackgroundProcessing/LocationSyncProcess.php",
+                        "line": 74
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_accounts",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/GoogleUserManager.php",
+                        "line": 118
+                    },
+                    {
+                        "file": "src/GoogleUserManager.php",
+                        "line": 163
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_activated",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 85
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_location_import_last_error_*",
+                "autoload": "unknown",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/BackgroundProcessing/LocationSyncProcess.php",
+                        "line": 70
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "pgmb_access_token-*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/API/ProxyAuthenticationAPI.php",
+                        "line": 120
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_public_keys",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/GoogleUserManager.php",
+                        "line": 87
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_mbp_autopost_template",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Metabox/PostCreationMetabox.php",
+                        "line": 340
+                    },
+                    {
+                        "file": "src/Upgrader/Upgrade_3_0_0.php",
+                        "line": 220
+                    }
+                ]
+            },
+            {
+                "key": "_mbp_gutenberg_autopost",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Metabox/PostCreationMetabox.php",
+                        "line": 110
+                    },
+                    {
+                        "file": "src/PostTypes/AutoPostFactory.php",
+                        "line": 43
+                    },
+                    {
+                        "file": "src/Subscriber/AutoPostSubscriber.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "_mbp_post_publish_date",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/PostStatusSubscriber.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "_pgmb_queued_items",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/BackgroundProcessing/PostPublishProcess.php",
+                        "line": 115
+                    },
+                    {
+                        "file": "src/Subscriber/PostStatusSubscriber.php",
+                        "line": 155
+                    }
+                ]
+            },
+            {
+                "key": "_pgmb_scheduled_autopost",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/AutoPostSubscriber.php",
+                        "line": 236
+                    }
+                ]
+            },
+            {
+                "key": "mbp_autopost_checked",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/PostSubmitBoxSubscriber.php",
+                        "line": 52
+                    }
+                ]
+            },
+            {
+                "key": "mbp_autopost_created",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/PostTypes/AutoPostFactory.php",
+                        "line": 42
+                    }
+                ]
+            },
+            {
+                "key": "mbp_errors",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upgrader/Upgrade_2_2_3.php",
+                        "line": 45
+                    }
+                ]
+            },
+            {
+                "key": "mbp_form_fields",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upgrader/Upgrade_3_0_0.php",
+                        "line": 214
+                    }
+                ]
+            },
+            {
+                "key": "mbp_last_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/BackgroundProcessing/PostPublishProcess.php",
+                        "line": 194
+                    },
+                    {
+                        "file": "src/Upgrader/Upgrade_3_0_0.php",
+                        "line": 182
+                    }
+                ]
+            },
+            {
+                "key": "mbp_posts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Upgrader/Upgrade_2_2_3.php",
+                        "line": 41
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [
+            {
+                "key": "pgmb_manage_google_accounts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 192
+                    }
+                ]
+            },
+            {
+                "key": "pgmb_see_others_accounts",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Plugin.php",
+                        "line": 193
+                    }
+                ]
+            }
+        ],
+        "post_types": [
+            {
+                "key": "mbp-google-subposts",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/PostTypesSubscriber.php",
+                        "line": 22
+                    }
+                ]
+            },
+            {
+                "key": "mbp_post_entity",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Subscriber/PostTypesSubscriber.php",
+                        "line": 20
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_notifications\"",
+            "file": "src/Notifications/NotificationManager.php",
+            "line": 29
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Plugin.php",
+            "line": 262
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_transient_name",
+            "file": "src/Subscriber/AutoPostSubscriber.php",
+            "line": 232
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_transient_name",
+            "file": "src/Subscriber/AutoPostSubscriber.php",
+            "line": 235
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_prefix . '_version'",
+            "file": "src/Upgrader/Upgrader.php",
+            "line": 55
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_prefix . '_upgrade_running'",
+            "file": "src/Upgrader/Upgrader.php",
+            "line": 73
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->plugin_prefix . '_version'",
+            "file": "src/Upgrader/Upgrader.php",
+            "line": 101
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 186
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$key",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 205
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 243
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->get_status_key()",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 269
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$this->identifier . '_process_lock'",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 485
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook_identifier",
+            "file": "vendor-prefixed/deliciousbrains/wp-background-processing/classes/wp-background-process.php",
+            "line": 878
+        },
+        {
+            "function": "mkdir",
+            "expression": "$dirName",
+            "file": "vendor-prefixed/mustache/mustache/src/Cache/FilesystemCache.php",
+            "line": 115
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey",
+            "file": "vendor-prefixed/typisttech/wp-admin-notices/src/Store.php",
+            "line": 99
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->optionKey",
+            "file": "vendor-prefixed/typisttech/wp-admin-notices/src/Store.php",
+            "line": 127
+        }
+    ]
+}

@@ -1,0 +1,343 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "better-search",
+        "name": "Better Search",
+        "version": "4.6.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:35:21Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 2,
+    "coverage": {
+        "files_scanned": 64,
+        "files_skipped": 0,
+        "write_calls_found": 36,
+        "verified": 12,
+        "resolved": 6,
+        "pattern": 1,
+        "dynamic": 17,
+        "resolution_rate": 0.5
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "bsearch_db_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-activator.php",
+                        "line": 128
+                    },
+                    {
+                        "file": "includes/admin/class-tools-page.php",
+                        "line": 580
+                    },
+                    {
+                        "file": "includes/admin/class-upgrader.php",
+                        "line": 168
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_empty_results_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/util/class-cache.php",
+                        "line": 40
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_index_status",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 474
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_index_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 321
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_network_table_health_check",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 675
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_network_table_status",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 656
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_no_results_daily_db_version",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-no-results.php",
+                        "line": 103
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-tools-page.php",
+                        "line": 677
+                    },
+                    {
+                        "file": "includes/admin/network/class-admin.php",
+                        "line": 223
+                    },
+                    {
+                        "file": "includes/options-api.php",
+                        "line": 178
+                    },
+                    {
+                        "file": "includes/options-api.php",
+                        "line": 215
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_show_wizard",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-settings-wizard.php",
+                        "line": 216
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_table_status",
+                "autoload": "yes",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 544
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "bsearch_refresh_network_table_status",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/class-db.php",
+                        "line": 731
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "bsearch_deactivated_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "better-search.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "bsearch_show_wizard_activation_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/class-settings-wizard.php",
+                        "line": 213
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/admin/settings/class-metabox-api.php",
+                        "line": 226
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/admin/class-admin-notices-api.php",
+            "line": 187
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "includes/admin/class-admin-notices-api.php",
+            "line": 189
+        },
+        {
+            "function": "add_option",
+            "expression": "$settings_key",
+            "file": "includes/admin/settings/class-settings-api.php",
+            "line": 639
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->settings_key",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 446
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_completed\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 499
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_completed_date\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 500
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_wizard_current_step\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 554
+        },
+        {
+            "function": "update_option",
+            "expression": "\"{$this->prefix}_show_wizard\"",
+            "file": "includes/admin/settings/class-settings-wizard-api.php",
+            "line": 914
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/class-db.php",
+            "line": 772
+        },
+        {
+            "function": "dbDelta",
+            "expression": "\"CREATE TABLE {$table} (\\n\\t\\t\\t\\tdp_date date NOT NULL,\\n\\t\\t\\t\\tcntaccess int(10) unsigned NOT NULL DEFAULT 0,\\n\\t\\t\\t\\tPRIMARY KEY  (dp_date)\\n\\t\\t\\t) {$charset_collate};\"",
+            "file": "includes/class-no-results.php",
+            "line": 95
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/class-tracker.php",
+            "line": 292
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/frontend/class-live-search.php",
+            "line": 181
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "includes/heatmap.php",
+            "line": 435
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$key",
+            "file": "includes/util/class-cache.php",
+            "line": 283
+        },
+        {
+            "function": "set_site_transient",
+            "expression": "$key",
+            "file": "includes/util/class-cache.php",
+            "line": 283
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/util/class-cache.php",
+            "line": 285
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/util/class-cache.php",
+            "line": 285
+        }
+    ]
+}

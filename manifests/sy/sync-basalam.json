@@ -1,0 +1,1353 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "sync-basalam",
+        "name": "sync basalam | ووسلام",
+        "version": "1.10.53",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:44:27Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 590,
+        "files_skipped": 0,
+        "write_calls_found": 160,
+        "verified": 27,
+        "resolved": 76,
+        "pattern": 8,
+        "dynamic": 49,
+        "resolution_rate": 0.644
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "salam_gate_cache_gc_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/StorageMaintenance.php",
+                        "line": 83
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_conn_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/ConnectionCache.php",
+                        "line": 89
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_identity_backfill_v1",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Infrastructure/CreationIdentityIndex.php",
+                        "line": 72
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_last_sync",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncScheduler.php",
+                        "line": 51
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncScheduler.php",
+                        "line": 59
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 144
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 150
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 334
+                    },
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 338
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_parcel_context_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Application/CreateOrderShipment.php",
+                        "line": 424
+                    },
+                    {
+                        "file": "includes/SalamGate/Application/CreateShipment.php",
+                        "line": 214
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_parcel_payment_failure_*",
+                "autoload": "no",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/ParcelService.php",
+                        "line": 249
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_sync_cursor",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncService.php",
+                        "line": 331
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_async_worker_dispatch",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/AsyncWorkerHealth.php",
+                        "line": 28
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_async_worker_health",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/AsyncWorkerHealth.php",
+                        "line": 114
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_async_worker_htaccess_backup",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/AsyncWorkerProtection.php",
+                        "line": 123
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_async_worker_protection",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/AsyncWorkerProtection.php",
+                        "line": 195
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_bulk_update_products_last_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Jobs/Types/BulkUpdateProductsJob.php",
+                        "line": 158
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_circuit_breaker",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Api/CircuitBreaker.php",
+                        "line": 221
+                    },
+                    {
+                        "file": "includes/Services/Api/CircuitBreaker.php",
+                        "line": 231
+                    },
+                    {
+                        "file": "includes/Services/Api/CircuitBreaker.php",
+                        "line": 241
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_discount_tasks_last_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Jobs/DiscountTaskScheduler.php",
+                        "line": 29
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_duplicate_connection_report",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/DuplicateConnectionReport.php",
+                        "line": 121
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_force_update",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/FetchVersionDetail.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_jobs_runner_fair_schedule",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Jobs/FairJobScheduler.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_jobs_runner_last_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "JobsRunner.php",
+                        "line": 381
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_monitoring_diagnostics_v1",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/MonitoringDiagnostics.php",
+                        "line": 124
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_onboarding_completed",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Pages/OnboardingPage.php",
+                        "line": 19
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_pointer_onboarding_completed",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Onboarding/PointerTour.php",
+                        "line": 15
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_request_status_stats",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Api/RequestStatusTracker.php",
+                        "line": 317
+                    },
+                    {
+                        "file": "includes/Services/Api/RequestStatusTracker.php",
+                        "line": 332
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_review_never_remind",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/Controller/ReviewActions/NeverRemindReview.php",
+                        "line": 13
+                    },
+                    {
+                        "file": "includes/Actions/Controller/ReviewActions/SubmitReview.php",
+                        "line": 21
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_salam_gate_settings",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Settings/SalamGateSettings.php",
+                        "line": 97
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Settings/SettingsManager.php",
+                        "line": 27
+                    },
+                    {
+                        "file": "includes/Admin/Settings/SettingsManager.php",
+                        "line": 37
+                    },
+                    {
+                        "file": "includes/Migrations/MigratorService.php",
+                        "line": 160
+                    },
+                    {
+                        "file": "includes/Migrations/MigratorService.php",
+                        "line": 426
+                    },
+                    {
+                        "file": "includes/Migrations/MigratorService.php",
+                        "line": 447
+                    },
+                    {
+                        "file": "includes/Migrations/Versions/Migration_1_7_8.php",
+                        "line": 36
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_unmapped_alert_dismissed_for",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/UnmappedProductsAlert.php",
+                        "line": 64
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_unmapped_scan_next_run",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/ScheduledUnmappedScan.php",
+                        "line": 38
+                    },
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/ScheduledUnmappedScan.php",
+                        "line": 65
+                    },
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/ScheduledUnmappedScan.php",
+                        "line": 70
+                    },
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/ScheduledUnmappedScan.php",
+                        "line": 75
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_unmapped_scan_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/UnmappedScanState.php",
+                        "line": 93
+                    },
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/UnmappedScanState.php",
+                        "line": 190
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_unmapped_table_version",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/UnmappedProducts/UnmappedProductsRepository.php",
+                        "line": 48
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_vendor_sync_state",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 195
+                    },
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 225
+                    },
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 232
+                    },
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 246
+                    },
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 252
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_version",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Migrations/MigrationManager.php",
+                        "line": 58
+                    },
+                    {
+                        "file": "includes/Migrations/MigrationManager.php",
+                        "line": 66
+                    }
+                ]
+            },
+            {
+                "key": "woosalam_salam_gate_site_enabled",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/SiteActivation.php",
+                        "line": 39
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "salam_gate_storage_maintenance",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/StorageMaintenance.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "salam_gate_sync_parcel_statuses",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Services/StatusSyncScheduler.php",
+                        "line": 39
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_daily_vendor_status_check",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 51
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_jobs_runner_recovery",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "JobsRunner.php",
+                        "line": 173
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_salampay_reconcile_payment",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamPay/PaymentService.php",
+                        "line": 273
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_salampay_reconcile_refund",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamPay/RefundService.php",
+                        "line": 297
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_salampay_resume",
+                "recurrence": "hourly",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamPay/Recovery.php",
+                        "line": 16
+                    },
+                    {
+                        "file": "includes/SalamPay/Recovery.php",
+                        "line": 32
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_scheduled_full_product_update",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Services/ScheduledProductSync.php",
+                        "line": 49
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "salam_gate_bulk_shipping_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Application/BulkShipping.php",
+                        "line": 80
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_category_preparation_map",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/CategoryPreparationService.php",
+                        "line": 61
+                    },
+                    {
+                        "file": "includes/Services/Products/CategoryPreparationService.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_cpu_cores",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/SystemResourceMonitor.php",
+                        "line": 138
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_jobs_runner_async_dispatch_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "JobsRunner.php",
+                        "line": 179
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_jobs_runner_idle_probe_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "JobsRunner.php",
+                        "line": 109
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_just_activated",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "sync-basalam.php",
+                        "line": 98
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_product_stop_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Utilities/ProductOperationNotice.php",
+                        "line": 17
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_remind_later_review",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Actions/Controller/ReviewActions/RemindLaterReview.php",
+                        "line": 13
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_settings_validation_error_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Settings/SettingsPageHandler.php",
+                        "line": 84
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_ticket_flash_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Utilities/TicketFlashNotice.php",
+                        "line": 21
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_vendor_status_refresh_lock",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Services/VendorSyncPolicy.php",
+                        "line": 207
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_sync_basalam_battery_capacity",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_cpu_type",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_gold_purity",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/GoldFields.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_gold_weight",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/GoldFields.php",
+                        "line": 96
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_is_gold_product_checkbox",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/GoldFields.php",
+                        "line": 58
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_is_mobile_product_checkbox",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 62
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_is_product_type_checkbox",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 78
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 96
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/TypeFields.php",
+                        "line": 67
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_is_wholesale",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 112
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/WholesaleField.php",
+                        "line": 35
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_mobile_ram",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_mobile_storage",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_price_change_value",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 141
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/PriceChangeField.php",
+                        "line": 78
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_product_unit",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 90
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/TypeFields.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_product_value",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/ProductList/BulkEdit.php",
+                        "line": 91
+                    },
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/TypeFields.php",
+                        "line": 86
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_rear_camera",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "_sync_basalam_screen_size",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/elements/SingleProduct/MobileFields.php",
+                        "line": 108
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_discounted",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Services/Products/Discount/DiscountTaskProcessor.php",
+                        "line": 265
+                    },
+                    {
+                        "file": "includes/Services/Products/Discount/DiscountTaskProcessor.php",
+                        "line": 272
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_variation_id",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/Data/Services/VariantService.php",
+                        "line": 157
+                    },
+                    {
+                        "file": "includes/Services/Products/CreateSingleProductService.php",
+                        "line": 187
+                    },
+                    {
+                        "file": "includes/Services/Products/UpdateSingleProductService.php",
+                        "line": 262
+                    },
+                    {
+                        "file": "includes/Services/Products/UpdateSingleProductService.php",
+                        "line": 270
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_variation_map",
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Product/Data/Services/VariantService.php",
+                        "line": 154
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "sync_basalam_salampay_promotion_dismissed",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/SalamPay/AdminPromotion.php",
+                        "line": 54
+                    }
+                ]
+            },
+            {
+                "key": "sync_basalam_seen_announcements",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Admin/Announcement/AnnouncementCenter.php",
+                        "line": 73
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}woosalam_sg_intro_dismissed",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Admin/DiscoveryNotice.php",
+                        "line": 69
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}woosalam_sg_order_discovery_hidden",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Admin/OrderDiscovery.php",
+                        "line": 115
+                    }
+                ]
+            },
+            {
+                "key": "{prefix}woosalam_sg_shipping_intent",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/SalamGate/Admin/ShippingIntent.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "AsyncBackgroundProcess.php",
+            "line": 70
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cronHook",
+            "file": "AsyncBackgroundProcess.php",
+            "line": 82
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$this->identifier . '_immediate'",
+            "file": "AsyncBackgroundProcess.php",
+            "line": 121
+        },
+        {
+            "function": "update_option",
+            "expression": "$firstBatch->option_name",
+            "file": "AsyncBackgroundProcess.php",
+            "line": 244
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lockKey",
+            "file": "AsyncBackgroundProcess.php",
+            "line": 304
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_Payment",
+            "file": "includes/Activator.php",
+            "line": 127
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_options",
+            "file": "includes/Activator.php",
+            "line": 128
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_uploaded_media",
+            "file": "includes/Activator.php",
+            "line": 129
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_debug_logs",
+            "file": "includes/Activator.php",
+            "line": 130
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_discount_tasks",
+            "file": "includes/Activator.php",
+            "line": 131
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_category_mappings",
+            "file": "includes/Activator.php",
+            "line": 132
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql_jobs_manager",
+            "file": "includes/Activator.php",
+            "line": 133
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductSyncStatus()",
+            "file": "includes/Admin/Product/Operations/AbstractProductOperation.php",
+            "line": 79
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$metaKey",
+            "file": "includes/Admin/Product/elements/SingleProduct/VideoField.php",
+            "line": 89
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Migrations/MigratorService.php",
+            "line": 470
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->taskName . '_last_run'",
+            "file": "includes/Queue/QueueManager.php",
+            "line": 50
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/SalamGate/Admin/ConnectionGate.php",
+            "line": 85
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->editOutcomeKey($parcelId)",
+            "file": "includes/SalamGate/Application/EditShipment.php",
+            "line": 104
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->editOutcomeKey($parcelId)",
+            "file": "includes/SalamGate/Application/EditShipment.php",
+            "line": 122
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->editOutcomeKey($savedId)",
+            "file": "includes/SalamGate/Application/EditShipment.php",
+            "line": 138
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->editOutcomeKey($parcelId)",
+            "file": "includes/SalamGate/Application/EditShipment.php",
+            "line": 173
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "includes/SalamGate/Services/CalculatorService.php",
+            "line": 61
+        },
+        {
+            "function": "update_option",
+            "expression": "self::key($name)",
+            "file": "includes/SalamGate/Services/ConnectionCache.php",
+            "line": 79
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/SalamGate/Services/PaymentBalanceService.php",
+            "line": 103
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "includes/SalamGate/Services/ReferenceDataService.php",
+            "line": 518
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "includes/SalamGate/Services/ReferenceDataService.php",
+            "line": 527
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "includes/SalamGate/Services/ReferenceDataService.php",
+            "line": 542
+        },
+        {
+            "function": "set_transient",
+            "expression": "$attemptKey",
+            "file": "includes/SalamGate/Services/StatusSyncService.php",
+            "line": 76
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Services/MonitoringCatalog.php",
+            "line": 86
+        },
+        {
+            "function": "add_option",
+            "expression": "$name",
+            "file": "includes/Services/MonitoringCheckoutClient.php",
+            "line": 87
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Services/MonitoringClient.php",
+            "line": 40
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Services/MonitoringClient.php",
+            "line": 47
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key('status')",
+            "file": "includes/Services/MonitoringDashboardClient.php",
+            "line": 73
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key('backoff')",
+            "file": "includes/Services/MonitoringDashboardClient.php",
+            "line": 82
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key('site')",
+            "file": "includes/Services/MonitoringDashboardClient.php",
+            "line": 108
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->key('status')",
+            "file": "includes/Services/MonitoringDashboardClient.php",
+            "line": 200
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductId()",
+            "file": "includes/Services/Products/ConnectSingleProductService.php",
+            "line": 26
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductStatus()",
+            "file": "includes/Services/Products/ConnectSingleProductService.php",
+            "line": 27
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductSyncStatus()",
+            "file": "includes/Services/Products/ConnectSingleProductService.php",
+            "line": 28
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductId()",
+            "file": "includes/Services/Products/CreateSingleProductService.php",
+            "line": 195
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductStatus()",
+            "file": "includes/Services/Products/CreateSingleProductService.php",
+            "line": 196
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductSyncStatus()",
+            "file": "includes/Services/Products/CreateSingleProductService.php",
+            "line": 197
+        },
+        {
+            "function": "set_transient",
+            "expression": "$key",
+            "file": "includes/Services/Products/ProductOwnership.php",
+            "line": 60
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$historyKey",
+            "file": "includes/Services/Products/ProductOwnership.php",
+            "line": 110
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::cacheKey((int) $basalamProductId, (int) $vendorId)",
+            "file": "includes/Services/Products/ProductOwnership.php",
+            "line": 121
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "includes/Services/Products/UnmappedProducts/UnmappedProductsRepository.php",
+            "line": 76
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductSyncStatus()",
+            "file": "includes/Services/Products/UpdateSingleProductService.php",
+            "line": 307
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductSyncStatus()",
+            "file": "includes/Services/Products/UpdateSingleProductService.php",
+            "line": 496
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "\\SyncBasalam\\Utilities\\ProductMetaKey::basalamProductStatus()",
+            "file": "includes/Services/Products/UpdateSingleProductService.php",
+            "line": 497
+        }
+    ]
+}

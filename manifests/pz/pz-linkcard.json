@@ -1,0 +1,254 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "pz-linkcard",
+        "name": "Pz-LinkCard",
+        "version": "2.6.7",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:58Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 70,
+        "files_skipped": 0,
+        "write_calls_found": 25,
+        "verified": 5,
+        "resolved": 4,
+        "pattern": 0,
+        "dynamic": 16,
+        "resolution_rate": 0.36
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "pz_linkcard_options",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [
+            {
+                "key": "pz_linkcard_alive",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "pz-linkcard.php",
+                        "line": 3073
+                    }
+                ]
+            },
+            {
+                "key": "pz_linkcard_check",
+                "recurrence": null,
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "pz-linkcard.php",
+                        "line": 3065
+                    }
+                ]
+            },
+            {
+                "key": "pz_linkcard_click_cleanup",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "pz-linkcard.php",
+                        "line": 2936
+                    }
+                ]
+            },
+            {
+                "key": "pz_linkcard_get",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "pz-linkcard.php",
+                        "line": 1144
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "pz_lkc_activation_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "pz-linkcard.php",
+                        "line": 2200
+                    }
+                ]
+            },
+            {
+                "key": "pz_lkc_dbdelta_error",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/pz-linkcard-activate-db-rebuild.php",
+                        "line": 13
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "pz_lkc_cacheman_columns",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/ajax/pz-linkcard-ajax-save-cacheman-columns.php",
+                        "line": 18
+                    }
+                ]
+            },
+            {
+                "key": "pz_lkc_cacheman_per_page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/ajax/pz-linkcard-ajax-save-cacheman-columns.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "pz_lkc_result_columns_initialized",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "lib/pz-linkcard-cacheman-screen.php",
+                        "line": 17
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$duplicate_key",
+            "file": "lib/ajax/pz-linkcard-ajax-click-count.php",
+            "line": 54
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_NAME",
+            "file": "lib/ajax/pz-linkcard-ajax-preview-state.php",
+            "line": 37
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/pz-linkcard-activate-db-click.php",
+            "line": 30
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "lib/pz-linkcard-activate-db.php",
+            "line": 107
+        },
+        {
+            "function": "update_user_option",
+            "expression": "$hidden_key",
+            "file": "lib/pz-linkcard-cacheman-screen.php",
+            "line": 15
+        },
+        {
+            "function": "add_option",
+            "expression": "$start_key",
+            "file": "lib/pz-linkcard-cron-get.php",
+            "line": 59
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "lib/pz-linkcard-settings-setup.php",
+            "line": 7
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_NAME",
+            "file": "lib/pz-linkcard-settings.php",
+            "line": 481
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$css_dir",
+            "file": "lib/pz-linkcard-style.php",
+            "line": 6
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "self::CRON_GET",
+            "file": "lib/traits/pz-linkcard-cache.php",
+            "line": 22
+        },
+        {
+            "function": "wp_schedule_single_event",
+            "expression": "$hook",
+            "file": "lib/traits/pz-linkcard-cache.php",
+            "line": 199
+        },
+        {
+            "function": "add_option",
+            "expression": "self::OPTION_NAME",
+            "file": "lib/traits/pz-linkcard-options.php",
+            "line": 39
+        },
+        {
+            "function": "update_option",
+            "expression": "self::OPTION_NAME",
+            "file": "lib/traits/pz-linkcard-options.php",
+            "line": 100
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "pz-linkcard.php",
+            "line": 1869
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "pz-linkcard.php",
+            "line": 1875
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "pz-linkcard.php",
+            "line": 1880
+        }
+    ]
+}

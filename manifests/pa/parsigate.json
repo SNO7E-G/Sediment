@@ -1,0 +1,139 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "parsigate",
+        "name": "Parsigate",
+        "version": "1.2.3",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:45Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 47,
+        "files_skipped": 0,
+        "write_calls_found": 10,
+        "verified": 0,
+        "resolved": 7,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.7
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "parsigate_cardtocard_receipts_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/compatibility/CardToCard.php",
+                        "line": 471
+                    }
+                ]
+            },
+            {
+                "key": "parsigate_legacy_gateways_migrated",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/LegacyParsidateGateways.php",
+                        "line": 107
+                    }
+                ]
+            },
+            {
+                "key": "pg_gateway_tokens",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/Tokens.php",
+                        "line": 40
+                    },
+                    {
+                        "file": "inc/Tokens.php",
+                        "line": 76
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_zarinplus_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/compatibility/ZarinPlus.php",
+                        "line": 34
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "flash-message",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/custom-table/Message.php",
+                        "line": 62
+                    },
+                    {
+                        "file": "inc/custom-table/Message.php",
+                        "line": 81
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "ParsiGate.php",
+            "line": 365
+        },
+        {
+            "function": "update_option",
+            "expression": "$option",
+            "file": "inc/LegacyParsidateGateways.php",
+            "line": 248
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$dir",
+            "file": "inc/compatibility/CardToCard.php",
+            "line": 570
+        }
+    ]
+}

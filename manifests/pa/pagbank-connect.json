@@ -1,0 +1,617 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "pagbank-connect",
+        "name": "PB Integrações (antigo PagBank Connect)",
+        "version": "5.1.11",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:38:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 0,
+    "coverage": {
+        "files_scanned": 160,
+        "files_skipped": 0,
+        "write_calls_found": 67,
+        "verified": 44,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 20,
+        "resolution_rate": 0.701
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "pagbank_db_version",
+                "autoload": "yes",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 675
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 839
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 847
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 917
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 938
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 945
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 958
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 973
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 980
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 996
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_recurring_needs_retoken",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Gateway.php",
+                        "line": 645
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank-boleto_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 931
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank-cc_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 929
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 993
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank-integrations_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "rm-pagbank.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank-pix_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 930
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank_merchant_account_id",
+                "autoload": "no",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Gateway.php",
+                        "line": 924
+                    }
+                ]
+            },
+            {
+                "key": "woocommerce_rm-pagbank_settings",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "rm-pagbank.php",
+                        "line": 122
+                    },
+                    {
+                        "file": "src/Connect.php",
+                        "line": 993
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "rm_pagbank_cron_cancel_expired_pix",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 134
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_cron_force_order_update",
+                "recurrence": "hourly",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect.php",
+                        "line": 151
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_cron_process_expired_paused",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 77
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_cron_process_recurring_cancellations",
+                "recurrence": "daily",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 68
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_cron_process_recurring_payments",
+                "recurrence": null,
+                "confidence": "verified",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 59
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "pagbank_product_installment_options",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Payments/CreditCard.php",
+                        "line": 893
+                    }
+                ]
+            },
+            {
+                "key": "pagbank_recurring_message",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 2212
+                    },
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 2234
+                    },
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 2238
+                    }
+                ]
+            },
+            {
+                "key": "recurring_restricted_products",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 2033
+                    }
+                ]
+            },
+            {
+                "key": "rm_pagbank_dynamic_ico_accessible",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Helpers/Params.php",
+                        "line": 670
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_frequency",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 396
+                    }
+                ]
+            },
+            {
+                "key": "_frequency_cycle",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 405
+                    }
+                ]
+            },
+            {
+                "key": "_initial_fee",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 406
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_discount_amount",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 414
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_discount_cycles",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 417
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_enabled",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 389
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_max_cycles",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 420
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_restricted_categories",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_restricted_pages",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 428
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_restricted_unauthorized_page",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 438
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_restriction_active",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 444
+                    }
+                ]
+            },
+            {
+                "key": "_recurring_trial_length",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 409
+                    }
+                ]
+            }
+        ],
+        "user_meta": [
+            {
+                "key": "pagbank_dismiss_pix_order_keys_notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Standalone/Pix.php",
+                        "line": 219
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [
+            {
+                "key": "rm-pagbank-subscriptions",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 853
+                    }
+                ]
+            },
+            {
+                "key": "rm-pagbank-subscriptions-edit",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 855
+                    }
+                ]
+            },
+            {
+                "key": "rm-pagbank-subscriptions-update",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 856
+                    }
+                ]
+            },
+            {
+                "key": "rm-pagbank-subscriptions-view",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Connect/Recurring.php",
+                        "line": 854
+                    }
+                ]
+            }
+        ],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Connect.php",
+            "line": 802
+        },
+        {
+            "function": "update_option",
+            "expression": "$key",
+            "file": "src/Connect.php",
+            "line": 935
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "src/Connect/Gateway.php",
+            "line": 904
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientId",
+            "file": "src/Connect/Payments/CreditCard.php",
+            "line": 679
+        },
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "src/Connect/Recurring.php",
+            "line": 645
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key_user",
+            "file": "src/Connect/Standalone/CreditCard.php",
+            "line": 1361
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key_ip",
+            "file": "src/Connect/Standalone/CreditCard.php",
+            "line": 1362
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Helpers/Api.php",
+            "line": 214
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Helpers/Api.php",
+            "line": 261
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Helpers/Api.php",
+            "line": 381
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transientKey",
+            "file": "src/Helpers/Api.php",
+            "line": 640
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Helpers/ReceitaWs.php",
+            "line": 74
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 213
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$validatedKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 214
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 404
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$validatedKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 405
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$metaKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 603
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$validatedKey",
+            "file": "src/Integrations/Dokan/DokanHooks.php",
+            "line": 604
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Partner/Capabilities.php",
+            "line": 97
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cacheKey",
+            "file": "src/Partner/Capabilities.php",
+            "line": 100
+        }
+    ]
+}

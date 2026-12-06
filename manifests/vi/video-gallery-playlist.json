@@ -1,0 +1,124 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "video-gallery-playlist",
+        "name": "FancyTube - Video Gallery & Slider for YouTube",
+        "version": "2.4.2",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:14Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 62,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 1,
+        "resolved": 1,
+        "pattern": 1,
+        "dynamic": 6,
+        "resolution_rate": 0.222
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "_wpgp_safe_redirect",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "wpgp-youtube-gallery.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wpgp_errors_*",
+                "confidence": "pattern",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "admin/wpgp-framework/classes/metabox-options.class.php",
+                        "line": 404
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wpgp_youtube_gallery",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/class-wpgp-youtube-gallery-cpt.php",
+                        "line": 101
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$this->unique",
+            "file": "admin/wpgp-framework/classes/admin-options.class.php",
+            "line": 406
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$this->unique",
+            "file": "admin/wpgp-framework/classes/admin-options.class.php",
+            "line": 410
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->unique",
+            "file": "admin/wpgp-framework/classes/admin-options.class.php",
+            "line": 412
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$key",
+            "file": "admin/wpgp-framework/classes/metabox-options.class.php",
+            "line": 397
+        },
+        {
+            "function": "update_post_meta",
+            "expression": "$this->unique",
+            "file": "admin/wpgp-framework/classes/metabox-options.class.php",
+            "line": 400
+        },
+        {
+            "function": "update_option",
+            "expression": "$unique",
+            "file": "admin/wpgp-framework/functions/actions.php",
+            "line": 118
+        }
+    ]
+}

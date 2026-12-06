@@ -1,0 +1,121 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "redirection",
+        "name": "Redirection",
+        "version": "5.10.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:41:53Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 187,
+        "files_skipped": 0,
+        "write_calls_found": 9,
+        "verified": 3,
+        "resolved": 6,
+        "pattern": 0,
+        "dynamic": 0,
+        "resolution_rate": 1.0
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": true,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "redirection_options",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/settings/class-settings.php",
+                        "line": 323
+                    },
+                    {
+                        "file": "models/options.php",
+                        "line": 311
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "redirection_log_delete",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin/class-flusher.php",
+                        "line": 62
+                    },
+                    {
+                        "file": "includes/plugin/class-flusher.php",
+                        "line": 156
+                    },
+                    {
+                        "file": "models/flusher.php",
+                        "line": 58
+                    },
+                    {
+                        "file": "models/flusher.php",
+                        "line": 152
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "redirection_aggressive_delete",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/plugin/class-flusher.php",
+                        "line": 50
+                    },
+                    {
+                        "file": "models/flusher.php",
+                        "line": 46
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [
+        {
+            "type": "option",
+            "key": "active_plugins",
+            "confidence": "verified",
+            "sources": [
+                {
+                    "file": "includes/api/route/class-plugin.php",
+                    "line": 233
+                }
+            ]
+        }
+    ],
+    "unresolved": []
+}

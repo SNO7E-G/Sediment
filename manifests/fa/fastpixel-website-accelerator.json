@@ -1,0 +1,279 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "fastpixel-website-accelerator",
+        "name": "FastPixel Website Accelerator",
+        "version": "2.2.0",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:08Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 49,
+    "coverage": {
+        "files_scanned": 127,
+        "files_skipped": 0,
+        "write_calls_found": 31,
+        "verified": 5,
+        "resolved": 3,
+        "pattern": 0,
+        "dynamic": 23,
+        "resolution_rate": 0.258
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "fpo_widget_fragment_index_v2",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/page-fragments-generic.php",
+                        "line": 146
+                    }
+                ]
+            },
+            {
+                "key": "gd_system_last_cache_flush",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/modules/hosting.php",
+                        "line": 498
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [
+            {
+                "key": "fastpixel_cache_cleanup",
+                "recurrence": "daily",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "inc/classes/cache-cleanup.php",
+                        "line": 101
+                    }
+                ]
+            },
+            {
+                "key": "fastpixel_performance_test",
+                "recurrence": "single",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/classes/performance-score.php",
+                        "line": 720
+                    }
+                ]
+            }
+        ],
+        "transients": [
+            {
+                "key": "fastpixel_ac_rest_sync",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/functions.php",
+                        "line": 148
+                    }
+                ]
+            },
+            {
+                "key": "fastpixel_redirect_to_onboarding",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/plugin.php",
+                        "line": 148
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [
+            {
+                "key": "fastpixel_dismissed_diag_notice_ids",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/backend/controllers/notices.php",
+                        "line": 103
+                    },
+                    {
+                        "file": "inc/backend/controllers/notices.php",
+                        "line": 210
+                    }
+                ]
+            }
+        ],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "mkdir",
+            "expression": "$this->stats_dir",
+            "file": "inc/classes/stats.php",
+            "line": 81
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$this->config_dir",
+            "file": "inc/config-model.php",
+            "line": 112
+        },
+        {
+            "function": "mkdir",
+            "expression": "FASTPIXEL_CACHE_DIR",
+            "file": "inc/functions.php",
+            "line": 87
+        },
+        {
+            "function": "mkdir",
+            "expression": "$this->cache_dir",
+            "file": "inc/functions.php",
+            "line": 91
+        },
+        {
+            "function": "mkdir",
+            "expression": "$meta_dir",
+            "file": "inc/functions.php",
+            "line": 1038
+        },
+        {
+            "function": "mkdir",
+            "expression": "$meta_dir",
+            "file": "inc/functions.php",
+            "line": 1053
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$backup_dir",
+            "file": "inc/functions.php",
+            "line": 1428
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "dirname($cache_dir)",
+            "file": "inc/functions.php",
+            "line": 1846
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$cache_dir",
+            "file": "inc/functions.php",
+            "line": 1853
+        },
+        {
+            "function": "$wp_filesystem->mkdir",
+            "expression": "$path",
+            "file": "inc/functions.php",
+            "line": 1867
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$option_name",
+            "file": "inc/functions.php",
+            "line": 2022
+        },
+        {
+            "function": "update_option",
+            "expression": "$option_name",
+            "file": "inc/functions.php",
+            "line": 2028
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$cache_dir . FASTPIXEL_TEXTDOMAIN",
+            "file": "inc/plugin.php",
+            "line": 100
+        },
+        {
+            "function": "add_option",
+            "expression": "$transient_timeout",
+            "file": "object-cache.php",
+            "line": 3249
+        },
+        {
+            "function": "add_option",
+            "expression": "$transient_option",
+            "file": "object-cache.php",
+            "line": 3251
+        },
+        {
+            "function": "add_option",
+            "expression": "$transient_timeout",
+            "file": "object-cache.php",
+            "line": 3259
+        },
+        {
+            "function": "add_option",
+            "expression": "$transient_option",
+            "file": "object-cache.php",
+            "line": 3260
+        },
+        {
+            "function": "update_option",
+            "expression": "$transient_timeout",
+            "file": "object-cache.php",
+            "line": 3263
+        },
+        {
+            "function": "update_option",
+            "expression": "$transient_option",
+            "file": "object-cache.php",
+            "line": 3267
+        },
+        {
+            "function": "add_site_option",
+            "expression": "$transient_timeout",
+            "file": "object-cache.php",
+            "line": 3277
+        },
+        {
+            "function": "add_site_option",
+            "expression": "$option",
+            "file": "object-cache.php",
+            "line": 3279
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$transient_timeout",
+            "file": "object-cache.php",
+            "line": 3282
+        },
+        {
+            "function": "update_site_option",
+            "expression": "$option",
+            "file": "object-cache.php",
+            "line": 3284
+        }
+    ]
+}

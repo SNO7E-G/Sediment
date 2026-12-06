@@ -1,0 +1,183 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "wp-table-builder",
+        "name": "WP Table Builder",
+        "version": "2.3.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:45:54Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "F",
+    "score": 22,
+    "coverage": {
+        "files_scanned": 49,
+        "files_skipped": 0,
+        "write_calls_found": 14,
+        "verified": 6,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 3,
+        "resolution_rate": 0.786
+    },
+    "cleanup": {
+        "has_uninstall_php": false,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "wptb_settings",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Api/SettingsApi.php",
+                        "line": 99
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "wptb_activation_redirect",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Activation.php",
+                        "line": 23
+                    }
+                ]
+            },
+            {
+                "key": "wptb_pro_versions_info",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/VersionControl.php",
+                        "line": 299
+                    }
+                ]
+            }
+        ],
+        "post_meta": [
+            {
+                "key": "_wptb_content_",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 114
+                    },
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 130
+                    },
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 202
+                    }
+                ]
+            },
+            {
+                "key": "_wptb_content_preview_",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 132
+                    }
+                ]
+            },
+            {
+                "key": "_wptb_prebuilt_",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 137
+                    }
+                ]
+            },
+            {
+                "key": "_wptb_preview_id_",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Admin/Api/TablePost.php",
+                        "line": 133
+                    }
+                ]
+            }
+        ],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [
+            {
+                "key": "wptb-tables",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Cpt.php",
+                        "line": 33
+                    }
+                ]
+            }
+        ],
+        "taxonomies": [
+            {
+                "key": "table_tags",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "inc/Core/Cpt.php",
+                        "line": 57
+                    }
+                ]
+            }
+        ],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$temp_dir",
+            "file": "inc/Admin/Api/Export.php",
+            "line": 96
+        },
+        {
+            "function": "set_transient",
+            "expression": "$transient_key",
+            "file": "inc/Core/VersionControl.php",
+            "line": 237
+        },
+        {
+            "function": "mkdir",
+            "expression": "$cache_path",
+            "file": "inc/Utils/RenderUtils.php",
+            "line": 115
+        }
+    ]
+}

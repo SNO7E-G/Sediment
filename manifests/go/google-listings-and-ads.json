@@ -1,0 +1,161 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "google-listings-and-ads",
+        "name": "Google for WooCommerce",
+        "version": "3.11.1",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:37:30Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 604,
+        "files_skipped": 0,
+        "write_calls_found": 17,
+        "verified": 0,
+        "resolved": 1,
+        "pattern": 0,
+        "dynamic": 16,
+        "resolution_rate": 0.059
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": true,
+        "condition_option": "WC_GLA_REMOVE_ALL_DATA",
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "gla_delayed_activate",
+                "autoload": "unknown",
+                "confidence": "resolved",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "src/Infrastructure/GoogleListingsAndAdsPlugin.php",
+                        "line": 54
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "set_transient",
+            "expression": "$lock_key",
+            "file": "src/API/Google/AdsReport.php",
+            "line": 122
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/API/Google/AdsReport.php",
+            "line": 167
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "src/ActionScheduler/ActionScheduler.php",
+            "line": 49
+        },
+        {
+            "function": "as_schedule_single_action",
+            "expression": "$hook",
+            "file": "src/ActionScheduler/ActionScheduler.php",
+            "line": 65
+        },
+        {
+            "function": "as_schedule_recurring_action",
+            "expression": "$hook",
+            "file": "src/ActionScheduler/ActionScheduler.php",
+            "line": 79
+        },
+        {
+            "function": "as_schedule_cron_action",
+            "expression": "$hook",
+            "file": "src/ActionScheduler/ActionScheduler.php",
+            "line": 106
+        },
+        {
+            "function": "wp_mkdir_p",
+            "expression": "$path",
+            "file": "src/Admin/Exports/Writer/CsvExportWriter.php",
+            "line": 312
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Google/EstimatedDeliveryTimeResolver.php",
+            "line": 193
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_cache_key()",
+            "file": "src/Notification/CachedNotificationEvaluatorTrait.php",
+            "line": 80
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->get_cache_key()",
+            "file": "src/Notification/CachedNotificationEvaluatorTrait.php",
+            "line": 108
+        },
+        {
+            "function": "set_transient",
+            "expression": "$cache_key",
+            "file": "src/Notification/Evaluators/AbstractCyoSurveyEvaluator.php",
+            "line": 194
+        },
+        {
+            "function": "set_transient",
+            "expression": "$this->prefix_name($name)",
+            "file": "src/Options/Transients.php",
+            "line": 72
+        },
+        {
+            "function": "dbDelta",
+            "expression": "$sql",
+            "file": "src/Proxies/WP.php",
+            "line": 89
+        },
+        {
+            "function": "add_option",
+            "expression": "$arguments",
+            "file": "src/Proxies/WP.php",
+            "line": 379
+        },
+        {
+            "function": "update_option",
+            "expression": "$arguments",
+            "file": "src/Proxies/WP.php",
+            "line": 388
+        },
+        {
+            "function": "update_user_meta",
+            "expression": "$key",
+            "file": "src/Proxies/WP.php",
+            "line": 432
+        }
+    ]
+}

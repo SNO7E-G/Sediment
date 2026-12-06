@@ -1,0 +1,215 @@
+{
+    "schema_version": "2.1",
+    "plugin": {
+        "slug": "graphina-elementor-charts-and-graphs",
+        "name": "Graphina - Charts and Graphs For Elementor",
+        "version": "3.1.15",
+        "source": "local",
+        "scanned_at": "2026-12-06T08:40:09Z",
+        "analyzer_version": "0.14.0"
+    },
+    "grade": "D",
+    "score": 65,
+    "coverage": {
+        "files_scanned": 94,
+        "files_skipped": 0,
+        "write_calls_found": 20,
+        "verified": 6,
+        "resolved": 5,
+        "pattern": 0,
+        "dynamic": 9,
+        "resolution_rate": 0.55
+    },
+    "cleanup": {
+        "has_uninstall_php": true,
+        "has_uninstall_hook": false,
+        "conditional": false,
+        "condition_option": null,
+        "condition_default": null
+    },
+    "creates": {
+        "options": [
+            {
+                "key": "graphina_common_setting",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 619
+                    }
+                ]
+            },
+            {
+                "key": "graphina_mysql_database_setting",
+                "autoload": "unknown",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 486
+                    },
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 500
+                    },
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 512
+                    },
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 518
+                    }
+                ]
+            },
+            {
+                "key": "graphina_pulse_consent_asked",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Pulse/GraphinaPulseConsent.php",
+                        "line": 431
+                    }
+                ]
+            },
+            {
+                "key": "graphina_pulse_consent_marketing",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Pulse/GraphinaPulseConsent.php",
+                        "line": 258
+                    }
+                ]
+            },
+            {
+                "key": "graphina_pulse_consent_meta",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Pulse/GraphinaPulseConsent.php",
+                        "line": 432
+                    }
+                ]
+            },
+            {
+                "key": "graphina_pulse_consent_telemetry",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Pulse/GraphinaPulseConsent.php",
+                        "line": 257
+                    }
+                ]
+            },
+            {
+                "key": "graphina_pulse_show_modal",
+                "autoload": "no",
+                "confidence": "resolved",
+                "cleaned": true,
+                "sources": [
+                    {
+                        "file": "includes/Pulse/GraphinaPulseConsent.php",
+                        "line": 56
+                    }
+                ]
+            }
+        ],
+        "tables": [],
+        "cron": [],
+        "transients": [
+            {
+                "key": "graphina-notice",
+                "confidence": "verified",
+                "cleaned": false,
+                "sources": [
+                    {
+                        "file": "includes/Admin/GraphinaAdmin.php",
+                        "line": 151
+                    }
+                ]
+            }
+        ],
+        "post_meta": [],
+        "user_meta": [],
+        "term_meta": [],
+        "comment_meta": [],
+        "roles": [],
+        "capabilities": [],
+        "post_types": [],
+        "taxonomies": [],
+        "directories": [],
+        "rewrite_rules": [],
+        "actions": [],
+        "dropins": [],
+        "muplugins": []
+    },
+    "modifies_core": [],
+    "unresolved": [
+        {
+            "function": "update_user_meta",
+            "expression": "$request_data['key']",
+            "file": "includes/Admin/GraphinaAdmin.php",
+            "line": 133
+        },
+        {
+            "function": "set_transient",
+            "expression": "self::transient_key()",
+            "file": "includes/Pulse/GraphinaPulseDeactivateFeedback.php",
+            "line": 294
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 88
+        },
+        {
+            "function": "set_transient",
+            "expression": "$retry_key",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 118
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_uuid",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 145
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_secret",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 146
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_last_version",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 147
+        },
+        {
+            "function": "update_option",
+            "expression": "$this->option_last_version",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 163
+        },
+        {
+            "function": "wp_schedule_event",
+            "expression": "$this->cron_hook",
+            "file": "includes/Pulse/GraphinaPulseTracker.php",
+            "line": 263
+        }
+    ]
+}
