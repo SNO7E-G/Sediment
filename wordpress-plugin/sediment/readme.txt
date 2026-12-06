@@ -1,5 +1,5 @@
 === Sediment ===
-Contributors: WPORG_USERNAME
+Contributors: SNO7E-G
 Tags: cleanup, database, uninstall, leftovers, options
 Requires at least: 6.0
 Tested up to: 7.1
