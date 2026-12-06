@@ -114,7 +114,7 @@ class Sediment_Admin {
 				<p>
 					<?php submit_button( $cache ? __( 'Look up again', 'sediment' ) : __( 'Look up my plugins', 'sediment' ), 'primary', 'submit', false ); ?>
 					<span class="description">
-						<?php esc_html_e( 'This sends the slug of each installed plugin to raw.githubusercontent.com (GitHub), where the Index is published. Nothing else about your site is sent, and nothing is sent until you click.', 'sediment' ); ?>
+						<?php esc_html_e( 'This sends the slug of each installed plugin to raw.githubusercontent.com (GitHub), where the Index is published. Nothing else about your site is sent, and nothing is sent until you click.', 'sediment' ); // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- the privacy disclosure names the host; nothing is loaded from it. ?>
 					</span>
 				</p>
 			</form>

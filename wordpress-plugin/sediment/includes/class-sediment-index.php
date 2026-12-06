@@ -16,8 +16,11 @@ defined( 'ABSPATH' ) || exit;
  */
 class Sediment_Index {
 
-	/** Where the dataset is published. */
-	const BASE_URL = 'https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/';
+	/**
+	 * Where the dataset is published. JSON data read on the server with
+	 * wp_safe_remote_get(), never an asset served to visitors.
+	 */
+	const BASE_URL = 'https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/'; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- data fetched server-side on an admin's request, not offloaded content.
 
 	/** The one option this plugin writes. */
 	const OPTION = 'sediment_index_cache';
