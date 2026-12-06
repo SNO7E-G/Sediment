@@ -173,4 +173,44 @@ final class TableVisitorTest extends TestCase
         self::assertArrayHasKey('{prefix}tp_cache', $byKey);
         self::assertSame(1, $dynamic, 'the dbDelta($name) call must degrade to a single dynamic table finding');
     }
+
+    public function test_a_schema_built_in_a_helper_names_its_tables_when_the_file_runs_dbdelta(): void
+    {
+        $findings = $this->tables(<<<'PHP'
+            class Acme_Install {
+                public static function install() { dbDelta( self::get_schema() ); }
+                private static function get_schema() {
+                    global $wpdb;
+                    $collate = $wpdb->get_charset_collate();
+                    return "
+            CREATE TABLE {$wpdb->prefix}acme_jobs (
+              id bigint(20) NOT NULL,
+              PRIMARY KEY (id)
+            ) $collate;
+            CREATE TABLE {$wpdb->prefix}acme_logs (
+              id bigint(20) NOT NULL
+            ) $collate;
+            CREATE TABLE {$wpdb->prefix}acme_{$collate} (id int);
+            ";
+                }
+            }
+            PHP);
+
+        $keys = array_map(static fn (Finding $f): ?string => $f->key, $findings);
+        self::assertContains('{prefix}acme_jobs', $keys);
+        self::assertContains('{prefix}acme_logs', $keys);
+        self::assertNotContains('{prefix}acme_', $keys, 'a name that runs into an unknown piece is never taken');
+        self::assertContains(null, $keys, 'the dbDelta call itself stays unresolved');
+    }
+
+    public function test_create_statements_in_a_file_that_runs_no_schema_sql_are_not_tables(): void
+    {
+        // A backup tool writing a dump file, not an installer.
+        $findings = $this->tables(<<<'PHP'
+            global $wpdb;
+            fwrite( $handle, "CREATE TABLE {$wpdb->prefix}acme_dump (id int);\n" );
+            PHP);
+
+        self::assertSame([], $findings);
+    }
 }

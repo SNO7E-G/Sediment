@@ -9,7 +9,9 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\Array_;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\InterpolatedStringPart;
 use PhpParser\Node\Name;
+use PhpParser\Node\Scalar\InterpolatedString;
 use Sediment\Analyzer\Finding;
 use Sediment\Analyzer\Resolution;
 use Sediment\Analyzer\Sql\TableStatements;
@@ -28,6 +30,12 @@ use Sediment\Analyzer\Wpdb;
  */
 final class TableVisitor extends AbstractDetectionVisitor
 {
+    /** Whether this file runs dbDelta() or $wpdb->query() at all. */
+    private bool $runsSchema = false;
+
+    /** @var array<string, int> {prefix} tables named in schema strings => line */
+    private array $schemaStrings = [];
+
     protected function inspect(Node $node): void
     {
         if ($node instanceof FuncCall) {
@@ -39,6 +47,75 @@ final class TableVisitor extends AbstractDetectionVisitor
 
         if ($node instanceof MethodCall) {
             $this->inspectWpdbQuery($node);
+
+            return;
+        }
+
+        if ($node instanceof InterpolatedString) {
+            $this->inspectSchemaString($node);
+        }
+    }
+
+    /**
+     * Tables named in schema strings, for a file that runs schema SQL.
+     *
+     * The usual installer builds its SQL in a helper and hands the result on —
+     * `dbDelta(self::get_schema())` — so the call's own argument says nothing.
+     * The schema string itself still does: every `CREATE TABLE
+     * {$wpdb->prefix}name (` statement in it names a table, even when the
+     * collation between statements is only known at run time. Only names under
+     * the WordPress prefix count, and only in a file that runs dbDelta() or
+     * $wpdb->query(), so a backup tool writing CREATE statements into a dump
+     * file is not taken for an installer.
+     *
+     * @return list<Finding>
+     */
+    public function findings(): array
+    {
+        $findings = parent::findings();
+        if (!$this->runsSchema) {
+            return $findings;
+        }
+
+        $named = [];
+        foreach ($findings as $finding) {
+            if ($finding->type === 'table' && $finding->key !== null) {
+                $named[$finding->key] = true;
+            }
+        }
+        foreach ($this->schemaStrings as $name => $line) {
+            if (!isset($named[$name])) {
+                $findings[] = $this->table('dbDelta', $name, Finding::CONFIDENCE_RESOLVED, $line);
+            }
+        }
+
+        return $findings;
+    }
+
+    private function inspectSchemaString(InterpolatedString $node): void
+    {
+        // Unknown pieces become a marker, so each statement is still read whole
+        // and a name touching an unknown piece is never taken.
+        $sql = '';
+        foreach ($node->parts as $part) {
+            if ($part instanceof InterpolatedStringPart) {
+                $sql .= $part->value;
+                continue;
+            }
+            $resolution = $this->resolveKey($part);
+            $sql .= $resolution->isResolved() && $resolution->confidence !== Finding::CONFIDENCE_PATTERN
+                ? (string) $resolution->value
+                : "\0";
+        }
+
+        if (stripos($sql, 'CREATE') === false) {
+            return;
+        }
+
+        foreach (TableStatements::created($sql, true) as $name) {
+            if (str_starts_with($name, '{prefix}') && !str_contains($name, "\0") && preg_match('/^\{prefix\}\w+$/', $name) === 1) {
+                $this->schemaStrings[$name] ??= $node->getStartLine();
+            }
         }
     }
 
@@ -47,6 +124,7 @@ final class TableVisitor extends AbstractDetectionVisitor
         if (!$node->name instanceof Name || strtolower($node->name->toString()) !== 'dbdelta') {
             return;
         }
+        $this->runsSchema = true;
 
         // dbDelta(...) as a callable still runs a schema write — dynamic, not dropped.
         if ($this->recordFirstClassCallable($node, 'table', 'dbDelta')) {
@@ -122,6 +200,7 @@ final class TableVisitor extends AbstractDetectionVisitor
         if (!Wpdb::isMethodCall($node, 'query')) {
             return;
         }
+        $this->runsSchema = true;
 
         $sql = $this->argValue($this->args($node), 0, 'query');
         if ($sql === null) {

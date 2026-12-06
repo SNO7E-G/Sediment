@@ -51,7 +51,10 @@ known cases it does not yet resolve, and reports honestly instead of guessing:
 - **Constants in enums and interfaces, and `self::` inside a trait's own
   body.** A trait's constants do resolve through a class that uses the trait.
 - **`define()` / `const` values built from concatenation or other constants**, and
-  keys built with `sprintf()` or other function calls.
+  keys built with function calls other than `sprintf()`. A `sprintf()` key
+  resolves as far as its format and arguments are written out: `%s` and
+  numbered `%1$s` take the argument, `%d` only an integer literal, and any
+  other conversion ends the key in a `pattern`.
 - **Promoted constructor properties, and any property set from a constructor
   argument** — the value comes from the caller, so it is treated as dynamic.
 - **Fully runtime keys** — anything assembled from a variable, request input, or a
@@ -62,9 +65,10 @@ Where a key has a stable leading literal (`'mp_' . $x`), it is reported as a
 
 ## What is not detected yet
 
-Options written via direct `$wpdb` SQL, widget instances, theme mods
-(`set_theme_mod`), site meta on multisite, and `wp-config.php` / `.htaccess`
-edits. These are on the roadmap.
+Options written with a raw SQL string (`$wpdb->query("INSERT INTO …options …")`),
+widget instances, theme mods (`set_theme_mod`), site meta on multisite, and
+`wp-config.php` / `.htaccess` edits. These are on the roadmap. Rows written with
+`$wpdb->insert()` or `$wpdb->replace()` into the options table are detected.
 
 Some things are detected but deliberately never written into a generated
 `uninstall.php`: **post types and taxonomies**, because deleting posts or terms

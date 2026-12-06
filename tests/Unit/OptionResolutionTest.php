@@ -429,4 +429,48 @@ final class OptionResolutionTest extends TestCase
         self::assertSame(Finding::CONFIDENCE_RESOLVED, $finding->confidence);
         self::assertSame('ran_Acme::boot', $finding->key);
     }
+    /**
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function sprintfKeys(): iterable
+    {
+        yield 'a literal argument' => ["update_option(sprintf('acme_%s', 'v2'), 1);", 'acme_v2', Finding::CONFIDENCE_VERIFIED];
+        yield 'a constant argument' => ["const ACME = 'acme';\nupdate_option(sprintf('%s_settings', ACME), 1);", 'acme_settings', Finding::CONFIDENCE_RESOLVED];
+        yield 'numbered arguments' => ["update_option(sprintf('acme_%2\$s_%1\$s', 'a', 'b'), 1);", 'acme_b_a', Finding::CONFIDENCE_VERIFIED];
+        yield 'a literal integer' => ["update_option(sprintf('acme_v%d', 3), 1);", 'acme_v3', Finding::CONFIDENCE_VERIFIED];
+        yield 'an escaped percent' => ["update_option(sprintf('acme_%%_%s', 'x'), 1);", 'acme_%_x', Finding::CONFIDENCE_VERIFIED];
+        yield 'a runtime argument' => ["update_option(sprintf('acme_cache_%s', \$id), 1);", 'acme_cache_*', Finding::CONFIDENCE_PATTERN];
+        yield '%d of a variable' => ["update_option(sprintf('acme_%d_x', \$id), 1);", 'acme_*', Finding::CONFIDENCE_PATTERN];
+        yield 'padding is not followed' => ["update_option(sprintf('acme_%05d', 3), 1);", 'acme_*', Finding::CONFIDENCE_PATTERN];
+    }
+
+    #[DataProvider('sprintfKeys')]
+    public function test_keys_built_with_sprintf_resolve_as_far_as_the_source_proves(string $code, string $key, string $confidence): void
+    {
+        $finding = $this->firstOption($code);
+
+        self::assertSame($key, $finding->key);
+        self::assertSame($confidence, $finding->confidence);
+    }
+
+    public function test_a_sprintf_with_a_runtime_format_or_too_few_arguments_stays_dynamic(): void
+    {
+        self::assertSame(Finding::CONFIDENCE_DYNAMIC, $this->firstOption("update_option(sprintf(\$format, 'x'), 1);")->confidence);
+        self::assertSame(Finding::CONFIDENCE_DYNAMIC, $this->firstOption("update_option(sprintf('acme_%s_%s', 'x'), 1);")->confidence);
+    }
+
+    public function test_rows_written_straight_into_the_options_table_are_options(): void
+    {
+        $findings = $this->options(<<<'PHP'
+            global $wpdb;
+            $wpdb->insert($wpdb->options, ['option_name' => 'acme_raw', 'option_value' => '1', 'autoload' => 'no']);
+            $wpdb->replace($wpdb->options, ['option_name' => 'acme_replaced', 'option_value' => '1']);
+            $wpdb->insert($wpdb->postmeta, ['meta_key' => 'acme_meta']);
+            $wpdb->insert($wpdb->prefix . 'acme_log', ['option_name' => 'acme_not_an_option']);
+            PHP);
+
+        self::assertSame(['acme_raw', 'acme_replaced'], array_map(static fn (Finding $f): ?string => $f->key, $findings));
+        self::assertSame(['no', 'yes'], array_map(static fn (Finding $f): ?string => $f->autoload, $findings));
+        self::assertSame('$wpdb->insert', $findings[0]->function);
+    }
 }

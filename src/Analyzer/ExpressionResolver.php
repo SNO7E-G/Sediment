@@ -9,6 +9,7 @@ use PhpParser\Node\Expr;
 use PhpParser\Node\Expr\BinaryOp\Concat;
 use PhpParser\Node\Expr\ClassConstFetch;
 use PhpParser\Node\Expr\ConstFetch;
+use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Expr\PropertyFetch;
 use PhpParser\Node\Expr\StaticPropertyFetch;
 use PhpParser\Node\Expr\Variable;
@@ -16,6 +17,7 @@ use PhpParser\Node\Identifier;
 use PhpParser\Node\InterpolatedStringPart;
 use PhpParser\Node\Name;
 use PhpParser\Node\VarLikeIdentifier;
+use PhpParser\Node\Scalar\Int_;
 use PhpParser\Node\Scalar\InterpolatedString;
 use PhpParser\Node\Scalar\MagicConst;
 use PhpParser\Node\Scalar\String_;
@@ -161,7 +163,76 @@ final class ExpressionResolver
                 : Resolution::dynamic();
         }
 
+        if ($expr instanceof FuncCall && $expr->name instanceof Name && strtolower($expr->name->toString()) === 'sprintf') {
+            $segments = $this->sprintfSegments($expr, $class, $locals, $function);
+
+            return $segments !== null ? $this->resolveSegments($segments, $class, $locals, $function) : Resolution::dynamic();
+        }
+
         return Resolution::dynamic();
+    }
+
+    /**
+     * `sprintf('acme_%s_cache', $x)` as the same segments a concatenation
+     * would give: literal text, then each argument where its conversion sits.
+     * Only plain `%s` and `%d` (optionally numbered, `%1$s`) are followed; any
+     * other conversion, such as padding or a float, ends the known text there,
+     * so the key becomes a pattern at worst and is never guessed.
+     *
+     * @param array<string, string|null> $locals
+     * @return list<Node>|null
+     */
+    private function sprintfSegments(FuncCall $call, ?string $class, array $locals, ?string $function): ?array
+    {
+        $args = [];
+        foreach ($call->args as $arg) {
+            if (!$arg instanceof Node\Arg || $arg->unpack || $arg->name !== null) {
+                return null;
+            }
+            $args[] = $arg->value;
+        }
+        if ($args === []) {
+            return null;
+        }
+
+        $format = $this->resolveValue(array_shift($args), $class, $locals, $function);
+        if (!$format->isResolved() || !is_string($format->value)) {
+            return null;
+        }
+
+        $parts = preg_split('/(%%|%(?:\d+\$)?[^%]*?[a-zA-Z])/', $format->value, -1, PREG_SPLIT_DELIM_CAPTURE);
+        if ($parts === false || count($parts) > self::MAX_SEGMENTS) {
+            return null;
+        }
+
+        $segments = [];
+        $next = 0;
+        foreach ($parts as $i => $part) {
+            if ($i % 2 === 0 || $part === '%%') {
+                if ($part !== '') {
+                    $segments[] = new InterpolatedStringPart($part === '%%' ? '%' : $part);
+                }
+                continue;
+            }
+
+            if (preg_match('/^%(?:(\d+)\$)?([sd])$/', $part, $m) !== 1) {
+                $segments[] = new Name('unsupported'); // not an Expr: closes the known text
+                continue;
+            }
+            $index = $m[1] !== '' ? (int) $m[1] - 1 : $next++;
+            $value = $args[$index] ?? null;
+            if ($value === null) {
+                return null; // too few arguments: sprintf() itself would fail
+            }
+            if ($m[2] === 'd' && !$value instanceof Int_) {
+                // %d turns anything into a number; only a literal integer is certain.
+                $segments[] = new Name('unsupported');
+                continue;
+            }
+            $segments[] = $value instanceof Int_ ? new InterpolatedStringPart((string) $value->value) : $value;
+        }
+
+        return $segments;
     }
 
     /**

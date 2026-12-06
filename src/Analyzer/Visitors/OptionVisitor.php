@@ -6,12 +6,16 @@ namespace Sediment\Analyzer\Visitors;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr;
+use PhpParser\Node\Expr\Array_;
+use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\ConstFetch;
 use PhpParser\Node\Expr\FuncCall;
 use PhpParser\Node\Name;
 use PhpParser\Node\Scalar\String_;
 use Sediment\Analyzer\Finding;
 use Sediment\Analyzer\Resolution;
+use Sediment\Analyzer\Sql\TableStatements;
+use Sediment\Analyzer\Wpdb;
 
 /**
  * Detects option writes (M3): add_option, update_option, and their site
@@ -22,6 +26,10 @@ use Sediment\Analyzer\Resolution;
  *  - add_option($key, $value, $deprecated, $autoload) — 4th arg, defaults to yes
  *  - update_option($key, $value, $autoload)           — 3rd arg, defaults to unknown
  *  - add_site_option / update_site_option             — network scope, not autoloaded
+ *
+ * Rows written straight into the options table with `$wpdb->insert()` or
+ * `$wpdb->replace()` are options too, read from the `option_name` and
+ * `autoload` columns of the data array.
  *
  * register_setting is intentionally excluded: it registers a setting with the
  * Settings API but does not itself write an option row, so counting it would
@@ -62,6 +70,12 @@ final class OptionVisitor extends AbstractDetectionVisitor
 
     protected function inspect(Node $node): void
     {
+        if ($node instanceof MethodCall) {
+            $this->inspectWpdbWrite($node);
+
+            return;
+        }
+
         if (!$node instanceof FuncCall || !$node->name instanceof Name) {
             return;
         }
@@ -110,6 +124,58 @@ final class OptionVisitor extends AbstractDetectionVisitor
             autoload: $blogTwin !== null
                 ? $this->autoloadFor($blogTwin, self::FUNCTIONS[$blogTwin], [])
                 : $this->autoloadFor($function, self::FUNCTIONS[$function], $args),
+            expression: $resolution->raw,
+        );
+    }
+
+    /**
+     * `$wpdb->insert($wpdb->options, ['option_name' => 'acme_x', ...])` and
+     * `replace()`: a write that skips the options API but leaves the same row.
+     */
+    private function inspectWpdbWrite(MethodCall $node): void
+    {
+        $method = Wpdb::isMethodCall($node, 'insert') ? 'insert' : (Wpdb::isMethodCall($node, 'replace') ? 'replace' : null);
+        if ($method === null) {
+            return;
+        }
+
+        $args = $this->args($node);
+        $table = $this->argValue($args, 0, 'table');
+        $data = $this->argValue($args, 1, 'data');
+        if ($table === null || !$data instanceof Array_) {
+            return;
+        }
+        $tableName = $this->resolveKey($table);
+        if (!$tableName->isResolved() || TableStatements::keyColumn((string) $tableName->value)[1] !== 'option') {
+            return;
+        }
+
+        $key = null;
+        $autoload = self::AUTOLOAD_YES; // the column's default
+        foreach ($data->items as $item) {
+            $column = $item->key !== null ? $this->resolveKey($item->key) : null;
+            if ($column === null || !$column->isResolved()) {
+                continue;
+            }
+            if ($column->value === 'option_name') {
+                $key = $item->value;
+            } elseif ($column->value === 'autoload') {
+                $autoload = $this->readAutoloadValue($item->value);
+            }
+        }
+        if ($key === null) {
+            return;
+        }
+
+        $resolution = $this->resolveFindingKey($key, $node);
+        $this->findings[] = new Finding(
+            type: 'option',
+            function: '$wpdb->' . $method,
+            key: $resolution->key(),
+            confidence: $resolution->confidence,
+            file: $this->file,
+            line: $node->getStartLine(),
+            autoload: $autoload,
             expression: $resolution->raw,
         );
     }
