@@ -66,7 +66,7 @@ class Sediment_Index {
 	 * Fetch the Index entry for each slug and store a summary of it.
 	 *
 	 * @param string[] $slugs Plugin slugs to look up.
-	 * @return void
+	 * @return int How many were looked up before the time budget ran out.
 	 */
 	public static function lookup( array $slugs ) {
 		$cache = self::cached();
@@ -81,11 +81,13 @@ class Sediment_Index {
 			}
 		);
 		$deadline = time() + 20;
+		$done     = 0;
 
 		foreach ( $slugs as $slug ) {
 			if ( time() > $deadline ) {
 				break;
 			}
+			++$done;
 
 			$response = wp_safe_remote_get(
 				self::BASE_URL . self::manifest_path( $slug ),
@@ -119,6 +121,8 @@ class Sediment_Index {
 		}
 
 		update_option( self::OPTION, $cache, false );
+
+		return $done;
 	}
 
 	/**

@@ -66,6 +66,12 @@ final class WordPressCore
         'widget_meta' => true, 'widget_nav_menu' => true, 'widget_pages' => true,
         'widget_recent-comments' => true, 'widget_recent-posts' => true, 'widget_rss' => true,
         'widget_search' => true, 'widget_tag_cloud' => true, 'widget_text' => true,
+        // Auto-update, recovery-mode and Customizer state core keeps for itself.
+        'auto_update_plugins' => true, 'auto_update_themes' => true,
+        'auto_plugin_theme_update_emails' => true, 'auto_core_update_notified' => true,
+        'recovery_keys' => true, 'recovery_mode_email_last_sent' => true, 'site_logo' => true,
+        'wp_calendar_block_has_published_posts' => true, 'dashboard_widget_options' => true,
+        'customize_stashed_theme_mods' => true, 'theme_switched_via_customizer' => true,
     ];
 
     /** @var array<string, array<string, true>> meta keys WordPress itself reads and writes, by finding type */

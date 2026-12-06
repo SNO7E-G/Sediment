@@ -4,7 +4,7 @@ Tags: cleanup, database, uninstall, leftovers, options
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.14.0
+Stable tag: 0.14.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,11 @@ See what each plugin will leave in your database after you delete it, before you
 Deleting a plugin removes its files. It often leaves its data behind: options, database tables, cron events, user meta, custom roles. Over the years that sediment builds up, and nothing in WordPress tells you which plugin a stray row came from or whether a plugin you are about to delete will clean up after itself.
 
 Sediment adds a screen under **Tools → Plugin Leftovers** that lists your installed plugins and, for each one, what it writes to the database, which of those it removes on uninstall, and which of its options and tables are in your database right now.
+
+* **A core sample of your site.** One bar per plugin shows what it leaves behind, layer by layer (options, transients, tables, metadata, scheduled tasks, roles and types, files), all drawn to the same scale so the heavy ones stand out.
+* **Every item, by name.** Open a plugin to see each option, table, cron event and meta key it stores, whether its uninstall removes it, and whether it is in your database now.
+* **Right where you delete.** On the Plugins screen, each plugin you have looked up gets a line such as "Leaves 12 things behind when deleted", linking to its details.
+* **Sort and filter.** Put the biggest footprints or the inactive plugins first, the ones you are most likely to remove.
 
 The answers come from the [Sediment Index](https://github.com/SNO7E-G/Sediment/tree/index-data), an open (CC0) dataset produced by statically analysing the source code of the most popular plugins on wordpress.org. Each finding in the Index points at the line of code that writes it.
 
@@ -33,6 +38,12 @@ This plugin reads the Sediment Index, which is published on GitHub.
 
 * **What is sent, and when:** only when an administrator clicks *Look up my plugins* on the Tools → Plugin Leftovers screen, the plugin requests one file per installed plugin from `raw.githubusercontent.com`. Each request contains that plugin's slug (its folder name, such as `akismet`) in the URL. Like any web request, it also reveals your server's IP address to GitHub. No other information about your site, its content, or its users is sent, and nothing is sent automatically, on activation, or on a schedule.
 * **Service provider:** GitHub, Inc. [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+== Screenshots ==
+
+1. Tools → Plugin Leftovers: the site's core sample, and each plugin's footprint drawn to one scale.
+2. One plugin opened: every item it stores, whether its uninstall removes it, and whether it is in your database now.
+3. Before the first lookup, with what pressing the button sends.
 
 == Installation ==
 
@@ -59,6 +70,11 @@ The Index is rebuilt periodically from pinned versions. When the version it desc
 One option, `sediment_index_cache`, which holds the lookup results. Its `uninstall.php` removes it, on every site of a network.
 
 == Changelog ==
+
+= 0.14.1 =
+* A redesigned screen: a core sample of the whole site, a layered bar per plugin, sorting and filtering, and items grouped with what stays listed first.
+* The Plugins screen notes what each looked-up plugin leaves behind when deleted.
+* Long plugin lists are looked up over several runs instead of timing out, and the screen says how many are left.
 
 = 0.14.0 =
 * First release: the Tools → Plugin Leftovers screen, backed by the Sediment Index.

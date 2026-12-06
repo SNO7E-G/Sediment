@@ -8,6 +8,29 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.14.1] — 2026-12-06
+
+### Fixed
+
+- **Core options are no longer attributed to plugins.** `auto_update_plugins`
+  and `auto_update_themes`, written by plugins that manage updates, and the
+  recovery-mode, site-logo and Customizer options core keeps for itself, were
+  missing from the core list, so UpdraftPlus and Yoast SEO were shown as
+  creating `auto_update_plugins`. They now appear under `modifies_core`; no
+  grade changes.
+
+### Changed
+
+- **The WordPress plugin has a visual identity and a redesigned screen.**
+  Tools → Plugin Leftovers now opens with a core sample of the whole site and
+  draws each plugin's footprint as a layered bar to one scale, with sorting,
+  filtering and every item listed by name, what stays first. The Plugins
+  screen notes what each looked-up plugin leaves behind when deleted, and a
+  long plugin list is looked up over several runs instead of timing out. The
+  wordpress.org icon, banners and screenshots live in
+  `wordpress-plugin/assets`, and `wordpress-plugin/brand/BRAND.md` records the
+  mark, palette, type and voice.
+
 ## [0.14.0] — 2026-12-06
 
 Sediment now meets people where their plugins are: in a zip, on
