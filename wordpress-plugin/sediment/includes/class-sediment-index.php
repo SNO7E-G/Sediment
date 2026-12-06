@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * Looks plugins up in the Index and keeps a compact copy of what it says.
  *
  * Nothing here runs on its own: lookups happen only when an administrator asks
- * for them on the Tools screen, and the results live in one option that the
+ * for them on the Sediment screen, and the results live in one option that the
  * plugin's uninstall.php removes.
  */
 class Sediment_Index {
@@ -166,53 +166,96 @@ class Sediment_Index {
 	}
 
 	/**
-	 * For options and tables, whether each is in this site's database right
-	 * now. Other types are not checked and are left out of the result.
-	 *
-	 * @param array<int, array<string, mixed>> $items Summarized items.
-	 * @return array<string, bool|int> "group:key" to presence (or a row count for a pattern).
+	 * Meta groups and the $wpdb property naming each one's table.
 	 */
-	public static function presence( array $items ) {
+	const META_TABLES = array(
+		'post_meta'    => 'postmeta',
+		'user_meta'    => 'usermeta',
+		'term_meta'    => 'termmeta',
+		'comment_meta' => 'commentmeta',
+	);
+
+	/**
+	 * Whether each item is in this site's database right now: options,
+	 * transients, tables and scheduled events as yes or no, metadata and
+	 * wildcard names as a row count. Other types are left out of the result.
+	 *
+	 * @param array<int, array<string, mixed>> $items    Summarized items.
+	 * @param int                              $autoload Set to the bytes of these items that load on every request.
+	 * @return array<string, bool|int> "group:key" to presence (or a row count).
+	 */
+	public static function presence( array $items, &$autoload = 0 ) {
 		global $wpdb;
 
+		$autoload = 0;
 		$found    = array();
-		$options  = array();
+		$names    = array();
 		$patterns = array();
 		$tables   = array();
+		$meta     = array();
+		$cron     = null;
 
 		foreach ( $items as $item ) {
 			$key = str_replace( '{prefix}', $wpdb->prefix, $item['key'] );
 			if ( false !== strpos( $key, '{' ) ) {
 				continue; // Another placeholder: the real name is not knowable here.
 			}
-			if ( 'options' === $item['group'] ) {
-				if ( '*' === substr( $key, -1 ) && 1 === substr_count( $key, '*' ) ) {
-					$patterns[ $item['key'] ] = substr( $key, 0, -1 );
-				} elseif ( false === strpos( $key, '*' ) ) {
-					$options[ $item['key'] ] = $key;
+			$id      = $item['group'] . ':' . $item['key'];
+			$exact   = false === strpos( $key, '*' );
+			$pattern = '*' === substr( $key, -1 ) && 1 === substr_count( $key, '*' );
+
+			if ( 'options' === $item['group'] || 'transients' === $item['group'] ) {
+				$name = 'transients' === $item['group'] ? '_transient_' . $key : $key;
+				if ( $exact ) {
+					$names[ $id ] = $name;
+				} elseif ( $pattern ) {
+					$patterns[ $id ] = substr( $name, 0, -1 );
 				}
-			} elseif ( 'tables' === $item['group'] && false === strpos( $key, '*' ) ) {
-				$tables[ $item['key'] ] = $key;
+			} elseif ( 'tables' === $item['group'] && $exact ) {
+				$tables[ $id ] = $key;
+			} elseif ( 'cron' === $item['group'] && $exact ) {
+				$cron         = null === $cron ? Sediment_Site::scheduled() : $cron;
+				$found[ $id ] = isset( $cron[ $key ] );
+			} elseif ( isset( self::META_TABLES[ $item['group'] ] ) && $exact ) {
+				$meta[ $item['group'] ][ $id ] = $key;
 			}
 		}
 
-		if ( $options ) {
-			$placeholders = implode( ',', array_fill( 0, count( $options ), '%s' ) );
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- a read-only existence check over a list of names.
-			$present = $wpdb->get_col( $wpdb->prepare( "SELECT option_name FROM {$wpdb->options} WHERE option_name IN ($placeholders)", array_values( $options ) ) );
-			foreach ( $options as $original => $key ) {
-				$found[ 'options:' . $original ] = in_array( $key, $present, true );
+		$auto    = Sediment_Site::autoload_values();
+		$auto_in = implode( ',', array_fill( 0, count( $auto ), '%s' ) );
+
+		if ( $names ) {
+			$in = implode( ',', array_fill( 0, count( $names ), '%s' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- a read-only existence check over a list of names, placeholders built above.
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT option_name, LENGTH(option_value) AS bytes, autoload IN ($auto_in) AS auto FROM {$wpdb->options} WHERE option_name IN ($in)", array_merge( $auto, array_values( $names ) ) ), OBJECT_K );
+			foreach ( $names as $id => $name ) {
+				$found[ $id ] = isset( $rows[ $name ] );
+				if ( $found[ $id ] && $rows[ $name ]->auto ) {
+					$autoload += (int) $rows[ $name ]->bytes;
+				}
 			}
 		}
 
-		foreach ( $patterns as $original => $prefix ) {
-			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a read-only count.
-			$found[ 'options:' . $original ] = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $prefix ) . '%' ) );
+		foreach ( $patterns as $id => $prefix ) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- a read-only count, placeholders built above.
+			$row          = $wpdb->get_row( $wpdb->prepare( "SELECT COUNT(*) AS n, COALESCE(SUM(CASE WHEN autoload IN ($auto_in) THEN LENGTH(option_value) END), 0) AS bytes FROM {$wpdb->options} WHERE option_name LIKE %s", array_merge( $auto, array( $wpdb->esc_like( $prefix ) . '%' ) ) ) );
+			$found[ $id ] = $row ? (int) $row->n : 0;
+			$autoload    += $row ? (int) $row->bytes : 0;
 		}
 
-		foreach ( $tables as $original => $table ) {
+		foreach ( $tables as $id => $table ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- a read-only existence check.
-			$found[ 'tables:' . $original ] = $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+			$found[ $id ] = $table === $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $wpdb->esc_like( $table ) ) );
+		}
+
+		foreach ( $meta as $group => $keys ) {
+			$table = $wpdb->{ self::META_TABLES[ $group ] };
+			$in    = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- a read-only count on the indexed meta_key column, placeholders built above.
+			$counts = $wpdb->get_results( $wpdb->prepare( "SELECT meta_key, COUNT(*) AS n FROM {$table} WHERE meta_key IN ($in) GROUP BY meta_key", array_values( $keys ) ), OBJECT_K );
+			foreach ( $keys as $id => $key ) {
+				$found[ $id ] = isset( $counts[ $key ] ) ? (int) $counts[ $key ]->n : 0;
+			}
 		}
 
 		return $found;

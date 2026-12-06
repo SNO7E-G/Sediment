@@ -2,8 +2,8 @@
 
 /**
  * Runs the Sediment WordPress plugin inside a real WordPress: a lookup with
- * the network stubbed out, the Tools screen, the database check, and the
- * plugin's own uninstall.php. Emits one JSON line for the calling test.
+ * the network stubbed out, the Sediment screen and its Database view, the
+ * database checks, Site Health, and the plugin's own uninstall.php. Emits one JSON line for the calling test.
  *
  * usage: php run-plugin-check.php <path-to-wordpress>
  */
@@ -45,15 +45,28 @@ $requestsBeforeLookup = count($requests);
 Sediment_Index::lookup(['akismet', 'sediment-not-a-plugin']);
 $cache = Sediment_Index::cached();
 
-// One of akismet's options is in this database; the rest are not.
+// One of akismet's options is in this database, one autoloaded option, one
+// transient and one scheduled event; the rest are not.
 update_option('akismet_available_servers', ['x'], false);
-$presence = Sediment_Index::presence($cache['akismet']['items'] ?? []);
+update_option('akismet_strictness', str_repeat('x', 2048), true);
+set_transient('akismet_connector_key_status', 'x', 3600);
+wp_schedule_single_event(time() + 3600, 'akismet_email_fallback');
+$autoload = 0;
+$presence = Sediment_Index::presence($cache['akismet']['items'] ?? [], $autoload);
+$health = apply_filters('site_status_tests', ['direct' => [], 'async' => []]);
+$healthResult = isset($health['direct']['sediment_scheduled_events']) ? Sediment_Admin::health_test() : null;
 
 ob_start();
 Sediment_Admin::render();
 $screen = (string) ob_get_clean();
 
-$autoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Index::OPTION));
+$_GET['view'] = 'database';
+ob_start();
+Sediment_Admin::render();
+$databaseScreen = (string) ob_get_clean();
+unset($_GET['view']);
+
+$cacheAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Index::OPTION));
 
 define('WP_UNINSTALL_PLUGIN', 'sediment/sediment.php');
 require $plugin . '/uninstall.php';
@@ -69,6 +82,12 @@ echo json_encode([
     'absent' => $presence['options:akismet_connectivity_time'] ?? null,
     'screen_has_table' => str_contains($screen, 'akismet_available_servers'),
     'screen_has_disclosure' => str_contains($screen, 'raw.githubusercontent.com'),
-    'autoload' => $autoload,
+    'autoload' => $cacheAutoload,
+    'transient_present' => $presence['transients:akismet_connector_key_status'] ?? null,
+    'cron_present' => $presence['cron:akismet_email_fallback'] ?? null,
+    'autoload_bytes' => $autoload,
+    'site_autoload_bytes' => Sediment_Site::autoload_total()['bytes'],
+    'health_status' => $healthResult['status'] ?? null,
+    'database_screen_has_event' => str_contains($databaseScreen, 'akismet_email_fallback'),
     'option_after_uninstall' => get_option(Sediment_Index::OPTION, 'gone'),
 ], JSON_UNESCAPED_SLASHES), "\n";

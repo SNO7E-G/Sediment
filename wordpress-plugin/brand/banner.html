@@ -8,44 +8,77 @@
 <head>
 <meta charset="utf-8">
 <style>
-  html, body { margin: 0; width: 772px; height: 250px; overflow: hidden; background: #F4EEE2; }
-  .art { position: absolute; inset: 0; }
-  .text { position: absolute; left: 44px; top: 38px; width: 600px; }
+  html, body { margin: 0; width: 772px; height: 250px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background:
+      repeating-linear-gradient(176deg, rgba(255,255,255,.02) 0 2px, transparent 2px 11px),
+      radial-gradient(90% 140% at 82% 0%, #46362a 0%, rgba(70,54,42,0) 60%),
+      linear-gradient(180deg, #241e19, #1a1612);
+  }
+  .text { position: absolute; left: 44px; top: 50px; width: 380px; }
   .brand { display: flex; align-items: center; gap: 16px; }
-  .mark { flex: none; width: 54px; height: 54px; border-radius: 13px; box-shadow: 0 0 0 1px rgba(35,32,28,.1); display: block; }
-  h1 { margin: 0; font: 600 46px/1 Georgia, "Times New Roman", serif; letter-spacing: -0.02em; color: #23201C; }
-  p { margin: 14px 0 0; font: 400 18px/1.4 "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif; color: #5A524A; }
+  .mark { flex: none; width: 58px; height: 58px; border-radius: 15px; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 10px 22px -10px #000; display: block; }
+  h1 { margin: 0; font: 400 50px/1 Georgia, "Times New Roman", serif; letter-spacing: -0.02em; color: #FDF8EE; }
+  p { margin: 18px 0 0; font-size: 17px; line-height: 1.45; color: #B8AB98; }
+  p b { color: #EBCB92; font-weight: 500; }
+
+  /* A piece of the screen itself, set into the ground. */
+  .card {
+    position: absolute; left: 452px; top: 34px; width: 380px; height: 260px;
+    background: #fff; border-radius: 14px; padding: 18px 20px;
+    box-sizing: border-box;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.06), 0 24px 48px -16px rgba(0,0,0,.75);
+    transform: rotate(-3deg); transform-origin: 0 0;
+  }
+  .row { display: grid; grid-template-columns: 32px 1fr; gap: 0 12px; padding: 11px 0; border-top: 1px solid #EEE7DA; }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .g { width: 32px; height: 32px; border-radius: 8px 10px 7px 11px; display: grid; place-items: center; color: #fff; font: 700 15px/1 "Segoe UI", sans-serif; box-shadow: inset 0 -2px 0 rgba(0,0,0,.14), inset 0 1px 0 rgba(255,255,255,.22); }
+  .a { background: #3F6B4C; } .d { background: #D9935F; color: #23201C; } .f { background: #A3391F; }
+  .n { font-size: 13px; font-weight: 600; color: #23201C; }
+  .n small { font-weight: 400; color: #8a8076; margin-left: 6px; }
+  .bar { display: flex; height: 8px; margin-top: 8px; border-radius: 4px; overflow: hidden; background: #EDE4D3; }
+  .bar i { display: block; box-shadow: inset -1px 0 0 rgba(255,255,255,.6); }
+  .o { background: #B0703F; } .t { background: #E0C48F; } .m { background: #7A8B8F; } .s { background: #C9922B; } .st { background: #8C8A4E; } .tb { background: #4A3527; }
+  .r { background: repeating-linear-gradient(135deg, #DBE5DC 0 3px, #3F6B4C 3px 4px); }
+  .v { font-size: 11px; color: #5f564c; margin-top: 6px; }
 </style>
 </head>
 <body>
-  <svg class="art" viewBox="0 0 772 250" preserveAspectRatio="none" aria-hidden="true">
-    <circle cx="590" cy="44" r="6" fill="#5C4330"/>
-    <circle cx="548" cy="78" r="4" fill="#B0703F"/>
-    <circle cx="640" cy="92" r="3" fill="#9C8A70"/>
-    <circle cx="694" cy="58" r="2.5" fill="#B0703F"/>
-    <path d="M0 176c80-12 140 6 230 0s150-18 250-8 160 12 292 2v82H0z" fill="#E3CFA6"/>
-    <path d="M0 194c90 5 150-8 250-5s140 11 240 5 170-8 282-2v60H0z" fill="#D4AE74"/>
-    <path d="M0 210c110-5 170 6 270 3s140-10 250-5 160 5 252-2v46H0z" fill="#B0703F"/>
-    <path d="M0 226c80 3 160-5 260-2s170 6 270 3 150-5 242-2v27H0z" fill="#5C4330"/>
-    <path d="M0 240c110 2 200-3 300-2s170 2 260 1 140-2 212 0v11H0z" fill="#23201C"/>
-    <g fill="#F4EEE2" opacity=".5">
-      <circle cx="120" cy="204" r="1.8"/><circle cx="340" cy="218" r="1.6"/><circle cx="520" cy="200" r="2"/>
-      <circle cx="660" cy="233" r="1.6"/><circle cx="210" cy="234" r="1.4"/><circle cx="730" cy="214" r="1.8"/>
-    </g>
-  </svg>
   <div class="text">
     <div class="brand">
-    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" fill="#EDE4D3"/>
-      <path d="M0 27c9-3 16 1 25-1s19-5 39-1v39H0z" fill="#D4AE74"/>
-      <path d="M0 38c12 2 21-3 33-1s20 3 31 0v27H0z" fill="#B0703F"/>
-      <path d="M0 49c10-2 19 2 30 1s22-4 34-1v16H0z" fill="#5C4330"/>
-      <path d="M0 58c14 1 26-2 40-1s17 1 24 0v7H0z" fill="#23201C"/>
-      <circle cx="44" cy="13" r="3.5" fill="#5C4330"/>
-    </svg>
-    <h1>Sediment</h1>
+      <img class="mark" src="../assets/icon.svg" alt="">
+      <h1>Sediment</h1>
     </div>
-    <p>See what a plugin will leave in your database, before you delete it.</p>
+    <p>See what a plugin will leave in your database, <b>before you delete it.</b></p>
+  </div>
+
+  <div class="card" aria-hidden="true">
+    <div class="row">
+      <div class="g f">F</div>
+      <div>
+        <div class="n">Forms &amp; Newsletters<small>4.2.1</small></div>
+        <div class="bar" style="width:100%"><i class="o" style="flex:9"></i><i class="t" style="flex:4"></i><i class="m" style="flex:7"></i><i class="s" style="flex:3"></i><i class="tb" style="flex:2"></i></div>
+        <div class="v">Leaves all 25 things behind; it removes nothing.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="g d">D</div>
+      <div>
+        <div class="n">Store Toolkit<small>9.6.0</small></div>
+        <div class="bar" style="width:72%"><i class="o" style="flex:5"></i><i class="m" style="flex:4"></i><i class="s" style="flex:2"></i><i class="r" style="flex:6"></i></div>
+        <div class="v">Leaves 11 things behind, removes 6.</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="g a">A</div>
+      <div>
+        <div class="n">Tidy Cache<small>2.0.3</small></div>
+        <div class="bar" style="width:34%"><i class="r" style="flex:1"></i></div>
+        <div class="v">Removes everything it stores when you delete it.</div>
+      </div>
+    </div>
   </div>
 </body>
 </html>

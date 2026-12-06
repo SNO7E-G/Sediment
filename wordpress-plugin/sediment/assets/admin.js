@@ -22,6 +22,9 @@
 		left: function ( a, b ) {
 			return Number( b.dataset.left ) - Number( a.dataset.left ) || byName( a, b );
 		},
+		autoload: function ( a, b ) {
+			return Number( b.dataset.autoload ) - Number( a.dataset.autoload ) || orders.left( a, b );
+		},
 		name: byName,
 		inactive: function ( a, b ) {
 			return Number( a.dataset.active ) - Number( b.dataset.active ) || orders.left( a, b );

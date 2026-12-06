@@ -43,6 +43,12 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertFalse($result['absent']);
         self::assertTrue($result['screen_has_table']);
         self::assertTrue($result['screen_has_disclosure']);
+        self::assertTrue($result['transient_present']);
+        self::assertTrue($result['cron_present']);
+        self::assertGreaterThanOrEqual(2048, $result['autoload_bytes'], 'the autoloaded akismet_strictness counts toward akismet');
+        self::assertGreaterThan(0, $result['site_autoload_bytes']);
+        self::assertContains($result['health_status'], ['good', 'recommended'], 'the Site Health check is registered once a lookup exists');
+        self::assertTrue($result['database_screen_has_event'], 'the Database view lists scheduled events');
         self::assertContains($result['autoload'], ['no', 'off'], 'the cache must not autoload on every request');
         self::assertSame('gone', $result['option_after_uninstall']);
     }

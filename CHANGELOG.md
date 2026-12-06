@@ -8,6 +8,34 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.15.0] — 2026-12-06
+
+A release of the WordPress plugin; the analyzer and the Index are unchanged.
+
+### Added
+
+- **A Database view in the plugin.** It shows what the site loads on every
+  request against the size at which Site Health starts to warn, which
+  looked-up plugin is responsible for how much of it, the largest autoloaded
+  options and who stores each, and every scheduled event with the plugin it
+  belongs to and whether anything on the site still listens for it.
+- **Autoload weight per plugin.** Each plugin in the list shows how much of
+  what it stores loads on every request, and the list sorts by it.
+- **Wider presence checks.** Transients, cron events and exact meta keys are
+  now checked against the site's database, alongside options and tables.
+- **A Site Health check** for scheduled events nothing listens for, added
+  once the site has been looked up. It reads only the site itself.
+
+### Changed
+
+- **The plugin has its own admin menu item, Sediment,** in place of
+  Tools → Plugin Leftovers, and a new look: a dark header carrying the site's
+  figures and core sample, Plugins and Database views, and a redrawn mark (a
+  drilled core cut to show its layers) used for the menu icon, the
+  wordpress.org icon and banners, and the screen itself. The listing has new
+  screenshots, and the readme now names the wordpress.org account that will
+  publish it.
+
 ## [0.14.1] — 2026-12-06
 
 ### Fixed

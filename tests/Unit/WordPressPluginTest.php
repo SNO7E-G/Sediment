@@ -24,6 +24,8 @@ final class WordPressPluginTest extends TestCase
             define('ABSPATH', sys_get_temp_dir() . '/');
         }
         require_once self::PLUGIN . '/includes/class-sediment-index.php';
+        require_once self::PLUGIN . '/includes/class-sediment-site.php';
+        require_once self::PLUGIN . '/includes/class-sediment-admin.php';
     }
 
     public function test_the_plugin_and_the_index_agree_on_where_a_manifest_lives(): void
@@ -58,6 +60,36 @@ final class WordPressPluginTest extends TestCase
         self::assertIsArray($summary['items']);
         self::assertCount($total, $summary['items']);
         self::assertNull(\Sediment_Index::summarize(['grade' => 'A']), 'not a manifest');
+    }
+
+    public function test_the_menu_icon_ships_as_its_source_svg(): void
+    {
+        self::assertSame(
+            'data:image/svg+xml;base64,' . base64_encode((string) file_get_contents(self::PLUGIN . '/assets/menu-icon.svg')),
+            \Sediment_Admin::MENU_ICON
+        );
+    }
+
+    public function test_options_and_cron_hooks_are_traced_to_the_plugin_that_stores_them(): void
+    {
+        $owners = \Sediment_Site::owners([
+            'shop' => ['status' => 'found', 'items' => [
+                ['group' => 'options', 'key' => 'shop_settings', 'cleaned' => false, 'confidence' => 'high'],
+                ['group' => 'options', 'key' => 'shop_cache_*', 'cleaned' => false, 'confidence' => 'high'],
+                ['group' => 'options', 'key' => 'wp_*', 'cleaned' => false, 'confidence' => 'low'],
+                ['group' => 'transients', 'key' => 'shop_rates', 'cleaned' => true, 'confidence' => 'high'],
+                ['group' => 'cron', 'key' => 'shop_daily', 'cleaned' => false, 'confidence' => 'high'],
+            ]],
+            'gone' => ['status' => 'missing'],
+        ]);
+
+        self::assertSame('shop', \Sediment_Site::owner($owners, 'options', 'shop_settings'));
+        self::assertSame('shop', \Sediment_Site::owner($owners, 'options', 'shop_cache_42'));
+        self::assertSame('shop', \Sediment_Site::owner($owners, 'options', '_transient_shop_rates'));
+        self::assertSame('shop', \Sediment_Site::owner($owners, 'options', '_transient_timeout_shop_rates'));
+        self::assertSame('shop', \Sediment_Site::owner($owners, 'cron', 'shop_daily'));
+        self::assertNull(\Sediment_Site::owner($owners, 'options', 'wp_user_roles'), 'a short prefix claims nothing');
+        self::assertNull(\Sediment_Site::owner($owners, 'cron', 'shop_settings'), 'an option name is not a cron hook');
     }
 
     public function test_the_plugin_grades_a_and_removes_everything_it_writes(): void
