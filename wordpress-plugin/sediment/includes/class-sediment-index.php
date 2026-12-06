@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
  * Looks plugins up in the Index and keeps a compact copy of what it says.
  *
  * Nothing here runs on its own: lookups happen only when an administrator asks
- * for them on the Sediment screen, and the results live in one option that the
+ * for them on the Sediment screen, and the results live in an option that the
  * plugin's uninstall.php removes.
  */
 class Sediment_Index {
@@ -22,7 +22,7 @@ class Sediment_Index {
 	 */
 	const BASE_URL = 'https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/'; // phpcs:ignore PluginCheck.CodeAnalysis.Offloading.OffloadedContent -- data fetched server-side on an admin's request, not offloaded content.
 
-	/** The one option this plugin writes. */
+	/** The option holding lookup results. */
 	const OPTION = 'sediment_index_cache';
 
 	/**

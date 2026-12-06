@@ -50,6 +50,13 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertContains($result['health_status'], ['good', 'recommended'], 'the Site Health check is registered once a lookup exists');
         self::assertTrue($result['database_screen_has_event'], 'the Database view lists scheduled events');
         self::assertContains($result['autoload'], ['no', 'off'], 'the cache must not autoload on every request');
+        self::assertTrue($result['targets_have_theme'], 'themes are listed for the quick scan');
+        self::assertSame('scanned', $result['theme_scan_status'], 'the active theme is read on the server');
+        self::assertTrue($result['outside_refused'], 'a path outside the plugin and theme folders is never read');
+        self::assertTrue($result['coverage_has_index'], 'the Coverage view says what came from the Index');
+        self::assertTrue($result['coverage_has_quick'], 'and what came from a quick scan');
+        self::assertContains($result['scan_autoload'], ['no', 'off'], 'the scan results must not autoload either');
+        self::assertSame('gone', $result['scan_option_after_uninstall']);
         self::assertSame('gone', $result['option_after_uninstall']);
     }
 }

@@ -99,6 +99,8 @@ final class WordPressPluginTest extends TestCase
 
         self::assertSame([], $scan['errors']);
         self::assertSame('A', $grade->letter);
-        self::assertContains('sediment_index_cache', array_map(static fn ($f) => $f->key, $scan['findings']));
+        $keys = array_map(static fn ($f) => $f->key, $scan['findings']);
+        self::assertContains('sediment_index_cache', $keys);
+        self::assertContains('sediment_scan_cache', $keys);
     }
 }

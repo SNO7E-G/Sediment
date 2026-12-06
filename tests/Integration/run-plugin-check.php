@@ -66,6 +66,18 @@ Sediment_Admin::render();
 $databaseScreen = (string) ob_get_clean();
 unset($_GET['view']);
 
+
+// The quick scan reads what the Index does not cover, here on the server.
+$targets = Sediment_Scanner::targets();
+Sediment_Scanner::scan($targets);
+$scans = Sediment_Scanner::cached();
+$themeId = 'theme:' . get_stylesheet();
+$_GET['view'] = 'coverage';
+ob_start();
+Sediment_Admin::render();
+$coverageScreen = (string) ob_get_clean();
+unset($_GET['view']);
+$scanAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Scanner::OPTION));
 $cacheAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Index::OPTION));
 
 define('WP_UNINSTALL_PLUGIN', 'sediment/sediment.php');
@@ -89,5 +101,12 @@ echo json_encode([
     'site_autoload_bytes' => Sediment_Site::autoload_total()['bytes'],
     'health_status' => $healthResult['status'] ?? null,
     'database_screen_has_event' => str_contains($databaseScreen, 'akismet_email_fallback'),
+    'theme_scan_status' => $scans[$themeId]['status'] ?? null,
+    'targets_have_theme' => isset($targets[$themeId]),
+    'outside_refused' => Sediment_Scanner::inside_roots(ABSPATH . 'wp-config-sample.php') === null,
+    'coverage_has_index' => str_contains($coverageScreen, 'Index, grade'),
+    'coverage_has_quick' => str_contains($coverageScreen, 'Quick scan'),
+    'scan_autoload' => $scanAutoload,
+    'scan_option_after_uninstall' => get_option(Sediment_Scanner::OPTION, 'gone'),
     'option_after_uninstall' => get_option(Sediment_Index::OPTION, 'gone'),
 ], JSON_UNESCAPED_SLASHES), "\n";

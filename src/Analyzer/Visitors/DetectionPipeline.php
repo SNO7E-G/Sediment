@@ -11,6 +11,7 @@ use PhpParser\Node\Expr\Include_;
 use PhpParser\Node\Expr\MethodCall;
 use PhpParser\Node\Expr\NullsafeMethodCall;
 use PhpParser\Node\Expr\StaticCall;
+use PhpParser\Node\Scalar\InterpolatedString;
 use PhpParser\Node\Stmt\If_;
 use PhpParser\NodeVisitorAbstract;
 
@@ -21,7 +22,8 @@ use PhpParser\NodeVisitorAbstract;
  * of a file's nodes and each redid the same scope bookkeeping — on a large
  * plugin that was most of a scan. Here the tracker is updated once per node and
  * a detector is only shown the nodes any detector reads: calls, plus the `if`,
- * assignment, and include statements the cleanup reader follows.
+ * assignment, and include statements the cleanup reader follows, and the
+ * interpolated strings the table reader takes schema SQL from.
  */
 final class DetectionPipeline extends NodeVisitorAbstract
 {
@@ -46,6 +48,7 @@ final class DetectionPipeline extends NodeVisitorAbstract
             || $node instanceof Assign
             || $node instanceof If_
             || $node instanceof Include_
+            || $node instanceof InterpolatedString
         ) {
             foreach ($this->detectors as $detector) {
                 $detector->inspectNode($node);

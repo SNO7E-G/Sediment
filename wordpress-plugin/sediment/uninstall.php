@@ -1,6 +1,6 @@
 <?php
 /**
- * Remove the one option this plugin writes, on every site of a network.
+ * Remove the two options this plugin writes, on every site of a network.
  *
  * @package Sediment
  */
@@ -17,8 +17,10 @@ if ( is_multisite() ) {
 	foreach ( $sediment_sites as $sediment_site ) {
 		switch_to_blog( $sediment_site );
 		delete_option( 'sediment_index_cache' );
+		delete_option( 'sediment_scan_cache' );
 		restore_current_blog();
 	}
 } else {
 	delete_option( 'sediment_index_cache' );
+	delete_option( 'sediment_scan_cache' );
 }

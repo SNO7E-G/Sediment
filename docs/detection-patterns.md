@@ -21,7 +21,10 @@ constants, class constants (including `self::class` / `Foo::class`), magic
 constants (`__CLASS__`, `__METHOD__`, `__FUNCTION__`), trait members composed
 into their using classes, and literal properties across the whole plugin; then
 detection resolves each key against that table. This is what lets
-`self::PREFIX . 'key'` become `mp_key` instead of falling to `dynamic`.
+`self::PREFIX . 'key'` become `mp_key` instead of falling to `dynamic`. A key built with
+`sprintf()` resolves the same way, as far as its format and arguments are
+written out: `sprintf('%scache_%d', self::PREFIX, 3)` is `mp_cache_3`, and a
+runtime argument ends the key in a pattern.
 
 ## Artifacts
 
@@ -46,6 +49,11 @@ Two autoload subtleties are read deliberately:
   `'auto-off'` alongside `'yes'`/`true` and `'no'`/`false`; every accepted form
   is mapped to its meaning.
 
+A row inserted straight into the options table with `$wpdb->insert()` or
+`$wpdb->replace()` is an option too, named by the `option_name` column of the
+data array and autoloaded per its `autoload` column (the column defaults to
+`yes`). Action Scheduler takes its locks this way.
+
 `register_setting` is intentionally *not* treated as a create: it registers a
 setting with the Settings API but does not itself write an option row, so
 counting it would manufacture false positives.
@@ -60,6 +68,15 @@ token, and SQL assigned to a local variable is followed — then the table name 
 read from the resolved string with a single regex. The `{prefix}` token is kept
 verbatim (never a hardcoded `wp_`) so the finding stays correct on custom-prefix
 sites.
+
+Installers often build their schema in a helper and pass the result on —
+WooCommerce's `dbDelta(self::get_schema())` — so the call's own argument names
+nothing. In a file that runs `dbDelta()` or `$wpdb->query()`, every
+interpolated string holding a `CREATE TABLE {$wpdb->prefix}name` statement
+also names a table, even with a runtime collation between statements. A name
+that touches an unresolved piece is never taken, and only names under the
+WordPress prefix count, so a backup tool writing `CREATE` statements into a
+dump file is not mistaken for an installer.
 
 ### Cron
 
@@ -249,7 +266,7 @@ way as every other type.
 
 ## Not yet detected
 
-Options written through direct `$wpdb` SQL, widget instances, theme mods, and
+Options written through a raw `INSERT` SQL string, widget instances, theme mods, and
 `wp-config.php` / `.htaccess` edits. See [limitations](limitations.md). A file
 write whose path is only knowable at run time — wp-super-cache builds its
 `advanced-cache.php` path into a global before `fopen()`-ing it — is also out of
