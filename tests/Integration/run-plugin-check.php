@@ -71,6 +71,7 @@ unset($_GET['view']);
 $extraRoot = sys_get_temp_dir() . '/sediment-extra-themes';
 @mkdir($extraRoot . '/sediment-extra', 0777, true);
 file_put_contents($extraRoot . '/sediment-extra/style.css', "/*\nTheme Name: Sediment Extra\n*/\n");
+file_put_contents($extraRoot . '/sediment-extra/index.php', "<?php\n"); // WordPress lists no theme without one.
 file_put_contents($extraRoot . '/sediment-extra/functions.php', "<?php\nadd_option( 'sediment_extra_setting', 1 );\n");
 register_theme_directory($extraRoot);
 search_theme_directories(true);
