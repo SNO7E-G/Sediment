@@ -221,8 +221,15 @@ class Sediment_Scanner {
 		if ( false === $real ) {
 			return null;
 		}
-		$real  = wp_normalize_path( $real );
-		$roots = array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR, get_theme_root() );
+		$real = wp_normalize_path( $real );
+		// get_plugins(), get_mu_plugins() and get_dropins() list files relative
+		// to these constants. Themes can live in any registered theme directory,
+		// so each theme's own root counts.
+		$roots = array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR );
+		foreach ( wp_get_themes() as $theme ) {
+			$roots[] = $theme->get_theme_root();
+		}
+		$roots = array_unique( $roots );
 		foreach ( $roots as $root ) {
 			$root = realpath( $root );
 			if ( false !== $root && 0 === strpos( $real, trailingslashit( wp_normalize_path( $root ) ) ) ) {

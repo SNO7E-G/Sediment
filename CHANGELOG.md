@@ -8,6 +8,21 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.16.1] — 2026-12-07
+
+### Fixed
+
+- WordPress plugin: the quick scan refused themes kept in a theme directory
+  registered with `register_theme_directory()`, because it only trusted the
+  default themes folder. Each theme's own root now counts.
+
+### Changed
+
+- WordPress plugin: the readme's External services section describes the Index
+  lookup as a service, with the exact address, that no account is needed, and
+  why the Index cannot ship inside the plugin. The plugin's own files load
+  through `plugin_dir_path()`.
+
 ## [0.16.0] — 2026-12-06
 
 The analyzer reads three more patterns, and the WordPress plugin reaches past

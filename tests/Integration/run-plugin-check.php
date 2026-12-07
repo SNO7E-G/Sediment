@@ -67,6 +67,14 @@ $databaseScreen = (string) ob_get_clean();
 unset($_GET['view']);
 
 
+// A theme in a directory another plugin registered is still a theme.
+$extraRoot = sys_get_temp_dir() . '/sediment-extra-themes';
+@mkdir($extraRoot . '/sediment-extra', 0777, true);
+file_put_contents($extraRoot . '/sediment-extra/style.css', "/*\nTheme Name: Sediment Extra\n*/\n");
+file_put_contents($extraRoot . '/sediment-extra/functions.php', "<?php\nadd_option( 'sediment_extra_setting', 1 );\n");
+register_theme_directory($extraRoot);
+search_theme_directories(true);
+
 // The quick scan reads what the Index does not cover, here on the server.
 $targets = Sediment_Scanner::targets();
 Sediment_Scanner::scan($targets);
@@ -103,6 +111,8 @@ echo json_encode([
     'database_screen_has_event' => str_contains($databaseScreen, 'akismet_email_fallback'),
     'theme_scan_status' => $scans[$themeId]['status'] ?? null,
     'targets_have_theme' => isset($targets[$themeId]),
+    'registered_theme_status' => $scans['theme:sediment-extra']['status'] ?? null,
+    'registered_theme_has_item' => in_array('sediment_extra_setting', array_column($scans['theme:sediment-extra']['items'] ?? [], 'key'), true),
     'outside_refused' => Sediment_Scanner::inside_roots(ABSPATH . 'wp-config-sample.php') === null,
     'coverage_has_index' => str_contains($coverageScreen, 'Index, grade'),
     'coverage_has_quick' => str_contains($coverageScreen, 'Quick scan'),
