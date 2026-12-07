@@ -137,6 +137,7 @@ class Sediment_Scanner {
 				'name'    => (string) $theme->get( 'Name' ),
 				'version' => (string) $theme->get( 'Version' ),
 				'path'    => $theme->get_stylesheet_directory(),
+				'theme'   => (string) $stylesheet, // "collection/example" for a theme in a subfolder: its theme_mods_ name.
 				'slug'    => null,
 				'active'  => get_stylesheet() === $stylesheet || get_template() === $stylesheet,
 				'parent'  => $parent ? (string) $parent->get( 'Name' ) : '',
@@ -200,7 +201,7 @@ class Sediment_Scanner {
 
 			$path = self::inside_roots( $target['path'] );
 			if ( null !== $path && function_exists( 'token_get_all' ) ) {
-				$cache[ $id ] = self::scan_path( $path, 'theme' === $target['kind'] ? basename( $path ) : '' ) + $cache[ $id ];
+				$cache[ $id ] = self::scan_path( $path, 'theme' === $target['kind'] ? $target['theme'] : '' ) + $cache[ $id ];
 				update_option( self::OPTION, $cache, false );
 			}
 		}
@@ -221,8 +222,15 @@ class Sediment_Scanner {
 		if ( false === $real ) {
 			return null;
 		}
-		$real  = wp_normalize_path( $real );
-		$roots = array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR, get_theme_root() );
+		$real = wp_normalize_path( $real );
+		// get_plugins(), get_mu_plugins() and get_dropins() list files relative
+		// to these constants. Themes can live in any registered theme directory,
+		// so each theme's own root counts.
+		$roots = array( WP_PLUGIN_DIR, WPMU_PLUGIN_DIR );
+		foreach ( wp_get_themes() as $theme ) {
+			$roots[] = $theme->get_theme_root();
+		}
+		$roots = array_unique( $roots );
 		foreach ( $roots as $root ) {
 			$root = realpath( $root );
 			if ( false !== $root && 0 === strpos( $real, trailingslashit( wp_normalize_path( $root ) ) ) ) {
@@ -258,7 +266,7 @@ class Sediment_Scanner {
 		$hook          = false;
 		$theme_mods    = false;
 		$uninstall     = is_dir( $path ) ? $path . '/uninstall.php' : '';
-		$has_uninstall = '' !== $uninstall && is_file( $uninstall );
+		$has_uninstall = '' !== $uninstall && is_file( $uninstall ) && ! is_link( $uninstall ); // Like every other file read here: never through a link.
 
 		foreach ( $files as $file ) {
 			if ( filesize( $file ) > self::MAX_BYTES ) {

@@ -4,7 +4,7 @@ Tags: cleanup, database, uninstall, autoload, cron
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.16.0
+Stable tag: 0.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -39,8 +39,11 @@ The analyzer behind the Index is a command-line tool, also free and open source,
 
 == External services ==
 
-This plugin reads the Sediment Index, which is published on GitHub.
+Looking up your plugins is a service: the plugin asks the Sediment Index what each installed plugin stores and removes. The Index is the result of analyzing the code of the six thousand most popular plugins on wordpress.org, one data file per plugin, rebuilt as they release new versions. It runs to about 65 MB, so it cannot ship inside the plugin; it is published on GitHub instead, and the plugin fetches only the files for the plugins you have.
 
+* **Server and address:** `https://raw.githubusercontent.com/SNO7E-G/Sediment/index-data/manifests/`, followed by the first two letters of the plugin's slug and the slug itself, such as `ak/akismet.json`.
+* **Account:** none. There is no sign-up, API key or licence; the Index is public, and its source and the tool that builds it are open source at https://github.com/SNO7E-G/Sediment.
+* **What comes back:** a JSON data file, which the plugin reads and displays. Nothing it downloads is ever run as code.
 * **What is sent, and when:** only when an administrator clicks *Look up my plugins* (or *Look up again*) on the Sediment screen, the plugin requests one file per installed plugin from `raw.githubusercontent.com`. Each request contains that plugin's slug (its folder name, such as `akismet`) in the URL. Like any web request, it also reveals your server's IP address to GitHub. No other information about your site, its content, or its users is sent, and nothing is sent automatically, on activation, or on a schedule. The Database view and the Site Health check read only your own database and contact nothing. The quick scan reads files on your own server and contacts nothing either.
 * **Service provider:** GitHub, Inc. [Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service), [Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
@@ -90,6 +93,11 @@ Two options: `sediment_index_cache`, which holds the lookup results, and `sedime
 
 == Changelog ==
 
+= 0.16.1 =
+* The quick scan reads themes in every registered theme directory, not only the default one.
+* A theme kept in a subfolder has its Customizer settings named correctly.
+* The readme explains the Index lookup as a service: the address it calls, that no account is needed, and why the Index is not bundled.
+
 = 0.16.0 =
 * A quick scan for what the Index does not cover: premium and custom plugins, must-use plugins, drop-ins and themes, read from their code on your server.
 * A new Coverage view: everything installed, where each answer comes from, the wordpress.org plugins the Index does not have yet, and how to get further with the full analyzer or by contributing.
@@ -111,6 +119,9 @@ Two options: `sediment_index_cache`, which holds the lookup results, and `sedime
 * First release: the Tools → Plugin Leftovers screen, backed by the Sediment Index.
 
 == Upgrade Notice ==
+
+= 0.16.1 =
+The quick scan now reads themes kept outside the default themes folder.
 
 = 0.16.0 =
 Adds a quick scan for plugins and themes the Index does not cover, and a Coverage view.

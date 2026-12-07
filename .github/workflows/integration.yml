@@ -69,6 +69,11 @@ jobs:
           define('DB_COLLATE', '');
           define('AUTH_KEY','s1');define('SECURE_AUTH_KEY','s2');define('LOGGED_IN_KEY','s3');define('NONCE_KEY','s4');
           define('AUTH_SALT','s5');define('SECURE_AUTH_SALT','s6');define('LOGGED_IN_SALT','s7');define('NONCE_SALT','s8');
+          // As the wordpress.org reviewers ask: every notice is logged, and the
+          // plugin's own are failures (checked after the live run).
+          define('WP_DEBUG', true);
+          define('WP_DEBUG_LOG', true);
+          define('WP_DEBUG_DISPLAY', false);
           $table_prefix = 'wp_';
           if (!defined('ABSPATH')) define('ABSPATH', __DIR__ . '/');
           require_once ABSPATH . 'wp-settings.php';
@@ -110,3 +115,11 @@ jobs:
 
       - name: Run the live uninstall check
         run: php vendor/bin/phpunit --testsuite Integration
+
+      - name: No PHP notices from the WordPress plugin under WP_DEBUG
+        run: |
+          log=wordpress/wp-content/debug.log
+          if [ -f "$log" ] && grep -E 'wordpress-plugin/sediment/|plugins/sediment/' "$log"; then
+            echo "::error title=WP_DEBUG::the WordPress plugin raised PHP notices or warnings"
+            exit 1
+          fi

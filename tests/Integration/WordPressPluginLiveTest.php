@@ -52,6 +52,9 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertContains($result['autoload'], ['no', 'off'], 'the cache must not autoload on every request');
         self::assertTrue($result['targets_have_theme'], 'themes are listed for the quick scan');
         self::assertSame('scanned', $result['theme_scan_status'], 'the active theme is read on the server');
+        self::assertSame('scanned', $result['registered_theme_status'], 'a theme in a registered theme directory is read too');
+        self::assertTrue($result['registered_theme_has_item'], 'and what it stores is named');
+        self::assertSame(['theme_mods_sediment-collection/sediment-nested'], $result['nested_theme_mods'], 'a theme in a subfolder keeps its settings under its full name');
         self::assertTrue($result['outside_refused'], 'a path outside the plugin and theme folders is never read');
         self::assertTrue($result['coverage_has_index'], 'the Coverage view says what came from the Index');
         self::assertTrue($result['coverage_has_quick'], 'and what came from a quick scan');
