@@ -265,7 +265,7 @@ class Sediment_Scanner {
 		$hook          = false;
 		$theme_mods    = false;
 		$uninstall     = is_dir( $path ) ? $path . '/uninstall.php' : '';
-		$has_uninstall = '' !== $uninstall && is_file( $uninstall );
+		$has_uninstall = '' !== $uninstall && is_file( $uninstall ) && ! is_link( $uninstall ); // Like every other file read here: never through a link.
 
 		foreach ( $files as $file ) {
 			if ( filesize( $file ) > self::MAX_BYTES ) {
