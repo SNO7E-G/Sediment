@@ -73,6 +73,11 @@ $extraRoot = sys_get_temp_dir() . '/sediment-extra-themes';
 file_put_contents($extraRoot . '/sediment-extra/style.css', "/*\nTheme Name: Sediment Extra\n*/\n");
 file_put_contents($extraRoot . '/sediment-extra/index.php', "<?php\n"); // WordPress lists no theme without one.
 file_put_contents($extraRoot . '/sediment-extra/functions.php', "<?php\nadd_option( 'sediment_extra_setting', 1 );\n");
+// One folder down, WordPress names it "collection/theme", and so its theme_mods_ option.
+@mkdir($extraRoot . '/sediment-collection/sediment-nested', 0777, true);
+file_put_contents($extraRoot . '/sediment-collection/sediment-nested/style.css', "/*\nTheme Name: Sediment Nested\n*/\n");
+file_put_contents($extraRoot . '/sediment-collection/sediment-nested/index.php', "<?php\n");
+file_put_contents($extraRoot . '/sediment-collection/sediment-nested/functions.php', "<?php\nset_theme_mod( 'accent', 'red' );\n");
 register_theme_directory($extraRoot);
 search_theme_directories(true);
 
@@ -114,6 +119,7 @@ echo json_encode([
     'targets_have_theme' => isset($targets[$themeId]),
     'registered_theme_status' => $scans['theme:sediment-extra']['status'] ?? null,
     'registered_theme_has_item' => in_array('sediment_extra_setting', array_column($scans['theme:sediment-extra']['items'] ?? [], 'key'), true),
+    'nested_theme_mods' => array_column($scans['theme:sediment-collection/sediment-nested']['items'] ?? [], 'key'),
     'outside_refused' => Sediment_Scanner::inside_roots(ABSPATH . 'wp-config-sample.php') === null,
     'coverage_has_index' => str_contains($coverageScreen, 'Index, grade'),
     'coverage_has_quick' => str_contains($coverageScreen, 'Quick scan'),

@@ -95,6 +95,7 @@ Two options: `sediment_index_cache`, which holds the lookup results, and `sedime
 
 = 0.16.1 =
 * The quick scan reads themes in every registered theme directory, not only the default one.
+* A theme kept in a subfolder has its Customizer settings named correctly.
 * The readme explains the Index lookup as a service: the address it calls, that no account is needed, and why the Index is not bundled.
 
 = 0.16.0 =

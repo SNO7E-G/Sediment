@@ -137,6 +137,7 @@ class Sediment_Scanner {
 				'name'    => (string) $theme->get( 'Name' ),
 				'version' => (string) $theme->get( 'Version' ),
 				'path'    => $theme->get_stylesheet_directory(),
+				'theme'   => (string) $stylesheet, // "collection/example" for a theme in a subfolder: its theme_mods_ name.
 				'slug'    => null,
 				'active'  => get_stylesheet() === $stylesheet || get_template() === $stylesheet,
 				'parent'  => $parent ? (string) $parent->get( 'Name' ) : '',
@@ -200,7 +201,7 @@ class Sediment_Scanner {
 
 			$path = self::inside_roots( $target['path'] );
 			if ( null !== $path && function_exists( 'token_get_all' ) ) {
-				$cache[ $id ] = self::scan_path( $path, 'theme' === $target['kind'] ? basename( $path ) : '' ) + $cache[ $id ];
+				$cache[ $id ] = self::scan_path( $path, 'theme' === $target['kind'] ? $target['theme'] : '' ) + $cache[ $id ];
 				update_option( self::OPTION, $cache, false );
 			}
 		}

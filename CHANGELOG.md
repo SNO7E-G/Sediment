@@ -15,6 +15,9 @@ interfaces — including the manifest schema — may still change before 1.0.
 - WordPress plugin: the quick scan refused themes kept in a theme directory
   registered with `register_theme_directory()`, because it only trusted the
   default themes folder. Each theme's own root now counts.
+- WordPress plugin: a theme kept one folder down, such as `collection/example`,
+  had its Customizer settings reported as `theme_mods_example`. WordPress names
+  them after the full `collection/example`, and so does the quick scan now.
 
 ### Changed
 
