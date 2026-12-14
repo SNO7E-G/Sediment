@@ -1,0 +1,91 @@
+name: wordpress.org
+
+# Copies a released version of the WordPress plugin into its wordpress.org SVN
+# repository: the code into trunk and tags/<version>, and the directory page's
+# icons, banners and screenshots into assets. The release workflow calls this
+# after each release; run it by hand to publish a version whose GitHub release
+# already exists.
+#
+# It needs one repository secret, SVN_PASSWORD: the SVN password set under
+# Account & Security on the wordpress.org profile. Without it nothing is sent,
+# and the run says so.
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
+    secrets:
+      SVN_PASSWORD:
+        required: false
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to publish, such as 0.16.2. Its GitHub release must exist.'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Publish to the plugin directory
+    runs-on: ubuntu-latest
+    # Two runs committing at once would trip over each other.
+    concurrency: wordpress-org
+    env:
+      VERSION: ${{ inputs.version }}
+      SVN_URL: https://plugins.svn.wordpress.org/sediment
+      SVN_USERNAME: sno7e
+      SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: v${{ inputs.version }}
+
+      - name: Check the version and the credentials
+        id: check
+        run: |
+          if [ -z "$SVN_PASSWORD" ]; then
+            echo "::warning title=wordpress.org::SVN_PASSWORD is not set, so nothing was published."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          command -v svn > /dev/null || { sudo apt-get update -q && sudo apt-get install -yq subversion; }
+          stable=$(sed -n 's/^Stable tag: *//p' wordpress-plugin/sediment/readme.txt | tr -d '\r')
+          header=$(sed -n 's/^ \* Version: *//p' wordpress-plugin/sediment/sediment.php | tr -d '\r')
+          if [ "$stable" != "$VERSION" ] || [ "$header" != "$VERSION" ]; then
+            echo "::error title=wordpress.org::v${VERSION} has Stable tag ${stable} and Version ${header}; all three must match."
+            exit 1
+          fi
+          if svn info "$SVN_URL/tags/$VERSION" > /dev/null 2>&1; then
+            echo "::error title=wordpress.org::tags/${VERSION} already exists on wordpress.org; a published version is never overwritten."
+            exit 1
+          fi
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+
+      - name: Commit trunk, tags/${{ inputs.version }} and assets
+        if: steps.check.outputs.publish == 'true'
+        run: |
+          svn checkout --depth immediates "$SVN_URL" svn
+          svn update --set-depth infinity svn/trunk svn/assets
+          mkdir -p svn/trunk svn/assets
+
+          rsync -rc --delete wordpress-plugin/sediment/ svn/trunk/
+          rsync -rc --delete wordpress-plugin/assets/ svn/assets/
+
+          cd svn
+          svn add --force trunk assets > /dev/null
+          svn status | awk '/^!/ { print $2 }' | xargs -r svn delete
+          # Served as images, not as downloads.
+          svn propset svn:mime-type image/png assets/*.png
+          svn propset svn:mime-type image/svg+xml assets/*.svg
+          svn copy trunk "tags/$VERSION"
+          svn status
+
+          printf '%s' "$SVN_PASSWORD" | svn commit -m "Release $VERSION" \
+            --username "$SVN_USERNAME" --password-from-stdin --non-interactive --no-auth-cache
+          echo "Published ${VERSION}: https://wordpress.org/plugins/sediment/"

@@ -8,6 +8,18 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.16.2] — 2026-12-14
+
+### Changed
+
+- WordPress plugin: tested with WordPress 7.2, which the live WordPress check
+  now installs. The plugin was approved for the wordpress.org directory, and
+  this is the first version published there.
+- Each release now also publishes the plugin to wordpress.org: the code to
+  `trunk` and `tags/<version>`, and the directory page's icons, banners and
+  screenshots to `assets`. It needs an `SVN_PASSWORD` repository secret and
+  refuses to overwrite a version already published.
+
 ## [0.16.1] — 2026-12-07
 
 ### Fixed
