@@ -2,9 +2,9 @@
 Contributors: sno7e
 Tags: cleanup, database, uninstall, autoload, cron
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.16.1
+Stable tag: 0.16.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -93,6 +93,9 @@ Two options: `sediment_index_cache`, which holds the lookup results, and `sedime
 
 == Changelog ==
 
+= 0.16.2 =
+* Tested with WordPress 7.2.
+
 = 0.16.1 =
 * The quick scan reads themes in every registered theme directory, not only the default one.
 * A theme kept in a subfolder has its Customizer settings named correctly.
@@ -119,6 +122,9 @@ Two options: `sediment_index_cache`, which holds the lookup results, and `sedime
 * First release: the Tools → Plugin Leftovers screen, backed by the Sediment Index.
 
 == Upgrade Notice ==
+
+= 0.16.2 =
+Tested with WordPress 7.2; nothing else changes.
 
 = 0.16.1 =
 The quick scan now reads themes kept outside the default themes folder.
