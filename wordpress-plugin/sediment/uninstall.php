@@ -1,6 +1,7 @@
 <?php
 /**
- * Remove the two options this plugin writes, on every site of a network.
+ * Remove the options this plugin writes, on every site of a network: the
+ * lookup and scan results, and what an unfinished scan was holding.
  *
  * @package Sediment
  */
@@ -18,9 +19,15 @@ if ( is_multisite() ) {
 		switch_to_blog( $sediment_site );
 		delete_option( 'sediment_index_cache' );
 		delete_option( 'sediment_scan_cache' );
+		delete_option( 'sediment_scan_job' );
+		delete_option( 'sediment_scan_state' );
+		delete_option( 'sediment_scan.lock' );
 		restore_current_blog();
 	}
 } else {
 	delete_option( 'sediment_index_cache' );
 	delete_option( 'sediment_scan_cache' );
+	delete_option( 'sediment_scan_job' );
+	delete_option( 'sediment_scan_state' );
+	delete_option( 'sediment_scan.lock' );
 }

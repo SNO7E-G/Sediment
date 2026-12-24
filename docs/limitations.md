@@ -7,13 +7,14 @@ Sediment cannot do, and why.
 ## Why this is still 0.x
 
 The analyzer is feature-complete — every detection, the cleanup diff, grading,
-the manifest, and the generator all work — but three things the project set as
-its own bar for "done" are not yet proven, which is why the version has not
-moved to 1.0:
+the manifest, and the generator all work — but two things keep the version
+below 1.0:
 
-- **Only two real plugins have been hand-verified** (Contact Form 7 and Yoast
-  SEO) against a target of ten spanning clean, partly clean, and dirty. There are
-  no golden-file tests pinning real plugins yet.
+- **Few real plugins have been verified by hand.** Ten pinned plugins are
+  scanned on every pull request and every push to `main`, and must match their recorded manifests exactly, which
+  catches any change in what Sediment says about them. It does not prove that
+  what it says is complete; see [`corpus.md`](corpus.md) for what was checked
+  by hand.
 - **The original 80% resolution target does not survive contact with large
   plugins.** Measured: ~62% on Yoast SEO, because much of what big plugins write
   is keyed by a method call or a parameter. The number is reported honestly on
@@ -84,6 +85,20 @@ track which role received them. All are reported so a human can decide.
   uninstall.
 - Bundled dependencies (`vendor/`, `node_modules/`) and test directories are
   excluded by design, so a plugin is never blamed for code it did not author.
+
+## Inside WordPress
+
+- The WordPress plugin runs this same analyzer, on PHP 8.1 or newer. Older sites
+  get the Index and a quick scan, which follows no constants or helper functions
+  and never gives a grade.
+- A site scan has to fit the memory PHP is allowed there. A file that does not
+  fit is skipped, the result is marked incomplete, and no grade is given. 256 MB,
+  what WordPress asks for in the admin, is enough for WooCommerce.
+- It reads code, not the site: it does not know which features of a plugin are
+  switched on, so an item it lists may not be in your database. The screen shows
+  which ones are.
+- Themes, must-use plugins and drop-ins have no uninstall routine in WordPress,
+  so what they store is listed without a grade.
 
 ## Database and cleanup edges
 

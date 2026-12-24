@@ -89,6 +89,9 @@ jobs:
             echo "WordPress " . get_bloginfo("version") . " installed\n";
           '
 
+      - name: Build the WordPress plugin
+        run: php bin/build-wordpress-plugin.php
+
       # The checks wordpress.org's plugin reviewers run, against the plugin
       # this repository ships. wp-cli is verified against the checksum it
       # publishes with each release; errors fail the build, warnings are shown.
@@ -104,7 +107,7 @@ jobs:
           echo "$(curl -sSfL "$base/wp-cli-${WP_CLI_VERSION}.phar.sha512" | cut -d' ' -f1)  wp-cli.phar" | sha512sum -c -
           wp="php wp-cli.phar --path=wordpress"
           $wp plugin install plugin-check --version="$PLUGIN_CHECK_VERSION" --activate
-          cp -r wordpress-plugin/sediment wordpress/wp-content/plugins/sediment
+          cp -r build/wordpress/sediment wordpress/wp-content/plugins/sediment
           $wp plugin activate sediment
           $wp plugin check sediment --format=csv --require=./wordpress/wp-content/plugins/plugin-check/cli.php | tee plugin-check.csv
           $wp plugin deactivate sediment plugin-check
@@ -119,7 +122,7 @@ jobs:
       - name: No PHP notices from the WordPress plugin under WP_DEBUG
         run: |
           log=wordpress/wp-content/debug.log
-          if [ -f "$log" ] && grep -E 'wordpress-plugin/sediment/|plugins/sediment/' "$log"; then
+          if [ -f "$log" ] && grep -E 'wordpress/sediment/|plugins/sediment/' "$log"; then
             echo "::error title=WP_DEBUG::the WordPress plugin raised PHP notices or warnings"
             exit 1
           fi

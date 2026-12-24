@@ -47,3 +47,21 @@ jobs:
         env:
           SEDIMENT_FETCH_GOLDEN: '1'
         run: php vendor/bin/phpunit --testsuite Golden
+
+      # The WordPress plugin carries the same analyzer, on the oldest PHP it
+      # runs on there, within WordPress's usual admin memory, half a second at a
+      # time. It must say exactly the same things.
+      - name: Build the WordPress plugin
+        run: php bin/build-wordpress-plugin.php
+
+      - name: Set up PHP 8.1
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: '8.1'
+          coverage: none
+
+      - name: Lint the packaged plugin
+        run: find build/wordpress -name '*.php' -print0 | xargs -0 -n1 -P4 php -l > /dev/null
+
+      - name: Check the corpus with the packaged analyzer, pausing as it goes
+        run: php -d memory_limit=256M tests/Integration/run-engine-parity.php build/wordpress/sediment build/plugins 500

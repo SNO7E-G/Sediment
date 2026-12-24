@@ -100,11 +100,14 @@ jobs:
           php bin/build-phar.php
           php build/sediment.phar --version
 
-      # The WordPress plugin, zipped the way wordpress.org and the Add New
-      # screen expect: one top-level sediment/ directory.
+      # The WordPress plugin with the analyzer inside, zipped the way
+      # wordpress.org and the Add New screen expect: one top-level sediment/
+      # directory. wordpress.org is sent this same file.
       - name: Package the WordPress plugin
         if: steps.changelog.outputs.publish == 'true'
-        run: cd wordpress-plugin && zip -qr ../build/sediment-wordpress-plugin.zip sediment
+        run: |
+          php bin/build-wordpress-plugin.php
+          cd build/wordpress && zip -qr ../sediment-wordpress-plugin.zip sediment
 
       # Anyone who downloads the binary can verify what they received is
       # exactly what this workflow built.

@@ -31,7 +31,7 @@ final class Application extends BaseApplication
      * this is stamped into every manifest as `analyzer_version`, so a stale value
      * silently mislabels the data downstream consumers keep.
      */
-    public const VERSION = '0.16.2';
+    public const VERSION = Version::CURRENT;
 
     public function __construct()
     {

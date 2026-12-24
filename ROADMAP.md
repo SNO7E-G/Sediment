@@ -4,9 +4,9 @@ Where Sediment is going, and what each release has to prove before the next one
 starts. Every release ships publicly on its own, so a pause between any two
 still leaves something finished.
 
-Current: **v0.14.0**. The Index has shipped, 0.10 through 0.13 hardened
-what it stands on, and 0.14 brought it to WordPress sites. What remains before 1.0 is thirty days of the schema holding, not
-features.
+Current: **v0.17.0**. The Index has shipped, 0.10 through 0.13 hardened what it
+stands on, and since 0.17 the analyzer itself runs inside WordPress. What
+remains before 1.0 is thirty days of the schema holding.
 
 ## What is already proven
 
@@ -212,6 +212,35 @@ Also off the original plan, and pulled forward because people asked:
   gone. That needs the Index to publish who-owns-what for options and cron
   hooks in a form small enough to fetch, which is an Index pipeline change.
 
+## 0.16 — shipped
+
+- **A quick scan** for what the Index does not cover, and a Coverage view that
+  shows where each answer comes from.
+- **On wordpress.org.** Each release publishes there by itself.
+
+## 0.17 — shipped
+
+- **The analyzer inside the WordPress plugin.** This was the Inspector, planned
+  for after 1.0. Its blockers turned out to be smaller than they looked: the
+  schema has been frozen since 0.8, the analyzer needed one change to run on PHP
+  8.1, one dependency needed its own namespace, and a scan that can be stored
+  between files needs no job queue.
+- The proof is the golden corpus: the packaged analyzer, on PHP 8.1 at 256 MB
+  and pausing every half second, must produce the same ten manifests.
+
+## 0.18 — next
+
+- **Names the code does not spell out.** When a plugin builds an option name at
+  runtime, the site's own database often holds the finished name. Matching the
+  two gives a likely owner, always labelled as likely, and never used for a
+  grade.
+- Customizer settings, widgets, and options written with raw SQL.
+
+## 0.19 — planned
+
+- **Less work per scan**: each file read once instead of twice, and only changed
+  files read again. It ships only if the time and memory saved are real.
+
 ## 1.0 — Stable
 
 Nothing new. That is the feature.
@@ -227,16 +256,7 @@ analyzer has been since 0.3.0.
 
 ## After 1.0
 
-**Inspector** — the 0.14 WordPress plugin's screen for every plugin, not only
-those in the Index: it scans installed plugins on disk and shows what each will
-leave behind *before* you click Delete, premium and custom plugins included. It waits until
-after 1.0 because it needs a frozen schema, a settled PHP-support decision (the
-analyzer requires PHP 8.3, which a large share of WordPress hosts do not run),
-namespace-prefixed dependencies, and a batched job queue — a scan takes longer
-than a shared host allows a request to run.
-
-Safe deletion, with snapshots and undo, comes later still, and only once
-attribution has a clean record with real users.
+Safe deletion, with snapshots and undo, comes only once attribution has a clean record with real users.
 
 ## Deliberately not on this roadmap
 

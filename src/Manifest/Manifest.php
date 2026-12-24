@@ -6,7 +6,7 @@ namespace Sediment\Manifest;
 
 use Sediment\Analyzer\Finding;
 use Sediment\Analyzer\WordPressCore;
-use Sediment\Application;
+use Sediment\Version;
 
 /**
  * Builds the JSON manifest (M10, §9) — the machine-readable form of a scan, and
@@ -162,7 +162,7 @@ final class Manifest
             'version' => $header['version'],
             'source' => $source,
             'scanned_at' => $scannedAt,
-            'analyzer_version' => Application::VERSION,
+            'analyzer_version' => Version::CURRENT,
         ];
     }
 
