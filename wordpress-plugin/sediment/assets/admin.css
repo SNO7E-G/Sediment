@@ -1137,6 +1137,30 @@
 	.sdm-panel {
 		padding: 18px;
 	}
+
+	/* One item per block: its name needs the whole width. */
+	.sdm-items--stack thead {
+		position: absolute;
+		clip-path: inset(50%);
+	}
+
+	.sdm-items--stack tr {
+		display: grid;
+		grid-template-columns: 1fr auto auto;
+		gap: 4px 14px;
+		padding: 10px 0;
+		border-bottom: 1px solid #f1ece2;
+	}
+
+	.sdm-items--stack td {
+		padding: 0;
+		border-bottom: 0;
+	}
+
+	.sdm-items--stack td:nth-child(2) {
+		grid-row: 1;
+		grid-column: 1 / -1;
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {

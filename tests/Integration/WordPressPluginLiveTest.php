@@ -71,6 +71,8 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertSame('scanned', $result['interrupted_status'], 'a step the host ended does not end the scan');
         self::assertSame(1, $result['interrupted_skipped'], 'and the file that ended it is reported');
         self::assertSame(['error', null], $result['gave_up'], 'a plugin no step can get through is reported, not retried for ever');
+        self::assertTrue($result['joined'], 'a second request joins the scan, and waits its turn while one is at work');
+        self::assertEqualsCanonicalizing(['sdmf_helper', 'sdmf_settings'], $result['not_mixed'], 'one target never gets another one\'s findings');
         self::assertSame('2.0', $result['updated_version']);
         self::assertSame(['sdmf_two'], $result['updated_items'], 'nothing read from the old version is kept');
         self::assertTrue($result['deleted_finished'], 'a plugin deleted while queued does not hold the scan up');

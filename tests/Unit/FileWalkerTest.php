@@ -6,6 +6,7 @@ namespace Sediment\Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
 use Sediment\Analyzer\FileWalker;
+use Sediment\Analyzer\Scanner;
 
 final class FileWalkerTest extends TestCase
 {
@@ -71,6 +72,24 @@ final class FileWalkerTest extends TestCase
         $this->put('build/vendor/render.php');
 
         self::assertSame(['build/my-block/render.php', 'plugin.php'], $this->walk());
+    }
+
+    public function test_a_directory_that_cannot_be_opened_is_reported(): void
+    {
+        $this->put('plugin.php');
+        $this->put('inc/store.php');
+        chmod($this->root . '/inc', 0);
+
+        try {
+            if (is_readable($this->root . '/inc')) {
+                self::markTestSkipped('permissions do not apply here');
+            }
+
+            $result = (new Scanner())->scan($this->root);
+            self::assertSame(['inc'], array_column($result['errors'], 'file'), 'a missing folder must not pass for a clean plugin');
+        } finally {
+            chmod($this->root . '/inc', 0777);
+        }
     }
 
     public function test_symlinked_php_files_are_not_read(): void

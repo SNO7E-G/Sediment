@@ -134,6 +134,32 @@ class Sediment_Engine {
 	}
 
 	/**
+	 * Add targets to the scan under way, ahead of what is waiting, or start
+	 * one with them. Under the lock, so two requests never replace each other's.
+	 *
+	 * @param string[] $ids Target ids.
+	 * @return bool False when another request holds the scan; ask again.
+	 */
+	public static function request( array $ids ) {
+		if ( ! self::lock() ) {
+			return false;
+		}
+		wp_cache_delete( self::JOB, 'options' );
+		$job = self::job();
+		if ( null === $job ) {
+			self::start( $ids );
+		} else {
+			$new           = array_values( array_diff( $ids, $job['queue'], array( $job['current'] ) ) );
+			$job['queue']  = array_merge( $new, $job['queue'] );
+			$job['total'] += count( $new );
+			self::save_job( $job );
+		}
+		self::unlock();
+
+		return true;
+	}
+
+	/**
 	 * Carry the scan on for a few seconds.
 	 *
 	 * @param array<string, array<string, mixed>> $targets From Sediment_Scanner::targets().
@@ -264,12 +290,16 @@ class Sediment_Engine {
 				$job['version'] = $target['version']; // Updated halfway through: what was read no longer holds.
 				$state          = null;
 			}
+			$path = Sediment_Scanner::inside_roots( $target['path'] );
+			if ( null === $path || ! is_readable( $path ) ) {
+				self::give_up( $job, $targets );
+				$state = null;
+				continue;
+			}
+			if ( null !== $state && $state->root !== $path ) {
+				$state = null; // Left by another target, when the host ended a step between the two.
+			}
 			if ( null === $state ) {
-				$path = Sediment_Scanner::inside_roots( $target['path'] );
-				if ( null === $path ) {
-					self::give_up( $job, $targets );
-					continue;
-				}
 				$state = $scanner->start( $path );
 				if ( $job['budget'] <= 0 ) {
 					self::save_state( $state ); // If the first file ends this step too, the next one knows to skip it.
@@ -279,7 +309,9 @@ class Sediment_Engine {
 			if ( ! $scanner->advance( $state, $deadline ) ) {
 				break;
 			}
-			self::save_result( $id, self::summary( $scanner, $state, $target ) );
+			if ( ! self::save_result( $id, self::summary( $scanner, $state, $target ) ) ) {
+				self::give_up( $job, $targets ); // Too large to store here: say it is unknown, not leave an old answer.
+			}
 			$job['current'] = '';
 			$state          = null;
 			delete_option( self::STATE );
@@ -373,12 +405,13 @@ class Sediment_Engine {
 	 *
 	 * @param string               $id     Target id.
 	 * @param array<string, mixed> $result Its result.
-	 * @return void
+	 * @return bool
 	 */
 	private static function save_result( $id, array $result ) {
 		$scans        = Sediment_Scanner::cached();
 		$scans[ $id ] = $result;
-		update_option( Sediment_Scanner::OPTION, $scans, false );
+
+		return update_option( Sediment_Scanner::OPTION, $scans, false ) || get_option( Sediment_Scanner::OPTION ) === $scans;
 	}
 
 	/**

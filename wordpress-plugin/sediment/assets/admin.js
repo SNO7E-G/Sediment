@@ -136,7 +136,7 @@
 					failures = 0;
 					if ( progress.finished ) {
 						bar.value = 100;
-						window.location.assign( settings.done );
+						window.location.assign( settings.done + '&view=' + encodeURIComponent( form.elements.view.value ) );
 						return;
 					}
 					bar.value = progress.percent;
@@ -144,7 +144,7 @@
 						say( settings.reading.replace( '%1$s', function () { return progress.name; } ).replace( '%2$s', progress.done ).replace( '%3$s', progress.total ) );
 					}
 					// Busy: another tab is scanning. Look in again shortly.
-					window.setTimeout( step, progress.busy ? 3000 : 100 );
+					window.setTimeout( function () { step( begin && progress.busy ); }, progress.busy ? 3000 : 100 );
 				} )
 				.catch( function () {
 					failures++;

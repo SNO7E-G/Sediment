@@ -143,7 +143,13 @@ final class Scanner
     /** List a plugin's files, ready for {@see advance()}. */
     public function start(string $root): ScanState
     {
-        return new ScanState($root, $this->walker->walk($root));
+        $unreadable = [];
+        $state = new ScanState($root, $this->walker->walk($root, $unreadable));
+        foreach ($unreadable as $directory) {
+            $state->errors[] = ['file' => $this->relativePath($root, $directory), 'message' => 'unreadable directory', 'code' => ErrorCode::IO];
+        }
+
+        return $state;
     }
 
     /**

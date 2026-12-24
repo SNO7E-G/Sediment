@@ -57,9 +57,9 @@ Scanning your site uses no service: it happens on your server and sends nothing.
 == Screenshots ==
 
 1. The Sediment screen: what your plugins would leave behind, layer by layer, and each plugin's footprint drawn to one scale.
-2. One plugin opened: every item it stores, whether its uninstall removes it, and whether it is in your database now.
+2. One plugin opened: every item it stores, the line of code behind it, whether its uninstall removes it, and whether it is in your database now.
 3. The Database view: what loads on every request and who stores it, and every scheduled event with whether anything still listens for it.
-4. The Coverage view: everything installed, where Sediment's answer for each comes from, and the plugins the Index does not have yet.
+4. The Coverage view: everything installed, where Sediment's answer for each comes from, and what a scan can and cannot see.
 5. A scan under way on the site itself. It can be left and carried on with later.
 
 == Installation ==
@@ -88,7 +88,7 @@ The full analyzer needs PHP 8.1, so Sediment offers the Index lookup and a quick
 
 = Why does the grade or list look out of date? =
 
-The plugin was probably updated after it was read. The screen says so when that happens: click *Scan it again*. The Index describes pinned versions, and the screen says when yours differs.
+The plugin was probably updated after it was read. The screen says so when that happens: click *Scan it again*. An answer from the Index describes the version the Index last read: click *Look up in the Index again* for the latest, which may still differ from yours.
 
 = A scheduled event says nothing is listening. Is it safe to remove? =
 
@@ -106,7 +106,7 @@ Nothing. It keeps lookup results in `sediment_index_cache` and scan results in `
 
 = 0.17.0 =
 * Scan this site: the full Sediment analyzer now runs inside the plugin, on your own server. It covers every plugin and theme you have, premium and custom ones included, and sends nothing anywhere. Needs PHP 8.1 or newer.
-* Every item found by a scan shows the file and line that stores it.
+* What a scan finds comes with the file and line that stores it. A theme's Customizer settings have none, because WordPress itself stores them.
 * Scans run a few seconds at a time, can be left and carried on with, and say so when something could not be read.
 * A result is marked out of date when its plugin is updated, with a button to scan it again.
 * On PHP 7.4 to 8.0, the Index lookup and the quick scan work as before.

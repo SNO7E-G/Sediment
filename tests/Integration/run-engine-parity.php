@@ -19,8 +19,15 @@ define('ABSPATH', sys_get_temp_dir() . '/');
 require $built . '/includes/class-sediment-engine.php';
 Sediment_Engine::boot($built . '/vendor');
 
+$manifests = glob(dirname(__DIR__) . '/Golden/manifests/*.json') ?: [];
+$unknown = array_diff($slugs, array_map(static fn (string $file): string => basename($file, '.json'), $manifests));
+if ($manifests === [] || $unknown !== []) {
+    fwrite(STDERR, 'no recorded manifest for: ' . (implode(', ', $unknown) ?: 'anything') . "\n");
+    exit(1);
+}
+
 $failed = false;
-foreach (glob(dirname(__DIR__) . '/Golden/manifests/*.json') ?: [] as $file) {
+foreach ($manifests as $file) {
     $slug = basename($file, '.json');
     if ($slugs !== [] && !in_array($slug, $slugs, true)) {
         continue;

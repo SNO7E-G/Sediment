@@ -157,6 +157,22 @@ $left(['budget' => 0, 'running' => true, 'failed' => Sediment_Engine::ATTEMPTS -
 Sediment_Engine::step($installed());
 $gaveUp = [$scanned()['status'] ?? null, Sediment_Engine::job()];
 
+// Asking for one more target joins the scan under way instead of replacing it.
+Sediment_Engine::start([$themeId]);
+$joined = [Sediment_Engine::request([$fixtureId]), Sediment_Engine::request([$fixtureId]), Sediment_Engine::job()['queue'] ?? null, Sediment_Engine::job()['total'] ?? null];
+WP_Upgrader::create_lock(Sediment_Engine::LOCK, 60);
+$joined[] = Sediment_Engine::request([$fixtureId]);
+WP_Upgrader::release_lock(Sediment_Engine::LOCK);
+$joinedExpected = [true, true, [$fixtureId, $themeId], 2, false];
+
+// A stored state from another target is never finished under this one's name.
+Sediment_Engine::start([$themeId]);
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+$left(['current' => $fixtureId, 'version' => '1.0']);
+$finish();
+$notMixed = array_column($scanned()['items'] ?? [], 'key');
+
 // Updated halfway through: the result is for the version now installed.
 Sediment_Engine::start([$fixtureId]);
 $left(['budget' => 0]);
@@ -221,6 +237,8 @@ echo json_encode([
     'interrupted_status' => $interruptedScan['status'] ?? null,
     'interrupted_skipped' => $interruptedScan['skipped'] ?? null,
     'gave_up' => $gaveUp,
+    'joined' => $joined === $joinedExpected,
+    'not_mixed' => $notMixed,
     'updated_version' => $updatedScan['version'] ?? null,
     'updated_items' => array_column($updatedScan['items'] ?? [], 'key'),
     'deleted_finished' => $deletedSteps < 200,

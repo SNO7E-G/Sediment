@@ -46,10 +46,13 @@ final class FileWalker
      * Return absolute paths of every PHP file under $root, sorted for
      * deterministic output. A file path returns just that file.
      *
+     * @param list<string> $unreadable directories that could not be opened, so whatever they hold is missing
+     * @param-out list<string> $unreadable
      * @return list<string>
      */
-    public function walk(string $root): array
+    public function walk(string $root, array &$unreadable = []): array
     {
+        $unreadable = [];
         $root = rtrim($root, "/\\");
 
         if (is_file($root)) {
@@ -69,12 +72,17 @@ final class FileWalker
 
         $filter = new RecursiveCallbackFilterIterator(
             $directoryIterator,
-            function (SplFileInfo $current) use ($root, $skipsBuild): bool {
+            function (SplFileInfo $current) use ($root, $skipsBuild, &$unreadable): bool {
                 $name = strtolower($current->getFilename());
 
                 if ($current->isDir()) {
                     // A build directory is entered, but only for render.php.
-                    return !in_array($name, $this->excludes, true) || ($skipsBuild && $name === 'build');
+                    $enter = !in_array($name, $this->excludes, true) || ($skipsBuild && $name === 'build');
+                    if ($enter && !$current->isLink() && !$current->isReadable()) {
+                        $unreadable[] = str_replace('\\', '/', $current->getPathname());
+                    }
+
+                    return $enter;
                 }
 
                 if ($current->isLink()) {
@@ -112,6 +120,7 @@ final class FileWalker
         }
 
         sort($files);
+        sort($unreadable);
 
         return $files;
     }

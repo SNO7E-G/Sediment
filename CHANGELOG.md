@@ -20,7 +20,8 @@ the Index to know a plugin.
   on the server itself. Premium, custom and brand-new plugins get the same
   answer the Index gives, for the exact version installed. Nothing is sent
   anywhere, and nothing runs until an administrator starts it.
-- Every item found that way names the file and line that proves it.
+- What is found that way names the file and line that proves it. A theme's
+  Customizer settings have none, because WordPress itself stores them.
 - A scan works a few seconds at a time and stores where it got to, so it can be
   left and carried on with. A step the host ends early is retried in smaller
   steps; a file that cannot be read within the host's limits is left out, and
@@ -32,7 +33,7 @@ the Index to know a plugin.
 - `bin/build-wordpress-plugin.php` assembles the plugin: the screen, the
   analyzer from `src/`, and PHP-Parser under its own namespace so it cannot
   clash with a copy another plugin loads. Everything stays readable source.
-- CI runs the packaged analyzer on PHP 8.1 at 256 MB, pausing every few seconds,
+- CI runs the packaged analyzer on PHP 8.1 at 256 MB, pausing every half second,
   and requires the ten golden manifests to come out identical.
 
 ### Changed
@@ -47,6 +48,8 @@ the Index to know a plugin.
 
 ### Fixed
 
+- A folder that could not be opened was left out without a word, so a plugin
+  could be graded on part of its code. It now counts as skipped.
 - A file that could be read in the first pass but not in the second was passed
   over silently. It is now reported as skipped.
 

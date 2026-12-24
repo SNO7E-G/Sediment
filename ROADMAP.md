@@ -226,7 +226,7 @@ Also off the original plan, and pulled forward because people asked:
   8.1, one dependency needed its own namespace, and a scan that can be stored
   between files needs no job queue.
 - The proof is the golden corpus: the packaged analyzer, on PHP 8.1 at 256 MB
-  and pausing every few seconds, must produce the same ten manifests.
+  and pausing every half second, must produce the same ten manifests.
 
 ## 0.18 — next
 

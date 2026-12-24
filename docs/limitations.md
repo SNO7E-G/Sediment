@@ -11,7 +11,7 @@ the manifest, and the generator all work — but two things keep the version
 below 1.0:
 
 - **Few real plugins have been verified by hand.** Ten pinned plugins are
-  scanned on every push and must match their recorded manifests exactly, which
+  scanned on every pull request and every push to `main`, and must match their recorded manifests exactly, which
   catches any change in what Sediment says about them. It does not prove that
   what it says is complete; see [`corpus.md`](corpus.md) for what was checked
   by hand.

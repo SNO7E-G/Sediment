@@ -29,7 +29,11 @@ if (!is_dir($parser . '/lib/PhpParser')) {
 /** Copy a tree, passing PHP source through $rewrite. */
 $copy = static function (string $from, string $to, ?callable $rewrite = null) use (&$copy): int {
     if (is_file($from)) {
-        $source = (string) file_get_contents($from);
+        $source = file_get_contents($from);
+        if ($source === false) {
+            fwrite(STDERR, "Could not read {$from}\n");
+            exit(1);
+        }
         if ($rewrite !== null && str_ends_with($from, '.php')) {
             $source = $rewrite($source);
         }
@@ -42,8 +46,13 @@ $copy = static function (string $from, string $to, ?callable $rewrite = null) us
         return 1;
     }
 
+    $names = scandir($from);
+    if ($names === false) {
+        fwrite(STDERR, "Could not list {$from}\n");
+        exit(1);
+    }
     $count = 0;
-    foreach (array_diff((array) scandir($from), ['.', '..']) as $name) {
+    foreach (array_diff($names, ['.', '..']) as $name) {
         $count += $copy($from . '/' . $name, $to . '/' . $name, $rewrite);
     }
 
