@@ -127,12 +127,14 @@ class Sediment_Index {
 
 	/**
 	 * Keep only what the screen shows. A manifest also carries source lines
-	 * for every finding, which would make the stored copy many times larger.
+	 * for every finding, which would make the stored copy many times larger;
+	 * a scan of this site keeps the first, as proof of where a name was found.
 	 *
 	 * @param array<string, mixed> $manifest A manifest as published.
+	 * @param bool                 $proof    Whether to keep each item's first source line, as "at".
 	 * @return array<string, mixed>|null Null when it is not a manifest.
 	 */
-	public static function summarize( array $manifest ) {
+	public static function summarize( array $manifest, $proof = false ) {
 		if ( ! isset( $manifest['grade'], $manifest['creates'], $manifest['coverage'] ) || ! is_array( $manifest['creates'] ) ) {
 			return null;
 		}
@@ -143,12 +145,16 @@ class Sediment_Index {
 				if ( ! is_array( $entry ) || ! isset( $entry['key'] ) ) {
 					continue;
 				}
-				$items[] = array(
+				$item = array(
 					'group'      => (string) $group,
 					'key'        => (string) $entry['key'],
 					'cleaned'    => ! empty( $entry['cleaned'] ),
 					'confidence' => isset( $entry['confidence'] ) ? (string) $entry['confidence'] : '',
 				);
+				if ( $proof && isset( $entry['sources'][0]['file'], $entry['sources'][0]['line'] ) ) {
+					$item['at'] = $entry['sources'][0]['file'] . ':' . $entry['sources'][0]['line'];
+				}
+				$items[] = $item;
 			}
 		}
 

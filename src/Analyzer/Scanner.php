@@ -10,7 +10,6 @@ use PhpParser\NodeTraverser;
 use PhpParser\NodeVisitor\NameResolver;
 use PhpParser\Parser;
 use PhpParser\ParserFactory;
-use Sediment\Analyzer\Visitors\AbstractDetectionVisitor;
 use Sediment\Analyzer\Visitors\CronVisitor;
 use Sediment\Analyzer\Visitors\DetectionPipeline;
 use Sediment\Analyzer\Visitors\DropinVisitor;
@@ -33,6 +32,9 @@ use Sediment\Cleanup\CleanupVisitor;
  *     in one file resolves a key written in another.
  *  2. Re-walk each file with the detection and cleanup visitors, resolving keys
  *     against the symbol table, then diff creates against removals.
+ *
+ * {@see scan()} does it all in one call. start(), advance() and finish() are the
+ * same scan in pieces, for a host that only allows a few seconds at a time.
  *
  * Nothing ever fatals (M14): a malformed or unreadable file, or an unexpected
  * node, is recorded and skipped.
@@ -62,10 +64,15 @@ final class Scanner
     private const TREE_COST = 50;
 
     /**
-     * Peak memory while parsing, as a multiple of the source size: lexing holds
-     * every token at once. ~110x for ordinary code, ~280x for data files.
+     * Peak bytes of memory per token while parsing. What a file costs follows
+     * its tokens, not its size: measured at 170 to 290 for real plugin code and
+     * about 420 for data files, while the same figures against source size run
+     * from 3x for a file of long strings to 660x for one of tiny numbers.
      */
-    private const PARSE_COST = 300;
+    private const TOKEN_COST = 500;
+
+    /** No file costs more than this many times its source, so one this small is not worth counting. */
+    private const MAX_PARSE_COST = 700;
 
     private readonly ?int $cacheBudget;
 
@@ -99,12 +106,25 @@ final class Scanner
     private static function memoryHeadroom(): ?int
     {
         $limit = ini_get('memory_limit');
-        $bytes = $limit !== '' && $limit !== '-1' ? ini_parse_quantity((string) $limit) : -1;
+        $bytes = $limit !== '' && $limit !== '-1' ? self::bytes((string) $limit) : -1;
 
         return $bytes <= 0 ? null : max(0, $bytes - memory_get_usage(true));
     }
 
+    /** php.ini shorthand such as "256M" in bytes. ini_parse_quantity() needs PHP 8.2; the engine runs on 8.1. */
+    private static function bytes(string $quantity): int
+    {
+        return (int) $quantity * match (strtolower(substr(trim($quantity), -1))) {
+            'g' => 1 << 30,
+            'm' => 1 << 20,
+            'k' => 1 << 10,
+            default => 1,
+        };
+    }
+
     /**
+     * Scan a plugin from start to finish.
+     *
      * @return array{
      *     files: list<string>,
      *     findings: list<Finding>,
@@ -114,153 +134,240 @@ final class Scanner
      */
     public function scan(string $root): array
     {
-        $files = $this->walker->walk($root);
+        $state = $this->start($root);
+        $this->advance($state);
 
-        $symbols = new SymbolTable();
-        $callSites = new CallSites();
-        $errors = [];
+        return $this->finish($state);
+    }
 
-        /** @var list<array{path: string, file: string, broken: bool, ast: Node[]|null}> $parsed files with a syntax tree, broken = only partly parsed */
-        $parsed = [];
-        $cachedBytes = 0;
+    /** List a plugin's files, ready for {@see advance()}. */
+    public function start(string $root): ScanState
+    {
+        return new ScanState($root, $this->walker->walk($root));
+    }
+
+    /**
+     * Read files until the scan has seen them all, or until the deadline. At
+     * least one file is read whatever the deadline, so a scan always moves.
+     *
+     * @param float|null $deadline as microtime(true) counts; null to go to the end
+     * @return bool whether every file has been read
+     */
+    public function advance(ScanState $state, ?float $deadline = null): bool
+    {
         $budget = $this->cacheBudget ?? self::defaultCacheBudget();
+        $resolver = null;
+        $this->turnPhase($state);
 
-        // Pass 1 — parse, resolve names, collect symbols.
-        //
-        // Syntax trees are kept for pass 2 only up to AST_CACHE_BYTES of source.
-        // Holding them all costs hundreds of megabytes on a large plugin — enough
-        // to exceed PHP's default memory limit and end a batch run on the first
-        // big plugin it meets — so past the budget pass 2 re-reads the file.
-        foreach ($files as $file) {
-            $relative = $this->relativePath($root, $file);
-            $errorsBefore = count($errors);
-            $ast = $this->parse($file, $relative, $errors);
-
-            if ($ast === null) {
-                continue;
+        while ($state->phase !== ScanState::DONE) {
+            if ($state->phase === ScanState::COLLECT) {
+                $this->collect($state, $state->files[$state->position], $budget);
+            } else {
+                $resolver ??= new ExpressionResolver($state->symbols);
+                $this->detect($state, $state->position, $resolver);
             }
 
-            try {
-                $collector = new NodeTraverser();
-                $collector->addVisitor(new SymbolCollector($symbols, $relative, $callSites));
-                $collector->traverse($ast);
-            } catch (\Throwable $e) {
-                $errors[] = ['file' => $relative, 'message' => $e->getMessage(), 'code' => ErrorCode::INTERNAL];
-                continue;
-            }
+            $state->position++;
+            $this->turnPhase($state);
 
-            $size = (int) @filesize($file);
-            $keep = $cachedBytes + $size <= $budget;
-            if ($keep) {
-                $cachedBytes += $size;
+            if ($deadline !== null && microtime(true) >= $deadline) {
+                // The caller is about to store the scan, which needs memory of
+                // its own; the trees are not part of what is stored.
+                $state->trees = [];
+                $state->cachedBytes = 0;
+                break;
             }
-
-            $parsed[] = ['path' => $file, 'file' => $relative, 'broken' => count($errors) > $errorsBefore, 'ast' => $keep ? $ast : null];
         }
 
-        $symbols->reconcileInheritedProperties();
-        $callSites->useHierarchy($symbols);
-        $resolver = new ExpressionResolver($symbols);
+        return $state->phase === ScanState::DONE;
+    }
 
-        // Pass 2 — detect creates and cleanup removals in one traversal per file.
-        $findings = [];
-        $removals = [];
-        $callbacks = [];
-        $deactivationCallbacks = [];
-        $calls = [];
-        $guards = [];
-        $blankets = [];
-        $requires = [];
-        $hasUninstallPhp = false;
+    /**
+     * Pass over the next file and record that it was not read. For a caller
+     * whose last attempt at this file ended the whole process — out of memory
+     * or time, which no exception handler sees.
+     */
+    public function skip(ScanState $state): void
+    {
+        $file = match ($state->phase) {
+            ScanState::COLLECT => $this->relativePath($state->root, $state->files[$state->position] ?? $state->root),
+            ScanState::DETECT => $state->parsed[$state->position]['file'] ?? null,
+            ScanState::DONE => null,
+        };
+        if ($file === null) {
+            return;
+        }
 
-        foreach ($parsed as $index => $entry) {
-            // A file with a syntax error fatals the moment WordPress loads it,
-            // so none of its cleanup ever runs. What it creates is still
-            // reported; what it removes is never credited.
-            $creditsCleanup = !$entry['broken'];
+        $state->errors[] = ['file' => $file, 'message' => 'reading it used up the memory or time allowed — skipped', 'code' => ErrorCode::SIZE];
+        $state->position++;
+        $this->turnPhase($state);
+    }
 
-            if ($creditsCleanup && CleanupDiffer::isUninstallFile($entry['file'])) {
-                $hasUninstallPhp = true;
-            }
+    /** Move on to the next pass once this one has read its last file. */
+    private function turnPhase(ScanState $state): void
+    {
+        if ($state->phase === ScanState::COLLECT && $state->position >= count($state->files)) {
+            $state->symbols->reconcileInheritedProperties();
+            $state->callSites->useHierarchy($state->symbols);
+            $state->phase = ScanState::DETECT;
+            $state->position = 0;
+        }
 
-            // Held from pass 1 when it fit the budget, else re-read. Any problem
-            // was recorded then, so it is not recorded twice here. The tree is
-            // released as soon as this file is done.
-            $ignored = [];
-            $ast = $entry['ast'] ?? $this->parse($entry['path'], $entry['file'], $ignored);
-            $parsed[$index]['ast'] = null;
-            if ($ast === null) {
-                continue;
-            }
+        if ($state->phase === ScanState::DETECT && $state->position >= count($state->parsed)) {
+            $state->phase = ScanState::DONE;
+        }
+    }
 
-            // One tracker for every detector: the scope is worked out once per
-            // node, and the pipeline walks the tree once for all of them.
-            $scope = new ScopeTracker($entry['file'], $resolver);
-            $detectors = [
-                new OptionVisitor($entry['file'], $resolver, $callSites, $scope),
-                new TableVisitor($entry['file'], $resolver, $callSites, $scope),
-                new CronVisitor($entry['file'], $resolver, $callSites, $scope),
-                new TransientVisitor($entry['file'], $resolver, $callSites, $scope),
-                new MetaVisitor($entry['file'], $resolver, $callSites, $scope),
-                new StructureVisitor($entry['file'], $resolver, $callSites, $scope),
-                new RewriteVisitor($entry['file'], $resolver, $callSites, $scope),
-                new FilesystemVisitor($entry['file'], $resolver, $callSites, $scope),
-                new DropinVisitor($entry['file'], $resolver, $callSites, $scope),
-                new ScheduleVisitor($entry['file'], $resolver, $callSites, $scope),
-            ];
-            $cleanup = $creditsCleanup ? new CleanupVisitor($entry['file'], $resolver, $callSites, $scope) : null;
+    /**
+     * Pass 1 — parse, resolve names, collect symbols.
+     *
+     * Syntax trees are kept for pass 2 only up to AST_CACHE_BYTES of source.
+     * Holding them all costs hundreds of megabytes on a large plugin — enough
+     * to exceed PHP's default memory limit and end a batch run on the first
+     * big plugin it meets — so past the budget pass 2 re-reads the file.
+     */
+    private function collect(ScanState $state, string $file, int $budget): void
+    {
+        $relative = $this->relativePath($state->root, $file);
+        $errorsBefore = count($state->errors);
+        $ast = $this->parse($file, $relative, $state->errors, $state);
 
-            try {
-                $traverser = new NodeTraverser();
-                $traverser->addVisitor(new DetectionPipeline($scope, $cleanup !== null ? [...$detectors, $cleanup] : $detectors));
-                $traverser->traverse($ast);
-            } catch (\Throwable $e) {
-                // M14 — a visitor bug or unexpected node must never abort the scan.
-                $errors[] = ['file' => $entry['file'], 'message' => $e->getMessage(), 'code' => ErrorCode::INTERNAL];
-                continue;
-            }
+        if ($ast === null) {
+            return;
+        }
 
-            foreach ($detectors as $detector) {
-                /** @var AbstractDetectionVisitor $detector */
-                foreach ($detector->findings() as $finding) {
-                    // A write keyed on a wrapper's parameter is replaced by the
-                    // keys its callers actually pass (§0.7). Everything else
-                    // comes through untouched.
-                    foreach (WrapperExpander::expand($finding, $detector->expansionsAt($finding->line)) as $expanded) {
-                        $findings[] = $expanded;
-                    }
+        try {
+            $collector = new NodeTraverser();
+            $collector->addVisitor(new SymbolCollector($state->symbols, $relative, $state->callSites));
+            $collector->traverse($ast);
+        } catch (\Throwable $e) {
+            $state->errors[] = ['file' => $relative, 'message' => $e->getMessage(), 'code' => ErrorCode::INTERNAL];
+
+            return;
+        }
+
+        $size = (int) @filesize($file);
+        if ($state->cachedBytes + $size <= $budget) {
+            $state->cachedBytes += $size;
+            $state->trees[count($state->parsed)] = $ast;
+        }
+
+        $state->parsed[] = ['path' => $file, 'file' => $relative, 'broken' => count($state->errors) > $errorsBefore];
+    }
+
+    /** Pass 2 — detect creates and cleanup removals in one traversal per file. */
+    private function detect(ScanState $state, int $index, ExpressionResolver $resolver): void
+    {
+        $entry = $state->parsed[$index];
+
+        // A file with a syntax error fatals the moment WordPress loads it,
+        // so none of its cleanup ever runs. What it creates is still
+        // reported; what it removes is never credited.
+        $creditsCleanup = !$entry['broken'];
+
+        if ($creditsCleanup && CleanupDiffer::isUninstallFile($entry['file'])) {
+            $state->hasUninstallPhp = true;
+        }
+
+        // Held from pass 1 when it fit the budget, else re-read. Any problem
+        // was recorded then, so it is not recorded twice here. The tree is
+        // released as soon as this file is done.
+        $rereadErrors = [];
+        $ast = $state->trees[$index] ?? $this->parse($entry['path'], $entry['file'], $rereadErrors, $state);
+        unset($state->trees[$index]);
+        if ($ast === null) {
+            // It parsed in pass 1 and cannot be read now: memory ran short or
+            // the file changed. What it writes is missing, so say so.
+            array_push($state->errors, ...$rereadErrors);
+
+            return;
+        }
+
+        // One tracker for every detector: the scope is worked out once per
+        // node, and the pipeline walks the tree once for all of them.
+        $scope = new ScopeTracker($entry['file'], $resolver);
+        $detectors = [
+            new OptionVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new TableVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new CronVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new TransientVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new MetaVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new StructureVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new RewriteVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new FilesystemVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new DropinVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new ScheduleVisitor($entry['file'], $resolver, $state->callSites, $scope),
+        ];
+        $cleanup = $creditsCleanup ? new CleanupVisitor($entry['file'], $resolver, $state->callSites, $scope) : null;
+
+        try {
+            $traverser = new NodeTraverser();
+            $traverser->addVisitor(new DetectionPipeline($scope, $cleanup !== null ? [...$detectors, $cleanup] : $detectors));
+            $traverser->traverse($ast);
+        } catch (\Throwable $e) {
+            // M14 — a visitor bug or unexpected node must never abort the scan.
+            $state->errors[] = ['file' => $entry['file'], 'message' => $e->getMessage(), 'code' => ErrorCode::INTERNAL];
+
+            return;
+        }
+
+        foreach ($detectors as $detector) {
+            foreach ($detector->findings() as $finding) {
+                // A write keyed on a wrapper's parameter is replaced by the
+                // keys its callers actually pass (§0.7). Everything else
+                // comes through untouched.
+                foreach (WrapperExpander::expand($finding, $detector->expansionsAt($finding->line)) as $expanded) {
+                    $state->findings[] = $expanded;
                 }
             }
-            if ($cleanup === null) {
-                continue;
-            }
+        }
+        if ($cleanup === null) {
+            return;
+        }
 
-            array_push($removals, ...$cleanup->removals());
-            array_push($callbacks, ...$cleanup->uninstallCallbacks());
-            array_push($deactivationCallbacks, ...$cleanup->deactivationCallbacks());
-            array_push($calls, ...$cleanup->calls());
-            array_push($guards, ...$cleanup->guards());
-            array_push($blankets, ...$cleanup->blanketRemovals());
-            array_push($requires, ...$cleanup->requires());
+        array_push($state->removals, ...$cleanup->removals());
+        array_push($state->callbacks, ...$cleanup->uninstallCallbacks());
+        array_push($state->deactivationCallbacks, ...$cleanup->deactivationCallbacks());
+        array_push($state->calls, ...$cleanup->calls());
+        array_push($state->guards, ...$cleanup->guards());
+        array_push($state->blankets, ...$cleanup->blanketRemovals());
+        array_push($state->requires, ...$cleanup->requires());
+    }
+
+    /**
+     * Set what the plugin creates against what it removes, once every file has
+     * been read.
+     *
+     * @return array{
+     *     files: list<string>,
+     *     findings: list<Finding>,
+     *     errors: list<array{file: string, message: string, code: ErrorCode::*}>,
+     *     cleanup: array{has_uninstall_php: bool, has_uninstall_hook: bool, conditional: bool, condition_option: string|null, condition_default: bool|string|null}
+     * }
+     */
+    public function finish(ScanState $state): array
+    {
+        if ($state->phase !== ScanState::DONE) {
+            throw new \LogicException('A scan can only be finished once every file has been read.');
         }
 
         // Top-level code in a file uninstall.php requires runs on uninstall too,
         // so its removals credit cleanup the same way uninstall.php's own do.
-        $uninstallFiles = CleanupDiffer::reachableUninstallFiles($requires);
+        $uninstallFiles = CleanupDiffer::reachableUninstallFiles($state->requires);
 
-        $scopedFunctions = CleanupDiffer::scopedFunctions($callbacks, $calls, $uninstallFiles);
-        $deactivationFunctions = CleanupDiffer::reachableFunctions($deactivationCallbacks, $calls);
+        $scopedFunctions = CleanupDiffer::scopedFunctions($state->callbacks, $state->calls, $uninstallFiles);
+        $deactivationFunctions = CleanupDiffer::reachableFunctions($state->deactivationCallbacks, $state->calls);
 
-        $findings = CleanupDiffer::apply($findings, $removals, $scopedFunctions, $blankets, $uninstallFiles, $deactivationFunctions);
-        $condition = CleanupDiffer::condition($guards, $scopedFunctions, $removals, $uninstallFiles);
+        $findings = CleanupDiffer::apply($state->findings, $state->removals, $scopedFunctions, $state->blankets, $uninstallFiles, $deactivationFunctions);
+        $condition = CleanupDiffer::condition($state->guards, $scopedFunctions, $state->removals, $uninstallFiles);
 
         return [
-            'files' => $files,
+            'files' => $state->files,
             'findings' => $findings,
-            'errors' => $errors,
+            'errors' => $state->errors,
             'cleanup' => [
-                'has_uninstall_php' => $hasUninstallPhp,
-                'has_uninstall_hook' => $callbacks !== [],
+                'has_uninstall_php' => $state->hasUninstallPhp,
+                'has_uninstall_hook' => $state->callbacks !== [],
                 'conditional' => $condition !== null,
                 'condition_option' => $condition['option'] ?? null,
                 'condition_default' => $condition['default'] ?? null,
@@ -280,7 +387,7 @@ final class Scanner
      * @param list<array{file: string, message: string, code: ErrorCode::*}> $errors
      * @return Node[]|null
      */
-    private function parse(string $path, string $relative, array &$errors): ?array
+    private function parse(string $path, string $relative, array &$errors, ScanState $state): ?array
     {
         $size = filesize($path);
         if ($size !== false && $size > self::MAX_FILE_BYTES) {
@@ -297,8 +404,8 @@ final class Scanner
             return null;
         }
 
-        // Tokens and nodes cost far more than the source they come from — up to
-        // ~280 times for a file that is one huge array literal, like TCPDF's font
+        // Tokens and nodes cost far more than the source they come from — over
+        // 400 times for a file that is one huge array literal, like TCPDF's font
         // tables. A file that would need more than the memory still free is
         // skipped and recorded, rather than ending the whole scan in a fatal
         // error that loses every other file's findings with it.
@@ -309,13 +416,25 @@ final class Scanner
             gc_mem_caches();
         }
         $headroom = self::memoryHeadroom();
-        if ($size !== false && $headroom !== null && $size * self::PARSE_COST > $headroom) {
+        $cost = 0;
+        if ($size !== false && $headroom !== null && $size * self::MAX_PARSE_COST > $headroom) {
+            $cost = self::countTokens($path) * self::TOKEN_COST;
+            if ($cost > $headroom && $state->trees !== []) {
+                // Trees kept to save a second parse can be parsed again; a
+                // skipped file is lost.
+                $state->trees = [];
+                $state->cachedBytes = 0;
+                gc_mem_caches();
+                $headroom = self::memoryHeadroom();
+            }
+        }
+        if ($headroom !== null && $cost > $headroom) {
             $errors[] = [
                 'file' => $relative,
                 'message' => sprintf(
                     'file is %d bytes and would need about %d MB to parse, more than the %d MB memory_limit leaves free — skipped',
                     $size,
-                    intdiv($size * self::PARSE_COST, 1048576),
+                    intdiv($cost, 1048576),
                     intdiv($headroom, 1048576),
                 ),
                 'code' => ErrorCode::SIZE,
@@ -346,6 +465,17 @@ final class Scanner
 
             return null;
         }
+    }
+
+    /**
+     * About how many tokens a file holds, without tokenizing it into memory:
+     * comments and spacing dropped, every word counted as one.
+     */
+    private static function countTokens(string $path): int
+    {
+        $code = (string) @php_strip_whitespace($path);
+
+        return strlen((string) preg_replace(['/\w+/', '/\s+/'], ['a', ' '], $code));
     }
 
     /**

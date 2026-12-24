@@ -100,6 +100,7 @@ class Sediment_Scanner {
 			$dir                          = dirname( $file );
 			$targets[ 'plugin:' . $file ] = array(
 				'kind'    => 'plugin',
+				'file'    => (string) $file,
 				'name'    => isset( $data['Name'] ) && '' !== $data['Name'] ? (string) $data['Name'] : $file,
 				'version' => isset( $data['Version'] ) ? (string) $data['Version'] : '',
 				'path'    => WP_PLUGIN_DIR . '/' . ( '.' === $dir ? $file : $dir ),
@@ -159,7 +160,7 @@ class Sediment_Scanner {
 	}
 
 	/**
-	 * Quick-scan the given targets, oldest result first, within a time budget,
+	 * Quick-scan the given targets, on a host where the full analyzer cannot run, oldest result first, within a time budget,
 	 * and store what each one stores.
 	 *
 	 * @param array<string, array<string, mixed>> $targets Targets by id, from targets().

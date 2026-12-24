@@ -1,8 +1,8 @@
 <?php
 
 /**
- * Runs the Sediment WordPress plugin inside a real WordPress: a lookup with
- * the network stubbed out, the Sediment screen and its Database view, the
+ * Runs the Sediment WordPress plugin, as packaged, inside a real WordPress: a
+ * lookup with the network stubbed out, a scan paused, interrupted and finished, the Sediment screen and its Database view, the
  * database checks, Site Health, and the plugin's own uninstall.php. Emits one JSON line for the calling test.
  *
  * usage: php run-plugin-check.php <path-to-wordpress>
@@ -20,7 +20,11 @@ define('WP_ADMIN', true);
 require $wordpress . '/wp-load.php';
 require_once ABSPATH . 'wp-admin/includes/admin.php';
 
-$plugin = dirname(__DIR__, 2) . '/wordpress-plugin/sediment';
+$plugin = dirname(__DIR__, 2) . '/build/wordpress/sediment';
+if (!is_file($plugin . '/vendor/sediment/Analyzer/Scanner.php')) {
+    fwrite(STDERR, "build the plugin first: php bin/build-wordpress-plugin.php\n");
+    exit(2);
+}
 require $plugin . '/sediment.php';
 
 wp_set_current_user(1);
@@ -94,6 +98,90 @@ unset($_GET['view']);
 $scanAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Scanner::OPTION));
 $cacheAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Index::OPTION));
 
+// The full scan. A plugin that is in no Index, whose names a quick scan cannot
+// follow: a constant, and a helper its callers pass the name to.
+$fixture = WP_PLUGIN_DIR . '/sediment-fixture';
+@mkdir($fixture);
+$header = "<?php\n/*\nPlugin Name: Sediment Fixture\nVersion: %s\n*/\n";
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '1.0') . "const SDMF_KEY = 'sdmf_settings';\nrequire __DIR__ . '/store.php';\nupdate_option( SDMF_KEY, 1 );\nsdmf_save( 'sdmf_helper' );\n");
+file_put_contents($fixture . '/store.php', "<?php\nfunction sdmf_save( \$name ) {\n\tupdate_option( \$name, 1 );\n}\n");
+file_put_contents($fixture . '/uninstall.php', "<?php\ndelete_option( 'sdmf_settings' );\n");
+$fixtureId = 'plugin:sediment-fixture/sediment-fixture.php';
+$requestsBeforeScan = count($requests);
+
+/** Change the stored job, as a request that was cut off would have left it. */
+$left = static function (array $change): void {
+    update_option(Sediment_Engine::JOB, $change + (array) Sediment_Engine::job(), false);
+};
+$installed = static function (): array {
+    wp_cache_delete('plugins', 'plugins');
+
+    return Sediment_Scanner::targets();
+};
+$scanned = static fn (): array => Sediment_Scanner::cached()[$fixtureId] ?? [];
+$finish = static function () use ($installed): int {
+    for ($steps = 1; !Sediment_Engine::step($installed())['finished'] && $steps < 200; $steps++);
+
+    return $steps;
+};
+
+// One file per step, each step picking up what the last one stored.
+Sediment_Engine::start([$fixtureId]);
+$paused = 0;
+do {
+    $left(['budget' => 0]);
+    $progress = Sediment_Engine::step($installed());
+    $paused++;
+} while (!$progress['finished'] && $paused < 50);
+$pausedScan = $scanned();
+
+// A second tab while the first is at work.
+Sediment_Engine::start([$fixtureId]);
+WP_Upgrader::create_lock(Sediment_Engine::LOCK, 60);
+$busy = Sediment_Engine::step($installed());
+WP_Upgrader::release_lock(Sediment_Engine::LOCK);
+
+// The host ended a one-file step: that file is left out, and the result says so.
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+$left(['budget' => 0, 'running' => true]);
+$finish();
+$interruptedScan = $scanned();
+
+// The host has ended every step so far: the plugin is given up on, and the
+// scan still comes to an end.
+Sediment_Engine::start([$fixtureId]);
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+$left(['budget' => 0, 'running' => true, 'failed' => Sediment_Engine::ATTEMPTS - 1]);
+Sediment_Engine::step($installed());
+$gaveUp = [$scanned()['status'] ?? null, Sediment_Engine::job()];
+
+// Updated halfway through: the result is for the version now installed.
+Sediment_Engine::start([$fixtureId]);
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '2.0') . "update_option( 'sdmf_two', 1 );\n");
+$finish();
+$updatedScan = $scanned();
+
+// Deleted while queued: passed over.
+Sediment_Engine::start([$fixtureId, $themeId]);
+array_map('unlink', (array) glob($fixture . '/*.php'));
+rmdir($fixture);
+$deletedSteps = $finish();
+$themeScan = Sediment_Scanner::cached()[$themeId] ?? [];
+
+ob_start();
+Sediment_Admin::render();
+$scannedScreen = (string) ob_get_clean();
+
+// Left unfinished, so uninstall has a job to clear.
+Sediment_Engine::start([$themeId]);
+$jobAutoload = $wpdb->get_var($wpdb->prepare("SELECT autoload FROM {$wpdb->options} WHERE option_name = %s", Sediment_Engine::JOB));
+update_option(Sediment_Engine::STATE, 'x', false);
+update_option(Sediment_Engine::LOCK . '.lock', 1, false);
+
 define('WP_UNINSTALL_PLUGIN', 'sediment/sediment.php');
 require $plugin . '/uninstall.php';
 wp_cache_flush();
@@ -123,6 +211,24 @@ echo json_encode([
     'outside_refused' => Sediment_Scanner::inside_roots(ABSPATH . 'wp-config-sample.php') === null,
     'coverage_has_index' => str_contains($coverageScreen, 'Index, grade'),
     'coverage_has_quick' => str_contains($coverageScreen, 'Quick scan'),
+    'engine_available' => Sediment_Engine::available(),
+    'requests_during_scan' => count($requests) - $requestsBeforeScan,
+    'paused_steps' => $paused,
+    'paused_items' => array_column($pausedScan['items'] ?? [], 'cleaned', 'key'),
+    'paused_proof' => array_column($pausedScan['items'] ?? [], 'at', 'key'),
+    'paused_skipped' => $pausedScan['skipped'] ?? null,
+    'busy' => $busy['busy'] ?? false,
+    'interrupted_status' => $interruptedScan['status'] ?? null,
+    'interrupted_skipped' => $interruptedScan['skipped'] ?? null,
+    'gave_up' => $gaveUp,
+    'updated_version' => $updatedScan['version'] ?? null,
+    'updated_items' => array_column($updatedScan['items'] ?? [], 'key'),
+    'deleted_finished' => $deletedSteps < 200,
+    'theme_full_status' => $themeScan['status'] ?? null,
+    'theme_full_grade' => $themeScan['grade'] ?? null,
+    'scanned_screen_offers_scan' => str_contains($scannedScreen, 'data-sdm-scan'),
+    'job_autoload' => $jobAutoload,
+    'job_after_uninstall' => [get_option(Sediment_Engine::JOB, 'gone'), get_option(Sediment_Engine::STATE, 'gone'), get_option(Sediment_Engine::LOCK . '.lock', 'gone')],
     'scan_autoload' => $scanAutoload,
     'scan_option_after_uninstall' => get_option(Sediment_Scanner::OPTION, 'gone'),
     'option_after_uninstall' => get_option(Sediment_Index::OPTION, 'gone'),

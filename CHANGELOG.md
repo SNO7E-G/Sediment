@@ -8,6 +8,48 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.17.0] — 2026-12-25
+
+The WordPress plugin now carries the analyzer itself, so it no longer depends on
+the Index to know a plugin.
+
+### Added
+
+- **Scan this site.** On PHP 8.1 or newer, the WordPress plugin reads every
+  installed plugin, must-use plugin, drop-in and theme with the full analyzer,
+  on the server itself. Premium, custom and brand-new plugins get the same
+  answer the Index gives, for the exact version installed. Nothing is sent
+  anywhere, and nothing runs until an administrator starts it.
+- Every item found that way names the file and line that proves it.
+- A scan works a few seconds at a time and stores where it got to, so it can be
+  left and carried on with. A step the host ends early is retried in smaller
+  steps; a file that cannot be read within the host's limits is left out, and
+  the result then says it is incomplete and carries no grade.
+- A result is marked out of date once its plugin is updated, with a button to
+  scan that plugin again.
+- `Scanner::start()`, `advance()` and `finish()` split a scan into steps, with
+  `ScanState` holding everything in between. `scan()` is the three in a row.
+- `bin/build-wordpress-plugin.php` assembles the plugin: the screen, the
+  analyzer from `src/`, and PHP-Parser under its own namespace so it cannot
+  clash with a copy another plugin loads. Everything stays readable source.
+- CI runs the packaged analyzer on PHP 8.1 at 256 MB, pausing every few seconds,
+  and requires the ten golden manifests to come out identical.
+
+### Changed
+
+- What a file will need to parse is estimated from its tokens instead of its
+  size. The old figure skipped large files of long strings that would have fit,
+  and let through dense data files that did not.
+- The GitHub release and wordpress.org now carry the same zip, built once and
+  checked against its published checksum before it is sent.
+- On PHP 7.4 to 8.0 the WordPress plugin keeps the Index lookup and the quick
+  scan, as before.
+
+### Fixed
+
+- A file that could be read in the first pass but not in the second was passed
+  over silently. It is now reported as skipped.
+
 ## [0.16.2] — 2026-12-14
 
 ### Changed

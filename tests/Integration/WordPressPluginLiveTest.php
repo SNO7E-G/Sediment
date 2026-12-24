@@ -59,6 +59,26 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertTrue($result['coverage_has_index'], 'the Coverage view says what came from the Index');
         self::assertTrue($result['coverage_has_quick'], 'and what came from a quick scan');
         self::assertContains($result['scan_autoload'], ['no', 'off'], 'the scan results must not autoload either');
+
+        // The full analyzer, inside WordPress.
+        self::assertTrue($result['engine_available']);
+        self::assertSame(0, $result['requests_during_scan'], 'a scan sends nothing anywhere');
+        self::assertGreaterThan(5, $result['paused_steps'], 'three files, read twice, one per step');
+        self::assertEquals(['sdmf_helper' => false, 'sdmf_settings' => true], $result['paused_items'], 'a constant and a helper are followed across the pauses');
+        self::assertSame('sediment-fixture.php:8', ((array) $result['paused_proof'])['sdmf_settings'] ?? null);
+        self::assertSame(0, $result['paused_skipped']);
+        self::assertTrue($result['busy'], 'two tabs never work on one scan at once');
+        self::assertSame('scanned', $result['interrupted_status'], 'a step the host ended does not end the scan');
+        self::assertSame(1, $result['interrupted_skipped'], 'and the file that ended it is reported');
+        self::assertSame(['error', null], $result['gave_up'], 'a plugin no step can get through is reported, not retried for ever');
+        self::assertSame('2.0', $result['updated_version']);
+        self::assertSame(['sdmf_two'], $result['updated_items'], 'nothing read from the old version is kept');
+        self::assertTrue($result['deleted_finished'], 'a plugin deleted while queued does not hold the scan up');
+        self::assertSame('scanned', $result['theme_full_status']);
+        self::assertSame('', $result['theme_full_grade'], 'a theme has no uninstall routine to grade');
+        self::assertTrue($result['scanned_screen_offers_scan']);
+        self::assertContains($result['job_autoload'], ['no', 'off'], 'a scan under way must not autoload either');
+        self::assertSame(['gone', 'gone', 'gone'], $result['job_after_uninstall']);
         self::assertSame('gone', $result['scan_option_after_uninstall']);
         self::assertSame('gone', $result['option_after_uninstall']);
     }
