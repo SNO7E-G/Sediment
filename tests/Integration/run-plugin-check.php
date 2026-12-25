@@ -179,13 +179,37 @@ foreach ([SEDIMENT_PLUGIN_VERSION, '0.1.0'] as $engine) {
     Sediment_Engine::start([$fixtureId]);
     $left(['budget' => 0]);
     Sediment_Engine::step($installed());
-    $half = unserialize((string) gzuncompress((string) base64_decode(substr((string) get_option(Sediment_Engine::STATE), 3), true)));
+    [$format, $body] = explode(':', (string) get_option(Sediment_Engine::STATE), 2);
+    $body = (string) base64_decode($body, true);
+    $half = unserialize($format === 'gz' ? (string) gzuncompress($body) : $body);
     $half->settings[] = ['key' => 'read_before', 'file' => 'x.php', 'line' => 1];
-    update_option(Sediment_Engine::STATE, 'gz:' . base64_encode((string) gzcompress(serialize($half))), false);
+    $body = serialize($half);
+    update_option(Sediment_Engine::STATE, $format . ':' . base64_encode($format === 'gz' ? (string) gzcompress($body) : $body), false);
     $left(['engine' => $engine]);
     $finish();
     $dropsOldState[] = in_array('read_before', $scanned()['settings'] ?? [], true);
 }
+
+// The same after the host had ended the old version's last step: started over,
+// not given up on. And if the host ends the first new step too, as soon as the
+// job is saved, nothing the old version read is left to go on from.
+Sediment_Engine::start([$fixtureId]);
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+$left(['engine' => '0.1.0', 'budget' => 0, 'running' => true]);
+$endStep = static function (): void {
+    throw new RuntimeException('The host ended the step.');
+};
+add_action('update_option_' . Sediment_Engine::JOB, $endStep);
+try {
+    Sediment_Engine::step($installed());
+} catch (RuntimeException) {
+    Sediment_Engine::unlock();
+}
+remove_action('update_option_' . Sediment_Engine::JOB, $endStep);
+$afterUpdate = [Sediment_Engine::job()['engine'] ?? null, get_option(Sediment_Engine::STATE)];
+$finish();
+$afterUpdate[] = $scanned()['status'] ?? null;
 
 // Updated halfway through: the result is for the version now installed.
 Sediment_Engine::start([$fixtureId]);
@@ -307,6 +331,7 @@ echo json_encode([
     'likely_grade' => $likelyGrade,
     'likely_screen' => str_contains($likelyScreen, 'Likely stored by it too') && str_contains($likelyScreen, 'sdmf_built_at_runtime') && str_contains($likelyScreen, 'and 4 likely'),
     'drops_old_state' => $dropsOldState,
+    'after_update' => $afterUpdate === [SEDIMENT_PLUGIN_VERSION, false, 'scanned'],
     'theme_only_owner' => $themeOnly,
     'only_likely' => $onlyLikely,
     'picks' => $picks,

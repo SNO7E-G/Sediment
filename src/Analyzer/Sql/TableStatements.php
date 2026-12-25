@@ -130,7 +130,8 @@ final class TableStatements
                 } elseif ($prepared && preg_match('/^((?:[^%]|%%)*)' . self::PLACEHOLDER . '/', $text, $p) === 1) {
                     // 'acme_%s': only the text before the placeholder is known.
                     $values[$column] = [str_replace('%%', '%', self::unquote($p[1], $v[1])), null, false];
-                    $placeholders += (int) preg_match_all('/%%(*SKIP)(*FAIL)|' . self::PLACEHOLDER . '/', $text);
+                    // Only those without a number of their own take the next argument.
+                    $placeholders += (int) preg_match_all('/%%(*SKIP)(*FAIL)|%[-+0-9.]*[sdfFi]/', $text);
                 } elseif ($v[1] !== '') {
                     $literal = self::unquote($v[2], $v[1]);
                     $values[$column] = [$prepared ? str_replace('%%', '%', $literal) : $literal, null, $v[3] !== ''];
@@ -150,10 +151,20 @@ final class TableStatements
         return $rows;
     }
 
-    /** The text a quoted SQL string stands for: a backslash escapes the next character, a doubled quote is one. */
+    /**
+     * The text a quoted SQL string stands for, as MySQL reads it: a doubled
+     * quote is one, a few letters after a backslash are control characters,
+     * `\%` and `\_` keep their backslash, and any other character loses it.
+     */
     private static function unquote(string $text, string $quote): string
     {
-        return (string) preg_replace('/\\\\(.)|(' . $quote . ')' . $quote . '/s', '$1$2', $text);
+        $escapes = ['0' => "\0", 'b' => "\x08", 'n' => "\n", 'r' => "\r", 't' => "\t", 'Z' => "\x1a", '%' => '\%', '_' => '\_'];
+
+        return (string) preg_replace_callback(
+            '/\\\\(.)|' . $quote . $quote . '/s',
+            static fn (array $m): string => isset($m[1]) ? $escapes[$m[1]] ?? $m[1] : $quote,
+            $text,
+        );
     }
 
     /**

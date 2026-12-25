@@ -57,6 +57,10 @@ final class DeclaredOptionsTest extends TestCase
             'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct("0", "Clock"); } }',
             ['widget_acme_clock resolved yes'],
         ];
+        yield 'an empty id' => [
+            'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct("", "Clock"); } }',
+            ['widget_acme_clock resolved yes'],
+        ];
         yield 'no id, but a subclass would change the name' => [
             'class A extends WP_Widget { function __construct() { parent::__construct("", "x"); } } class B extends A {}',
             ['- dynamic yes'],
@@ -109,6 +113,20 @@ final class DeclaredOptionsTest extends TestCase
         yield 'a doubled quote is one' => [
             '$wpdb->query("INSERT INTO $wpdb->options (option_name, option_value) VALUES (\'acme\'\'s_key\', 1)");',
             ["acme's_key resolved yes"],
+        ];
+        yield 'escapes are read as MySQL reads them' => [
+            <<<'PHP'
+            $wpdb->query("INSERT INTO $wpdb->options (option_name, option_value) VALUES ('acme\\_a\\n\\'\\\\\\q', 1)");
+            PHP,
+            ["acme\\_a\n'\\q resolved yes"],
+        ];
+        yield 'a numbered placeholder inside a value takes no turn' => [
+            '$wpdb->query($wpdb->prepare("INSERT INTO $wpdb->options (option_value, option_name) VALUES (\'v%2\$s\', %s)", "acme_g", "x"));',
+            ['acme_g verified yes'],
+        ];
+        yield 'autoload known only in part is unknown' => [
+            '$wpdb->query($wpdb->prepare("INSERT INTO $wpdb->options (option_name, option_value, autoload) VALUES (\'acme_h\', 1, \'no%s\')", $x));',
+            ['acme_h resolved unknown'],
         ];
         yield 'autoload listed but unreadable is unknown' => [
             '$wpdb->query("INSERT INTO $wpdb->options (option_name, option_value, autoload) VALUES (\'acme_f\', CONCAT(1, 2), \'no\')");',

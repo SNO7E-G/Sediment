@@ -227,6 +227,17 @@ class Sediment_Engine {
 	 * @return array<string, mixed>|null The job afterwards; null once it is finished.
 	 */
 	private static function work( array $job, array $targets ) {
+		// Sediment was updated halfway through: read the current target again
+		// from the start, and forget what went wrong under the old version.
+		// The stored state goes before the job says it is the new version's.
+		if ( ! isset( $job['engine'] ) || SEDIMENT_PLUGIN_VERSION !== $job['engine'] ) {
+			delete_option( self::STATE );
+			$job['engine']  = SEDIMENT_PLUGIN_VERSION;
+			$job['running'] = false;
+			$job['failed']  = 0;
+			$job['budget']  = self::budget();
+		}
+
 		// Counted before anything is loaded: when the scan has outgrown the
 		// memory here, loading or storing it is what ends each step, and no
 		// smaller step helps.
@@ -242,12 +253,7 @@ class Sediment_Engine {
 		}
 
 		$scanner = new \Sediment\Analyzer\Scanner();
-		$state   = null;
-		if ( ! isset( $job['engine'] ) || SEDIMENT_PLUGIN_VERSION !== $job['engine'] ) {
-			$job['engine'] = SEDIMENT_PLUGIN_VERSION; // Sediment was updated halfway through: read this one again from the start.
-		} elseif ( '' !== $job['current'] ) {
-			$state = self::load_state();
-		}
+		$state   = '' !== $job['current'] ? self::load_state() : null;
 
 		// Still marked as running: the last step never got to its end, so the
 		// host stopped it for time or memory. Try again in smaller steps, down

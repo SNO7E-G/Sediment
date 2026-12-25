@@ -212,8 +212,8 @@ final class OptionVisitor extends AbstractDetectionVisitor
             $key = $this->sqlValue($row['option_name'], $prepared, count($rows) === 1 ? $node : null);
             $autoload = self::AUTOLOAD_YES; // the column's default
             if (isset($row['autoload'])) {
-                [$flag, $placeholder] = $row['autoload'];
-                $flag = $placeholder !== null ? $prepared[$placeholder] ?? null : new String_((string) $flag);
+                [$flag, $placeholder, $complete] = $row['autoload'];
+                $flag = $placeholder !== null ? $prepared[$placeholder] ?? null : ($complete ? new String_((string) $flag) : null);
                 $autoload = $flag !== null ? $this->readAutoloadValue($flag) : self::AUTOLOAD_UNKNOWN;
             }
 

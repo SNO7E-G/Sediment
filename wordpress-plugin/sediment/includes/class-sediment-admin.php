@@ -1387,9 +1387,10 @@ class Sediment_Admin {
 						?>
 					</summary>
 					<?php
+					$presence = $found ? $plugin['presence'] : ( $quick ? $quick['presence'] : array() );
+					self::render_chips( $shown, $presence, count( $plugin['likely'] ) );
 					if ( $shown ) {
-						self::render_chips( $shown, $found ? $plugin['presence'] : $quick['presence'], count( $plugin['likely'] ) );
-						self::render_items( $shown, $found ? $plugin['presence'] : $quick['presence'] );
+						self::render_items( $shown, $presence );
 					}
 					if ( $plugin['likely'] ) {
 						self::render_likely( $plugin['likely'] );
@@ -1630,7 +1631,8 @@ class Sediment_Admin {
 	 * @return void
 	 */
 	private static function render_chips( array $items, array $presence, $likely ) {
-		if ( count( $items ) < 10 && ! $likely ) {
+		// A short list of one kind can be read as it is.
+		if ( count( $items ) + $likely < 10 && ( ! $items || ! $likely ) ) {
 			return;
 		}
 		$chips = array(
@@ -1643,7 +1645,7 @@ class Sediment_Admin {
 		<div class="sdm-picks" data-sdm-picks hidden>
 			<div class="sdm-picks__set" role="group" aria-label="<?php esc_attr_e( 'Show', 'sediment' ); ?>">
 				<?php foreach ( $chips as $value => $chip ) : ?>
-					<?php if ( '' === $value || $chip[1] ) : ?>
+					<?php if ( '' === $value || ( $chip[1] && $items ) ) : // With only likely names, every filter would show the same list. ?>
 						<button type="button" class="sdm-pick" data-sdm-show="<?php echo esc_attr( $value ); ?>" aria-pressed="<?php echo '' === $value ? 'true' : 'false'; ?>">
 							<?php echo esc_html( $chip[0] ); ?> <span class="sdm-pick__n"><?php echo esc_html( number_format_i18n( $chip[1] ) ); ?></span>
 						</button>

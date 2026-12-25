@@ -23,6 +23,7 @@ final class WordPressPluginTest extends TestCase
         if (!defined('ABSPATH')) {
             define('ABSPATH', sys_get_temp_dir() . '/');
         }
+        $GLOBALS['wpdb'] ??= (object) ['prefix' => 'wp_'];
         require_once self::PLUGIN . '/includes/class-sediment-core.php';
         require_once self::PLUGIN . '/includes/class-sediment-index.php';
         require_once self::PLUGIN . '/includes/class-sediment-site.php';
@@ -129,6 +130,9 @@ final class WordPressPluginTest extends TestCase
         self::assertNull(self::owner($owners, 'options', 'wp_shop_z'), 'a name that starts like WordPress\'s own is nobody\'s');
         self::assertNull(self::owner($owners, 'options', 'widget_text'), 'nor is what WordPress stores');
         self::assertNull(self::owner($owners, 'options', 'other_thing'));
+        $GLOBALS['wpdb'] = (object) ['prefix' => 'shop_'];
+        self::assertNull(self::owner($owners, 'options', 'shop_user_roles'), 'WordPress names its roles after the table prefix');
+        $GLOBALS['wpdb'] = (object) ['prefix' => 'wp_'];
 
         $owners = \Sediment_Site::owners(['shop' => $shop, 'shop-rates' => $rates]);
         self::assertNull(self::owner($owners, 'options', 'shop_new'), 'a family two plugins use says nothing');

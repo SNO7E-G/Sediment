@@ -102,9 +102,11 @@ final class WidgetVisitor extends AbstractDetectionVisitor
         if ($id instanceof ConstFetch && in_array(strtolower($id->name->toString()), ['false', 'null'], true)) {
             return true;
         }
-        $known = $this->resolveKey($id);
+        if ($id instanceof String_ && $id->value === '') {
+            return true; // The resolver calls an empty name unknown.
+        }
 
-        return $known->isResolved() && in_array($known->value, ['', '0'], true);
+        return $this->resolveKey($id)->value === '0';
     }
 
     /** Without an id, WP_Widget makes one from the class of the object — which a subclass would change. */

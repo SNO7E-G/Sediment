@@ -191,7 +191,7 @@ class Sediment_Site {
 			$group = 'transients';
 			$name  = $match[1];
 		}
-		if ( Sediment_Core::owns( $group, $name ) ) {
+		if ( self::is_core( $group, $name ) ) {
 			return null;
 		}
 
