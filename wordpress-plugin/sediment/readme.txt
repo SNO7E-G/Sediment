@@ -109,6 +109,8 @@ Nothing. It keeps lookup results in `sediment_index_cache` and scan results in `
 = 0.18.0 =
 * Names in your database that no code spells out now get a likely owner, with the reason, when one plugin's own names start the same way. They are marked as likely and never counted or graded.
 * An owner known only from the start of a name is now marked as likely in the Database view. Before, it was shown as certain.
+* Filters inside each plugin's list: what stays, what is in your database, what is likely, and a search by name.
+* The Database view names WordPress as the owner of its own options and events, and says when an owner is not known.
 * A name that two plugins store is no longer credited to one of them.
 * Themes, must-use plugins and single-file plugins now appear as owners in the Database view.
 * Scans find the option behind each classic widget, options written with raw SQL, and options registered as settings, in the Customizer too.

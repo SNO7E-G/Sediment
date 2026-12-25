@@ -68,9 +68,9 @@ class Sediment_Core {
 		'cron' => array(
 			'delete_expired_transients' => true, 'do_pings' => true, 'importer_scheduled_cleanup' => true, 'publish_future_post' => true,
 			'recovery_mode_clean_expired_keys' => true, 'wp_delete_temp_updater_backups' => true, 'wp_https_detection' => true, 'wp_maybe_auto_update' => true,
-			'wp_privacy_delete_old_export_files' => true, 'wp_scheduled_auto_draft_delete' => true, 'wp_scheduled_delete' => true, 'wp_site_health_scheduled_check' => true,
-			'wp_split_shared_term_batch' => true, 'wp_update_comment_type_batch' => true, 'wp_update_plugins' => true, 'wp_update_themes' => true,
-			'wp_update_user_counts' => true, 'wp_version_check' => true,
+			'wp_privacy_delete_old_export_files' => true, 'wp_privacy_personal_data_cleanup_requests' => true, 'wp_scheduled_auto_draft_delete' => true, 'wp_scheduled_delete' => true,
+			'wp_site_health_scheduled_check' => true, 'wp_split_shared_term_batch' => true, 'wp_update_comment_type_batch' => true, 'wp_update_plugins' => true,
+			'wp_update_themes' => true, 'wp_update_user_counts' => true, 'wp_version_check' => true,
 		),
 		'post_types' => array(
 			'attachment' => true, 'custom_css' => true, 'customize_changeset' => true, 'nav_menu_item' => true,

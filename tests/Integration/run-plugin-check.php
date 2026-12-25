@@ -173,6 +173,20 @@ $left(['current' => $fixtureId, 'version' => '1.0']);
 $finish();
 $notMixed = array_column($scanned()['items'] ?? [], 'key');
 
+// Sediment itself updated halfway through: what the old analyzer read is dropped.
+$dropsOldState = [];
+foreach ([SEDIMENT_PLUGIN_VERSION, '0.1.0'] as $engine) {
+    Sediment_Engine::start([$fixtureId]);
+    $left(['budget' => 0]);
+    Sediment_Engine::step($installed());
+    $half = unserialize((string) gzuncompress((string) base64_decode(substr((string) get_option(Sediment_Engine::STATE), 3), true)));
+    $half->settings[] = ['key' => 'read_before', 'file' => 'x.php', 'line' => 1];
+    update_option(Sediment_Engine::STATE, 'gz:' . base64_encode((string) gzcompress(serialize($half))), false);
+    $left(['engine' => $engine]);
+    $finish();
+    $dropsOldState[] = in_array('read_before', $scanned()['settings'] ?? [], true);
+}
+
 // Updated halfway through: the result is for the version now installed.
 Sediment_Engine::start([$fixtureId]);
 $left(['budget' => 0]);
@@ -197,6 +211,8 @@ $likely = array_column(Sediment_Site::likely(Sediment_Site::owners(['sediment-fi
 ob_start();
 Sediment_Admin::render();
 $likelyScreen = (string) ob_get_clean();
+preg_match_all('/data-sdm-show="(\w*)".*?__n">(\d+)</s', explode('</details>', explode('id="sdm-sediment-fixture"', $likelyScreen, 2)[1] ?? '', 2)[0], $picks);
+$picks = array_map(static fn (string $name, string $count): string => $name . ':' . $count, $picks[1], $picks[2]);
 $_GET['view'] = 'database';
 ob_start();
 Sediment_Admin::render();
@@ -270,6 +286,9 @@ echo json_encode([
     'likely_items' => $likelyItems,
     'likely_grade' => $likelyGrade,
     'likely_screen' => str_contains($likelyScreen, 'Likely stored by it too') && str_contains($likelyScreen, 'sdmf_built_at_runtime') && str_contains($likelyScreen, 'and 4 likely'),
+    'drops_old_state' => $dropsOldState,
+    'picks' => $picks,
+    'core_owner' => preg_match('/<code>wp_version_check<\/code>\s*<\/td>\s*<td[^>]*>\s*<span[^>]*>WordPress</', $likelyDatabase) === 1,
     'likely_database' => preg_match('/<code>sdmf_later<\/code>.{0,400}Sediment Fixture.{0,200}Likely/s', $likelyDatabase) === 1,
     'updated_items' => array_column($updatedScan['items'] ?? [], 'key'),
     'deleted_finished' => $deletedSteps < 200,

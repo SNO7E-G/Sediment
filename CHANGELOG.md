@@ -31,6 +31,8 @@ site's own database.
   the widget is registered, and loads it on every request.
 - **Options written with raw SQL**, `INSERT INTO {$wpdb->options}` and
   `REPLACE INTO`, with or without `$wpdb->prepare()`, one row or several.
+- **Filters inside a plugin's item list**: what stays on delete, what is in the
+  database, what is likely, and a search by name.
 - **Registered settings.** Names passed to `register_setting()`, and Customizer
   settings stored as options, are noted by the scan (`settings` in
   `Scanner::finish()`). Registering writes nothing, so they are not in the
@@ -41,6 +43,8 @@ site's own database.
 
 - In the plugin's Database view, an owner known only from the start of a name is
   marked as likely. It used to be shown as certain.
+- The Database view says "WordPress" for what WordPress itself stores, and "Not
+  known" where it used to show a dash.
 - Where two wildcard names match, the longer one decides, not the first found.
 - Themes, must-use plugins and single-file plugins are named as owners too.
 - Because widgets and raw SQL now count, a plugin that leaves such rows behind
@@ -48,6 +52,10 @@ site's own database.
 
 ### Fixed
 
+- A scan left half-finished by an older version of the plugin is read again from
+  the start, instead of being finished under the new version's name.
+- WordPress's own `wp_privacy_personal_data_cleanup_requests` event is recognised
+  as core.
 - A name stored by two installed plugins was credited to whichever was read
   last. It is now credited to neither.
 

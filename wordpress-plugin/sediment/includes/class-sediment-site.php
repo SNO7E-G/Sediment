@@ -252,6 +252,20 @@ class Sediment_Site {
 	}
 
 	/**
+	 * Whether a stored name is WordPress's own.
+	 *
+	 * @param string $group Artifact group, such as options or cron.
+	 * @param string $name  The name as stored.
+	 * @return bool
+	 */
+	public static function is_core( $group, $name ) {
+		global $wpdb;
+
+		return Sediment_Core::owns( $group, $name )
+			|| ( 'options' === $group && $wpdb->prefix . 'user_roles' === $name ); // The one core option named after the table prefix.
+	}
+
+	/**
 	 * One owner's claim, or null when several have the same one.
 	 *
 	 * @param string[] $ids    Owners with this claim.

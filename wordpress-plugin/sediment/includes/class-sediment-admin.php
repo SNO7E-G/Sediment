@@ -629,8 +629,9 @@ class Sediment_Admin {
 		foreach ( $cache as $entry ) {
 			$totals['checked'] = max( $totals['checked'], isset( $entry['checked'] ) ? (int) $entry['checked'] : 0 );
 		}
-		$known  = $cache || $totals['found'];
-		$owners = 'coverage' !== $view && $known ? self::owners( array_merge( $plugins, ...array_values( $others ) ), $cache ) : array();
+		$all    = array_merge( $plugins, ...array_values( $others ) );
+		$known  = $cache || in_array( 'site', array_column( $all, 'source' ), true );
+		$owners = 'coverage' !== $view && $known ? self::owners( $all, $cache ) : array();
 		if ( 'plugins' === $view && $known ) {
 			$likely = Sediment_Site::likely( $owners );
 			foreach ( $plugins as $i => $plugin ) {
@@ -1366,21 +1367,29 @@ class Sediment_Admin {
 
 			<?php
 			$shown = $found ? $entry['items'] : ( $quick ? $quick['items'] : array() );
-			if ( $shown ) :
+			if ( $shown || $plugin['likely'] ) :
 				?>
 				<details class="sdm-plugin__details">
 					<summary>
 						<?php
-						/* translators: %s: number of items the analysis found. */
-						echo esc_html( sprintf( _n( 'Show %s item', 'Show all %s items', count( $shown ), 'sediment' ), number_format_i18n( count( $shown ) ) ) );
-						if ( $plugin['likely'] ) {
+						if ( $shown ) {
+							/* translators: %s: number of items the analysis found. */
+							echo esc_html( sprintf( _n( 'Show %s item', 'Show all %s items', count( $shown ), 'sediment' ), number_format_i18n( count( $shown ) ) ) );
+							if ( $plugin['likely'] ) {
+								/* translators: %s: number of names that are likely the plugin's. */
+								echo ' ' . esc_html( sprintf( __( 'and %s likely', 'sediment' ), number_format_i18n( count( $plugin['likely'] ) ) ) );
+							}
+						} else {
 							/* translators: %s: number of names that are likely the plugin's. */
-							echo ' ' . esc_html( sprintf( __( 'and %s likely', 'sediment' ), number_format_i18n( count( $plugin['likely'] ) ) ) );
+							echo esc_html( sprintf( __( 'Show %s likely', 'sediment' ), number_format_i18n( count( $plugin['likely'] ) ) ) );
 						}
 						?>
 					</summary>
-					<?php self::render_items( $shown, $found ? $plugin['presence'] : $quick['presence'] ); ?>
 					<?php
+					if ( $shown ) {
+						self::render_chips( $shown, $found ? $plugin['presence'] : $quick['presence'], count( $plugin['likely'] ) );
+						self::render_items( $shown, $found ? $plugin['presence'] : $quick['presence'] );
+					}
 					if ( $plugin['likely'] ) {
 						self::render_likely( $plugin['likely'] );
 					}
@@ -1611,6 +1620,45 @@ class Sediment_Admin {
 	}
 
 	/**
+	 * Buttons that narrow an item list down, for one too long to read through.
+	 * Drawn hidden: the script that makes them work also shows them.
+	 *
+	 * @param array<int, array<string, mixed>> $items    Items with group, key and cleaned.
+	 * @param array<string, int|bool>          $presence What is in the database now, by "group:key".
+	 * @param int                              $likely   How many names are likely the plugin's.
+	 * @return void
+	 */
+	private static function render_chips( array $items, array $presence, $likely ) {
+		if ( count( $items ) < 10 && ! $likely ) {
+			return;
+		}
+		$chips = array(
+			''       => array( __( 'All', 'sediment' ), count( $items ) + $likely ),
+			'stays'  => array( __( 'Stays on delete', 'sediment' ), count( array_filter( $items, array( __CLASS__, 'is_left' ) ) ) ),
+			'here'   => array( __( 'In your database', 'sediment' ), count( array_filter( $presence ) ) ),
+			'likely' => array( __( 'Likely', 'sediment' ), $likely ),
+		);
+		?>
+		<div class="sdm-picks" data-sdm-picks hidden>
+			<div class="sdm-picks__set" role="group" aria-label="<?php esc_attr_e( 'Show', 'sediment' ); ?>">
+				<?php foreach ( $chips as $value => $chip ) : ?>
+					<?php if ( '' === $value || $chip[1] ) : ?>
+						<button type="button" class="sdm-pick" data-sdm-show="<?php echo esc_attr( $value ); ?>" aria-pressed="<?php echo '' === $value ? 'true' : 'false'; ?>">
+							<?php echo esc_html( $chip[0] ); ?> <span class="sdm-pick__n"><?php echo esc_html( number_format_i18n( $chip[1] ) ); ?></span>
+						</button>
+					<?php endif; ?>
+				<?php endforeach; ?>
+			</div>
+			<label class="sdm-picks__search">
+				<span class="screen-reader-text"><?php esc_html_e( 'Find a name in this list', 'sediment' ); ?></span>
+				<input type="search" data-sdm-find placeholder="<?php esc_attr_e( 'Find a name', 'sediment' ); ?>" />
+			</label>
+			<p class="sdm-picks__none" role="status" data-sdm-none data-text="<?php esc_attr_e( 'Nothing here matches.', 'sediment' ); ?>"></p>
+		</div>
+		<?php
+	}
+
+	/**
 	 * The item list, grouped by layer, stays first.
 	 *
 	 * @param array<int, array<string, mixed>> $items    Items with group, key and cleaned.
@@ -1641,7 +1689,7 @@ class Sediment_Admin {
 				$id   = $item['group'] . ':' . $item['key'];
 				$here = isset( $presence[ $id ] ) ? $presence[ $id ] : null;
 				?>
-				<tr>
+				<tr data-sdm-item="<?php echo esc_attr( trim( ( $item['cleaned'] ? '' : 'stays ' ) . ( $here ? 'here' : '' ) ) ); ?>">
 					<td>
 						<span class="sdm-swatch sdm-layer--<?php echo esc_attr( isset( self::LAYERS[ $item['group'] ] ) ? self::LAYERS[ $item['group'] ] : 'files' ); ?>" aria-hidden="true"></span>
 						<?php echo esc_html( isset( $labels[ $item['group'] ] ) ? $labels[ $item['group'] ] : $item['group'] ); ?>
@@ -1810,7 +1858,7 @@ class Sediment_Admin {
 							<?php foreach ( Sediment_Site::largest_autoloaded() as $option ) : ?>
 								<tr>
 									<td><code><?php echo esc_html( $option['name'] ); ?></code></td>
-									<td><?php self::render_owner( Sediment_Site::owner( $owners, 'options', $option['name'] ), $names ); ?></td>
+									<td><?php self::render_owner( Sediment_Site::owner( $owners, 'options', $option['name'] ), $names, false, Sediment_Site::is_core( 'options', $option['name'] ) ); ?></td>
 									<td class="sdm-num"><?php echo esc_html( size_format( $option['bytes'], 1 ) ); ?></td>
 								</tr>
 							<?php endforeach; ?>
@@ -1877,7 +1925,7 @@ class Sediment_Admin {
 						<?php $claim = Sediment_Site::owner( $owners, 'cron', $hook['hook'] ); ?>
 						<tr<?php echo $hook['listening'] ? '' : ' class="sdm-row--silent"'; ?>>
 							<td><code><?php echo esc_html( $hook['hook'] ); ?></code></td>
-							<td><?php self::render_owner( $claim, $names, null !== $claim && isset( $active[ $claim['id'] ] ) && ! $active[ $claim['id'] ] ); ?></td>
+							<td><?php self::render_owner( $claim, $names, null !== $claim && isset( $active[ $claim['id'] ] ) && ! $active[ $claim['id'] ], Sediment_Site::is_core( 'cron', $hook['hook'] ) ); ?></td>
 							<td>
 								<?php
 								if ( '' === $hook['schedule'] ) {
@@ -1955,16 +2003,17 @@ class Sediment_Admin {
 	}
 
 	/**
-	 * The plugin a row belongs to, or a dash.
+	 * The plugin a row belongs to, or WordPress, or that nobody knows.
 	 *
 	 * @param array<string, mixed>|null $claim    From Sediment_Site::owner().
 	 * @param array<string, string>     $names    Names by owner.
 	 * @param bool                      $inactive Whether the owner is installed but inactive.
+	 * @param bool                      $core     Whether the row is WordPress's own.
 	 * @return void
 	 */
-	private static function render_owner( $claim, array $names, $inactive = false ) {
+	private static function render_owner( $claim, array $names, $inactive = false, $core = false ) {
 		if ( null === $claim ) {
-			echo '<span class="sdm-here--na">&ndash;</span>';
+			echo '<span class="sdm-owner-none">' . ( $core ? 'WordPress' : esc_html__( 'Not known', 'sediment' ) ) . '</span>';
 			return;
 		}
 		$name = isset( $names[ $claim['id'] ] ) ? $names[ $claim['id'] ] : $claim['id'];
@@ -2024,7 +2073,7 @@ class Sediment_Admin {
 				</thead>
 				<tbody>
 				<?php foreach ( $likely as $row ) : ?>
-					<tr>
+					<tr data-sdm-item="likely">
 						<td><?php echo esc_html( isset( $labels[ $row['group'] ] ) ? $labels[ $row['group'] ] : $row['group'] ); ?></td>
 						<td><code><?php echo esc_html( $row['key'] ); ?></code></td>
 						<td><?php echo esc_html( self::reason( $row['claim'] ) ); ?></td>
