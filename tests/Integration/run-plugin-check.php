@@ -217,7 +217,27 @@ $_GET['view'] = 'database';
 ob_start();
 Sediment_Admin::render();
 $likelyDatabase = (string) ob_get_clean();
+
+// Nothing but a theme scanned: what it stores is still credited to it.
+$allScans = Sediment_Scanner::cached();
+$allLookups = get_option(Sediment_Index::OPTION);
+delete_option(Sediment_Index::OPTION);
+update_option(Sediment_Scanner::OPTION, [$themeId => ['items' => [['type' => 'option', 'group' => 'options', 'key' => 'sdmf_later', 'cleaned' => false], ['type' => 'cron', 'group' => 'cron', 'key' => 'sdmf_later', 'cleaned' => false]]] + $scanned()], false);
+ob_start();
+Sediment_Admin::render();
+$themeOnly = preg_match('/<code>sdmf_later<\/code>\s*<\/td>\s*<td[^>]*>\s*' . preg_quote(esc_html(wp_get_theme()->get('Name')), '/') . '/', (string) ob_get_clean()) === 1;
 unset($_GET['view']);
+update_option(Sediment_Scanner::OPTION, $allScans, false);
+update_option(Sediment_Index::OPTION, $allLookups, false);
+
+// Nothing proven, one name likely: the list is still there to open.
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '4.0') . "register_setting( 'fixture', 'fixture_colour' );\n");
+Sediment_Engine::start([$fixtureId]);
+$installed();
+$finish();
+ob_start();
+Sediment_Admin::render();
+$onlyLikely = str_contains((string) ob_get_clean(), 'Show 1 likely');
 delete_option('sdmf_built_at_runtime');
 delete_option('fixture_colour');
 $wpdb->query("DROP TABLE {$wpdb->prefix}sdmf_log");
@@ -287,6 +307,8 @@ echo json_encode([
     'likely_grade' => $likelyGrade,
     'likely_screen' => str_contains($likelyScreen, 'Likely stored by it too') && str_contains($likelyScreen, 'sdmf_built_at_runtime') && str_contains($likelyScreen, 'and 4 likely'),
     'drops_old_state' => $dropsOldState,
+    'theme_only_owner' => $themeOnly,
+    'only_likely' => $onlyLikely,
     'picks' => $picks,
     'core_owner' => preg_match('/<code>wp_version_check<\/code>\s*<\/td>\s*<td[^>]*>\s*<span[^>]*>WordPress</', $likelyDatabase) === 1,
     'likely_database' => preg_match('/<code>sdmf_later<\/code>.{0,400}Sediment Fixture.{0,200}Likely/s', $likelyDatabase) === 1,

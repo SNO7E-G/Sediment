@@ -80,7 +80,9 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertSame('D', $result['likely_grade'], 'so the grade rests on proof alone');
         self::assertTrue($result['likely_screen']);
         self::assertSame([true, false], $result['drops_old_state'], 'a scan resumes only under the analyzer version that began it');
-        self::assertSame([':7', 'stays:3', 'likely:4'], $result['picks'], 'the filters count proven and likely items');
+        self::assertSame([':7', 'stays:3', 'here:4', 'likely:4'], $result['picks'], 'the filters count proven and likely items');
+        self::assertTrue($result['only_likely'], 'a plugin with nothing proven still shows what is likely its');
+        self::assertTrue($result['theme_only_owner'], 'a scanned theme is an owner without any plugin scanned');
         self::assertTrue($result['core_owner'], 'what WordPress stores is called its own');
         self::assertTrue($result['likely_database'], 'the Database view says which owners are only likely');
         self::assertTrue($result['deleted_finished'], 'a plugin deleted while queued does not hold the scan up');

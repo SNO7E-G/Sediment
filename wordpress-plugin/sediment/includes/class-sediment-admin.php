@@ -630,9 +630,10 @@ class Sediment_Admin {
 			$totals['checked'] = max( $totals['checked'], isset( $entry['checked'] ) ? (int) $entry['checked'] : 0 );
 		}
 		$all    = array_merge( $plugins, ...array_values( $others ) );
-		$known  = $cache || in_array( 'site', array_column( $all, 'source' ), true );
-		$owners = 'coverage' !== $view && $known ? self::owners( $all, $cache ) : array();
-		if ( 'plugins' === $view && $known ) {
+		$known  = $cache || $totals['found'];
+		$named  = $known || in_array( 'site', array_column( $all, 'source' ), true ); // A scanned theme says whose a row is, though it counts for nothing above.
+		$owners = 'coverage' !== $view && $named ? self::owners( $all, $cache ) : array();
+		if ( 'plugins' === $view && $named ) {
 			$likely = Sediment_Site::likely( $owners );
 			foreach ( $plugins as $i => $plugin ) {
 				$plugins[ $i ]['likely'] = isset( $likely[ $plugin['owner'] ] ) ? $likely[ $plugin['owner'] ] : array();
@@ -672,7 +673,7 @@ class Sediment_Admin {
 
 			<?php
 			if ( 'database' === $view ) {
-				self::render_database( $plugins, $others, $owners, (bool) $known, $totals['autoload'] );
+				self::render_database( $plugins, $others, $owners, (bool) $named, $totals['autoload'] );
 			} elseif ( 'coverage' === $view ) {
 				self::render_coverage( $plugins, $others, (bool) $cache, $targets );
 			} elseif ( ! $known ) {
@@ -1635,7 +1636,7 @@ class Sediment_Admin {
 		$chips = array(
 			''       => array( __( 'All', 'sediment' ), count( $items ) + $likely ),
 			'stays'  => array( __( 'Stays on delete', 'sediment' ), count( array_filter( $items, array( __CLASS__, 'is_left' ) ) ) ),
-			'here'   => array( __( 'In your database', 'sediment' ), count( array_filter( $presence ) ) ),
+			'here'   => array( __( 'In your database', 'sediment' ), count( array_filter( $presence ) ) + $likely ),
 			'likely' => array( __( 'Likely', 'sediment' ), $likely ),
 		);
 		?>
@@ -2073,7 +2074,7 @@ class Sediment_Admin {
 				</thead>
 				<tbody>
 				<?php foreach ( $likely as $row ) : ?>
-					<tr data-sdm-item="likely">
+					<tr data-sdm-item="likely here">
 						<td><?php echo esc_html( isset( $labels[ $row['group'] ] ) ? $labels[ $row['group'] ] : $row['group'] ); ?></td>
 						<td><code><?php echo esc_html( $row['key'] ); ?></code></td>
 						<td><?php echo esc_html( self::reason( $row['claim'] ) ); ?></td>

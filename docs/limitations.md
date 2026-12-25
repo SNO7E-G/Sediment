@@ -74,7 +74,9 @@ Some cases are only partly covered:
 
 - **Widgets** are read from classes that extend `WP_Widget` directly. A plugin
   with its own base widget class, like WooCommerce, sets each id somewhere else,
-  and that write is reported as `dynamic`.
+  and that write is reported as `dynamic`. A widget class counts even if nothing
+  in the plugin registers it, as any other write counts without proof that it
+  runs, so check a generated `uninstall.php` for widgets the plugin ships unused.
 - **Raw SQL** is read from `INSERT` and `REPLACE` statements that list their
   columns. `INSERT … SELECT` and `INSERT … SET` are not.
 - **Registered settings** (`register_setting()`, and Customizer settings with
