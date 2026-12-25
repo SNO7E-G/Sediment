@@ -368,7 +368,11 @@ class Sediment_Engine {
 			}
 		}
 
+		// Settings a form saves: WordPress writes the row, so no write names it.
+		$settings = array_values( array_diff( array_unique( array_column( $scan['settings'], 'key' ) ), array_column( $summary['items'], 'key' ) ) );
+
 		return array(
+			'settings'   => $settings,
 			'status'     => 'scanned',
 			'version'    => $target['version'],
 			'scanned'    => time(),

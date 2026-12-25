@@ -477,6 +477,7 @@ class Sediment_Admin {
 		$plugin = array(
 			'file'     => isset( $target['file'] ) ? $target['file'] : '',
 			'slug'     => $target['slug'],
+			'owner'    => $target['owner'],
 			'name'     => $target['name'],
 			'version'  => $target['version'],
 			'kind'     => $target['kind'],
@@ -492,6 +493,7 @@ class Sediment_Admin {
 			'autoload' => 0,
 			'layers'   => array(),
 			'presence' => array(),
+			'likely'   => array(),
 		);
 		if ( null !== $plugin['slug'] ) {
 			$plugin['state'] = null === $entry ? 'pending' : $entry['status'];
@@ -627,7 +629,19 @@ class Sediment_Admin {
 		foreach ( $cache as $entry ) {
 			$totals['checked'] = max( $totals['checked'], isset( $entry['checked'] ) ? (int) $entry['checked'] : 0 );
 		}
-		$known = $cache || $totals['found'];
+		$known  = $cache || $totals['found'];
+		$owners = 'coverage' !== $view && $known ? self::owners( array_merge( $plugins, ...array_values( $others ) ), $cache ) : array();
+		if ( 'plugins' === $view && $known ) {
+			$likely = Sediment_Site::likely( $owners );
+			foreach ( $plugins as $i => $plugin ) {
+				$plugins[ $i ]['likely'] = isset( $likely[ $plugin['owner'] ] ) ? $likely[ $plugin['owner'] ] : array();
+			}
+			foreach ( $others as $kind => $list ) {
+				foreach ( $list as $i => $other ) {
+					$others[ $kind ][ $i ]['likely'] = isset( $likely[ $other['owner'] ] ) ? $likely[ $other['owner'] ] : array();
+				}
+			}
+		}
 		// Quick scans and themes share the bar scale, never the totals: those count what deleting a plugin leaves.
 		foreach ( array_merge( $plugins, ...array_values( $others ) ) as $any ) {
 			$totals['deepest'] = max( $totals['deepest'], $any['left'] + $any['removed'] );
@@ -657,7 +671,7 @@ class Sediment_Admin {
 
 			<?php
 			if ( 'database' === $view ) {
-				self::render_database( $plugins, $cache, $totals['autoload'] );
+				self::render_database( $plugins, $others, $owners, (bool) $known, $totals['autoload'] );
 			} elseif ( 'coverage' === $view ) {
 				self::render_coverage( $plugins, $others, (bool) $cache, $targets );
 			} elseif ( ! $known ) {
@@ -1359,9 +1373,18 @@ class Sediment_Admin {
 						<?php
 						/* translators: %s: number of items the analysis found. */
 						echo esc_html( sprintf( _n( 'Show %s item', 'Show all %s items', count( $shown ), 'sediment' ), number_format_i18n( count( $shown ) ) ) );
+						if ( $plugin['likely'] ) {
+							/* translators: %s: number of names that are likely the plugin's. */
+							echo ' ' . esc_html( sprintf( __( 'and %s likely', 'sediment' ), number_format_i18n( count( $plugin['likely'] ) ) ) );
+						}
 						?>
 					</summary>
 					<?php self::render_items( $shown, $found ? $plugin['presence'] : $quick['presence'] ); ?>
+					<?php
+					if ( $plugin['likely'] ) {
+						self::render_likely( $plugin['likely'] );
+					}
+					?>
 				</details>
 			<?php endif; ?>
 		</li>
@@ -1666,31 +1689,26 @@ class Sediment_Admin {
 	 * The Database view: what loads on every request, and what is scheduled,
 	 * with the plugin each belongs to where a lookup can tell.
 	 *
-	 * @param array<int, array<string, mixed>>    $plugins  Described plugins.
-	 * @param array<string, array<string, mixed>> $cache    Looked-up Index entries by slug.
-	 * @param array{count: int, bytes: int}       $autoload The site's autoload total.
+	 * @param array<int, array<string, mixed>>                $plugins  Described plugins.
+	 * @param array<string, array<int, array<string, mixed>>> $others   From others().
+	 * @param array<string, mixed>                            $owners   From owners().
+	 * @param bool                                            $known    Whether anything has been scanned or looked up.
+	 * @param array{count: int, bytes: int}                   $autoload The site's autoload total.
 	 * @return void
 	 */
-	private static function render_database( array $plugins, array $cache, array $autoload ) {
-		foreach ( $plugins as $plugin ) {
-			if ( 'site' === $plugin['source'] && null !== $plugin['slug'] ) {
-				$cache[ $plugin['slug'] ] = $plugin['entry'];
-			}
-		}
-		$owners = Sediment_Site::owners( $cache );
+	private static function render_database( array $plugins, array $others, array $owners, $known, array $autoload ) {
+		$owners = $owners ? $owners : Sediment_Site::owners( array() );
 		$names  = array();
 		$active = array();
-		foreach ( $plugins as $plugin ) {
-			if ( null !== $plugin['slug'] ) {
-				$names[ $plugin['slug'] ]  = $plugin['name'];
-				$active[ $plugin['slug'] ] = $plugin['active'];
-			}
+		foreach ( array_merge( $plugins, ...array_values( $others ) ) as $plugin ) {
+			$names[ $plugin['owner'] ]  = $plugin['name'];
+			$active[ $plugin['owner'] ] = $plugin['active'];
 		}
 		?>
 		<div class="sdm-panels">
 			<?php
-			self::render_autoload( $plugins, $owners, $names, $autoload, (bool) $cache );
-			self::render_schedule( $owners, $names, $active, (bool) $cache );
+			self::render_autoload( $plugins, $owners, $names, $autoload, $known );
+			self::render_schedule( $owners, $names, $active, $known );
 			?>
 		</div>
 		<?php
@@ -1856,10 +1874,10 @@ class Sediment_Admin {
 				</thead>
 				<tbody>
 					<?php foreach ( $hooks as $hook ) : ?>
-						<?php $slug = Sediment_Site::owner( $owners, 'cron', $hook['hook'] ); ?>
+						<?php $claim = Sediment_Site::owner( $owners, 'cron', $hook['hook'] ); ?>
 						<tr<?php echo $hook['listening'] ? '' : ' class="sdm-row--silent"'; ?>>
 							<td><code><?php echo esc_html( $hook['hook'] ); ?></code></td>
-							<td><?php self::render_owner( $slug, $names, null !== $slug && isset( $active[ $slug ] ) && ! $active[ $slug ] ); ?></td>
+							<td><?php self::render_owner( $claim, $names, null !== $claim && isset( $active[ $claim['id'] ] ) && ! $active[ $claim['id'] ] ); ?></td>
 							<td>
 								<?php
 								if ( '' === $hook['schedule'] ) {
@@ -1919,22 +1937,103 @@ class Sediment_Admin {
 	}
 
 	/**
+	 * Who stores what, as far as this site's scans and lookups can tell. Themes
+	 * and must-use plugins count too: a name two of them could own is nobody's.
+	 *
+	 * @param array<int, array<string, mixed>>    $described Everything installed, from describe().
+	 * @param array<string, array<string, mixed>> $cache     Looked-up Index entries by slug.
+	 * @return array<string, mixed> From Sediment_Site::owners().
+	 */
+	private static function owners( array $described, array $cache ) {
+		foreach ( $described as $plugin ) {
+			if ( 'site' === $plugin['source'] ) {
+				$cache[ $plugin['owner'] ] = $plugin['entry'];
+			}
+		}
+
+		return Sediment_Site::owners( $cache );
+	}
+
+	/**
 	 * The plugin a row belongs to, or a dash.
 	 *
-	 * @param string|null           $slug     The owner's slug.
-	 * @param array<string, string> $names    Plugin names by slug.
-	 * @param bool                  $inactive Whether the owner is installed but inactive.
+	 * @param array<string, mixed>|null $claim    From Sediment_Site::owner().
+	 * @param array<string, string>     $names    Names by owner.
+	 * @param bool                      $inactive Whether the owner is installed but inactive.
 	 * @return void
 	 */
-	private static function render_owner( $slug, array $names, $inactive = false ) {
-		if ( null === $slug ) {
+	private static function render_owner( $claim, array $names, $inactive = false ) {
+		if ( null === $claim ) {
 			echo '<span class="sdm-here--na">&ndash;</span>';
 			return;
 		}
-		echo '<a href="' . esc_url( self::url() . '#sdm-' . $slug ) . '">' . esc_html( isset( $names[ $slug ] ) ? $names[ $slug ] : $slug ) . '</a>';
+		$name = isset( $names[ $claim['id'] ] ) ? $names[ $claim['id'] ] : $claim['id'];
+		if ( false === strpos( $claim['id'], ':' ) ) {
+			echo '<a href="' . esc_url( self::url() . '#sdm-' . $claim['id'] ) . '">' . esc_html( $name ) . '</a>';
+		} else {
+			echo esc_html( $name ); // A theme or a single-file plugin, which has no anchor to link to.
+		}
 		if ( $inactive ) {
 			echo ' <span class="sdm-tag">' . esc_html__( 'Inactive', 'sediment' ) . '</span>';
 		}
+		if ( '' !== $claim['likely'] ) {
+			echo ' <span class="sdm-tag sdm-tag--likely">' . esc_html__( 'Likely', 'sediment' ) . '</span>';
+			echo '<span class="sdm-proof">' . esc_html( self::reason( $claim ) ) . '</span>';
+		}
+	}
+
+	/**
+	 * What makes an owner likely, in words.
+	 *
+	 * @param array<string, mixed> $claim From Sediment_Site::owner().
+	 * @return string
+	 */
+	private static function reason( array $claim ) {
+		if ( 'setting' === $claim['likely'] ) {
+			return __( 'registered as one of its settings', 'sediment' );
+		}
+		if ( 'prefix' === $claim['likely'] ) {
+			/* translators: %s: the fixed start of a name. */
+			return sprintf( __( 'its code builds names starting with %s', 'sediment' ), $claim['start'] );
+		}
+
+		/* translators: 1: the first words of a name, such as "acme shop", 2: a number of names. */
+		return sprintf( __( 'shares "%1$s" with %2$s names in its code', 'sediment' ), trim( str_replace( '_', ' ', $claim['start'] ) ), number_format_i18n( $claim['count'] ) );
+	}
+
+	/**
+	 * Names in the database that are likely a plugin's, apart from what its
+	 * code proves and never counted with it.
+	 *
+	 * @param array<int, array<string, mixed>> $likely From Sediment_Site::likely().
+	 * @return void
+	 */
+	private static function render_likely( array $likely ) {
+		$labels = self::group_labels();
+		?>
+		<div class="sdm-likely">
+			<h4><?php esc_html_e( 'Likely stored by it too', 'sediment' ); ?></h4>
+			<p><?php esc_html_e( 'These are in your database, but no line of its code proves that it stores them, so this is an inference. They are left out of the counts and the grade. An add-on that borrows its name can end up here.', 'sediment' ); ?></p>
+			<table class="sdm-items sdm-items--compact">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'What', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Name', 'sediment' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'Why', 'sediment' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+				<?php foreach ( $likely as $row ) : ?>
+					<tr>
+						<td><?php echo esc_html( isset( $labels[ $row['group'] ] ) ? $labels[ $row['group'] ] : $row['group'] ); ?></td>
+						<td><code><?php echo esc_html( $row['key'] ); ?></code></td>
+						<td><?php echo esc_html( self::reason( $row['claim'] ) ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+				</tbody>
+			</table>
+		</div>
+		<?php
 	}
 
 	/**

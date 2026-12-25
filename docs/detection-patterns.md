@@ -52,11 +52,21 @@ Two autoload subtleties are read deliberately:
 A row inserted straight into the options table with `$wpdb->insert()` or
 `$wpdb->replace()` is an option too, named by the `option_name` column of the
 data array and autoloaded per its `autoload` column (the column defaults to
-`yes`). Action Scheduler takes its locks this way.
+`yes`). Action Scheduler takes its locks this way. The same goes for raw SQL:
+`$wpdb->query()` with an `INSERT` or `REPLACE` into `$wpdb->options` that lists
+its columns, each row read through the `prepare()` placeholder its name comes
+from.
+
+A class that extends `WP_Widget` creates the option `widget_<id base>`, from the
+first argument it gives `WP_Widget`'s constructor, lowercased as WordPress does,
+or from the class name when that is empty. WordPress writes the row, autoloaded,
+as soon as the widget is registered.
 
 `register_setting` is intentionally *not* treated as a create: it registers a
 setting with the Settings API but does not itself write an option row, so
-counting it would manufacture false positives.
+counting it would manufacture false positives. The name is noted apart from the
+findings, as is that of a Customizer setting with `'type' => 'option'`, and the
+WordPress plugin uses both to tell whose a stored row is.
 
 ### Tables
 

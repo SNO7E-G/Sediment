@@ -4,7 +4,7 @@ Tags: cleanup, database, uninstall, autoload, cron
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.17.0
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,6 +20,7 @@ Sediment adds one screen to your admin menu. Click *Scan this site* and it reads
 * **Every item, with proof.** Open a plugin to see each option, table, cron event and meta key it stores, the file and line that stores it, whether its uninstall removes it, and whether it is in your database now, with a row count for metadata.
 * **What each plugin costs on every request.** Options marked to autoload are read before WordPress does anything else. Sediment shows how much of that each plugin is responsible for, and lets you sort by it.
 * **The Database view.** Your site's autoloaded total against the size at which Site Health starts to warn, the largest autoloaded options and which plugin stores each, and every scheduled event with the plugin it belongs to and whether anything on the site still listens for it.
+* **Likely owners, marked as likely.** Some names never appear in any code, because a plugin puts them together while it runs. When such a name is in your database and starts the way one plugin's own names do, Sediment says whose it probably is, and why. These are kept apart from what the code proves, and out of every count and grade.
 * **Right where you delete.** On the Plugins screen, each plugin you have looked up gets a line such as "Leaves 12 things behind when deleted", linking to its details.
 * **A Site Health check.** Once you have looked up your plugins, Site Health lists scheduled events that nothing on the site listens for.
 * **A scan that fits your host.** It works a few seconds at a time, so it does not time out, and you can leave and carry on later. When a plugin is updated, its result is marked out of date and can be scanned again.
@@ -32,6 +33,7 @@ What to keep in mind:
 * **It is read-only.** Sediment never deletes or changes anything except its own saved results.
 * **Every number is a floor.** Static analysis names most of what a plugin writes, not all of it, and the screen shows how much of each plugin the analysis could name.
 * **A scan can be incomplete.** A file that needs more memory than your server allows is skipped. The screen says so, and gives that plugin no grade.
+* **"Likely" means likely.** An add-on that names its data after the plugin it extends can be mistaken for that plugin, above all once the add-on is gone. Check before you remove a row on the strength of it.
 * **The Index describes one pinned version of each plugin.** When yours is different, the screen says so. A scan always reads the version you have.
 * **An event nothing listens for is a lead, not a verdict.** Some plugins attach their cron handler only while cron is running. Check the plugin an event belongs to before you remove it with another tool.
 
@@ -104,6 +106,13 @@ Nothing. It keeps lookup results in `sediment_index_cache` and scan results in `
 
 == Changelog ==
 
+= 0.18.0 =
+* Names in your database that no code spells out now get a likely owner, with the reason, when one plugin's own names start the same way. They are marked as likely and never counted or graded.
+* An owner known only from the start of a name is now marked as likely in the Database view. Before, it was shown as certain.
+* A name that two plugins store is no longer credited to one of them.
+* Themes, must-use plugins and single-file plugins now appear as owners in the Database view.
+* Scans find the option behind each classic widget, options written with raw SQL, and options registered as settings, in the Customizer too.
+
 = 0.17.0 =
 * Scan this site: the full Sediment analyzer now runs inside the plugin, on your own server. It covers every plugin and theme you have, premium and custom ones included, and sends nothing anywhere. Needs PHP 8.1 or newer.
 * What a scan finds comes with the file and line that stores it. A theme's Customizer settings have none, because WordPress itself stores them.
@@ -140,6 +149,9 @@ Nothing. It keeps lookup results in `sediment_index_cache` and scan results in `
 * First release: the Tools → Plugin Leftovers screen, backed by the Sediment Index.
 
 == Upgrade Notice ==
+
+= 0.18.0 =
+Shows the likely owner of names no code spells out, and finds widget options. Scan your site again after updating.
 
 = 0.17.0 =
 Scans every plugin and theme on your own server, with the file and line behind each finding. Needs PHP 8.1 for scans.

@@ -228,15 +228,16 @@ Also off the original plan, and pulled forward because people asked:
 - The proof is the golden corpus: the packaged analyzer, on PHP 8.1 at 256 MB
   and pausing every half second, must produce the same ten manifests.
 
-## 0.18 — next
+## 0.18 — shipped
 
 - **Names the code does not spell out.** When a plugin builds an option name at
   runtime, the site's own database often holds the finished name. Matching the
   two gives a likely owner, always labelled as likely, and never used for a
   grade.
-- Customizer settings, widgets, and options written with raw SQL.
+- Widgets, options written with raw SQL, and the options behind registered and
+  Customizer settings.
 
-## 0.19 — planned
+## 0.19 — next
 
 - **Less work per scan**: each file read once instead of twice, and only changed
   files read again. It ships only if the time and memory saved are real.

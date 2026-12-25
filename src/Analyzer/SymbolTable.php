@@ -86,6 +86,11 @@ final class SymbolTable
         return $class === null ? null : ($this->parents[strtolower($class)] ?? null);
     }
 
+    public function hasSubclass(string $class): bool
+    {
+        return in_array(strtolower($class), $this->parents, true);
+    }
+
     public function hasClassConstant(string $class, string $constant): bool
     {
         return $this->declaringClass($this->classConstants, $class, $constant) !== null;

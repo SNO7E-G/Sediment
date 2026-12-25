@@ -82,6 +82,66 @@ final class TableStatements
     }
 
     /**
+     * The name and autoload flag of each row an `INSERT` or `REPLACE` puts in
+     * the options table. Each is its literal text, or the number of the
+     * `prepare()` placeholder it comes from, and whether the literal is whole:
+     * SQL resolved only in part can stop in the middle of a value.
+     *
+     * @return list<array{option_name: array{0: string|null, 1: int|null, 2: bool}, autoload?: array{0: string|null, 1: int|null, 2: bool}}>
+     */
+    public static function insertedOptions(string $sql): array
+    {
+        $head = '/^\s*(?:INSERT|REPLACE)\s+(?:IGNORE\s+)?INTO\s+`?\{prefix\}options`?\s*\(([\w\s`,]+)\)\s*VALUES?\s*\(/i';
+        if (preg_match($head, $sql, $m) !== 1) {
+            return [];
+        }
+
+        $columns = array_map(static fn (string $c): string => strtolower(trim($c, " \t\r\n`")), explode(',', $m[1]));
+        if (!in_array('option_name', $columns, true)) {
+            return [];
+        }
+
+        $rest = substr($sql, strlen($m[0]));
+        $placeholders = 0;
+        $rows = [];
+        do {
+            $values = [];
+            $end = '';
+            foreach ($columns as $column) {
+                // A quoted string (possibly cut off), a placeholder, or a bare word or number.
+                if (preg_match('/^\s*(?:([\'"])((?:(?!\1)[^\\\\]|\\\\.|\1\1)*)(\1?)|(%(?:\d+\$)?[sdf])|([^\s,()\'"]+))\s*(,|\)|$)/s', $rest, $v) !== 1) {
+                    $end = ''; // a function call or an expression: what follows cannot be lined up
+                    break;
+                }
+                $rest = substr($rest, strlen($v[0]));
+                $end = $v[6];
+
+                $text = $v[4] !== '' ? $v[4] : $v[2];
+                if (preg_match('/^%(?:(\d+)\$)?[sdf]$/', $text, $p) === 1) {
+                    $values[$column] = [null, isset($p[1]) ? (int) $p[1] - 1 : $placeholders++, true];
+                } elseif (preg_match('/^([^%]*)%(?:\d+\$)?[sdf]/', $text, $p) === 1) {
+                    // 'acme_%s': only the text before the placeholder is known.
+                    $values[$column] = [$p[1], null, false];
+                    $placeholders += (int) preg_match_all('/%[sdf]/', $text);
+                } else {
+                    $values[$column] = $v[1] !== '' ? [stripslashes($v[2]), null, $v[3] !== ''] : [null, null, false];
+                }
+                if ($end !== ',') {
+                    break;
+                }
+            }
+
+            $row = ['option_name' => $values['option_name'] ?? [null, null, false]];
+            if (isset($values['autoload'])) {
+                $row['autoload'] = $values['autoload'];
+            }
+            $rows[] = $row;
+        } while ($end === ')' && preg_match('/^\s*,\s*\(/', $rest, $next) === 1 && ($rest = substr($rest, strlen($next[0]))) !== '');
+
+        return $rows;
+    }
+
+    /**
      * The key column and artifact type of a core keyed table, or nulls.
      *
      * @return array{0: string|null, 1: string|null}

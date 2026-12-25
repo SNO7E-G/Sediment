@@ -181,6 +181,32 @@ file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '2.0') . 
 $finish();
 $updatedScan = $scanned();
 
+// Names no line of code proves: one in the plugin's family of names, and one it
+// registers as a setting. Shown as likely, kept out of what is counted.
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '3.0') . "update_option( 'sdmf_a', 1 );\nupdate_option( 'sdmf_b', 1 );\nupdate_option( 'sdmf_c', 1 );\nregister_setting( 'fixture', 'fixture_colour' );\n");
+update_option('sdmf_built_at_runtime', 1, false);
+update_option('fixture_colour', 'red', false);
+$wpdb->query("CREATE TABLE {$wpdb->prefix}sdmf_log (id INT)");
+wp_schedule_single_event(time() + 600, 'sdmf_later');
+Sediment_Engine::start([$fixtureId]);
+$installed();
+$finish();
+$likelyItems = array_column($scanned()['items'] ?? [], 'key');
+$likelyGrade = $scanned()['grade'] ?? null;
+$likely = array_column(Sediment_Site::likely(Sediment_Site::owners(['sediment-fixture' => $scanned()]))['sediment-fixture'] ?? [], 'claim', 'key');
+ob_start();
+Sediment_Admin::render();
+$likelyScreen = (string) ob_get_clean();
+$_GET['view'] = 'database';
+ob_start();
+Sediment_Admin::render();
+$likelyDatabase = (string) ob_get_clean();
+unset($_GET['view']);
+delete_option('sdmf_built_at_runtime');
+delete_option('fixture_colour');
+$wpdb->query("DROP TABLE {$wpdb->prefix}sdmf_log");
+wp_clear_scheduled_hook('sdmf_later');
+
 // Deleted while queued: passed over.
 Sediment_Engine::start([$fixtureId, $themeId]);
 array_map('unlink', (array) glob($fixture . '/*.php'));
@@ -240,6 +266,11 @@ echo json_encode([
     'joined' => $joined === $joinedExpected,
     'not_mixed' => $notMixed,
     'updated_version' => $updatedScan['version'] ?? null,
+    'likely' => array_map(static fn (array $claim): string => $claim['likely'], $likely),
+    'likely_items' => $likelyItems,
+    'likely_grade' => $likelyGrade,
+    'likely_screen' => str_contains($likelyScreen, 'Likely stored by it too') && str_contains($likelyScreen, 'sdmf_built_at_runtime') && str_contains($likelyScreen, 'and 4 likely'),
+    'likely_database' => preg_match('/<code>sdmf_later<\/code>.{0,400}Sediment Fixture.{0,200}Likely/s', $likelyDatabase) === 1,
     'updated_items' => array_column($updatedScan['items'] ?? [], 'key'),
     'deleted_finished' => $deletedSteps < 200,
     'theme_full_status' => $themeScan['status'] ?? null,

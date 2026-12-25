@@ -29,11 +29,12 @@ use Sediment\Analyzer\Wpdb;
  *
  * Rows written straight into the options table with `$wpdb->insert()` or
  * `$wpdb->replace()` are options too, read from the `option_name` and
- * `autoload` columns of the data array.
+ * `autoload` columns of the data array, and so are rows written with raw SQL:
+ * `$wpdb->query("INSERT INTO {$wpdb->options} (option_name, ...) VALUES (...)")`.
  *
  * register_setting is intentionally excluded: it registers a setting with the
  * Settings API but does not itself write an option row, so counting it would
- * manufacture false positives.
+ * manufacture false positives. {@see SettingVisitor} notes the name instead.
  */
 final class OptionVisitor extends AbstractDetectionVisitor
 {
@@ -72,6 +73,7 @@ final class OptionVisitor extends AbstractDetectionVisitor
     {
         if ($node instanceof MethodCall) {
             $this->inspectWpdbWrite($node);
+            $this->inspectWpdbQuery($node);
 
             return;
         }
@@ -178,6 +180,76 @@ final class OptionVisitor extends AbstractDetectionVisitor
             autoload: $autoload,
             expression: $resolution->raw,
         );
+    }
+
+    /**
+     * `$wpdb->query("INSERT INTO {$wpdb->options} (option_name, ...) VALUES (...)")`,
+     * with or without `prepare()`. Only a statement that lists its columns is
+     * read, since those say which value is the name.
+     */
+    private function inspectWpdbQuery(MethodCall $node): void
+    {
+        $sql = Wpdb::isMethodCall($node, 'query') ? $this->argValue($this->args($node), 0, 'query') : null;
+        $prepared = [];
+        if ($sql instanceof MethodCall && Wpdb::isMethodCall($sql, 'prepare')) {
+            $prepared = array_column(array_slice($this->args($sql), 1), 'value');
+            // prepare($sql, [$a, $b]) takes its values as one array too.
+            if (count($prepared) === 1 && $prepared[0] instanceof Array_) {
+                $prepared = array_column($prepared[0]->items, 'value');
+            }
+            $sql = $this->argValue($this->args($sql), 0, 'query');
+        }
+        if ($sql === null) {
+            return;
+        }
+
+        $statement = $this->resolveKey($sql);
+        $rows = $statement->value !== null ? TableStatements::insertedOptions($statement->value) : [];
+        foreach ($rows as $row) {
+            // What a wrapper's callers pass is looked up by line, so it can
+            // stand for one name per call, not for several rows.
+            $key = $this->sqlValue($row['option_name'], $prepared, count($rows) === 1 ? $node : null);
+            $autoload = self::AUTOLOAD_YES; // the column's default
+            if (isset($row['autoload'])) {
+                [$flag, $placeholder] = $row['autoload'];
+                $flag = $placeholder !== null ? $prepared[$placeholder] ?? null : new String_((string) $flag);
+                $autoload = $flag !== null ? $this->readAutoloadValue($flag) : self::AUTOLOAD_UNKNOWN;
+            }
+
+            $this->findings[] = new Finding(
+                type: 'option',
+                function: '$wpdb->query',
+                key: $key->key(),
+                confidence: $key->confidence,
+                file: $this->file,
+                line: $node->getStartLine(),
+                autoload: $autoload,
+                expression: $key->isResolved() ? null : $key->raw ?? $statement->raw,
+            );
+        }
+    }
+
+    /**
+     * @param array{0: string|null, 1: int|null, 2: bool} $value from {@see TableStatements::insertedOptions()}
+     * @param list<Expr> $prepared
+     */
+    private function sqlValue(array $value, array $prepared, ?MethodCall $node): Resolution
+    {
+        [$literal, $placeholder, $complete] = $value;
+        if ($placeholder !== null) {
+            $argument = $prepared[$placeholder] ?? null;
+
+            return match (true) {
+                $argument === null => Resolution::dynamic(),
+                $node !== null => $this->resolveFindingKey($argument, $node),
+                default => $this->resolveKey($argument),
+            };
+        }
+        if ($literal === null || $literal === '') {
+            return Resolution::dynamic();
+        }
+
+        return $complete ? Resolution::resolved($literal) : Resolution::pattern($literal);
     }
 
     /**

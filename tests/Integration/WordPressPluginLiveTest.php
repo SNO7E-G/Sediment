@@ -75,6 +75,11 @@ final class WordPressPluginLiveTest extends TestCase
         self::assertEqualsCanonicalizing(['sdmf_helper', 'sdmf_settings'], $result['not_mixed'], 'one target never gets another one\'s findings');
         self::assertSame('2.0', $result['updated_version']);
         self::assertSame(['sdmf_two'], $result['updated_items'], 'nothing read from the old version is kept');
+        self::assertEquals(['fixture_colour' => 'setting', 'sdmf_built_at_runtime' => 'family', 'sdmf_later' => 'family', '{prefix}sdmf_log' => 'family'], $result['likely'], 'names no code proves are matched to their likely owner');
+        self::assertSame(['sdmf_a', 'sdmf_b', 'sdmf_c'], $result['likely_items'], 'and never join what is proven');
+        self::assertSame('D', $result['likely_grade'], 'so the grade rests on proof alone');
+        self::assertTrue($result['likely_screen']);
+        self::assertTrue($result['likely_database'], 'the Database view says which owners are only likely');
         self::assertTrue($result['deleted_finished'], 'a plugin deleted while queued does not hold the scan up');
         self::assertSame('scanned', $result['theme_full_status']);
         self::assertSame('', $result['theme_full_grade'], 'a theme has no uninstall routine to grade');
