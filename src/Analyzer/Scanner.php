@@ -19,9 +19,11 @@ use Sediment\Analyzer\Visitors\ScheduleVisitor;
 use Sediment\Analyzer\Visitors\ScopeTracker;
 use Sediment\Analyzer\Visitors\OptionVisitor;
 use Sediment\Analyzer\Visitors\RewriteVisitor;
+use Sediment\Analyzer\Visitors\SettingVisitor;
 use Sediment\Analyzer\Visitors\StructureVisitor;
 use Sediment\Analyzer\Visitors\TableVisitor;
 use Sediment\Analyzer\Visitors\TransientVisitor;
+use Sediment\Analyzer\Visitors\WidgetVisitor;
 use Sediment\Cleanup\CleanupDiffer;
 use Sediment\Cleanup\CleanupVisitor;
 
@@ -129,6 +131,7 @@ final class Scanner
      *     files: list<string>,
      *     findings: list<Finding>,
      *     errors: list<array{file: string, message: string, code: ErrorCode::*}>,
+     *     settings: list<array{key: string, file: string, line: int}>,
      *     cleanup: array{has_uninstall_php: bool, has_uninstall_hook: bool, conditional: bool, condition_option: string|null, condition_default: bool|string|null}
      * }
      */
@@ -303,6 +306,8 @@ final class Scanner
             new FilesystemVisitor($entry['file'], $resolver, $state->callSites, $scope),
             new DropinVisitor($entry['file'], $resolver, $state->callSites, $scope),
             new ScheduleVisitor($entry['file'], $resolver, $state->callSites, $scope),
+            new WidgetVisitor($entry['file'], $resolver, $state->symbols, $state->callSites, $scope),
+            $settings = new SettingVisitor($entry['file'], $resolver, $state->callSites, $scope),
         ];
         $cleanup = $creditsCleanup ? new CleanupVisitor($entry['file'], $resolver, $state->callSites, $scope) : null;
 
@@ -327,6 +332,7 @@ final class Scanner
                 }
             }
         }
+        array_push($state->settings, ...$settings->settings());
         if ($cleanup === null) {
             return;
         }
@@ -348,6 +354,7 @@ final class Scanner
      *     files: list<string>,
      *     findings: list<Finding>,
      *     errors: list<array{file: string, message: string, code: ErrorCode::*}>,
+     *     settings: list<array{key: string, file: string, line: int}>,
      *     cleanup: array{has_uninstall_php: bool, has_uninstall_hook: bool, conditional: bool, condition_option: string|null, condition_default: bool|string|null}
      * }
      */
@@ -371,6 +378,7 @@ final class Scanner
             'files' => $state->files,
             'findings' => $findings,
             'errors' => $state->errors,
+            'settings' => $state->settings,
             'cleanup' => [
                 'has_uninstall_php' => $state->hasUninstallPhp,
                 'has_uninstall_hook' => $state->callbacks !== [],

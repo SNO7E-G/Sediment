@@ -173,6 +173,44 @@ $left(['current' => $fixtureId, 'version' => '1.0']);
 $finish();
 $notMixed = array_column($scanned()['items'] ?? [], 'key');
 
+// Sediment itself updated halfway through: what the old analyzer read is dropped.
+$dropsOldState = [];
+foreach ([SEDIMENT_PLUGIN_VERSION, '0.1.0'] as $engine) {
+    Sediment_Engine::start([$fixtureId]);
+    $left(['budget' => 0]);
+    Sediment_Engine::step($installed());
+    [$format, $body] = explode(':', (string) get_option(Sediment_Engine::STATE), 2);
+    $body = (string) base64_decode($body, true);
+    $half = unserialize($format === 'gz' ? (string) gzuncompress($body) : $body);
+    $half->settings[] = ['key' => 'read_before', 'file' => 'x.php', 'line' => 1];
+    $body = serialize($half);
+    update_option(Sediment_Engine::STATE, $format . ':' . base64_encode($format === 'gz' ? (string) gzcompress($body) : $body), false);
+    $left(['engine' => $engine]);
+    $finish();
+    $dropsOldState[] = in_array('read_before', $scanned()['settings'] ?? [], true);
+}
+
+// The same after the host had ended the old version's last step: started over,
+// not given up on. And if the host ends the first new step too, as soon as the
+// job is saved, nothing the old version read is left to go on from.
+Sediment_Engine::start([$fixtureId]);
+$left(['budget' => 0]);
+Sediment_Engine::step($installed());
+$left(['engine' => '0.1.0', 'budget' => 0, 'running' => true]);
+$endStep = static function (): void {
+    throw new RuntimeException('The host ended the step.');
+};
+add_action('update_option_' . Sediment_Engine::JOB, $endStep);
+try {
+    Sediment_Engine::step($installed());
+} catch (RuntimeException) {
+    Sediment_Engine::unlock();
+}
+remove_action('update_option_' . Sediment_Engine::JOB, $endStep);
+$afterUpdate = [Sediment_Engine::job()['engine'] ?? null, get_option(Sediment_Engine::STATE)];
+$finish();
+$afterUpdate[] = $scanned()['status'] ?? null;
+
 // Updated halfway through: the result is for the version now installed.
 Sediment_Engine::start([$fixtureId]);
 $left(['budget' => 0]);
@@ -180,6 +218,54 @@ Sediment_Engine::step($installed());
 file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '2.0') . "update_option( 'sdmf_two', 1 );\n");
 $finish();
 $updatedScan = $scanned();
+
+// Names no line of code proves: one in the plugin's family of names, and one it
+// registers as a setting. Shown as likely, kept out of what is counted.
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '3.0') . "update_option( 'sdmf_a', 1 );\nupdate_option( 'sdmf_b', 1 );\nupdate_option( 'sdmf_c', 1 );\nregister_setting( 'fixture', 'fixture_colour' );\n");
+update_option('sdmf_built_at_runtime', 1, false);
+update_option('fixture_colour', 'red', false);
+$wpdb->query("CREATE TABLE {$wpdb->prefix}sdmf_log (id INT)");
+wp_schedule_single_event(time() + 600, 'sdmf_later');
+Sediment_Engine::start([$fixtureId]);
+$installed();
+$finish();
+$likelyItems = array_column($scanned()['items'] ?? [], 'key');
+$likelyGrade = $scanned()['grade'] ?? null;
+$likely = array_column(Sediment_Site::likely(Sediment_Site::owners(['sediment-fixture' => $scanned()]))['sediment-fixture'] ?? [], 'claim', 'key');
+ob_start();
+Sediment_Admin::render();
+$likelyScreen = (string) ob_get_clean();
+preg_match_all('/data-sdm-show="(\w*)".*?__n">(\d+)</s', explode('</details>', explode('id="sdm-sediment-fixture"', $likelyScreen, 2)[1] ?? '', 2)[0], $picks);
+$picks = array_map(static fn (string $name, string $count): string => $name . ':' . $count, $picks[1], $picks[2]);
+$_GET['view'] = 'database';
+ob_start();
+Sediment_Admin::render();
+$likelyDatabase = (string) ob_get_clean();
+
+// Nothing but a theme scanned: what it stores is still credited to it.
+$allScans = Sediment_Scanner::cached();
+$allLookups = get_option(Sediment_Index::OPTION);
+delete_option(Sediment_Index::OPTION);
+update_option(Sediment_Scanner::OPTION, [$themeId => ['items' => [['type' => 'option', 'group' => 'options', 'key' => 'sdmf_later', 'cleaned' => false], ['type' => 'cron', 'group' => 'cron', 'key' => 'sdmf_later', 'cleaned' => false]]] + $scanned()], false);
+ob_start();
+Sediment_Admin::render();
+$themeOnly = preg_match('/<code>sdmf_later<\/code>\s*<\/td>\s*<td[^>]*>\s*' . preg_quote(esc_html(wp_get_theme()->get('Name')), '/') . '/', (string) ob_get_clean()) === 1;
+unset($_GET['view']);
+update_option(Sediment_Scanner::OPTION, $allScans, false);
+update_option(Sediment_Index::OPTION, $allLookups, false);
+
+// Nothing proven, one name likely: the list is still there to open.
+file_put_contents($fixture . '/sediment-fixture.php', sprintf($header, '4.0') . "register_setting( 'fixture', 'fixture_colour' );\n");
+Sediment_Engine::start([$fixtureId]);
+$installed();
+$finish();
+ob_start();
+Sediment_Admin::render();
+$onlyLikely = str_contains((string) ob_get_clean(), 'Show 1 likely');
+delete_option('sdmf_built_at_runtime');
+delete_option('fixture_colour');
+$wpdb->query("DROP TABLE {$wpdb->prefix}sdmf_log");
+wp_clear_scheduled_hook('sdmf_later');
 
 // Deleted while queued: passed over.
 Sediment_Engine::start([$fixtureId, $themeId]);
@@ -240,6 +326,17 @@ echo json_encode([
     'joined' => $joined === $joinedExpected,
     'not_mixed' => $notMixed,
     'updated_version' => $updatedScan['version'] ?? null,
+    'likely' => array_map(static fn (array $claim): string => $claim['likely'], $likely),
+    'likely_items' => $likelyItems,
+    'likely_grade' => $likelyGrade,
+    'likely_screen' => str_contains($likelyScreen, 'Likely stored by it too') && str_contains($likelyScreen, 'sdmf_built_at_runtime') && str_contains($likelyScreen, 'and 4 likely'),
+    'drops_old_state' => $dropsOldState,
+    'after_update' => $afterUpdate === [SEDIMENT_PLUGIN_VERSION, false, 'scanned'],
+    'theme_only_owner' => $themeOnly,
+    'only_likely' => $onlyLikely,
+    'picks' => $picks,
+    'core_owner' => preg_match('/<code>wp_version_check<\/code>\s*<\/td>\s*<td[^>]*>\s*<span[^>]*>WordPress</', $likelyDatabase) === 1,
+    'likely_database' => preg_match('/<code>sdmf_later<\/code>.{0,400}Sediment Fixture.{0,200}Likely/s', $likelyDatabase) === 1,
     'updated_items' => array_column($updatedScan['items'] ?? [], 'key'),
     'deleted_finished' => $deletedSteps < 200,
     'theme_full_status' => $themeScan['status'] ?? null,

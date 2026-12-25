@@ -81,6 +81,92 @@ final class TableStatements
         return $rows;
     }
 
+    /** A `wpdb::prepare()` placeholder: its argument number, its padding, and its type. */
+    private const PLACEHOLDER = '%(?:(\d+)\$)?([-+0-9.]*)([sdfFi])';
+
+    /**
+     * The name and autoload flag of each row an `INSERT` or `REPLACE` puts in
+     * the options table. Each is its literal text, or the number of the
+     * `prepare()` placeholder it comes from, and whether the literal is whole:
+     * SQL resolved only in part can stop in the middle of a value.
+     *
+     * @param bool $prepared whether the SQL goes through `prepare()`; elsewhere a `%` is just a `%`
+     * @return list<array{option_name: array{0: string|null, 1: int|null, 2: bool}, autoload?: array{0: string|null, 1: int|null, 2: bool}}>
+     */
+    public static function insertedOptions(string $sql, bool $prepared): array
+    {
+        $head = '/^\s*(?:INSERT|REPLACE)\s+(?:IGNORE\s+)?INTO\s+`?\{prefix\}options`?\s*\(([\w\s`,]+)\)\s*VALUES?\s*\(/i';
+        if (preg_match($head, $sql, $m) !== 1) {
+            return [];
+        }
+
+        $columns = array_map(static fn (string $c): string => strtolower(trim($c, " \t\r\n`")), explode(',', $m[1]));
+        if (!in_array('option_name', $columns, true)) {
+            return [];
+        }
+
+        $rest = substr($sql, strlen($m[0]));
+        $placeholders = 0;
+        $rows = [];
+        do {
+            $values = [];
+            $end = '';
+            foreach ($columns as $column) {
+                // A quoted string (possibly cut off), or a bare placeholder, word or number.
+                if (preg_match('/^\s*(?:([\'"])((?:(?!\1)[^\\\\]|\\\\.|\1\1)*)(\1?)|([^\s,()\'"]+))\s*(,|\)|$)/s', $rest, $v) !== 1) {
+                    $end = ''; // a function call or an expression: what follows cannot be lined up
+                    break;
+                }
+                $rest = substr($rest, strlen($v[0]));
+                $end = $v[5];
+
+                $text = $v[4] !== '' ? $v[4] : $v[2];
+                $values[$column] = [null, null, false];
+                if ($prepared && preg_match('/^' . self::PLACEHOLDER . '$/', $text, $p) === 1) {
+                    $argument = $p[1] !== '' ? (int) $p[1] - 1 : $placeholders++;
+                    if ($p[2] . $p[3] === 's') { // %d and %05s store something other than the argument
+                        $values[$column] = [null, $argument, true];
+                    }
+                } elseif ($prepared && preg_match('/^((?:[^%]|%%)*)' . self::PLACEHOLDER . '/', $text, $p) === 1) {
+                    // 'acme_%s': only the text before the placeholder is known.
+                    $values[$column] = [str_replace('%%', '%', self::unquote($p[1], $v[1])), null, false];
+                    // Only those without a number of their own take the next argument.
+                    $placeholders += (int) preg_match_all('/%%(*SKIP)(*FAIL)|%[-+0-9.]*[sdfFi]/', $text);
+                } elseif ($v[1] !== '') {
+                    $literal = self::unquote($v[2], $v[1]);
+                    $values[$column] = [$prepared ? str_replace('%%', '%', $literal) : $literal, null, $v[3] !== ''];
+                }
+                if ($end !== ',') {
+                    break;
+                }
+            }
+
+            $row = ['option_name' => $values['option_name'] ?? [null, null, false]];
+            if (in_array('autoload', $columns, true)) {
+                $row['autoload'] = $values['autoload'] ?? [null, null, false]; // listed, but not read: unknown, not the default
+            }
+            $rows[] = $row;
+        } while ($end === ')' && preg_match('/^\s*,\s*\(/', $rest, $next) === 1 && ($rest = substr($rest, strlen($next[0]))) !== '');
+
+        return $rows;
+    }
+
+    /**
+     * The text a quoted SQL string stands for, as MySQL reads it: a doubled
+     * quote is one, a few letters after a backslash are control characters,
+     * `\%` and `\_` keep their backslash, and any other character loses it.
+     */
+    private static function unquote(string $text, string $quote): string
+    {
+        $escapes = ['0' => "\0", 'b' => "\x08", 'n' => "\n", 'r' => "\r", 't' => "\t", 'Z' => "\x1a", '%' => '\%', '_' => '\_'];
+
+        return (string) preg_replace_callback(
+            '/\\\\(.)|' . $quote . $quote . '/s',
+            static fn (array $m): string => isset($m[1]) ? $escapes[$m[1]] ?? $m[1] : $quote,
+            $text,
+        );
+    }
+
     /**
      * The key column and artifact type of a core keyed table, or nulls.
      *

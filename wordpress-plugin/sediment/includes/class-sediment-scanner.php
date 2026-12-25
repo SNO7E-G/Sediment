@@ -144,6 +144,10 @@ class Sediment_Scanner {
 				'parent'  => $parent ? (string) $parent->get( 'Name' ) : '',
 			);
 		}
+		foreach ( $targets as $id => $target ) {
+			// Who a stored name belongs to: the slug where there is one, as in the Index.
+			$targets[ $id ]['owner'] = null !== $target['slug'] ? $target['slug'] : $id;
+		}
 
 		return $targets;
 	}

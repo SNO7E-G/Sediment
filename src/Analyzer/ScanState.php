@@ -66,6 +66,9 @@ final class ScanState
     /** @var list<array{from: string, to: string}> */
     public array $requires = [];
 
+    /** @var list<array{key: string, file: string, line: int}> option names registered as settings, which is not the same as written */
+    public array $settings = [];
+
     public bool $hasUninstallPhp = false;
 
     /** @var array<int, Node[]> syntax trees held from pass 1, by index into $parsed; never stored */
@@ -119,6 +122,7 @@ final class ScanState
             'guards' => $this->guards,
             'blankets' => $this->blankets,
             'requires' => $this->requires,
+            'settings' => $this->settings,
             'hasUninstallPhp' => $this->hasUninstallPhp,
         ];
     }

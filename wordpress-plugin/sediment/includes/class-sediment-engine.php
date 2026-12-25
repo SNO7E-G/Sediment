@@ -124,6 +124,7 @@ class Sediment_Engine {
 				'total'   => count( $ids ),
 				'current' => '',
 				'version' => '',
+				'engine'  => SEDIMENT_PLUGIN_VERSION,
 				'read'    => 0,
 				'files'   => 0,
 				'budget'  => self::budget(),
@@ -226,6 +227,17 @@ class Sediment_Engine {
 	 * @return array<string, mixed>|null The job afterwards; null once it is finished.
 	 */
 	private static function work( array $job, array $targets ) {
+		// Sediment was updated halfway through: read the current target again
+		// from the start, and forget what went wrong under the old version.
+		// The stored state goes before the job says it is the new version's.
+		if ( ! isset( $job['engine'] ) || SEDIMENT_PLUGIN_VERSION !== $job['engine'] ) {
+			delete_option( self::STATE );
+			$job['engine']  = SEDIMENT_PLUGIN_VERSION;
+			$job['running'] = false;
+			$job['failed']  = 0;
+			$job['budget']  = self::budget();
+		}
+
 		// Counted before anything is loaded: when the scan has outgrown the
 		// memory here, loading or storing it is what ends each step, and no
 		// smaller step helps.
@@ -368,7 +380,16 @@ class Sediment_Engine {
 			}
 		}
 
+		// Settings a form saves: WordPress writes the row, so no write names it.
+		$settings = array_unique( array_column( $scan['settings'], 'key' ) );
+		foreach ( $summary['items'] as $item ) {
+			if ( 'options' === $item['group'] ) {
+				$settings = array_diff( $settings, array( $item['key'] ) );
+			}
+		}
+
 		return array(
+			'settings'   => array_values( $settings ),
 			'status'     => 'scanned',
 			'version'    => $target['version'],
 			'scanned'    => time(),

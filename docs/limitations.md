@@ -66,10 +66,22 @@ Where a key has a stable leading literal (`'mp_' . $x`), it is reported as a
 
 ## What is not detected yet
 
-Options written with a raw SQL string (`$wpdb->query("INSERT INTO …options …")`),
-widget instances, theme mods (`set_theme_mod`), site meta on multisite, and
-`wp-config.php` / `.htaccess` edits. These are on the roadmap. Rows written with
-`$wpdb->insert()` or `$wpdb->replace()` into the options table are detected.
+Theme mods (`set_theme_mod`), site meta on multisite, and `wp-config.php` /
+`.htaccess` edits. A theme mod lives in the active theme's own row, so there is
+no row of the plugin's to report.
+
+Some cases are only partly covered:
+
+- **Widgets** are read from classes that extend `WP_Widget` directly. A plugin
+  with its own base widget class, like WooCommerce, sets each id somewhere else,
+  and that write is reported as `dynamic`. A widget class counts even if nothing
+  in the plugin registers it, as any other write counts without proof that it
+  runs, so check a generated `uninstall.php` for widgets the plugin ships unused.
+- **Raw SQL** is read from `INSERT` and `REPLACE` statements that list their
+  columns. `INSERT … SELECT` and `INSERT … SET` are not.
+- **Registered settings** (`register_setting()`, and Customizer settings with
+  `'type' => 'option'`) are noted but not reported as created: the row exists
+  only once somebody saves the form.
 
 Some things are detected but deliberately never written into a generated
 `uninstall.php`: **post types and taxonomies**, because deleting posts or terms
@@ -97,6 +109,14 @@ track which role received them. All are reported so a human can decide.
 - It reads code, not the site: it does not know which features of a plugin are
   switched on, so an item it lists may not be in your database. The screen shows
   which ones are.
+- **A likely owner is an inference.** A stored name that no code spells out is
+  matched by the words it starts with. An add-on often names its data after the
+  plugin it extends, so `woocommerce_…` rows left by a deleted add-on may be
+  credited to WooCommerce. Names are compared in whole words, so Wordfence's
+  `wfconfig` tables, which have no separator, get no owner this way. Likely names
+  are never counted, graded, or passed to the generated `uninstall.php`. Only
+  options, tables and scheduled events are matched, and only the first 20,000
+  option names of a site.
 - Themes, must-use plugins and drop-ins have no uninstall routine in WordPress,
   so what they store is listed without a grade.
 

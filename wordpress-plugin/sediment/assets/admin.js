@@ -73,6 +73,53 @@
 }() );
 
 /**
+ * Narrow one plugin's items down to those that stay, those in the database, or
+ * the likely ones, and by name.
+ */
+( function () {
+	'use strict';
+
+	Array.prototype.forEach.call( document.querySelectorAll( '[data-sdm-picks]' ), function ( bar ) {
+		var details = bar.parentNode;
+		var rows = Array.prototype.slice.call( details.querySelectorAll( '[data-sdm-item]' ) );
+		var blocks = details.querySelectorAll( '.sdm-items--stack, .sdm-likely' );
+		var chips = Array.prototype.slice.call( bar.querySelectorAll( '[data-sdm-show]' ) );
+		var find = bar.querySelector( '[data-sdm-find]' );
+		var none = bar.querySelector( '[data-sdm-none]' );
+		var show = '';
+
+		function apply() {
+			var needle = find.value.trim().toLowerCase();
+			var shown = 0;
+
+			rows.forEach( function ( row ) {
+				var match = ( ! show || row.dataset.sdmItem.split( ' ' ).indexOf( show ) !== -1 ) &&
+					( ! needle || row.querySelector( 'code' ).textContent.toLowerCase().indexOf( needle ) !== -1 );
+				row.hidden = ! match;
+				shown += match ? 1 : 0;
+			} );
+			// A table with nothing left in it goes too, heading and all.
+			Array.prototype.forEach.call( blocks, function ( block ) {
+				block.hidden = ! block.querySelector( '[data-sdm-item]:not([hidden])' );
+			} );
+			none.textContent = shown ? '' : none.dataset.text;
+		}
+
+		chips.forEach( function ( chip ) {
+			chip.addEventListener( 'click', function () {
+				show = chip.dataset.sdmShow;
+				chips.forEach( function ( other ) {
+					other.setAttribute( 'aria-pressed', String( other === chip ) );
+				} );
+				apply();
+			} );
+		} );
+		find.addEventListener( 'input', apply );
+		bar.hidden = false;
+	} );
+}() );
+
+/**
  * The scan: ask for one step after another until the server says it is done.
  * Each step saves its progress, so leaving the page only pauses it. Without
  * this script the button still works, one step per click.

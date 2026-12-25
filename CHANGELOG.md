@@ -8,6 +8,57 @@ All notable changes to Sediment are recorded here. The format follows
 ready rather than per change, so each one carries real features. Public
 interfaces — including the manifest schema — may still change before 1.0.
 
+## [0.18.0] — 2026-12-25
+
+Names the code does not spell out. A plugin that builds an option name while it
+runs leaves nothing to read in its source, but the finished name is often in the
+site's own database.
+
+### Added
+
+- **Likely owners** in the WordPress plugin. A stored option, table or scheduled
+  event that no code names is matched to the plugin whose own names start with
+  the same words, provided it has at least three of them and nine in ten of all
+  the names that do. The reason is shown next to it. Likely owners are marked as
+  such, listed apart from proven items, and never counted or graded.
+- The rule was chosen by measuring it on simulated sites drawn from 4,300
+  plugins in the Index, hiding one name at a time. It found the right plugin for
+  84 in 100 and named the wrong one for about 1 in 1,000. For a plugin that is no
+  longer installed, about 1 in 100 of its names were credited to another, nearly
+  always an add-on sharing a parent's name.
+- **Widgets.** A class that extends `WP_Widget` is reported with the
+  `widget_*` option WordPress keeps it in. WordPress writes that row as soon as
+  the widget is registered, and loads it on every request.
+- **Options written with raw SQL**, `INSERT INTO {$wpdb->options}` and
+  `REPLACE INTO`, with or without `$wpdb->prepare()`, one row or several.
+- **Filters inside a plugin's item list**: what stays on delete, what is in the
+  database, what is likely, and a search by name.
+- **Registered settings.** Names passed to `register_setting()`, and Customizer
+  settings stored as options, are noted by the scan (`settings` in
+  `Scanner::finish()`). Registering writes nothing, so they are not in the
+  manifest and do not affect a grade; the WordPress plugin uses them to say whose
+  a stored row is.
+
+### Changed
+
+- In the plugin's Database view, an owner known only from the start of a name is
+  marked as likely. It used to be shown as certain.
+- The Database view says "WordPress" for what WordPress itself stores, and "Not
+  known" where it used to show a dash.
+- Where two wildcard names match, the longer one decides, not the first found.
+- Themes, must-use plugins and single-file plugins are named as owners too.
+- Because widgets and raw SQL now count, a plugin that leaves such rows behind
+  can get a lower grade than before. None of the ten golden plugins did.
+
+### Fixed
+
+- A scan left half-finished by an older version of the plugin is read again from
+  the start, instead of being finished under the new version's name.
+- WordPress's own `wp_privacy_personal_data_cleanup_requests` event is recognised
+  as core.
+- A name stored by two installed plugins was credited to whichever was read
+  last. It is now credited to neither.
+
 ## [0.17.0] — 2026-12-25
 
 The WordPress plugin now carries the analyzer itself, so it no longer depends on
