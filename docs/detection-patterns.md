@@ -276,8 +276,8 @@ way as every other type.
 
 ## Not yet detected
 
-Options written through a raw `INSERT` SQL string, widget instances, theme mods, and
-`wp-config.php` / `.htaccess` edits. See [limitations](limitations.md). A file
+Theme mods, `wp-config.php` / `.htaccess` edits, a raw `INSERT` that does not list
+its columns, and widgets built on a plugin's own base widget class. See [limitations](limitations.md). A file
 write whose path is only knowable at run time — wp-super-cache builds its
 `advanced-cache.php` path into a global before `fopen()`-ing it — is also out of
 reach today.

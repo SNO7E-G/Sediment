@@ -39,24 +39,24 @@ final class SettingVisitor extends AbstractDetectionVisitor
     protected function inspect(Node $node): void
     {
         if ($node instanceof FuncCall && $node->name instanceof Name && strtolower($node->name->toString()) === 'register_setting') {
-            $this->note($this->argValue($this->args($node), 1, 'option_name'), $node);
+            $this->note($this->argValue($this->args($node), 1, 'option_name'), $node, false);
         } elseif ($node instanceof MethodCall && $node->name instanceof Identifier && strtolower($node->name->toString()) === 'add_setting') {
             $args = $this->args($node);
             if (self::isOption($this->argValue($args, 1, 'args'))) {
-                $this->note($this->argValue($args, 0, 'id'), $node);
+                $this->note($this->argValue($args, 0, 'id'), $node, true);
             }
         }
     }
 
-    private function note(?Expr $name, Node $node): void
+    private function note(?Expr $name, Node $node, bool $customizer): void
     {
         $resolution = $name !== null ? $this->resolveKey($name) : null;
         if ($resolution === null || !$resolution->isResolved()) {
             return;
         }
 
-        // `acme[color]` is the entry "color" inside the option "acme".
-        $key = explode('[', (string) $resolution->value, 2)[0];
+        // To the Customizer, `acme[color]` is the entry "color" inside the option "acme".
+        $key = $customizer ? explode('[', (string) $resolution->value, 2)[0] : (string) $resolution->value;
         if ($key !== '') {
             $this->settings[] = ['key' => $key, 'file' => $this->file, 'line' => $node->getStartLine()];
         }

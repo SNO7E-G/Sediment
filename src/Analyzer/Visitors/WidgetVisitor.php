@@ -63,7 +63,7 @@ final class WidgetVisitor extends AbstractDetectionVisitor
             return;
         }
 
-        $resolution = self::isEmpty($id)
+        $resolution = $this->isEmpty($id)
             ? $this->fromClassName($class)
             : $this->resolveFindingKey(new Concat(new String_(self::PREFIX), $id), $node);
 
@@ -96,10 +96,15 @@ final class WidgetVisitor extends AbstractDetectionVisitor
         return $known;
     }
 
-    private static function isEmpty(Expr $id): bool
+    /** What PHP's `empty()` says, which is what WP_Widget asks: "0" counts. */
+    private function isEmpty(Expr $id): bool
     {
-        return ($id instanceof String_ && $id->value === '')
-            || ($id instanceof ConstFetch && in_array(strtolower($id->name->toString()), ['false', 'null'], true));
+        if ($id instanceof ConstFetch && in_array(strtolower($id->name->toString()), ['false', 'null'], true)) {
+            return true;
+        }
+        $known = $this->resolveKey($id);
+
+        return $known->isResolved() && in_array($known->value, ['', '0'], true);
     }
 
     /** Without an id, WP_Widget makes one from the class of the object — which a subclass would change. */

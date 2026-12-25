@@ -124,6 +124,7 @@ class Sediment_Engine {
 				'total'   => count( $ids ),
 				'current' => '',
 				'version' => '',
+				'engine'  => SEDIMENT_PLUGIN_VERSION,
 				'read'    => 0,
 				'files'   => 0,
 				'budget'  => self::budget(),
@@ -241,7 +242,12 @@ class Sediment_Engine {
 		}
 
 		$scanner = new \Sediment\Analyzer\Scanner();
-		$state   = '' !== $job['current'] ? self::load_state() : null;
+		$state   = null;
+		if ( ! isset( $job['engine'] ) || SEDIMENT_PLUGIN_VERSION !== $job['engine'] ) {
+			$job['engine'] = SEDIMENT_PLUGIN_VERSION; // Sediment was updated halfway through: read this one again from the start.
+		} elseif ( '' !== $job['current'] ) {
+			$state = self::load_state();
+		}
 
 		// Still marked as running: the last step never got to its end, so the
 		// host stopped it for time or memory. Try again in smaller steps, down
@@ -369,10 +375,15 @@ class Sediment_Engine {
 		}
 
 		// Settings a form saves: WordPress writes the row, so no write names it.
-		$settings = array_values( array_diff( array_unique( array_column( $scan['settings'], 'key' ) ), array_column( $summary['items'], 'key' ) ) );
+		$settings = array_unique( array_column( $scan['settings'], 'key' ) );
+		foreach ( $summary['items'] as $item ) {
+			if ( 'options' === $item['group'] ) {
+				$settings = array_diff( $settings, array( $item['key'] ) );
+			}
+		}
 
 		return array(
-			'settings'   => $settings,
+			'settings'   => array_values( $settings ),
 			'status'     => 'scanned',
 			'version'    => $target['version'],
 			'scanned'    => time(),

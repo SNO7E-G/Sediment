@@ -191,7 +191,8 @@ final class OptionVisitor extends AbstractDetectionVisitor
     {
         $sql = Wpdb::isMethodCall($node, 'query') ? $this->argValue($this->args($node), 0, 'query') : null;
         $prepared = [];
-        if ($sql instanceof MethodCall && Wpdb::isMethodCall($sql, 'prepare')) {
+        $isPrepared = $sql instanceof MethodCall && Wpdb::isMethodCall($sql, 'prepare');
+        if ($isPrepared) {
             $prepared = array_column(array_slice($this->args($sql), 1), 'value');
             // prepare($sql, [$a, $b]) takes its values as one array too.
             if (count($prepared) === 1 && $prepared[0] instanceof Array_) {
@@ -204,7 +205,7 @@ final class OptionVisitor extends AbstractDetectionVisitor
         }
 
         $statement = $this->resolveKey($sql);
-        $rows = $statement->value !== null ? TableStatements::insertedOptions($statement->value) : [];
+        $rows = $statement->value !== null ? TableStatements::insertedOptions($statement->value, $isPrepared) : [];
         foreach ($rows as $row) {
             // What a wrapper's callers pass is looked up by line, so it can
             // stand for one name per call, not for several rows.

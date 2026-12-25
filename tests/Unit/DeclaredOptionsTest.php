@@ -53,6 +53,10 @@ final class DeclaredOptionsTest extends TestCase
             'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct(false, "Clock"); } }',
             ['widget_acme_clock resolved yes'],
         ];
+        yield '"0" is no id either, as empty() sees it' => [
+            'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct("0", "Clock"); } }',
+            ['widget_acme_clock resolved yes'],
+        ];
         yield 'no id, but a subclass would change the name' => [
             'class A extends WP_Widget { function __construct() { parent::__construct("", "x"); } } class B extends A {}',
             ['- dynamic yes'],
@@ -88,6 +92,27 @@ final class DeclaredOptionsTest extends TestCase
         yield 'the autoload column left out, columns in another order' => [
             '$wpdb->query("REPLACE INTO `{$wpdb->options}` (`option_value`, `option_name`) VALUES (1, \'acme_b\')");',
             ['acme_b resolved yes'],
+        ];
+        yield 'a padded placeholder still takes its argument' => [
+            '$wpdb->query($wpdb->prepare("INSERT INTO $wpdb->options (option_value, option_name) VALUES (%05d, %s)", "123", "acme_e"));',
+            ['acme_e verified yes'],
+        ];
+        yield 'a number placeholder stores something else than it is given' => [
+            '$wpdb->query($wpdb->prepare("INSERT INTO $wpdb->options (option_name, option_value) VALUES (%d, %s)", "00123", "v"));',
+            ['- dynamic yes'],
+        ];
+        yield 'a percent sign is itself without prepare(), and doubled with it' => [
+            '$wpdb->query("INSERT INTO $wpdb->options (option_name, option_value) VALUES (\'acme_%s\', 1)");'
+            . '$wpdb->query($wpdb->prepare("INSERT INTO $wpdb->options (option_name, option_value) VALUES (\'acme_%%d\', %s)", 1));',
+            ['acme_%s resolved yes', 'acme_%d resolved yes'],
+        ];
+        yield 'a doubled quote is one' => [
+            '$wpdb->query("INSERT INTO $wpdb->options (option_name, option_value) VALUES (\'acme\'\'s_key\', 1)");',
+            ["acme's_key resolved yes"],
+        ];
+        yield 'autoload listed but unreadable is unknown' => [
+            '$wpdb->query("INSERT INTO $wpdb->options (option_name, option_value, autoload) VALUES (\'acme_f\', CONCAT(1, 2), \'no\')");',
+            ['acme_f resolved unknown'],
         ];
         yield 'prepared, with a value nobody can know' => [
             '$wpdb->query($wpdb->prepare("INSERT IGNORE INTO $wpdb->options (option_name, option_value, autoload) VALUES (%s, %s, %s)", "acme_c", time(), "no"));',
@@ -137,13 +162,14 @@ final class DeclaredOptionsTest extends TestCase
     {
         $scan = $this->scan(<<<'PHP'
             register_setting('acme', 'acme_colour');
+            register_setting('acme', 'acme[raw]');
             register_setting('acme', $unknown);
             $wp_customize->add_setting('acme_theme[logo]', array('type' => 'option', 'default' => ''));
             $wp_customize->add_setting('header_height', array('default' => 80));
             $form->add_setting('not_the_customizer');
             PHP);
 
-        self::assertSame(['acme_colour', 'acme_theme'], array_column($scan['settings'], 'key'));
+        self::assertSame(['acme_colour', 'acme[raw]', 'acme_theme'], array_column($scan['settings'], 'key'));
         self::assertSame(2, $scan['settings'][0]['line']);
         self::assertSame([], $scan['findings'], 'registering a setting writes nothing');
     }
