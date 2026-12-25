@@ -106,7 +106,9 @@ final class WidgetVisitor extends AbstractDetectionVisitor
             return true; // The resolver calls an empty name unknown.
         }
 
-        return $this->resolveKey($id)->value === '0';
+        $known = $this->resolveKey($id);
+
+        return $known->isResolved() && $known->value === '0';
     }
 
     /** Without an id, WP_Widget makes one from the class of the object — which a subclass would change. */

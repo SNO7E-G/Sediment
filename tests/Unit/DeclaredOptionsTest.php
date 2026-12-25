@@ -57,6 +57,10 @@ final class DeclaredOptionsTest extends TestCase
             'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct("0", "Clock"); } }',
             ['widget_acme_clock resolved yes'],
         ];
+        yield 'an id that only starts with "0" is one' => [
+            'class Acme_Widget_Clock extends WP_Widget { function __construct($n) { parent::__construct("0" . $n, "Clock"); } }',
+            ['widget_0* pattern yes'],
+        ];
         yield 'an empty id' => [
             'class Acme_Widget_Clock extends WP_Widget { function __construct() { parent::__construct("", "Clock"); } }',
             ['widget_acme_clock resolved yes'],
